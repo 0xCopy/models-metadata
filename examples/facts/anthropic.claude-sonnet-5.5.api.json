@@ -82,7 +82,13 @@
       "default_ttl": "PT5M",
       "ttl_param": "/cache_control/ttl",
       "ttl_is": "sliding",
-      "refresh_on_hit": true
+      "refresh_on_hit": true,
+      "targets": [
+        "tools",
+        "system",
+        "messages"
+      ],
+      "max_breakpoints": 4
     },
     "usage": {
       "read": "/usage/cache_read_input_tokens",

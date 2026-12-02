@@ -1,0 +1,1148 @@
+{
+ "source": "https://raw.githubusercontent.com/BerriAI/litellm/d128bf5d9658668b2580cd80f7fb8ef490eb7375/model_prices_and_context_window.json",
+ "sha256": "363e6ef4eb537662f55378656bf1072c9aad231dfabcbb0ba25a0e3abf29cd93",
+ "entries": 7234,
+ "grammar": "<input|output|cache_read_input|cache_creation_input>_<modality>_cost_per_<unit>[_above_<N>hr][_above_<N>k_tokens][_<tier>]: direction and modality pick the rate (pricing.tokens, pricing.tokens.modalities, or pricing.units for non-token units); above_<N>k_tokens, the tier (priority, flex, ultrafast, balanced, decisions) and batches become override conditions; above_<N>hr is the cache_write lifetime.",
+ "keys": {
+  "litellm_provider": {
+   "count": 7123,
+   "facts": "scope.provider"
+  },
+  "mode": {
+   "count": 7079,
+   "facts": "identity.type (chat, embedding, image_generation -> image, ...)"
+  },
+  "source": {
+   "count": 5796,
+   "facts": "<section>.source"
+  },
+  "input_cost_per_token": {
+   "count": 5050,
+   "facts": "pricing.tokens.input"
+  },
+  "output_cost_per_token": {
+   "count": 5015,
+   "facts": "pricing.tokens.output"
+  },
+  "max_input_tokens": {
+   "count": 4941,
+   "facts": "limit.input"
+  },
+  "max_output_tokens": {
+   "count": 4526,
+   "facts": "limit.output"
+  },
+  "supports_function_calling": {
+   "count": 3845,
+   "facts": "function_calling.available"
+  },
+  "supports_vision": {
+   "count": 3433,
+   "facts": "modalities.input includes image"
+  },
+  "supports_tool_choice": {
+   "count": 2960,
+   "facts": "function_calling.choice"
+  },
+  "supported_endpoints": {
+   "count": 2648,
+   "facts": "access.endpoints"
+  },
+  "supports_response_schema": {
+   "count": 2624,
+   "facts": "controls.response_format.values.json_schema"
+  },
+  "supports_reasoning": {
+   "count": 2535,
+   "facts": "reasoning"
+  },
+  "cache_read_input_token_cost": {
+   "count": 2296,
+   "facts": "pricing.tokens.cache_read"
+  },
+  "supports_prompt_caching": {
+   "count": 1871,
+   "facts": "caching.<mode>.available"
+  },
+  "supports_system_messages": {
+   "count": 1362,
+   "facts": "messages.developer_role / system"
+  },
+  "deprecation_date": {
+   "count": 1286,
+   "facts": "lifecycle.deprecation"
+  },
+  "deprecation_source": {
+   "count": 1232,
+   "facts": "lifecycle.source"
+  },
+  "supported_modalities": {
+   "count": 1188,
+   "facts": "modalities.input"
+  },
+  "successor_model": {
+   "count": 1166,
+   "facts": "lifecycle.replacement"
+  },
+  "supported_output_modalities": {
+   "count": 1114,
+   "facts": "modalities.output"
+  },
+  "input_cost_per_token_priority": {
+   "count": 1103,
+   "facts": "pricing.tokens.overrides[service_tier=priority].input"
+  },
+  "output_cost_per_token_priority": {
+   "count": 1103,
+   "facts": "pricing.tokens.overrides[service_tier=priority].output"
+  },
+  "output_cost_per_image": {
+   "count": 974,
+   "facts": "pricing.units.output_image"
+  },
+  "supports_pdf_input": {
+   "count": 966,
+   "facts": "modalities.input includes pdf"
+  },
+  "input_cost_per_token_flex": {
+   "count": 924,
+   "facts": "pricing.tokens.overrides[service_tier=flex].input"
+  },
+  "output_cost_per_token_flex": {
+   "count": 921,
+   "facts": "pricing.tokens.overrides[service_tier=flex].output"
+  },
+  "supports_audio_input": {
+   "count": 799,
+   "facts": "modalities.input includes audio"
+  },
+  "metadata": {
+   "count": 781,
+   "facts": "none: free-form LiteLLM metadata"
+  },
+  "cache_creation_input_token_cost": {
+   "count": 769,
+   "facts": "pricing.tokens.cache_write.unspecified (PT5M when the provider documents it)"
+  },
+  "supports_parallel_function_calling": {
+   "count": 753,
+   "facts": "function_calling.parallel"
+  },
+  "input_cost_per_token_batches": {
+   "count": 638,
+   "facts": "pricing.tokens.overrides[batch=True].input"
+  },
+  "output_cost_per_token_batches": {
+   "count": 614,
+   "facts": "pricing.tokens.overrides[batch=True].output"
+  },
+  "supports_web_search": {
+   "count": 572,
+   "facts": "tools.web_search"
+  },
+  "search_context_cost_per_query": {
+   "count": 561,
+   "facts": "pricing.calls.web_search (calls_per)"
+  },
+  "output_cost_per_second": {
+   "count": 546,
+   "facts": "pricing.units.output_second"
+  },
+  "supports_native_structured_output": {
+   "count": 461,
+   "facts": "controls.response_format.values.json_schema"
+  },
+  "supports_xhigh_reasoning_effort": {
+   "count": 424,
+   "facts": "reasoning.levels includes xhigh"
+  },
+  "supports_assistant_prefill": {
+   "count": 404,
+   "facts": "messages (assistant prefill)"
+  },
+  "supports_native_streaming": {
+   "count": 403,
+   "facts": "streaming.available"
+  },
+  "cache_read_input_token_cost_priority": {
+   "count": 382,
+   "facts": "pricing.tokens.overrides[service_tier=priority].cache_read"
+  },
+  "supports_computer_use": {
+   "count": 372,
+   "facts": "tools.computer_use"
+  },
+  "prompt_cache_min_tokens": {
+   "count": 359,
+   "facts": "caching.<mode>.min_tokens"
+  },
+  "supports_max_reasoning_effort": {
+   "count": 316,
+   "facts": "reasoning.levels includes max"
+  },
+  "supports_minimal_reasoning_effort": {
+   "count": 304,
+   "facts": "reasoning.levels includes minimal"
+  },
+  "cache_creation_input_token_cost_above_1hr": {
+   "count": 297,
+   "facts": "pricing.tokens.cache_write.PT1H"
+  },
+  "supports_sampling_params": {
+   "count": 276,
+   "facts": "controls.temperature / top_p support"
+  },
+  "supports_adaptive_thinking": {
+   "count": 274,
+   "facts": "reasoning.modes includes adaptive"
+  },
+  "cache_read_input_token_cost_batches": {
+   "count": 243,
+   "facts": "pricing.tokens.overrides[batch=True].cache_read"
+  },
+  "output_cost_per_pixel": {
+   "count": 241,
+   "facts": "pricing.units.output_pixel"
+  },
+  "supports_tool_schema_defs": {
+   "count": 239,
+   "facts": "function_calling.schema_defs"
+  },
+  "input_cost_per_token_above_272k_tokens": {
+   "count": 238,
+   "facts": "pricing.tokens.overrides[above_input_tokens=272000].input"
+  },
+  "output_cost_per_token_above_272k_tokens": {
+   "count": 237,
+   "facts": "pricing.tokens.overrides[above_input_tokens=272000].output"
+  },
+  "supports_mid_conversation_system": {
+   "count": 233,
+   "facts": "messages.system_mid_conversation"
+  },
+  "cache_read_input_token_cost_above_272k_tokens": {
+   "count": 226,
+   "facts": "pricing.tokens.overrides[above_input_tokens=272000].cache_read"
+  },
+  "supports_none_reasoning_effort": {
+   "count": 201,
+   "facts": "reasoning.levels includes none"
+  },
+  "output_cost_per_second_720p": {
+   "count": 197,
+   "facts": "pricing.units.output_second_720p"
+  },
+  "cache_read_input_token_cost_flex": {
+   "count": 196,
+   "facts": "pricing.tokens.overrides[service_tier=flex].cache_read"
+  },
+  "supports_output_config": {
+   "count": 194,
+   "facts": "controls.output_config.support"
+  },
+  "output_cost_per_second_1080p": {
+   "count": 194,
+   "facts": "pricing.units.output_second_1080p"
+  },
+  "supports_video_input": {
+   "count": 191,
+   "facts": "modalities.input includes video"
+  },
+  "cache_creation_input_token_cost_above_272k_tokens": {
+   "count": 176,
+   "facts": "pricing.tokens.overrides[above_input_tokens=272000].cache_write.unspecified (PT5M when the provider documents it)"
+  },
+  "supports_parallel_tool_use_config": {
+   "count": 163,
+   "facts": "function_calling.parallel"
+  },
+  "supports_tool_search": {
+   "count": 159,
+   "facts": "tools.tool_search / function_calling.client_tool_search"
+  },
+  "input_cost_per_second": {
+   "count": 157,
+   "facts": "pricing.units.input_second"
+  },
+  "thinking_always_on": {
+   "count": 154,
+   "facts": "reasoning.can_disable = false"
+  },
+  "supports_audio_output": {
+   "count": 152,
+   "facts": "modalities.output includes audio"
+  },
+  "input_cost_per_audio_token": {
+   "count": 143,
+   "facts": "pricing.tokens.modalities.audio.input"
+  },
+  "input_cost_per_image_token": {
+   "count": 141,
+   "facts": "pricing.tokens.modalities.image.input"
+  },
+  "output_cost_per_second_480p": {
+   "count": 130,
+   "facts": "pricing.units.output_second_480p"
+  },
+  "token_count_model": {
+   "count": 126,
+   "facts": "none: the client tokenizer choice"
+  },
+  "fedramp_uplift_multiplier": {
+   "count": 119,
+   "facts": "pricing.regional_multiplier on the FedRAMP route (scope.region)"
+  },
+  "reasoning_effort_levels": {
+   "count": 111,
+   "facts": "reasoning.levels"
+  },
+  "alias_of": {
+   "count": 110,
+   "facts": "identity.canonical"
+  },
+  "input_cost_per_token_above_200k_tokens": {
+   "count": 109,
+   "facts": "pricing.tokens.overrides[above_input_tokens=200000].input"
+  },
+  "output_cost_per_token_above_200k_tokens": {
+   "count": 109,
+   "facts": "pricing.tokens.overrides[above_input_tokens=200000].output"
+  },
+  "bedrock_output_config_effort_ceiling": {
+   "count": 106,
+   "facts": "reasoning.levels on the Bedrock route"
+  },
+  "input_cost_per_image": {
+   "count": 103,
+   "facts": "pricing.units.input_image"
+  },
+  "provider_specific_entry": {
+   "count": 99,
+   "facts": "none: LiteLLM bookkeeping"
+  },
+  "cache_read_input_token_cost_above_200k_tokens": {
+   "count": 99,
+   "facts": "pricing.tokens.overrides[above_input_tokens=200000].cache_read"
+  },
+  "supports_forced_tool_use": {
+   "count": 96,
+   "facts": "function_calling.choice (contains a named tool)"
+  },
+  "cache_creation_input_token_cost_priority": {
+   "count": 95,
+   "facts": "pricing.tokens.overrides[service_tier=priority].cache_write.unspecified (PT5M when the provider documents it)"
+  },
+  "bedrock_converse_supports_strict_tools": {
+   "count": 94,
+   "facts": "the same field on the Bedrock route document (scope.provider bedrock)"
+  },
+  "rpm": {
+   "count": 93,
+   "facts": "rate_limits.requests_per_minute"
+  },
+  "output_vector_size": {
+   "count": 91,
+   "facts": "embeddings.dimensions"
+  },
+  "output_cost_per_audio_token": {
+   "count": 90,
+   "facts": "pricing.tokens.modalities.audio.output"
+  },
+  "input_dbu_cost_per_token": {
+   "count": 90,
+   "facts": "pricing.tokens.input with pricing.currency DBU"
+  },
+  "output_dbu_cost_per_token": {
+   "count": 87,
+   "facts": "pricing.tokens.output with pricing.currency DBU"
+  },
+  "default_reasoning_effort": {
+   "count": 84,
+   "facts": "reasoning.default"
+  },
+  "output_cost_per_reasoning_token": {
+   "count": 83,
+   "facts": "pricing.tokens.reasoning"
+  },
+  "cache_creation_input_token_cost_batches": {
+   "count": 81,
+   "facts": "pricing.tokens.overrides[batch=True].cache_write.unspecified (PT5M when the provider documents it)"
+  },
+  "input_cost_per_character": {
+   "count": 74,
+   "facts": "pricing.units.input_character"
+  },
+  "cache_read_input_token_cost_above_272k_tokens_priority": {
+   "count": 71,
+   "facts": "pricing.tokens.overrides[service_tier=priority, above_input_tokens=272000].cache_read"
+  },
+  "input_cost_per_token_above_272k_tokens_priority": {
+   "count": 71,
+   "facts": "pricing.tokens.overrides[service_tier=priority, above_input_tokens=272000].input"
+  },
+  "output_cost_per_token_above_272k_tokens_priority": {
+   "count": 71,
+   "facts": "pricing.tokens.overrides[service_tier=priority, above_input_tokens=272000].output"
+  },
+  "supports_url_context": {
+   "count": 69,
+   "facts": "tools.url_context"
+  },
+  "output_cost_per_image_token": {
+   "count": 68,
+   "facts": "pricing.tokens.modalities.image.output"
+  },
+  "web_search_billing_unit": {
+   "count": 67,
+   "facts": "pricing.calls_per"
+  },
+  "supports_prompt_cache_breakpoint": {
+   "count": 63,
+   "facts": "caching.explicit.param"
+  },
+  "tpm": {
+   "count": 61,
+   "facts": "rate_limits.tokens_per_minute"
+  },
+  "search_free_requests": {
+   "count": 60,
+   "facts": "pricing.free_calls"
+  },
+  "thinking_on_by_default": {
+   "count": 59,
+   "facts": "reasoning.can_disable / reasoning.default"
+  },
+  "output_cost_per_second_4k": {
+   "count": 57,
+   "facts": "pricing.units.output_second_4k"
+  },
+  "tiered_pricing": {
+   "count": 56,
+   "facts": "pricing.tokens.overrides (above_input_tokens, up_to_input_tokens)"
+  },
+  "supports_bedrock_native_structured_output": {
+   "count": 55,
+   "facts": "the same field on the Bedrock route document (scope.provider bedrock)"
+  },
+  "google_maps_grounding_cost_per_query": {
+   "count": 55,
+   "facts": "pricing.calls.google_maps_grounding"
+  },
+  "input_cost_per_token_above_272k_tokens_flex": {
+   "count": 54,
+   "facts": "pricing.tokens.overrides[service_tier=flex, above_input_tokens=272000].input"
+  },
+  "supports_search_tools_with_functions": {
+   "count": 54,
+   "facts": "function_calling.with_hosted_tools"
+  },
+  "input_cost_per_query": {
+   "count": 51,
+   "facts": "pricing.units.input_query"
+  },
+  "output_cost_per_token_above_272k_tokens_flex": {
+   "count": 51,
+   "facts": "pricing.tokens.overrides[service_tier=flex, above_input_tokens=272000].output"
+  },
+  "cache_creation_input_token_cost_above_272k_tokens_priority": {
+   "count": 51,
+   "facts": "pricing.tokens.overrides[service_tier=priority, above_input_tokens=272000].cache_write.unspecified (PT5M when the provider documents it)"
+  },
+  "cache_creation_input_token_cost_flex": {
+   "count": 50,
+   "facts": "pricing.tokens.overrides[service_tier=flex].cache_write.unspecified (PT5M when the provider documents it)"
+  },
+  "input_cost_per_pixel": {
+   "count": 49,
+   "facts": "pricing.units.input_pixel"
+  },
+  "reasoning_contexts": {
+   "count": 49,
+   "facts": "none: LiteLLM-internal grouping of reasoning settings"
+  },
+  "reasoning_modes": {
+   "count": 49,
+   "facts": "reasoning.modes"
+  },
+  "supports_embedding_image_input": {
+   "count": 48,
+   "facts": "modalities.input includes image (embedding route)"
+  },
+  "cache_read_input_token_cost_above_272k_tokens_flex": {
+   "count": 47,
+   "facts": "pricing.tokens.overrides[service_tier=flex, above_input_tokens=272000].cache_read"
+  },
+  "regional_endpoint_uplift_multiplier": {
+   "count": 47,
+   "facts": "pricing.regional_multiplier"
+  },
+  "cache_read_input_image_token_cost": {
+   "count": 46,
+   "facts": "pricing.tokens.modalities.image.cache_read"
+  },
+  "supports_logprobs": {
+   "count": 46,
+   "facts": "controls.logprobs.support"
+  },
+  "cache_read_input_audio_token_cost": {
+   "count": 43,
+   "facts": "pricing.tokens.modalities.audio.cache_read"
+  },
+  "input_cost_per_token_cache_hit": {
+   "count": 43,
+   "facts": "pricing.tokens.cache_read"
+  },
+  "use_openai_responses_path": {
+   "count": 43,
+   "facts": "scope.wire (openai-responses)"
+  },
+  "supports_low_reasoning_effort": {
+   "count": 42,
+   "facts": "reasoning.levels includes low"
+  },
+  "supports_bedrock_converse_tool_result_images": {
+   "count": 42,
+   "facts": "the same field on the Bedrock route document (scope.provider bedrock)"
+  },
+  "cache_creation_input_token_cost_above_272k_tokens_flex": {
+   "count": 39,
+   "facts": "pricing.tokens.overrides[service_tier=flex, above_input_tokens=272000].cache_write.unspecified (PT5M when the provider documents it)"
+  },
+  "supports_bedrock_runtime_chat_completions_response_format": {
+   "count": 39,
+   "facts": "the same field on the Bedrock route document (scope.provider bedrock)"
+  },
+  "output_cost_per_second_2k": {
+   "count": 38,
+   "facts": "pricing.units.output_second_2k"
+  },
+  "supports_bedrock_runtime_chat_completions_inline_reasoning": {
+   "count": 38,
+   "facts": "the same field on the Bedrock route document (scope.provider bedrock)"
+  },
+  "input_cost_per_token_above_272k_tokens_batches": {
+   "count": 37,
+   "facts": "pricing.tokens.overrides[batch=True, above_input_tokens=272000].input"
+  },
+  "output_cost_per_token_above_272k_tokens_batches": {
+   "count": 37,
+   "facts": "pricing.tokens.overrides[batch=True, above_input_tokens=272000].output"
+  },
+  "supports_bedrock_native_structured_output_by_default": {
+   "count": 36,
+   "facts": "the same field on the Bedrock route document (scope.provider bedrock)"
+  },
+  "output_cost_per_second_768p": {
+   "count": 36,
+   "facts": "pricing.units.output_second_768p"
+  },
+  "regional_processing_uplift_multiplier_eu": {
+   "count": 32,
+   "facts": "pricing.tokens.overrides (region eu) or regional_multiplier on the eu route"
+  },
+  "regional_processing_uplift_multiplier_us": {
+   "count": 32,
+   "facts": "pricing.tokens.overrides (region us) or regional_multiplier on the us route"
+  },
+  "supports_legacy_thinking": {
+   "count": 31,
+   "facts": "reasoning.modes includes budget"
+  },
+  "supports_openai_prompt_cache_breakpoint": {
+   "count": 31,
+   "facts": "caching.explicit.param"
+  },
+  "cache_creation_input_token_cost_above_12hr": {
+   "count": 30,
+   "facts": "pricing.tokens.cache_write.PT12H"
+  },
+  "cache_read_input_token_cost_above_272k_tokens_batches": {
+   "count": 30,
+   "facts": "pricing.tokens.overrides[batch=True, above_input_tokens=272000].cache_read"
+  },
+  "supports_anthropic_compaction": {
+   "count": 30,
+   "facts": "sessions.compaction"
+  },
+  "output_cost_per_image_2K": {
+   "count": 30,
+   "facts": "pricing.units.output_image_2K"
+  },
+  "supports_bedrock_runtime_chat_completions_tools_with_reasoning": {
+   "count": 30,
+   "facts": "the same field on the Bedrock route document (scope.provider bedrock)"
+  },
+  "cost_per_second": {
+   "count": 28,
+   "facts": "pricing.units.second"
+  },
+  "output_cost_per_image_1K": {
+   "count": 28,
+   "facts": "pricing.units.output_image_1K"
+  },
+  "output_cost_per_image_token_batches": {
+   "count": 28,
+   "facts": "pricing.tokens.overrides[batch=True].modalities.image.output"
+  },
+  "output_cost_per_video": {
+   "count": 28,
+   "facts": "pricing.units.output_video"
+  },
+  "cache_creation_input_token_cost_above_12hr_above_272k_tokens": {
+   "count": 27,
+   "facts": "pricing.tokens.overrides[above_input_tokens=272000].cache_write.PT12H"
+  },
+  "input_cost_per_audio_token_batches": {
+   "count": 26,
+   "facts": "pricing.tokens.overrides[batch=True].modalities.audio.input"
+  },
+  "token_count_framing": {
+   "count": 25,
+   "facts": "none: client token-count heuristic"
+  },
+  "input_cost_per_token_above_200k_tokens_batches": {
+   "count": 25,
+   "facts": "pricing.tokens.overrides[batch=True, above_input_tokens=200000].input"
+  },
+  "output_cost_per_token_above_200k_tokens_batches": {
+   "count": 25,
+   "facts": "pricing.tokens.overrides[batch=True, above_input_tokens=200000].output"
+  },
+  "input_cost_per_video_per_second": {
+   "count": 24,
+   "facts": "pricing.units.input_video_second"
+  },
+  "cache_creation_input_audio_token_cost": {
+   "count": 23,
+   "facts": "pricing.tokens.modalities.audio.cache_write.unspecified (PT5M when the provider documents it)"
+  },
+  "output_cost_per_video_clip": {
+   "count": 23,
+   "facts": "pricing.units.output_video_clip"
+  },
+  "ocr_cost_per_page": {
+   "count": 22,
+   "facts": "pricing.units.input_page (task ocr)"
+  },
+  "supports_anthropic_thinking_payload": {
+   "count": 22,
+   "facts": "reasoning.param (/thinking)"
+  },
+  "input_cost_per_audio_token_priority": {
+   "count": 22,
+   "facts": "pricing.tokens.overrides[service_tier=priority].modalities.audio.input"
+  },
+  "cache_read_input_token_cost_above_200k_tokens_batches": {
+   "count": 22,
+   "facts": "pricing.tokens.overrides[batch=True, above_input_tokens=200000].cache_read"
+  },
+  "cache_creation_input_token_cost_above_100k_tokens": {
+   "count": 22,
+   "facts": "pricing.tokens.overrides[above_input_tokens=100000].cache_write.unspecified (PT5M when the provider documents it)"
+  },
+  "cache_read_input_token_cost_above_100k_tokens": {
+   "count": 22,
+   "facts": "pricing.tokens.overrides[above_input_tokens=100000].cache_read"
+  },
+  "input_cost_per_token_above_100k_tokens": {
+   "count": 22,
+   "facts": "pricing.tokens.overrides[above_input_tokens=100000].input"
+  },
+  "output_cost_per_token_above_100k_tokens": {
+   "count": 22,
+   "facts": "pricing.tokens.overrides[above_input_tokens=100000].output"
+  },
+  "cache_creation_input_token_cost_above_1hr_above_100k_tokens": {
+   "count": 20,
+   "facts": "pricing.tokens.overrides[above_input_tokens=100000].cache_write.PT1H"
+  },
+  "supported_regions": {
+   "count": 18,
+   "facts": "access.regions"
+  },
+  "supports_thinking_cache_preservation": {
+   "count": 17,
+   "facts": "replay.fields"
+  },
+  "cache_creation_input_token_cost_above_200k_tokens": {
+   "count": 16,
+   "facts": "pricing.tokens.overrides[above_input_tokens=200000].cache_write.unspecified (PT5M when the provider documents it)"
+  },
+  "output_cost_per_billable_unit": {
+   "count": 16,
+   "facts": "pricing.units.output_billable_unit"
+  },
+  "input_cost_per_video_token": {
+   "count": 16,
+   "facts": "pricing.tokens.modalities.video.input"
+  },
+  "input_cost_per_image_token_batches": {
+   "count": 16,
+   "facts": "pricing.tokens.overrides[batch=True].modalities.image.input"
+  },
+  "supports_regex_lookaround": {
+   "count": 16,
+   "facts": "function_calling.grammar (regex)"
+  },
+  "supports_image_input": {
+   "count": 15,
+   "facts": "modalities.input includes image"
+  },
+  "supports_image_size": {
+   "count": 15,
+   "facts": "controls.size.support (image route)"
+  },
+  "input_cost_per_token_above_256k_tokens": {
+   "count": 15,
+   "facts": "pricing.tokens.overrides[above_input_tokens=256000].input"
+  },
+  "output_cost_per_token_above_256k_tokens": {
+   "count": 15,
+   "facts": "pricing.tokens.overrides[above_input_tokens=256000].output"
+  },
+  "comment": {
+   "count": 14,
+   "facts": "none: free text"
+  },
+  "output_cost_per_image_token_priority": {
+   "count": 14,
+   "facts": "pricing.tokens.overrides[service_tier=priority].modalities.image.output"
+  },
+  "input_cost_per_token_above_128k_tokens": {
+   "count": 14,
+   "facts": "pricing.tokens.overrides[above_input_tokens=128000].input"
+  },
+  "output_cost_per_token_above_128k_tokens": {
+   "count": 14,
+   "facts": "pricing.tokens.overrides[above_input_tokens=128000].output"
+  },
+  "cache_creation_input_token_cost_above_272k_tokens_ultrafast": {
+   "count": 14,
+   "facts": "pricing.tokens.overrides[service_tier=ultrafast, above_input_tokens=272000].cache_write.unspecified (PT5M when the provider documents it)"
+  },
+  "cache_creation_input_token_cost_ultrafast": {
+   "count": 14,
+   "facts": "pricing.tokens.overrides[service_tier=ultrafast].cache_write.unspecified (PT5M when the provider documents it)"
+  },
+  "cache_read_input_token_cost_above_272k_tokens_ultrafast": {
+   "count": 14,
+   "facts": "pricing.tokens.overrides[service_tier=ultrafast, above_input_tokens=272000].cache_read"
+  },
+  "cache_read_input_token_cost_ultrafast": {
+   "count": 14,
+   "facts": "pricing.tokens.overrides[service_tier=ultrafast].cache_read"
+  },
+  "input_cost_per_token_above_272k_tokens_ultrafast": {
+   "count": 14,
+   "facts": "pricing.tokens.overrides[service_tier=ultrafast, above_input_tokens=272000].input"
+  },
+  "input_cost_per_token_ultrafast": {
+   "count": 14,
+   "facts": "pricing.tokens.overrides[service_tier=ultrafast].input"
+  },
+  "output_cost_per_token_above_272k_tokens_ultrafast": {
+   "count": 14,
+   "facts": "pricing.tokens.overrides[service_tier=ultrafast, above_input_tokens=272000].output"
+  },
+  "output_cost_per_token_ultrafast": {
+   "count": 14,
+   "facts": "pricing.tokens.overrides[service_tier=ultrafast].output"
+  },
+  "off_peak_pricing": {
+   "count": 13,
+   "facts": "pricing.tokens.overrides (utc_hours, utc_days)"
+  },
+  "token_count_tool_framing": {
+   "count": 12,
+   "facts": "function_calling.overhead_tokens (measured)"
+  },
+  "cache_read_input_audio_token_cost_priority": {
+   "count": 12,
+   "facts": "pricing.tokens.overrides[service_tier=priority].modalities.audio.cache_read"
+  },
+  "input_cost_per_token_above_200k_tokens_priority": {
+   "count": 11,
+   "facts": "pricing.tokens.overrides[service_tier=priority, above_input_tokens=200000].input"
+  },
+  "output_cost_per_token_above_200k_tokens_priority": {
+   "count": 11,
+   "facts": "pricing.tokens.overrides[service_tier=priority, above_input_tokens=200000].output"
+  },
+  "cache_read_input_token_cost_above_200k_tokens_priority": {
+   "count": 11,
+   "facts": "pricing.tokens.overrides[service_tier=priority, above_input_tokens=200000].cache_read"
+  },
+  "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": {
+   "count": 11,
+   "facts": "pricing.tokens.overrides[service_tier=priority, above_input_tokens=272000].cache_write.PT12H"
+  },
+  "cache_creation_input_token_cost_above_12hr_priority": {
+   "count": 11,
+   "facts": "pricing.tokens.overrides[service_tier=priority].cache_write.PT12H"
+  },
+  "cache_creation_input_token_cost_above_272k_tokens_batches": {
+   "count": 11,
+   "facts": "pricing.tokens.overrides[batch=True, above_input_tokens=272000].cache_write.unspecified (PT5M when the provider documents it)"
+  },
+  "supports_continuation": {
+   "count": 11,
+   "facts": "sessions.server_state"
+  },
+  "input_cost_per_audio_per_second": {
+   "count": 10,
+   "facts": "pricing.units.input_audio_second"
+  },
+  "cache_creation_input_token_cost_above_1hr_above_200k_tokens": {
+   "count": 10,
+   "facts": "pricing.tokens.overrides[above_input_tokens=200000].cache_write.PT1H"
+  },
+  "input_cost_per_token_balanced": {
+   "count": 10,
+   "facts": "pricing.tokens.overrides[service_tier=balanced].input"
+  },
+  "output_cost_per_token_balanced": {
+   "count": 10,
+   "facts": "pricing.tokens.overrides[service_tier=balanced].output"
+  },
+  "cache_read_input_token_cost_balanced": {
+   "count": 10,
+   "facts": "pricing.tokens.overrides[service_tier=balanced].cache_read"
+  },
+  "output_cost_per_image_4K": {
+   "count": 10,
+   "facts": "pricing.units.output_image_4K"
+  },
+  "input_cost_per_audio_token_flex": {
+   "count": 10,
+   "facts": "pricing.tokens.overrides[service_tier=flex].modalities.audio.input"
+  },
+  "cache_creation_input_token_cost_above_12hr_batches": {
+   "count": 10,
+   "facts": "pricing.tokens.overrides[batch=True].cache_write.PT12H"
+  },
+  "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": {
+   "count": 10,
+   "facts": "pricing.tokens.overrides[batch=True, above_input_tokens=272000].cache_write.PT12H"
+  },
+  "output_cost_per_video_per_second": {
+   "count": 10,
+   "facts": "pricing.units.output_video_second"
+  },
+  "supports_bedrock_converse_cache_point": {
+   "count": 10,
+   "facts": "the same field on the Bedrock route document (scope.provider bedrock)"
+  },
+  "output_cost_per_image_token_flex": {
+   "count": 9,
+   "facts": "pricing.tokens.overrides[service_tier=flex].modalities.image.output"
+  },
+  "gemini_native_audio": {
+   "count": 9,
+   "facts": "modalities.output includes audio"
+  },
+  "output_cost_per_video_token": {
+   "count": 9,
+   "facts": "pricing.tokens.modalities.video.output"
+  },
+  "cache_creation_input_token_cost_above_12hr_above_272k_tokens_flex": {
+   "count": 9,
+   "facts": "pricing.tokens.overrides[service_tier=flex, above_input_tokens=272000].cache_write.PT12H"
+  },
+  "cache_creation_input_token_cost_above_12hr_flex": {
+   "count": 9,
+   "facts": "pricing.tokens.overrides[service_tier=flex].cache_write.PT12H"
+  },
+  "supports_all_json_schema_keywords": {
+   "count": 9,
+   "facts": "function_calling.schema_keywords"
+  },
+  "annotation_cost_per_page": {
+   "count": 8,
+   "facts": "pricing.units.input_page (task annotation)"
+  },
+  "input_cost_per_token_above_200k_tokens_flex": {
+   "count": 8,
+   "facts": "pricing.tokens.overrides[service_tier=flex, above_input_tokens=200000].input"
+  },
+  "output_cost_per_token_above_200k_tokens_flex": {
+   "count": 8,
+   "facts": "pricing.tokens.overrides[service_tier=flex, above_input_tokens=200000].output"
+  },
+  "cache_read_input_image_token_cost_batches": {
+   "count": 8,
+   "facts": "pricing.tokens.overrides[batch=True].modalities.image.cache_read"
+  },
+  "supports_speed": {
+   "count": 7,
+   "facts": "service_tiers.available includes fast"
+  },
+  "output_cost_per_character": {
+   "count": 7,
+   "facts": "pricing.units.output_character"
+  },
+  "ocr_cost_per_page_batches": {
+   "count": 7,
+   "facts": "pricing.units.input_page (task ocr) [batch=True]"
+  },
+  "annotation_cost_per_page_batches": {
+   "count": 7,
+   "facts": "pricing.units.input_page (task annotation) [batch=True]"
+  },
+  "input_cost_per_audio_token_above_200k_tokens": {
+   "count": 6,
+   "facts": "pricing.tokens.overrides[above_input_tokens=200000].modalities.audio.input"
+  },
+  "input_cost_per_audio_token_above_200k_tokens_batches": {
+   "count": 6,
+   "facts": "pricing.tokens.overrides[batch=True, above_input_tokens=200000].modalities.audio.input"
+  },
+  "input_cost_per_audio_token_above_200k_tokens_flex": {
+   "count": 6,
+   "facts": "pricing.tokens.overrides[service_tier=flex, above_input_tokens=200000].modalities.audio.input"
+  },
+  "input_cost_per_audio_token_above_200k_tokens_priority": {
+   "count": 6,
+   "facts": "pricing.tokens.overrides[service_tier=priority, above_input_tokens=200000].modalities.audio.input"
+  },
+  "cache_read_input_audio_token_cost_batches": {
+   "count": 6,
+   "facts": "pricing.tokens.overrides[batch=True].modalities.audio.cache_read"
+  },
+  "cache_read_input_audio_token_cost_flex": {
+   "count": 6,
+   "facts": "pricing.tokens.overrides[service_tier=flex].modalities.audio.cache_read"
+  },
+  "input_cost_per_video_token_batches": {
+   "count": 6,
+   "facts": "pricing.tokens.overrides[batch=True].modalities.video.input"
+  },
+  "token_count_tokenizer": {
+   "count": 6,
+   "facts": "none: client tokenizer choice"
+  },
+  "supports_fast_mode": {
+   "count": 5,
+   "facts": "modes.fast or service_tiers.available"
+  },
+  "explicit_cache_read_input_token_cost": {
+   "count": 5,
+   "facts": "pricing.tokens.cache_read"
+  },
+  "supports_media_in_tool_response": {
+   "count": 5,
+   "facts": "modalities.tool_result"
+  },
+  "supports_part_media_resolution": {
+   "count": 5,
+   "facts": "controls.media_resolution.support"
+  },
+  "gemini_audio_only_live": {
+   "count": 5,
+   "facts": "modalities on the live route"
+  },
+  "uses_embed_content": {
+   "count": 5,
+   "facts": "scope.wire (gemini-embed-content)"
+  },
+  "supports_multimodal": {
+   "count": 5,
+   "facts": "modalities.input"
+  },
+  "cache_read_input_token_cost_above_200k_tokens_flex": {
+   "count": 5,
+   "facts": "pricing.tokens.overrides[service_tier=flex, above_input_tokens=200000].cache_read"
+  },
+  "supports_box_questions": {
+   "count": 5,
+   "facts": "none: a LiteLLM provider-specific integration flag"
+  },
+  "cache_creation_input_token_cost_above_12hr_ultrafast": {
+   "count": 4,
+   "facts": "pricing.tokens.overrides[service_tier=ultrafast].cache_write.PT12H"
+  },
+  "cache_creation_input_token_cost_above_12hr_above_272k_tokens_ultrafast": {
+   "count": 4,
+   "facts": "pricing.tokens.overrides[service_tier=ultrafast, above_input_tokens=272000].cache_write.PT12H"
+  },
+  "input_cost_per_token_above_512k_tokens": {
+   "count": 4,
+   "facts": "pricing.tokens.overrides[above_input_tokens=512000].input"
+  },
+  "output_cost_per_token_above_512k_tokens": {
+   "count": 4,
+   "facts": "pricing.tokens.overrides[above_input_tokens=512000].output"
+  },
+  "cache_read_input_token_cost_above_512k_tokens": {
+   "count": 4,
+   "facts": "pricing.tokens.overrides[above_input_tokens=512000].cache_read"
+  },
+  "input_cost_per_request": {
+   "count": 4,
+   "facts": "pricing.units.input_request"
+  },
+  "input_cost_per_token_above_32k_tokens": {
+   "count": 4,
+   "facts": "pricing.tokens.overrides[above_input_tokens=32000].input"
+  },
+  "output_cost_per_token_above_32k_tokens": {
+   "count": 4,
+   "facts": "pricing.tokens.overrides[above_input_tokens=32000].output"
+  },
+  "supported_audio_formats": {
+   "count": 3,
+   "facts": "modalities.input (MIME types)"
+  },
+  "vertex_ai_audio_api": {
+   "count": 3,
+   "facts": "scope.wire on the Vertex route"
+  },
+  "input_cost_per_text_message": {
+   "count": 3,
+   "facts": "pricing.units.input_text_message"
+  },
+  "cache_read_input_token_cost_above_32k_tokens": {
+   "count": 3,
+   "facts": "pricing.tokens.overrides[above_input_tokens=32000].cache_read"
+  },
+  "cache_read_input_token_cost_above_256k_tokens": {
+   "count": 3,
+   "facts": "pricing.tokens.overrides[above_input_tokens=256000].cache_read"
+  },
+  "supports_nova_canvas_image_edit": {
+   "count": 2,
+   "facts": "access.endpoints (image edit)"
+  },
+  "code_interpreter_cost_per_session": {
+   "count": 2,
+   "facts": "pricing.calls.code_interpreter"
+  },
+  "token_count_responses_framing": {
+   "count": 2,
+   "facts": "none: client token-count heuristic"
+  },
+  "token_count_responses_tool_framing": {
+   "count": 2,
+   "facts": "function_calling.overhead_tokens (measured)"
+  },
+  "input_cost_per_audio_per_second_above_128k_tokens": {
+   "count": 2,
+   "facts": "pricing.units.input_audio_second [above_input_tokens=128000]"
+  },
+  "input_cost_per_character_above_128k_tokens": {
+   "count": 2,
+   "facts": "pricing.units.input_character [above_input_tokens=128000]"
+  },
+  "input_cost_per_image_above_128k_tokens": {
+   "count": 2,
+   "facts": "pricing.units.input_image [above_input_tokens=128000]"
+  },
+  "input_cost_per_video_per_second_above_128k_tokens": {
+   "count": 2,
+   "facts": "pricing.units.input_video_second [above_input_tokens=128000]"
+  },
+  "output_cost_per_character_above_128k_tokens": {
+   "count": 2,
+   "facts": "pricing.units.output_character [above_input_tokens=128000]"
+  },
+  "input_cost_per_video_per_second_above_15s_interval": {
+   "count": 2,
+   "facts": "pricing.units.input_video_second_above_15s_interval"
+  },
+  "input_cost_per_video_per_second_above_8s_interval": {
+   "count": 2,
+   "facts": "pricing.units.input_video_second_above_8s_interval"
+  },
+  "ocr_cost_per_credit": {
+   "count": 2,
+   "facts": "pricing.units.input_credit (task ocr)"
+  },
+  "input_cost_per_token_above_100k_tokens_batches": {
+   "count": 2,
+   "facts": "pricing.tokens.overrides[batch=True, above_input_tokens=100000].input"
+  },
+  "output_cost_per_token_above_100k_tokens_batches": {
+   "count": 2,
+   "facts": "pricing.tokens.overrides[batch=True, above_input_tokens=100000].output"
+  },
+  "cache_creation_input_token_cost_above_100k_tokens_batches": {
+   "count": 2,
+   "facts": "pricing.tokens.overrides[batch=True, above_input_tokens=100000].cache_write.unspecified (PT5M when the provider documents it)"
+  },
+  "cache_read_input_token_cost_above_100k_tokens_batches": {
+   "count": 2,
+   "facts": "pricing.tokens.overrides[batch=True, above_input_tokens=100000].cache_read"
+  },
+  "audio_transcription_config": {
+   "count": 1,
+   "facts": "none: LiteLLM request config"
+  },
+  "guardrail_cost_per_unit": {
+   "count": 1,
+   "facts": "pricing.calls.guardrail"
+  },
+  "output_cost_per_image_0.5K": {
+   "count": 1,
+   "facts": "pricing.units.output_image_0.5K"
+  },
+  "output_cost_per_image_512": {
+   "count": 1,
+   "facts": "pricing.units.output_image_512"
+  },
+  "output_cost_per_image_1024": {
+   "count": 1,
+   "facts": "pricing.units.output_image_1024"
+  },
+  "output_cost_per_image_1536": {
+   "count": 1,
+   "facts": "pricing.units.output_image_1536"
+  },
+  "cache_creation_input_token_cost_decisions": {
+   "count": 1,
+   "facts": "pricing.tokens.overrides[service_tier=decisions].cache_write.unspecified (PT5M when the provider documents it)"
+  },
+  "cache_creation_input_token_cost_above_272k_tokens_decisions": {
+   "count": 1,
+   "facts": "pricing.tokens.overrides[service_tier=decisions, above_input_tokens=272000].cache_write.unspecified (PT5M when the provider documents it)"
+  },
+  "cache_read_input_token_cost_decisions": {
+   "count": 1,
+   "facts": "pricing.tokens.overrides[service_tier=decisions].cache_read"
+  },
+  "cache_read_input_token_cost_above_272k_tokens_decisions": {
+   "count": 1,
+   "facts": "pricing.tokens.overrides[service_tier=decisions, above_input_tokens=272000].cache_read"
+  },
+  "input_cost_per_token_decisions": {
+   "count": 1,
+   "facts": "pricing.tokens.overrides[service_tier=decisions].input"
+  },
+  "input_cost_per_token_above_272k_tokens_decisions": {
+   "count": 1,
+   "facts": "pricing.tokens.overrides[service_tier=decisions, above_input_tokens=272000].input"
+  },
+  "output_cost_per_token_decisions": {
+   "count": 1,
+   "facts": "pricing.tokens.overrides[service_tier=decisions].output"
+  },
+  "output_cost_per_token_above_272k_tokens_decisions": {
+   "count": 1,
+   "facts": "pricing.tokens.overrides[service_tier=decisions, above_input_tokens=272000].output"
+  },
+  "citation_cost_per_token": {
+   "count": 1,
+   "facts": "pricing.units.output_citation_token"
+  },
+  "rules": {
+   "count": 1,
+   "facts": "none: LiteLLM bookkeeping"
+  },
+  "cache_read_input_image_token_cost_priority": {
+   "count": 1,
+   "facts": "pricing.tokens.overrides[service_tier=priority].modalities.image.cache_read"
+  },
+  "input_cost_per_image_token_priority": {
+   "count": 1,
+   "facts": "pricing.tokens.overrides[service_tier=priority].modalities.image.input"
+  }
+ }
+}

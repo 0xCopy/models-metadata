@@ -178,7 +178,7 @@ def test_tier_multiplier_and_account_limits_read_with_jq():
 
 def test_every_new_section_is_exercised_or_declared_schema_only():
     """A section with no example must be listed here, so an untested field is a visible decision."""
-    schema_only = {"template", "balance", "lifecycle", "function_calling", "streaming"}
+    schema_only = {"template", "balance", "lifecycle", "function_calling", "streaming", "modes", "embeddings"}
     used = {key for p in FACTS_DOCS for key in load(p)} - {"$schema", "layer", "as_of", "scope"}
     workflow_outputs = {name.split(".")[1] for p in ARAZZO_DOCS for wf in load(p)["workflows"]
                         for name in wf["outputs"] if "." in name}

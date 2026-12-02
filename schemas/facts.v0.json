@@ -58,7 +58,7 @@
         },
         "wire": {
           "type": "string",
-          "description": "Request and response format family when no operation is named, for example openai-chat-completions, openai-responses, anthropic-messages, gemini-generate-content, ollama-chat."
+          "description": "Request and response format family when no operation is named, for example openai-chat-completions, openai-responses, anthropic-messages, gemini-generate-content, ollama-chat. Pi, opencode, Cline and Zed each name this; use their shared spellings where they agree."
         },
         "base_url": {
           "type": "string",
@@ -128,6 +128,34 @@
             "name": {
               "type": "string",
               "description": "Display name."
+            },
+            "type": {
+              "enum": [
+                "chat",
+                "image",
+                "video",
+                "embedding",
+                "reranking",
+                "decision",
+                "transcription",
+                "speech",
+                "realtime",
+                "extraction",
+                "audio"
+              ],
+              "description": "What the model produces. Values from the models.dev v2 model type."
+            },
+            "updated": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+            },
+            "license": {
+              "type": "string",
+              "description": "SPDX identifier or license name of the weights."
+            },
+            "canonical": {
+              "type": "string",
+              "description": "The model id this id is an alias or snapshot of."
             }
           },
           "patternProperties": {
@@ -194,6 +222,45 @@
                 ]
               },
               "description": "Request headers the route requires, with the fixed value or null when the value is the caller's (for example an API version or beta flag)."
+            },
+            "query": {
+              "type": "object",
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": "Query parameters the route requires (for example api-version), fixed value or null for the caller's."
+            },
+            "body": {
+              "type": "object",
+              "description": "Members the route requires in every request body, with their values."
+            },
+            "regions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true,
+              "description": "Regions where the route is served."
+            },
+            "catalog_url": {
+              "type": "string",
+              "description": "URL of the model list the route serves."
+            },
+            "endpoints": {
+              "type": "object",
+              "additionalProperties": {
+                "enum": [
+                  "supported",
+                  "ignored",
+                  "rejected",
+                  "unsupported"
+                ],
+                "description": "supported: honored. ignored: accepted and not applied. rejected: the request fails. unsupported: documented as not supported, effect not stated."
+              },
+              "description": "Endpoint path or operationId to whether it serves this model (an OpenAI model page's endpoint table, LiteLLM supported_endpoints)."
             }
           },
           "patternProperties": {
@@ -271,10 +338,52 @@
                 "max_bytes": {
                   "type": "integer",
                   "minimum": 0
+                },
+                "min_width": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "min_height": {
+                  "type": "integer",
+                  "minimum": 0
                 }
               },
               "additionalProperties": false,
               "description": "Largest image accepted, per image."
+            },
+            "pdf": {
+              "type": "object",
+              "properties": {
+                "max_per_request": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "max_bytes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "max_pages": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false,
+              "description": "PDF input limits (models.dev v2 names)."
+            },
+            "stop_sequences": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Most stop sequences a request may carry."
+            },
+            "audio_seconds": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Longest audio input."
+            },
+            "video_seconds": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Longest video input."
             }
           },
           "patternProperties": {
@@ -455,6 +564,51 @@
             },
             "note": {
               "type": "string"
+            },
+            "available": {
+              "type": "boolean",
+              "description": "The route accepts function tool definitions."
+            },
+            "schema_defs": {
+              "enum": [
+                "supported",
+                "ignored",
+                "rejected",
+                "unsupported"
+              ],
+              "description": "$defs and $ref inside a tool's parameter schema."
+            },
+            "schema_keywords": {
+              "enum": [
+                "all",
+                "subset"
+              ],
+              "description": "Whether every JSON Schema keyword is honored in tool and response schemas."
+            },
+            "with_hosted_tools": {
+              "enum": [
+                "supported",
+                "ignored",
+                "rejected",
+                "unsupported"
+              ],
+              "description": "Function tools in the same request as hosted tools such as search."
+            },
+            "overhead_tokens": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Input tokens the route adds when tools are present."
+            },
+            "tool_formats": {
+              "type": "object",
+              "additionalProperties": {
+                "enum": [
+                  "function",
+                  "freeform",
+                  "hosted"
+                ]
+              },
+              "description": "Tool name to the definition format the model is trained for (for example apply_patch: freeform)."
             }
           },
           "patternProperties": {
@@ -535,6 +689,10 @@
                 "max": {
                   "type": "integer",
                   "minimum": 0
+                },
+                "default": {
+                  "type": "integer",
+                  "minimum": 0
                 }
               },
               "additionalProperties": false,
@@ -556,6 +714,15 @@
                 },
                 "default": {
                   "type": "string"
+                },
+                "support": {
+                  "enum": [
+                    "supported",
+                    "ignored",
+                    "rejected",
+                    "unsupported"
+                  ],
+                  "description": "supported: honored. ignored: accepted and not applied. rejected: the request fails. unsupported: documented as not supported, effect not stated."
                 }
               },
               "additionalProperties": false,
@@ -581,6 +748,23 @@
                 "unsupported"
               ],
               "description": "Changing the level mid-conversation without invalidating the cache."
+            },
+            "modes": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "effort",
+                  "budget",
+                  "adaptive",
+                  "toggle"
+                ]
+              },
+              "uniqueItems": true,
+              "description": "How reasoning is controlled: an effort level, a token budget, adaptive (the model decides), or on/off."
+            },
+            "in_text_tag": {
+              "type": "string",
+              "description": "Tag that wraps reasoning inside the text output (for example think), when reasoning has no field of its own."
             }
           },
           "patternProperties": {
@@ -728,6 +912,10 @@
             },
             "note": {
               "type": "string"
+            },
+            "media_placement": {
+              "type": "string",
+              "description": "Where media goes in a request when the wire is not the standard one for its family (models.dev v2 compatibility.media_input: assets, state, root)."
             }
           },
           "patternProperties": {
@@ -952,6 +1140,23 @@
                   },
                   "additionalProperties": false,
                   "description": "What a client observed, as opposed to what the provider documents."
+                },
+                "targets": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "tools",
+                      "system",
+                      "messages"
+                    ]
+                  },
+                  "uniqueItems": true,
+                  "description": "Parts of the request that can carry a cache marker (models.dev v2 names)."
+                },
+                "max_breakpoints": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Most cache markers per request."
                 }
               },
               "additionalProperties": false
@@ -1042,6 +1247,23 @@
                   },
                   "additionalProperties": false,
                   "description": "What a client observed, as opposed to what the provider documents."
+                },
+                "targets": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "tools",
+                      "system",
+                      "messages"
+                    ]
+                  },
+                  "uniqueItems": true,
+                  "description": "Parts of the request that can carry a cache marker (models.dev v2 names)."
+                },
+                "max_breakpoints": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Most cache markers per request."
                 }
               },
               "additionalProperties": false
@@ -1221,6 +1443,122 @@
         }
       ]
     },
+    "modes": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "description": "URL of the page or API response the values come from."
+            },
+            "basis": {
+              "enum": [
+                "published",
+                "reported",
+                "measured",
+                "contracted",
+                "assumed"
+              ],
+              "description": "published: a docs page or public catalog. reported: returned by the provider's API for this account. measured: observed by a client. contracted: negotiated terms. assumed: illustrative."
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "headers": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "body": {
+                "type": "object"
+              },
+              "service_tier": {
+                "type": "string"
+              },
+              "limit": {
+                "type": "object",
+                "properties": {
+                  "context": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "output": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "additionalProperties": false
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "description": "Named request options that change the route's behaviour (fast output, a larger context), as models.dev v2 experimental.modes. Their prices are overrides with a mode condition."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "batch": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "available": {
+              "type": "boolean"
+            },
+            "price_multiplier": {
+              "type": "number",
+              "minimum": 0
+            },
+            "window": {
+              "type": "string",
+              "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+            },
+            "operation": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string",
+              "description": "URL of the page or API response the values come from."
+            },
+            "basis": {
+              "enum": [
+                "published",
+                "reported",
+                "measured",
+                "contracted",
+                "assumed"
+              ],
+              "description": "published: a docs page or public catalog. reported: returned by the provider's API for this account. measured: observed by a client. contracted: negotiated terms. assumed: illustrative."
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false,
+          "description": "Asynchronous batch processing of requests for this model."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
     "pricing": {
       "anyOf": [
         {
@@ -1237,7 +1575,8 @@
             },
             "currency": {
               "type": "string",
-              "pattern": "^[A-Z]{3}$"
+              "pattern": "^[A-Z]{3}$",
+              "description": "ISO 4217 code, or the provider's credit unit (for example DBU) when it bills in credits."
             },
             "tokens": {
               "anyOf": [
@@ -1268,13 +1607,20 @@
                       "type": "object",
                       "propertyNames": {
                         "type": "string",
-                        "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+                        "anyOf": [
+                          {
+                            "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+                          },
+                          {
+                            "const": "unspecified"
+                          }
+                        ]
                       },
                       "additionalProperties": {
                         "type": "number",
                         "minimum": 0
                       },
-                      "description": "Price per write, keyed by cache lifetime (ISO 8601 duration)."
+                      "description": "Price per write, keyed by cache lifetime (ISO 8601 duration), or unspecified when the source gives no lifetime."
                     },
                     "overrides": {
                       "type": "array",
@@ -1284,6 +1630,54 @@
                           "above_input_tokens": {
                             "type": "integer",
                             "minimum": 0
+                          },
+                          "up_to_input_tokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "description": "Applies while input is at most this."
+                          },
+                          "service_tier": {
+                            "type": "string"
+                          },
+                          "mode": {
+                            "type": "string",
+                            "description": "A key of modes."
+                          },
+                          "batch": {
+                            "type": "boolean"
+                          },
+                          "thinking": {
+                            "type": "boolean",
+                            "description": "Applies when reasoning is on (true) or off (false)."
+                          },
+                          "region": {
+                            "type": "string"
+                          },
+                          "utc_hours": {
+                            "type": "array",
+                            "items": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 24
+                            },
+                            "minItems": 2,
+                            "maxItems": 2,
+                            "description": "[from, to) in UTC hours."
+                          },
+                          "utc_days": {
+                            "type": "array",
+                            "items": {
+                              "enum": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                              ]
+                            },
+                            "uniqueItems": true
                           },
                           "input": {
                             "type": "number",
@@ -1312,11 +1706,93 @@
                               "minimum": 0
                             },
                             "description": "Price per write, keyed by cache lifetime (ISO 8601 duration)."
+                          },
+                          "modalities": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "object",
+                              "properties": {
+                                "input": {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                "output": {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                "cache_read": {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                "cache_write": {
+                                  "type": "object",
+                                  "propertyNames": {
+                                    "type": "string",
+                                    "anyOf": [
+                                      {
+                                        "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+                                      },
+                                      {
+                                        "const": "unspecified"
+                                      }
+                                    ]
+                                  },
+                                  "additionalProperties": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  },
+                                  "description": "Price per write, keyed by cache lifetime (ISO 8601 duration), or unspecified when the source gives no lifetime."
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            "description": "Rates for tokens of one modality (audio, image, video), with the same per."
                           }
                         },
-                        "additionalProperties": false,
-                        "description": "Rates for the whole request when its input exceeds the threshold."
-                      }
+                        "additionalProperties": false
+                      },
+                      "description": "Rates that replace the base rates when every condition present holds. Condition names follow models.dev v2 `when` keys, each with one fixed meaning: above_input_tokens is greater-than, up_to_input_tokens is at-most, the rest are equality. When several overrides match, the last one wins."
+                    },
+                    "modalities": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "input": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "output": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "cache_read": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "cache_write": {
+                            "type": "object",
+                            "propertyNames": {
+                              "type": "string",
+                              "anyOf": [
+                                {
+                                  "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+                                },
+                                {
+                                  "const": "unspecified"
+                                }
+                              ]
+                            },
+                            "additionalProperties": {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            "description": "Price per write, keyed by cache lifetime (ISO 8601 duration), or unspecified when the source gives no lifetime."
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "description": "Rates for tokens of one modality (audio, image, video), with the same per."
                     }
                   },
                   "additionalProperties": false
@@ -1408,7 +1884,7 @@
                 "type": "number",
                 "minimum": 0
               },
-              "description": "Price per non-token unit, for example audio_minute."
+              "description": "Price per non-token unit, keyed <direction>_<unit>[_<qualifier>], for example input_image, output_second_1080p, output_image_1024, input_page."
             },
             "recurring": {
               "type": "object",
@@ -1473,6 +1949,10 @@
                     "gb_month": {
                       "type": "number",
                       "minimum": 0
+                    },
+                    "gb_day": {
+                      "type": "number",
+                      "minimum": 0
                     }
                   },
                   "additionalProperties": false
@@ -1501,6 +1981,19 @@
               },
               "additionalProperties": false,
               "description": "Where the provider reports what it actually charged."
+            },
+            "free_calls": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "description": "Calls included free, keyed like calls."
+            },
+            "calls_per": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "How many calls one calls price buys (1 by default; 1000 for a price per thousand searches)."
             }
           },
           "patternProperties": {
@@ -1644,7 +2137,8 @@
               "items": {
                 "type": "string"
               },
-              "uniqueItems": true
+              "uniqueItems": true,
+              "description": "Listed in the provider's order of preference."
             },
             "source": {
               "type": "string",
@@ -1801,6 +2295,62 @@
             "sliding_window": {
               "type": "integer",
               "minimum": 0
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "embeddings": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "dimensions": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "uniqueItems": true
+            },
+            "dimensions_param": {
+              "type": "string",
+              "description": "JSON Pointer (RFC 6901)."
+            },
+            "max_batch_size": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "prefixes": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "description": "Text the model expects before an input, keyed by task (query, document)."
+            },
+            "source": {
+              "type": "string",
+              "description": "URL of the page or API response the values come from."
+            },
+            "basis": {
+              "enum": [
+                "published",
+                "reported",
+                "measured",
+                "contracted",
+                "assumed"
+              ],
+              "description": "published: a docs page or public catalog. reported: returned by the provider's API for this account. measured: observed by a client. contracted: negotiated terms. assumed: illustrative."
+            },
+            "note": {
+              "type": "string"
             }
           },
           "patternProperties": {

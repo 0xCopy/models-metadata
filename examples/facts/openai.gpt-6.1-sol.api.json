@@ -13,7 +13,28 @@
       "http:bearer"
     ],
     "source": "https://raw.githubusercontent.com/openai/openai-openapi/14222d8cfd7aa32b1ba966558067cf38b1a24e75/openapi.json",
-    "basis": "published"
+    "basis": "published",
+    "endpoints": {
+      "/v1/live/sessions": "unsupported",
+      "/v1/chat/completions": "supported",
+      "/v1/responses": "supported",
+      "/v1/realtime": "unsupported",
+      "/v1/realtime/translations": "unsupported",
+      "/v1/realtime/transcription_sessions": "unsupported",
+      "/v1/assistants": "unsupported",
+      "/v1/batch": "supported",
+      "/v1/fine-tuning": "unsupported",
+      "/v1/embeddings": "unsupported",
+      "/v1/images/generations": "unsupported",
+      "/v1/videos": "unsupported",
+      "/v1/images/edits": "unsupported",
+      "/v1/audio/speech": "unsupported",
+      "/v1/audio/transcriptions": "unsupported",
+      "/v1/audio/translations": "unsupported",
+      "/v1/moderations": "unsupported",
+      "/v1/completions": "unsupported"
+    },
+    "note": "endpoints from the model page's endpoint table."
   },
   "tools": {
     "web_search": "supported",
@@ -101,6 +122,15 @@
     "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
     "basis": "published",
     "note": "available is the ServiceTier enum in the pinned OpenAPI description, which does not list ultrafast; the multipliers are from the model page. Batch (v1/batch) is also 50% lower but is a separate endpoint."
+  },
+  "batch": {
+    "available": true,
+    "price_multiplier": 0.5,
+    "window": "PT24H",
+    "operation": "createBatch",
+    "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+    "basis": "published",
+    "note": "The model page lists v1/batch as supported and Batch prices 50% lower than Standard; createBatch accepts completion_window 24h only (pinned OpenAPI)."
   },
   "pricing": {
     "billing": "metered",

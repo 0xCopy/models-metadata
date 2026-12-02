@@ -1,0 +1,3702 @@
+{
+ "as_of": "2026-12-02",
+ "note": "Each field of a client's or registry's model configuration, read at the pinned source, and the facts path that carries it. status is the reader's finding against facts.v0 before this revision; facts gives the path in the current schema. client_policy rows are the client's own choices, not facts about a route.",
+ "harnesses": [
+  {
+   "name": "models.dev",
+   "sources": [
+    "anomalyco/models.dev @9c5b68f612a8860d8e335bcb60d025cec85cbbea (dev): packages/core/src/schema.ts (v1) and schema-v2.ts; AGENTS.md"
+   ],
+   "fields": [
+    {
+     "field": "id",
+     "status": "covered",
+     "facts": "scope.model",
+     "evidence": "v1 schema.ts:224; filename is id"
+    },
+    {
+     "field": "name",
+     "status": "missing",
+     "facts": "identity.name",
+     "evidence": "schema.ts:226"
+    },
+    {
+     "field": "description",
+     "status": "client_policy",
+     "why": "schema.ts:227; display text, not a route fact",
+     "evidence": "schema.ts:227; display text, not a route fact"
+    },
+    {
+     "field": "family",
+     "status": "covered",
+     "facts": "identity.family",
+     "evidence": "schema.ts:228"
+    },
+    {
+     "field": "type",
+     "status": "missing",
+     "facts": "identity.type",
+     "evidence": "schema.ts:225; schema-v2.ts:12-25"
+    },
+    {
+     "field": "attachment",
+     "status": "covered",
+     "facts": "modalities.input",
+     "evidence": "v1 schema.ts:229; derived from non-text input"
+    },
+    {
+     "field": "reasoning",
+     "status": "covered",
+     "facts": "reasoning",
+     "evidence": "schema.ts:230; non-null reasoning object means supported"
+    },
+    {
+     "field": "reasoning_options",
+     "status": "covered",
+     "facts": "reasoning.levels, reasoning.default, reasoning.budget",
+     "evidence": "schema.ts:258 (toggle, effort, budget_tokens)"
+    },
+    {
+     "field": "tool_call",
+     "status": "partial",
+     "facts": "function_calling.available",
+     "evidence": "schema.ts:231; tools{} holds hosted tools only"
+    },
+    {
+     "field": "interleaved",
+     "status": "covered",
+     "facts": "reasoning.interleaved, replay.fields",
+     "evidence": "schema.ts:260-269"
+    },
+    {
+     "field": "structured_output",
+     "status": "covered",
+     "facts": "controls.response_format.support",
+     "evidence": "schema.ts:232"
+    },
+    {
+     "field": "temperature",
+     "status": "covered",
+     "facts": "controls.temperature.support",
+     "evidence": "schema.ts:233"
+    },
+    {
+     "field": "top_p, top_k",
+     "status": "covered",
+     "facts": "controls.top_p.support, controls.top_k.support",
+     "evidence": "schema-v2.ts:286-287"
+    },
+    {
+     "field": "knowledge",
+     "status": "covered",
+     "facts": "identity.knowledge_cutoff",
+     "evidence": "schema.ts:234"
+    },
+    {
+     "field": "release_date",
+     "status": "covered",
+     "facts": "identity.released",
+     "evidence": "schema.ts:235"
+    },
+    {
+     "field": "last_updated",
+     "status": "missing",
+     "facts": "identity.updated",
+     "evidence": "schema.ts:236"
+    },
+    {
+     "field": "modalities.input/output",
+     "status": "covered",
+     "facts": "modalities.input, modalities.output",
+     "evidence": "schema.ts:237; schema-v2.ts:80-85 (MIME types allowed)"
+    },
+    {
+     "field": "modalities.tool_result (v2 facts)",
+     "status": "covered",
+     "facts": "modalities.tool_result",
+     "evidence": "facts.v0.json modalities"
+    },
+    {
+     "field": "open_weights",
+     "status": "covered",
+     "facts": "identity.open_weights",
+     "evidence": "schema.ts:238"
+    },
+    {
+     "field": "limit.context",
+     "status": "covered",
+     "facts": "limit.context",
+     "evidence": "schema.ts:163"
+    },
+    {
+     "field": "limit.input",
+     "status": "covered",
+     "facts": "limit.input",
+     "evidence": "schema.ts:164"
+    },
+    {
+     "field": "limit.output",
+     "status": "covered",
+     "facts": "limit.output",
+     "evidence": "schema.ts:169"
+    },
+    {
+     "field": "limit.pdf {max_per_request,max_bytes,max_pages}",
+     "status": "missing",
+     "facts": "limit.pdf",
+     "evidence": "schema-v2.ts:323-331"
+    },
+    {
+     "field": "limit.image min_width/min_height",
+     "status": "missing",
+     "facts": "limit.image.min_width",
+     "evidence": "schema-v2.ts:309-319; brief adds only max_width/max_height/max_bytes"
+    },
+    {
+     "field": "status",
+     "status": "covered",
+     "facts": "lifecycle.stage",
+     "evidence": "schema.ts:278; alpha|beta|deprecated subset of stage enum"
+    },
+    {
+     "field": "deprecation_date",
+     "status": "covered",
+     "facts": "lifecycle.deprecation",
+     "evidence": "schema-v2.ts:789"
+    },
+    {
+     "field": "license",
+     "status": "missing",
+     "facts": "identity.license",
+     "evidence": "schema.ts:240"
+    },
+    {
+     "field": "links",
+     "status": "client_policy",
+     "why": "schema.ts:241; catalog display links",
+     "evidence": "schema.ts:241; catalog display links"
+    },
+    {
+     "field": "weights",
+     "status": "partial",
+     "facts": "deployment (format, size_bytes) and identity.license",
+     "evidence": "schema.ts:242; labels and URLs not carried"
+    },
+    {
+     "field": "benchmarks",
+     "status": "missing",
+     "facts": "the benchmarks spec, signalled by its describedby descriptor",
+     "evidence": "schema.ts:243"
+    },
+    {
+     "field": "experimental.modes",
+     "status": "missing",
+     "facts": "modes, with prices as overrides with a mode condition",
+     "evidence": "schema.ts:279-299; schema-v2.ts:756-767"
+    },
+    {
+     "field": "provider.npm / sdk.aisdk",
+     "status": "client_policy",
+     "why": "schema.ts:302; client SDK package choice",
+     "evidence": "schema.ts:302; client SDK package choice"
+    },
+    {
+     "field": "provider.api / api.<protocol>.base_url",
+     "status": "covered",
+     "facts": "scope.base_url",
+     "evidence": "schema.ts:303; schema-v2.ts:426-434; path pending addition per brief"
+    },
+    {
+     "field": "provider.shape (responses|completions)",
+     "status": "partial",
+     "facts": "covered by scope.protocol: the client records less than the facts schema does",
+     "evidence": "schema.ts:304; facts scope.protocol documented only for non-OpenAPI routes"
+    },
+    {
+     "field": "provider.body",
+     "status": "missing",
+     "facts": "access.body (required members) / controls.<field>.recommended (provider-recommended values)",
+     "evidence": "schema.ts:305"
+    },
+    {
+     "field": "provider.headers",
+     "status": "covered",
+     "facts": "access.headers",
+     "evidence": "schema.ts:306; pending addition per brief"
+    },
+    {
+     "field": "canonical_model_id",
+     "status": "partial",
+     "facts": "identity.canonical",
+     "evidence": "schema.ts:368; aliases carries no direction"
+    },
+    {
+     "field": "cost.input/output/reasoning",
+     "status": "covered",
+     "facts": "pricing.tokens.input, pricing.tokens.output, pricing.tokens.reasoning",
+     "evidence": "schema.ts:74-76"
+    },
+    {
+     "field": "cost.cache_read",
+     "status": "covered",
+     "facts": "pricing.tokens.cache_read",
+     "evidence": "schema.ts:77"
+    },
+    {
+     "field": "cost.cache_write (single number)",
+     "status": "partial",
+     "facts": "pricing.tokens.cache_write (key \"unspecified\" when no lifetime)",
+     "evidence": "schema.ts:81; facts cache_write keyed by ISO duration"
+    },
+    {
+     "field": "cost.input_audio/output_audio",
+     "status": "missing",
+     "facts": "pricing.tokens.modalities",
+     "evidence": "schema.ts:85-92"
+    },
+    {
+     "field": "cost.tiers (context size)",
+     "status": "partial",
+     "facts": "pricing.tokens.overrides (service_tier, mode, batch, thinking, up_to_input_tokens, utc_hours, region)",
+     "evidence": "schema.ts:95-111; v1 threshold is context, facts uses input"
+    },
+    {
+     "field": "cost.image output (v2 modality cost)",
+     "status": "missing",
+     "facts": "pricing.tokens.modalities",
+     "evidence": "schema-v2.ts:692-699"
+    },
+    {
+     "field": "cost.web_search (per 1000) and overrides by search_context_size",
+     "status": "partial",
+     "facts": "pricing.calls.web_search with pricing.calls_per 1000; a search_context_size price is a separate calls key",
+     "evidence": "schema-v2.ts:701-719"
+    },
+    {
+     "field": "cost.multipliers (when, factor)",
+     "status": "partial",
+     "facts": "pricing.tokens.overrides (service_tier, mode, batch, thinking, up_to_input_tokens, utc_hours, region)",
+     "evidence": "schema-v2.ts:732-739; conditions keys at 548-576"
+    },
+    {
+     "field": "capabilities.cache (implicit/explicit ttl, min_tokens, max_breakpoints, targets)",
+     "status": "partial",
+     "facts": "caching.<mode>.targets / max_breakpoints",
+     "evidence": "schema-v2.ts:225-264; facts explicit lacks max_breakpoints and targets"
+    },
+    {
+     "field": "capabilities.service_tier",
+     "status": "covered",
+     "facts": "service_tiers.available, service_tiers.default",
+     "evidence": "schema-v2.ts:266-275, 293"
+    },
+    {
+     "field": "capabilities.batch",
+     "status": "missing",
+     "facts": "batch",
+     "evidence": "schema-v2.ts:294-297"
+    },
+    {
+     "field": "capabilities.store",
+     "status": "covered",
+     "facts": "controls.store.support",
+     "evidence": "schema-v2.ts:290"
+    },
+    {
+     "field": "capabilities.stream_usage",
+     "status": "covered",
+     "facts": "streaming usage path",
+     "evidence": "schema-v2.ts:291"
+    },
+    {
+     "field": "capabilities.prompt_cache_key",
+     "status": "covered",
+     "facts": "caching.key_param",
+     "evidence": "schema-v2.ts:292"
+    },
+    {
+     "field": "api.<protocol>.compatibility.reasoning_field",
+     "status": "covered",
+     "facts": "reasoning.output (JSON pointer)",
+     "evidence": "schema-v2.ts:355-359, 373-377"
+    },
+    {
+     "field": "api.<protocol>.compatibility.max_tokens_field",
+     "status": "covered",
+     "facts": "controls.max_tokens or controls.max_completion_tokens",
+     "evidence": "schema-v2.ts:365-371"
+    },
+    {
+     "field": "api.<protocol>.compatibility.media_input (assets|state|root)",
+     "status": "missing",
+     "facts": "messages.media_placement",
+     "evidence": "schema-v2.ts:379-385"
+    },
+    {
+     "field": "api.<protocol>.capabilities.system_updates/effort_updates/tools.updates",
+     "status": "covered",
+     "facts": "messages",
+     "evidence": "schema-v2.ts:397-411"
+    },
+    {
+     "field": "api.<protocol>.capabilities.tools.freeform (text|lark|regex)",
+     "status": "missing",
+     "facts": "function_calling.tool_formats",
+     "evidence": "schema-v2.ts:97-104, 117-125"
+    },
+    {
+     "field": "api.<protocol>.capabilities.tools.choice",
+     "status": "missing",
+     "facts": "function_calling.choice",
+     "evidence": "schema-v2.ts:92"
+    },
+    {
+     "field": "api.<protocol>.capabilities.tools.strict",
+     "status": "missing",
+     "facts": "function_calling.strict",
+     "evidence": "schema-v2.ts:117-125"
+    },
+    {
+     "field": "api.<protocol>.capabilities.tools.search",
+     "status": "covered",
+     "facts": "tools.tool_search",
+     "evidence": "schema-v2.ts:121"
+    },
+    {
+     "field": "reasoning.default (v2 effort/toggle/budget)",
+     "status": "partial",
+     "facts": "reasoning.default and reasoning.budget.default",
+     "evidence": "schema-v2.ts:158-179; facts default is string or boolean, budget value lost"
+    },
+    {
+     "field": "reasoning.effort / reasoning.budget min,max",
+     "status": "covered",
+     "facts": "reasoning.levels, reasoning.budget",
+     "evidence": "schema-v2.ts:181-202"
+    },
+    {
+     "field": "recommended_api",
+     "status": "client_policy",
+     "why": "schema-v2.ts:796-799; client opinion",
+     "evidence": "schema-v2.ts:796-799; client opinion"
+    },
+    {
+     "field": "sdk.opencodeai",
+     "status": "client_policy",
+     "why": "schema-v2.ts:863-871",
+     "evidence": "schema-v2.ts:863-871"
+    },
+    {
+     "field": "base_model / base_model_omit / v2_only",
+     "status": "client_policy",
+     "why": "schema-v2.ts:823-831, 939-948; registry authoring mechanism, no route fact",
+     "evidence": "schema-v2.ts:823-831, 939-948; registry authoring mechanism, no route fact"
+    }
+   ]
+  },
+  {
+   "name": "Pi",
+   "sources": [
+    "badlogic/pi-mono @cdb4803db021bb75fc143129985b9b0663e80d67: packages/ai/src/types.ts:875-937; providers/model-schema.ts:1-121; providers/compat-schema.ts:197-362",
+    "github.com/badlogic/pi-mono @cdb4803d packages/coding-agent/docs/models.md and models-configuration.md (generated from TypeScript source)",
+    "badlogic/pi-mono @ cdb4803db021bb75fc143129985b9b0663e80d67: packages/ai/src/types.ts (BaseModel 875-884, Model 889-924, SamplingParams 140), packages/coding-agent/docs/models-configuration.md (Providers 13-24, Models 32-58, Input limits 97-105, compat openai-completions 115-144). Docs URL: https://github.com/badlogic/pi-mono/blob/cdb4803db021bb75fc143129985b9b0663e80d67/packages/coding-agent/docs/models-configuration.md"
+   ],
+   "fields": [
+    {
+     "field": "id",
+     "status": "covered",
+     "facts": "scope.model",
+     "evidence": "types.ts:876"
+    },
+    {
+     "field": "name",
+     "status": "missing",
+     "facts": "identity.name",
+     "evidence": "types.ts:877"
+    },
+    {
+     "field": "api",
+     "status": "partial",
+     "facts": "covered by scope.protocol: the client records less than the facts schema does",
+     "evidence": "types.ts:878; pi API enum (openai-completions, openai-responses, anthropic-messages, bedrock-converse-stream, mistral-conversations, google-generative-ai)"
+    },
+    {
+     "field": "provider",
+     "status": "covered",
+     "facts": "scope.provider",
+     "evidence": "types.ts:879"
+    },
+    {
+     "field": "baseUrl",
+     "status": "covered",
+     "facts": "scope.base_url",
+     "evidence": "types.ts:880; pending addition per brief"
+    },
+    {
+     "field": "input (text|image)",
+     "status": "covered",
+     "facts": "modalities.input",
+     "evidence": "types.ts:881"
+    },
+    {
+     "field": "inputLimits.maxRequestBytes",
+     "status": "covered",
+     "facts": "limit.request_bytes",
+     "evidence": "model-schema.ts:106; pending addition per brief"
+    },
+    {
+     "field": "inputLimits.images.maxPerMessage / maxPerRequest",
+     "status": "covered",
+     "facts": "limit.images_per_message, limit.images_per_request",
+     "evidence": "model-schema.ts:101-102; pending addition per brief"
+    },
+    {
+     "field": "inputLimits.images.resize.maxWidth/maxHeight/maxBytes",
+     "status": "covered",
+     "facts": "limit.image.max_width, limit.image.max_height, limit.image.max_bytes",
+     "evidence": "model-schema.ts:83-85; pending addition per brief"
+    },
+    {
+     "field": "inputLimits.images.resize.jpegQuality",
+     "status": "client_policy",
+     "why": "model-schema.ts:86; client resize choice",
+     "evidence": "model-schema.ts:86; client resize choice"
+    },
+    {
+     "field": "cost.input/output/cacheRead (USD per million)",
+     "status": "covered",
+     "facts": "pricing.tokens.input, output, cache_read (per 1000000)",
+     "evidence": "model-schema.ts:53-56"
+    },
+    {
+     "field": "cost.cacheWrite",
+     "status": "partial",
+     "facts": "pricing.tokens.cache_write (key \"unspecified\" when no lifetime)",
+     "evidence": "model-schema.ts:57"
+    },
+    {
+     "field": "cost.imageOutput",
+     "status": "missing",
+     "facts": "pricing.tokens.modalities",
+     "evidence": "model-schema.ts:69-74"
+    },
+    {
+     "field": "cost.tiers[].inputTokensAbove + rates",
+     "status": "covered",
+     "facts": "pricing.tokens.overrides[above_input_tokens]",
+     "evidence": "model-schema.ts:61-66; whole-request rate, as facts"
+    },
+    {
+     "field": "reasoning",
+     "status": "covered",
+     "facts": "reasoning",
+     "evidence": "types.ts:896"
+    },
+    {
+     "field": "thinkingLevelMap (off..max, null hides level)",
+     "status": "covered",
+     "facts": "reasoning.remap (null = unsupported, pending per brief); reasoning.levels",
+     "evidence": "types.ts:897-901; model-schema.ts:27-42"
+    },
+    {
+     "field": "promptCache {short,long} seconds",
+     "status": "partial",
+     "facts": "covered by caching.*.ttl (ISO 8601): the client records less than the facts schema does",
+     "evidence": "types.ts:902; model-schema.ts:44-51"
+    },
+    {
+     "field": "contextWindow",
+     "status": "covered",
+     "facts": "limit.context",
+     "evidence": "types.ts:904"
+    },
+    {
+     "field": "maxTokens",
+     "status": "covered",
+     "facts": "limit.output",
+     "evidence": "types.ts:905"
+    },
+    {
+     "field": "samplingParams / samplingParamsByThinkingLevel",
+     "status": "client_policy",
+     "why": "types.ts:906-909; pi defaults are a client choice; provider-sourced values belong in controls.<field>.recommended keyed by reasoning level",
+     "evidence": "types.ts:906-909; pi defaults are a client choice; provider-sourced values belong in controls.<field>.recommended keyed by reasoning level"
+    },
+    {
+     "field": "compat.supportsUsageInStreaming / supportsFinishReason",
+     "status": "covered",
+     "facts": "streaming usage and finish reason",
+     "evidence": "compat-schema.ts:211-223"
+    },
+    {
+     "field": "compat.requiresToolResultName / requiresAssistantAfterToolResult / requiresNonNullAssistantContent / requiresToolsWithToolHistory / requiresThinkingAsText",
+     "status": "covered",
+     "facts": "messages section",
+     "evidence": "compat-schema.ts:230-256"
+    },
+    {
+     "field": "compat.supportsDeveloperRole / supportsMidConvoSystemMessages / supportsMidConvoToolAdditions",
+     "status": "covered",
+     "facts": "messages section",
+     "evidence": "compat-schema.ts:202-205, 323-331"
+    },
+    {
+     "field": "compat.allowedFallbackModels",
+     "status": "covered",
+     "facts": "routing refusal fallback",
+     "evidence": "compat-schema.ts:524"
+    },
+    {
+     "field": "compat.sendSessionAffinityHeaders / sessionAffinityFormat / promptCacheKeyMode",
+     "status": "covered",
+     "facts": "caching affinity headers and prompt_cache_key",
+     "evidence": "compat-schema.ts:346-354"
+    },
+    {
+     "field": "compat.maxTokensField",
+     "status": "covered",
+     "facts": "controls.max_tokens or controls.max_completion_tokens",
+     "evidence": "compat-schema.ts:225"
+    },
+    {
+     "field": "compat.supportsStore",
+     "status": "covered",
+     "facts": "controls.store.support",
+     "evidence": "compat-schema.ts:197"
+    },
+    {
+     "field": "compat.supportsReasoningEffort / supportsThinkingTokenBudget / thinkingTokenBudgetField",
+     "status": "covered",
+     "facts": "reasoning.levels, reasoning.budget.param",
+     "evidence": "compat-schema.ts:206-212, 305-315"
+    },
+    {
+     "field": "compat.supportsOpenAIGrammarTools",
+     "status": "missing",
+     "facts": "function_calling.grammar",
+     "evidence": "compat-schema.ts:318"
+    },
+    {
+     "field": "compat.supportsEagerToolInputStreaming",
+     "status": "missing",
+     "facts": "function_calling.eager_input_streaming",
+     "evidence": "compat-schema.ts:447"
+    },
+    {
+     "field": "compat.supportsStrictMode / supportsStrictTools",
+     "status": "covered",
+     "facts": "tools.strict (per tool)",
+     "evidence": "compat-schema.ts:335, 494"
+    },
+    {
+     "field": "compat.supportsAdditionalTools / supportsToolSearch",
+     "status": "covered",
+     "facts": "messages tool updates (pending) and tools.tool_search",
+     "evidence": "compat-schema.ts:408-414"
+    },
+    {
+     "field": "compat.supportsTemperature",
+     "status": "covered",
+     "facts": "controls.temperature.support",
+     "evidence": "compat-schema.ts:474"
+    },
+    {
+     "field": "compat.cacheControlFormat / supportsCacheControlOnTools",
+     "status": "partial",
+     "facts": "caching.<mode>.targets / max_breakpoints",
+     "evidence": "compat-schema.ts:340, 467"
+    },
+    {
+     "field": "compat.supportsReasoningReplay / requiresReasoningContentOnAssistantMessages",
+     "status": "covered",
+     "facts": "replay.fields",
+     "evidence": "compat-schema.ts:257, 543"
+    },
+    {
+     "field": "compat.chatTemplateKwargs / chatTemplateArgs",
+     "status": "covered",
+     "facts": "template.kwargs",
+     "evidence": "compat-schema.ts:285-294"
+    },
+    {
+     "field": "compat.openRouterRouting / vercelGatewayRouting",
+     "status": "client_policy",
+     "why": "compat-schema.ts:297-298; client routing preference sent in request",
+     "evidence": "compat-schema.ts:297-298; client routing preference sent in request"
+    },
+    {
+     "field": "providers.<id>.baseUrl",
+     "status": "covered",
+     "facts": "scope.base_url",
+     "evidence": "models-configuration.md Providers table"
+    },
+    {
+     "field": "providers.<id>.api (openai-completions, openai-responses, anthropic-messages, google-generative-ai, ...)",
+     "status": "partial",
+     "facts": "scope.wire",
+     "evidence": "models-configuration.md providers 'api'"
+    },
+    {
+     "field": "providers.<id>.apiKey / authHeader / oauth",
+     "status": "covered",
+     "facts": "access.auth",
+     "evidence": "models-configuration.md Providers table; models.md 'Authenticate'"
+    },
+    {
+     "field": "providers.<id>.headers / models[].headers",
+     "status": "covered",
+     "facts": "access.headers",
+     "evidence": "models-configuration.md"
+    },
+    {
+     "field": "providers.<id>.compat / models[].compat (openai-completions section)",
+     "status": "partial",
+     "facts": "messages, function_calling, streaming, caching and controls, flag by flag",
+     "evidence": "models-configuration.md compatibility sections (openai-completions, openai-responses, anthropic-messages, bedrock-converse-stream, mistral-conversations, google-generative-ai)"
+    },
+    {
+     "field": "compat.thinkingFormat (openai, openrouter, deepseek, zai, qwen, chat-template, string-thinking, ...)",
+     "status": "partial",
+     "facts": "reasoning.param, reasoning.enable_param, reasoning.budget.param",
+     "evidence": "models-configuration.md compatibility (openai-completions)"
+    },
+    {
+     "field": "compat.chatTemplateKwargs / chatTemplateArgs (with $thinking.enabled | $thinking.effort | $thinking.budget)",
+     "status": "partial",
+     "facts": "covered by template.kwargs: the client records less than the facts schema does",
+     "evidence": "models-configuration.md"
+    },
+    {
+     "field": "compat.thinkingTokenBudgetField / supportsThinkingTokenBudget",
+     "status": "covered",
+     "facts": "reasoning.budget.param",
+     "evidence": "models-configuration.md (thinking_token_budget, thinking_budget, thinking_budget_tokens)"
+    },
+    {
+     "field": "compat.openRouterRouting / vercelGatewayRouting (routing preference object)",
+     "status": "partial",
+     "facts": "routing.preferences_param",
+     "evidence": "models-configuration.md"
+    },
+    {
+     "field": "compat.zaiToolStream",
+     "status": "covered",
+     "facts": "controls.tool_stream.support",
+     "evidence": "models-configuration.md"
+    },
+    {
+     "field": "compat.supportsOpenAIGrammarTools",
+     "status": "partial",
+     "facts": "function_calling.grammar",
+     "evidence": "models-configuration.md"
+    },
+    {
+     "field": "compat.supportsMidConvoSystemMessages / supportsMidConvoToolAdditions / supportsMidConvoToolChanges / supportsMidConvoEffort / supportsAdditionalTools / supportsToolSearch",
+     "status": "covered",
+     "facts": "messages",
+     "evidence": "models-configuration.md openai-responses and anthropic-messages"
+    },
+    {
+     "field": "compat.supportsStrictMode (tool definitions)",
+     "status": "covered",
+     "facts": "controls[\"tools[].strict\"].support",
+     "evidence": "models-configuration.md"
+    },
+    {
+     "field": "compat.cacheControlFormat (anthropic) / supportsCacheControlOnTools / supportsLongCacheRetention",
+     "status": "covered",
+     "facts": "caching.explicit.param / caching.explicit.ttl",
+     "evidence": "models-configuration.md"
+    },
+    {
+     "field": "compat.sendSessionAffinityHeaders / sessionAffinityFormat / promptCacheKeyMode",
+     "status": "covered",
+     "facts": "caching affinity headers and prompt_cache_key",
+     "evidence": "models-configuration.md"
+    },
+    {
+     "field": "compat.supportsTemperature",
+     "status": "covered",
+     "facts": "controls.temperature.support",
+     "evidence": "models-configuration.md anthropic-messages (Opus 4.7+ rejects non-default)"
+    },
+    {
+     "field": "compat.forceAdaptiveThinking / allowEmptySignature / supportsMessageThreads",
+     "status": "partial",
+     "facts": "reasoning.modes (adaptive), replay.fields (signature), sessions.server_state (threads)",
+     "evidence": "models-configuration.md anthropic-messages"
+    },
+    {
+     "field": "compat.supportsReasoningReplay (bedrock)",
+     "status": "covered",
+     "facts": "replay",
+     "evidence": "models-configuration.md bedrock-converse-stream"
+    },
+    {
+     "field": "compat.allowedFallbackModels (refusal fallback)",
+     "status": "covered",
+     "facts": "refusal fallback models",
+     "evidence": "models-configuration.md anthropic-messages"
+    },
+    {
+     "field": "compat.vllmPriority",
+     "status": "client_policy",
+     "why": "models-configuration.md (scheduler priority on the request; an endpoint option)",
+     "evidence": "models-configuration.md (scheduler priority on the request; an endpoint option)"
+    },
+    {
+     "field": "compat.imageInput / sendImageOptInHeader (typesafe-system-one)",
+     "status": "partial",
+     "facts": "covered by modalities.input / access.headers: the client records less than the facts schema does",
+     "evidence": "models-configuration.md typesafe-system-one"
+    },
+    {
+     "field": "models[].id",
+     "status": "covered",
+     "facts": "scope.model",
+     "evidence": "models-configuration.md Models"
+    },
+    {
+     "field": "models[].name",
+     "status": "client_policy",
+     "why": "display name, also matched by --model patterns",
+     "evidence": "display name, also matched by --model patterns"
+    },
+    {
+     "field": "models[].reasoning",
+     "status": "covered",
+     "facts": "reasoning",
+     "evidence": "models-configuration.md Models"
+    },
+    {
+     "field": "models[].thinkingLevelMap (string sent, null hides the level; xhigh and max opt-in)",
+     "status": "covered",
+     "facts": "reasoning.levels / reasoning.remap (null in flight)",
+     "evidence": "models.md 'Map thinking levels'; models-configuration.md"
+    },
+    {
+     "field": "models[].samplingParams / samplingParamsByThinkingLevel (per Pi level key)",
+     "status": "partial",
+     "facts": "access.body (required members) / controls.<field>.recommended (provider-recommended values)",
+     "evidence": "models.md 'Configure sampling by thinking level'"
+    },
+    {
+     "field": "models[].input",
+     "status": "covered",
+     "facts": "modalities.input",
+     "evidence": "models-configuration.md"
+    },
+    {
+     "field": "models[].inputLimits.maxRequestBytes",
+     "status": "covered",
+     "facts": "limit.request_bytes",
+     "evidence": "models.md 'Describe model input and caching'"
+    },
+    {
+     "field": "models[].inputLimits.images.maxPerMessage / maxPerRequest",
+     "status": "covered",
+     "facts": "limit.images_per_message / limit.images_per_request",
+     "evidence": "models-configuration.md Input limits"
+    },
+    {
+     "field": "models[].inputLimits.images.resize (maxWidth, maxHeight, maxBytes, jpegQuality)",
+     "status": "client_policy",
+     "why": "models.md: encoding profile for images Pi stores; the route limits map to limit.image (in flight)",
+     "evidence": "models.md: encoding profile for images Pi stores; the route limits map to limit.image (in flight)"
+    },
+    {
+     "field": "models[].cost.input / output / cacheRead / cacheWrite (USD per million tokens)",
+     "status": "covered",
+     "facts": "pricing.tokens (per 1000000)",
+     "evidence": "models-configuration.md cost.* rows"
+    },
+    {
+     "field": "models[].cost.cacheWrite (single rate, no lifetime)",
+     "status": "partial",
+     "facts": "pricing.tokens.cache_write (key \"unspecified\" when no lifetime)",
+     "evidence": "models-configuration.md"
+    },
+    {
+     "field": "models[].cost.imageOutput (USD per million image output tokens)",
+     "status": "missing",
+     "facts": "pricing.tokens.modalities",
+     "evidence": "models-configuration.md cost.imageOutput"
+    },
+    {
+     "field": "models[].cost.tiers[] (inputTokensAbove, input, output, cacheRead, cacheWrite; highest matching threshold applies to whole request)",
+     "status": "covered",
+     "facts": "pricing.tokens.overrides[] (above_input_tokens)",
+     "evidence": "models-configuration.md cost.tiers; schema overrides description 'Rates for the whole request when its input exceeds the threshold'"
+    },
+    {
+     "field": "models[].promptCache.short / long (seconds per retention tier)",
+     "status": "partial",
+     "facts": "covered by caching.explicit.ttl / caching.explicit.default_ttl: the client records less than the facts schema does",
+     "evidence": "models.md 'Describe model input and caching' (promptCache)"
+    },
+    {
+     "field": "models[].contextWindow",
+     "status": "covered",
+     "facts": "limit.context",
+     "evidence": "models-configuration.md default 128000"
+    },
+    {
+     "field": "models[].maxTokens",
+     "status": "covered",
+     "facts": "limit.output",
+     "evidence": "models-configuration.md default 16384"
+    },
+    {
+     "field": "models[].thinkingLevelMap opt-in levels (xhigh, max)",
+     "status": "partial",
+     "facts": "covered by reasoning.levels: the client records less than the facts schema does",
+     "evidence": "models.md"
+    },
+    {
+     "field": "modelOverrides (client-side override by built-in model id)",
+     "status": "client_policy",
+     "why": "models-configuration.md Model overrides",
+     "evidence": "models-configuration.md Model overrides"
+    },
+    {
+     "field": "sessions and thinking-level persistence (/thinking, Ctrl+S default)",
+     "status": "client_policy",
+     "why": "models.md 'Select a model'",
+     "evidence": "models.md 'Select a model'"
+    },
+    {
+     "field": "provider.baseUrl",
+     "status": "covered",
+     "facts": "scope.base_url",
+     "evidence": "models-configuration.md:16"
+    },
+    {
+     "field": "provider.api",
+     "status": "missing",
+     "facts": "scope.wire",
+     "evidence": "models-configuration.md:18; types.ts ApiType via Model<TApi>"
+    },
+    {
+     "field": "provider.apiKey",
+     "status": "client_policy",
+     "why": "models-configuration.md:17",
+     "evidence": "models-configuration.md:17"
+    },
+    {
+     "field": "provider.oauth (radius)",
+     "status": "partial",
+     "facts": "covered by access.auth: the client records less than the facts schema does",
+     "evidence": "models-configuration.md:19; flow name is not an OpenAPI scheme type"
+    },
+    {
+     "field": "provider.authHeader",
+     "status": "partial",
+     "facts": "covered by access.auth (http:bearer): the client records less than the facts schema does",
+     "evidence": "models-configuration.md:22; whether the key goes in Authorization Bearer"
+    },
+    {
+     "field": "provider.headers / models[].headers",
+     "status": "covered",
+     "facts": "access.headers",
+     "evidence": "models-configuration.md:20, 57; types.ts BaseModel.headers 883"
+    },
+    {
+     "field": "provider.compat",
+     "status": "partial",
+     "facts": "covered by see compat rows below: the client records less than the facts schema does",
+     "evidence": "models-configuration.md:21, 107-109; model values override provider values per field"
+    },
+    {
+     "field": "provider.modelOverrides",
+     "status": "client_policy",
+     "why": "models-configuration.md:24, 60-62",
+     "evidence": "models-configuration.md:24, 60-62"
+    },
+    {
+     "field": "models[].id",
+     "status": "covered",
+     "facts": "scope.model",
+     "evidence": "models-configuration.md:32"
+    },
+    {
+     "field": "models[].name",
+     "status": "client_policy",
+     "why": "models-configuration.md:33",
+     "evidence": "models-configuration.md:33"
+    },
+    {
+     "field": "models[].api / baseUrl (per-model override)",
+     "status": "partial",
+     "facts": "covered by scope.base_url; wire API missing: the client records less than the facts schema does",
+     "evidence": "models-configuration.md:34-35"
+    },
+    {
+     "field": "models[].reasoning",
+     "status": "partial",
+     "facts": "covered by reasoning: the client records less than the facts schema does",
+     "evidence": "models-configuration.md:36; types.ts:896 boolean"
+    },
+    {
+     "field": "models[].thinkingLevelMap",
+     "status": "covered",
+     "facts": "reasoning.levels, reasoning.remap (null allowed, pending addition)",
+     "evidence": "models-configuration.md:37; types.ts:898-901; string sends a value, null hides the level, xhigh and max are opt-in"
+    },
+    {
+     "field": "models[].input",
+     "status": "covered",
+     "facts": "modalities.input",
+     "evidence": "models-configuration.md:38; types.ts BaseModel.input (line 880)"
+    },
+    {
+     "field": "models[].inputLimits.maxRequestBytes",
+     "status": "covered",
+     "facts": "limit.request_bytes",
+     "evidence": "models-configuration.md:97"
+    },
+    {
+     "field": "models[].inputLimits.images.resize {maxWidth, maxHeight, maxBytes}",
+     "status": "covered",
+     "facts": "limit.image {max_width, max_height, max_bytes}",
+     "evidence": "models-configuration.md:99-102"
+    },
+    {
+     "field": "models[].inputLimits.images.resize.jpegQuality",
+     "status": "client_policy",
+     "why": "models-configuration.md:103",
+     "evidence": "models-configuration.md:103"
+    },
+    {
+     "field": "models[].inputLimits.images.maxPerMessage / maxPerRequest",
+     "status": "covered",
+     "facts": "limit.images_per_message, limit.images_per_request",
+     "evidence": "models-configuration.md:104-105"
+    },
+    {
+     "field": "models[].cost.input / output / cacheRead (USD per million)",
+     "status": "covered",
+     "facts": "pricing.tokens.input, output, cache_read (per=1000000, currency USD)",
+     "evidence": "models-configuration.md:41-44"
+    },
+    {
+     "field": "models[].cost.cacheWrite",
+     "status": "partial",
+     "facts": "pricing.tokens.cache_write (key \"unspecified\" when no lifetime)",
+     "evidence": "models-configuration.md:44; one value, with no lifetime key"
+    },
+    {
+     "field": "models[].cost.imageOutput",
+     "status": "missing",
+     "facts": "pricing.tokens.modalities",
+     "evidence": "models-configuration.md:45"
+    },
+    {
+     "field": "models[].cost.tiers[] {inputTokensAbove, input, output, cacheRead, cacheWrite}",
+     "status": "covered",
+     "facts": "pricing.tokens.overrides[above_input_tokens]",
+     "evidence": "models-configuration.md:46-51; highest matching threshold applies to the whole request"
+    },
+    {
+     "field": "models[].promptCache (short and long retention lifetimes, seconds)",
+     "status": "covered",
+     "facts": "caching.explicit.ttl, caching.explicit.default_ttl",
+     "evidence": "models-configuration.md:52; seconds convert to ISO durations"
+    },
+    {
+     "field": "models[].contextWindow",
+     "status": "covered",
+     "facts": "limit.context",
+     "evidence": "models-configuration.md:53; default 128000 is a client fallback"
+    },
+    {
+     "field": "models[].maxTokens",
+     "status": "covered",
+     "facts": "limit.output",
+     "evidence": "models-configuration.md:54; default 16384 is a client fallback"
+    },
+    {
+     "field": "models[].samplingParams",
+     "status": "missing",
+     "facts": "access.body (required members) / controls.<field>.recommended (provider-recommended values)",
+     "evidence": "models-configuration.md:55; types.ts:906-907"
+    },
+    {
+     "field": "models[].samplingParamsByThinkingLevel",
+     "status": "partial",
+     "facts": "covered by controls.<field>.recommended: the client records less than the facts schema does",
+     "evidence": "models-configuration.md:56; types.ts:908-909; these are client-chosen overrides, not provider recommendations"
+    },
+    {
+     "field": "compat.supportsStore",
+     "status": "covered",
+     "facts": "controls.store.support",
+     "evidence": "models-configuration.md:115"
+    },
+    {
+     "field": "compat.supportsDeveloperRole",
+     "status": "covered",
+     "facts": "messages (developer role, pending addition)",
+     "evidence": "models-configuration.md:116"
+    },
+    {
+     "field": "compat.supportsReasoningEffort",
+     "status": "covered",
+     "facts": "controls.reasoning_effort.support",
+     "evidence": "models-configuration.md:117"
+    },
+    {
+     "field": "compat.supportsUsageInStreaming",
+     "status": "covered",
+     "facts": "streaming usage",
+     "evidence": "models-configuration.md:118"
+    },
+    {
+     "field": "compat.supportsFinishReason",
+     "status": "covered",
+     "facts": "streaming finish reason",
+     "evidence": "models-configuration.md:119"
+    },
+    {
+     "field": "compat.maxTokensField",
+     "status": "covered",
+     "facts": "controls.max_tokens.support, controls.max_completion_tokens.support",
+     "evidence": "models-configuration.md:120"
+    },
+    {
+     "field": "compat.requiresToolResultName",
+     "status": "covered",
+     "facts": "messages (tool-result name required, pending addition)",
+     "evidence": "models-configuration.md:121"
+    },
+    {
+     "field": "compat.requiresAssistantAfterToolResult",
+     "status": "covered",
+     "facts": "messages (assistant after tool result, pending addition)",
+     "evidence": "models-configuration.md:122"
+    },
+    {
+     "field": "compat.requiresNonNullAssistantContent",
+     "status": "covered",
+     "facts": "messages (non-null assistant content, pending addition)",
+     "evidence": "models-configuration.md:123"
+    },
+    {
+     "field": "compat.requiresToolsWithToolHistory",
+     "status": "covered",
+     "facts": "messages (tools with tool history, pending addition)",
+     "evidence": "models-configuration.md:124"
+    },
+    {
+     "field": "compat.requiresThinkingAsText",
+     "status": "covered",
+     "facts": "messages (thinking as text, pending addition)",
+     "evidence": "models-configuration.md:125"
+    },
+    {
+     "field": "compat.requiresReasoningContentOnAssistantMessages",
+     "status": "covered",
+     "facts": "replay.fields (reasoning_content: required)",
+     "evidence": "models-configuration.md:126"
+    },
+    {
+     "field": "compat.thinkingFormat (11 wire shapes)",
+     "status": "partial",
+     "facts": "reasoning.param, reasoning.enable_param, reasoning.budget.param",
+     "evidence": "models-configuration.md:127; shapes such as thinking.type object, enable_thinking boolean and reasoning.effort differ, and facts has no shape field"
+    },
+    {
+     "field": "compat.chatTemplateKwargs / chatTemplateArgs",
+     "status": "partial",
+     "facts": "covered by template.kwargs: the client records less than the facts schema does",
+     "evidence": "models-configuration.md:128-129; $var bindings to thinking.* values"
+    },
+    {
+     "field": "compat.openRouterRouting / vercelGatewayRouting",
+     "status": "missing",
+     "facts": "routing.preferences_param",
+     "evidence": "models-configuration.md:130-131"
+    },
+    {
+     "field": "compat.zaiToolStream",
+     "status": "covered",
+     "facts": "controls.tool_stream.support",
+     "evidence": "models-configuration.md:132"
+    },
+    {
+     "field": "compat.thinkingTokenBudgetField / supportsThinkingTokenBudget",
+     "status": "covered",
+     "facts": "reasoning.budget.param",
+     "evidence": "models-configuration.md:133-134"
+    },
+    {
+     "field": "compat.supportsOpenAIGrammarTools",
+     "status": "missing",
+     "facts": "function_calling.grammar",
+     "evidence": "models-configuration.md:135"
+    },
+    {
+     "field": "compat.supportsMidConvoSystemMessages",
+     "status": "covered",
+     "facts": "messages (mid-conversation system messages, pending addition)",
+     "evidence": "models-configuration.md:136"
+    },
+    {
+     "field": "compat.supportsMidConvoToolAdditions",
+     "status": "covered",
+     "facts": "messages (mid-conversation tool additions, pending addition)",
+     "evidence": "models-configuration.md:137"
+    },
+    {
+     "field": "compat.supportsStrictMode",
+     "status": "missing",
+     "facts": "function_calling.strict",
+     "evidence": "models-configuration.md:138"
+    },
+    {
+     "field": "compat.cacheControlFormat (anthropic)",
+     "status": "partial",
+     "facts": "caching.<mode>.targets / max_breakpoints",
+     "evidence": "models-configuration.md:139; breakpoint placement (system, last tool, last message text) is not represented"
+    },
+    {
+     "field": "compat.sendSessionAffinityHeaders / sessionAffinityFormat",
+     "status": "covered",
+     "facts": "caching affinity headers",
+     "evidence": "models-configuration.md:140-141"
+    },
+    {
+     "field": "compat.promptCacheKeyMode",
+     "status": "covered",
+     "facts": "caching.key_param",
+     "evidence": "models-configuration.md:142"
+    },
+    {
+     "field": "compat.supportsLongCacheRetention",
+     "status": "covered",
+     "facts": "caching.explicit.ttl",
+     "evidence": "models-configuration.md:143"
+    },
+    {
+     "field": "compat.vllmPriority",
+     "status": "covered",
+     "facts": "controls.priority",
+     "evidence": "models-configuration.md:144; request field priority"
+    },
+    {
+     "field": "type (chat | image | classifier)",
+     "status": "covered",
+     "facts": "modalities.output",
+     "evidence": "types.ts:895, 928, 934; image output is modalities.output containing image"
+    }
+   ]
+  },
+  {
+   "name": "LiteLLM",
+   "sources": [
+    "BerriAI/litellm @d128bf5d9658668b2580cd80f7fb8ef490eb7375, model_prices_and_context_window.json; 7,235 entries; about 290 distinct keys. Partial coverage: rows below are the keys mapped in this pass, not the full union"
+   ],
+   "fields": [
+    {
+     "field": "litellm_provider",
+     "status": "covered",
+     "facts": "scope.provider",
+     "evidence": "n=7124"
+    },
+    {
+     "field": "mode",
+     "status": "missing",
+     "facts": "identity.type",
+     "evidence": "n=7080; chat 4550, image_generation 1060, video_generation 526, responses 237, embedding 173"
+    },
+    {
+     "field": "source",
+     "status": "covered",
+     "facts": "pricing.source",
+     "evidence": "n=5796"
+    },
+    {
+     "field": "input_cost_per_token",
+     "status": "covered",
+     "facts": "pricing.tokens.input with per=1000000",
+     "evidence": "n=5051"
+    },
+    {
+     "field": "output_cost_per_token",
+     "status": "covered",
+     "facts": "pricing.tokens.output with per=1000000",
+     "evidence": "n=5016"
+    },
+    {
+     "field": "max_input_tokens",
+     "status": "covered",
+     "facts": "limit.input",
+     "evidence": "n=4942"
+    },
+    {
+     "field": "max_output_tokens",
+     "status": "covered",
+     "facts": "limit.output",
+     "evidence": "n=4527"
+    },
+    {
+     "field": "max_tokens",
+     "status": "covered",
+     "facts": "limit.output",
+     "evidence": "n=0 in this snapshot"
+    },
+    {
+     "field": "tool_use_system_prompt_tokens",
+     "status": "missing",
+     "facts": "function_calling.overhead_tokens",
+     "evidence": "n=0 in this snapshot"
+    },
+    {
+     "field": "supports_function_calling",
+     "status": "partial",
+     "facts": "function_calling.available",
+     "evidence": "n=3846"
+    },
+    {
+     "field": "supports_vision",
+     "status": "covered",
+     "facts": "modalities.input includes image",
+     "evidence": "n=3434"
+    },
+    {
+     "field": "supports_tool_choice",
+     "status": "missing",
+     "facts": "function_calling.choice",
+     "evidence": "n=2960"
+    },
+    {
+     "field": "supported_endpoints",
+     "status": "partial",
+     "facts": "access.endpoints",
+     "evidence": "n=2648; array of endpoint paths, facts is one route per document"
+    },
+    {
+     "field": "supports_response_schema",
+     "status": "covered",
+     "facts": "controls.response_format.support",
+     "evidence": "n=2625"
+    },
+    {
+     "field": "supports_reasoning",
+     "status": "covered",
+     "facts": "reasoning",
+     "evidence": "n=2536"
+    },
+    {
+     "field": "cache_read_input_token_cost",
+     "status": "covered",
+     "facts": "pricing.tokens.cache_read",
+     "evidence": "n=2296"
+    },
+    {
+     "field": "supports_prompt_caching",
+     "status": "covered",
+     "facts": "caching",
+     "evidence": "n=1872"
+    },
+    {
+     "field": "supports_system_messages",
+     "status": "covered",
+     "facts": "messages",
+     "evidence": "n=1363"
+    },
+    {
+     "field": "deprecation_date",
+     "status": "covered",
+     "facts": "lifecycle.deprecation",
+     "evidence": "n=1287"
+    },
+    {
+     "field": "deprecation_source",
+     "status": "covered",
+     "facts": "lifecycle.source",
+     "evidence": "n=1232"
+    },
+    {
+     "field": "supported_modalities",
+     "status": "covered",
+     "facts": "modalities.input",
+     "evidence": "n=1188"
+    },
+    {
+     "field": "successor_model",
+     "status": "covered",
+     "facts": "lifecycle.replacement",
+     "evidence": "n=1166"
+    },
+    {
+     "field": "supported_output_modalities",
+     "status": "covered",
+     "facts": "modalities.output",
+     "evidence": "n=1114"
+    },
+    {
+     "field": "input_cost_per_token_priority",
+     "status": "partial",
+     "facts": "pricing.tokens.overrides (service_tier, mode, batch, thinking, up_to_input_tokens, utc_hours, region)",
+     "evidence": "n=1103"
+    },
+    {
+     "field": "output_cost_per_token_priority",
+     "status": "partial",
+     "facts": "pricing.tokens.overrides (service_tier, mode, batch, thinking, up_to_input_tokens, utc_hours, region)",
+     "evidence": "n=1103"
+    },
+    {
+     "field": "output_cost_per_image",
+     "status": "covered",
+     "facts": "units.image",
+     "evidence": "n=974; facts units has no direction"
+    },
+    {
+     "field": "supports_pdf_input",
+     "status": "covered",
+     "facts": "modalities.input includes application/pdf",
+     "evidence": "n=966"
+    },
+    {
+     "field": "input_cost_per_token_flex",
+     "status": "partial",
+     "facts": "pricing.tokens.overrides (service_tier, mode, batch, thinking, up_to_input_tokens, utc_hours, region)",
+     "evidence": "n=924"
+    },
+    {
+     "field": "output_cost_per_token_flex",
+     "status": "partial",
+     "facts": "pricing.tokens.overrides (service_tier, mode, batch, thinking, up_to_input_tokens, utc_hours, region)",
+     "evidence": "n=921"
+    },
+    {
+     "field": "supports_audio_input",
+     "status": "covered",
+     "facts": "modalities.input includes audio",
+     "evidence": "n=800"
+    },
+    {
+     "field": "metadata",
+     "status": "client_policy",
+     "why": "n=781; nested notes 398, comment 328, calculation 66, original_pricing_per_minute 39, original_pricing_per_hour 13, note 10, successor 3, supports_tool_choice 2",
+     "evidence": "n=781; nested notes 398, comment 328, calculation 66, original_pricing_per_minute 39, original_pricing_per_hour 13, note 10, successor 3, supports_tool_choice 2"
+    },
+    {
+     "field": "cache_creation_input_token_cost",
+     "status": "partial",
+     "facts": "pricing.tokens.cache_write (key \"unspecified\" when no lifetime)",
+     "evidence": "n=769"
+    },
+    {
+     "field": "supports_parallel_function_calling",
+     "status": "covered",
+     "facts": "controls.parallel_tool_calls.support",
+     "evidence": "n=754"
+    },
+    {
+     "field": "input_cost_per_token_batches",
+     "status": "partial",
+     "facts": "batch",
+     "evidence": "n=638"
+    },
+    {
+     "field": "output_cost_per_token_batches",
+     "status": "partial",
+     "facts": "batch",
+     "evidence": "n=614"
+    },
+    {
+     "field": "supports_web_search",
+     "status": "covered",
+     "facts": "tools.web_search",
+     "evidence": "n=573"
+    },
+    {
+     "field": "search_context_cost_per_query",
+     "status": "covered",
+     "facts": "pricing.calls.web_search",
+     "evidence": "n=562"
+    },
+    {
+     "field": "output_cost_per_second",
+     "status": "covered",
+     "facts": "units.second",
+     "evidence": "n=546"
+    },
+    {
+     "field": "supports_native_structured_output",
+     "status": "partial",
+     "facts": "covered by controls.response_format.support: the client records less than the facts schema does",
+     "evidence": "n=461; true 349, false 112"
+    },
+    {
+     "field": "supports_xhigh_reasoning_effort",
+     "status": "covered",
+     "facts": "reasoning.levels includes xhigh",
+     "evidence": "n=424"
+    },
+    {
+     "field": "supports_assistant_prefill",
+     "status": "covered",
+     "facts": "messages",
+     "evidence": "n=404"
+    },
+    {
+     "field": "supports_native_streaming",
+     "status": "covered",
+     "facts": "streaming usage and finish reason",
+     "evidence": "n=403"
+    },
+    {
+     "field": "cache_read_input_token_cost_priority",
+     "status": "partial",
+     "facts": "pricing.tokens.overrides (service_tier, mode, batch, thinking, up_to_input_tokens, utc_hours, region)",
+     "evidence": "n=382"
+    },
+    {
+     "field": "supports_computer_use",
+     "status": "covered",
+     "facts": "tools.computer_use",
+     "evidence": "n=372"
+    },
+    {
+     "field": "prompt_cache_min_tokens",
+     "status": "partial",
+     "facts": "covered by caching.implicit.min_tokens or caching.explicit.min_tokens: the client records less than the facts schema does",
+     "evidence": "n=359; kind not stated; values 512 (118), 1024 (93), 4096 (65)"
+    },
+    {
+     "field": "supports_max_reasoning_effort",
+     "status": "covered",
+     "facts": "reasoning.levels includes max",
+     "evidence": "n=316"
+    },
+    {
+     "field": "supports_minimal_reasoning_effort",
+     "status": "covered",
+     "facts": "reasoning.levels includes minimal",
+     "evidence": "n=304"
+    },
+    {
+     "field": "cache_creation_input_token_cost_above_1hr",
+     "status": "covered",
+     "facts": "pricing.tokens.cache_write PT1H",
+     "evidence": "n=297"
+    },
+    {
+     "field": "supports_sampling_params",
+     "status": "partial",
+     "facts": "covered by controls.temperature.support, controls.top_p.support, controls.top_k.support: the client records less than the facts schema does",
+     "evidence": "n=276; summary flag"
+    },
+    {
+     "field": "supports_adaptive_thinking",
+     "status": "missing",
+     "facts": "reasoning.modes includes adaptive",
+     "evidence": "n=274"
+    },
+    {
+     "field": "supports_tool_schema_defs",
+     "status": "missing",
+     "facts": "function_calling.schema_defs",
+     "evidence": "n=239"
+    },
+    {
+     "field": "input_cost_per_token_above_272k_tokens",
+     "status": "covered",
+     "facts": "pricing.tokens.overrides[above_input_tokens=272000].input",
+     "evidence": "n=238"
+    },
+    {
+     "field": "output_cost_per_token_above_272k_tokens",
+     "status": "covered",
+     "facts": "pricing.tokens.overrides[above_input_tokens=272000].output",
+     "evidence": "n=237"
+    },
+    {
+     "field": "supports_mid_conversation_system",
+     "status": "covered",
+     "facts": "messages",
+     "evidence": "n=233"
+    },
+    {
+     "field": "cache_read_input_token_cost_above_272k_tokens",
+     "status": "covered",
+     "facts": "pricing.tokens.overrides[above_input_tokens=272000].cache_read",
+     "evidence": "n=226"
+    },
+    {
+     "field": "supports_none_reasoning_effort",
+     "status": "covered",
+     "facts": "reasoning.levels includes none",
+     "evidence": "n=201"
+    },
+    {
+     "field": "supports_output_config",
+     "status": "partial",
+     "facts": "covered by reasoning.levels: the client records less than the facts schema does",
+     "evidence": "n=194"
+    },
+    {
+     "field": "supports_video_input",
+     "status": "covered",
+     "facts": "modalities.input includes video",
+     "evidence": "n=191"
+    },
+    {
+     "field": "supports_tool_search",
+     "status": "covered",
+     "facts": "tools.tool_search",
+     "evidence": "n=159"
+    },
+    {
+     "field": "input_cost_per_second",
+     "status": "partial",
+     "facts": "covered by units.second: the client records less than the facts schema does",
+     "evidence": "n=157"
+    },
+    {
+     "field": "thinking_always_on",
+     "status": "covered",
+     "facts": "reasoning.can_disable",
+     "evidence": "n=154; true 132, false 22"
+    },
+    {
+     "field": "supports_audio_output",
+     "status": "covered",
+     "facts": "modalities.output includes audio",
+     "evidence": "n=153"
+    },
+    {
+     "field": "input_cost_per_audio_token",
+     "status": "missing",
+     "facts": "pricing.tokens.modalities",
+     "evidence": "n=144"
+    },
+    {
+     "field": "input_cost_per_image_token",
+     "status": "missing",
+     "facts": "pricing.tokens.modalities",
+     "evidence": "n=141"
+    },
+    {
+     "field": "supports_forced_tool_use",
+     "status": "missing",
+     "facts": "function_calling.choice",
+     "evidence": "n=96"
+    },
+    {
+     "field": "rpm",
+     "status": "covered",
+     "facts": "rate_limits.requests_per_minute",
+     "evidence": "n=93"
+    },
+    {
+     "field": "output_vector_size",
+     "status": "missing",
+     "facts": "embeddings",
+     "evidence": "n=91"
+    },
+    {
+     "field": "input_dbu_cost_per_token",
+     "status": "partial",
+     "facts": "pricing.currency DBU",
+     "evidence": "n=90; DBU is a credit, not USD"
+    },
+    {
+     "field": "output_dbu_cost_per_token",
+     "status": "partial",
+     "facts": "pricing.currency DBU",
+     "evidence": "n=87"
+    },
+    {
+     "field": "output_cost_per_reasoning_token",
+     "status": "covered",
+     "facts": "pricing.tokens.reasoning",
+     "evidence": "n=84"
+    },
+    {
+     "field": "default_reasoning_effort",
+     "status": "covered",
+     "facts": "reasoning.default",
+     "evidence": "n=84"
+    },
+    {
+     "field": "input_cost_per_character",
+     "status": "covered",
+     "facts": "units.character",
+     "evidence": "n=74; no direction"
+    },
+    {
+     "field": "supports_url_context",
+     "status": "covered",
+     "facts": "tools.url_context",
+     "evidence": "n=69"
+    },
+    {
+     "field": "output_cost_per_image_token",
+     "status": "missing",
+     "facts": "pricing.tokens.modalities",
+     "evidence": "n=68"
+    },
+    {
+     "field": "supports_prompt_cache_breakpoint",
+     "status": "covered",
+     "facts": "caching.explicit.param",
+     "evidence": "n=63"
+    },
+    {
+     "field": "tpm",
+     "status": "covered",
+     "facts": "rate_limits.tokens_per_minute",
+     "evidence": "n=61"
+    },
+    {
+     "field": "thinking_on_by_default",
+     "status": "covered",
+     "facts": "reasoning.default",
+     "evidence": "n=59; toggle true"
+    },
+    {
+     "field": "tiered_pricing",
+     "status": "partial",
+     "facts": "pricing.tokens.overrides (service_tier, mode, batch, thinking, up_to_input_tokens, utc_hours, region)",
+     "evidence": "n=56"
+    },
+    {
+     "field": "supports_search_tools_with_functions",
+     "status": "missing",
+     "facts": "function_calling.with_hosted_tools",
+     "evidence": "n=54"
+    },
+    {
+     "field": "google_maps_grounding_cost_per_query",
+     "status": "covered",
+     "facts": "pricing.calls.google_maps_grounding",
+     "evidence": "n=55"
+    },
+    {
+     "field": "input_cost_per_query",
+     "status": "covered",
+     "facts": "pricing.calls.<tool>",
+     "evidence": "n=51"
+    },
+    {
+     "field": "supports_embedding_image_input",
+     "status": "covered",
+     "facts": "modalities.input includes image on embedding route",
+     "evidence": "n=48"
+    },
+    {
+     "field": "regional_endpoint_uplift_multiplier",
+     "status": "partial",
+     "facts": "pricing.regional_multiplier",
+     "evidence": "n=47; single value only"
+    },
+    {
+     "field": "cache_read_input_image_token_cost",
+     "status": "missing",
+     "facts": "pricing.tokens.modalities",
+     "evidence": "n=46"
+    },
+    {
+     "field": "supports_logprobs",
+     "status": "covered",
+     "facts": "controls.logprobs.support",
+     "evidence": "n=46"
+    },
+    {
+     "field": "use_openai_responses_path",
+     "status": "partial",
+     "facts": "scope.wire",
+     "evidence": "n=43"
+    },
+    {
+     "field": "supports_low_reasoning_effort",
+     "status": "covered",
+     "facts": "reasoning.levels includes low",
+     "evidence": "n=42"
+    },
+    {
+     "field": "supports_bedrock_converse_tool_result_images",
+     "status": "covered",
+     "facts": "messages",
+     "evidence": "n=42"
+    },
+    {
+     "field": "supports_bedrock_runtime_chat_completions_response_format",
+     "status": "partial",
+     "facts": "controls.response_format on the Bedrock route document",
+     "evidence": "n=39"
+    },
+    {
+     "field": "supports_legacy_thinking",
+     "status": "partial",
+     "facts": "covered by reasoning.param: the client records less than the facts schema does",
+     "evidence": "n=31"
+    },
+    {
+     "field": "supports_openai_prompt_cache_breakpoint",
+     "status": "covered",
+     "facts": "caching.implicit.param or caching.explicit.param",
+     "evidence": "n=31"
+    },
+    {
+     "field": "cache_creation_input_token_cost_above_12hr",
+     "status": "covered",
+     "facts": "pricing.tokens.cache_write PT12H",
+     "evidence": "n=30"
+    },
+    {
+     "field": "supports_anthropic_compaction",
+     "status": "covered",
+     "facts": "sessions.compaction",
+     "evidence": "n=30"
+    },
+    {
+     "field": "output_cost_per_video",
+     "status": "covered",
+     "facts": "units.video",
+     "evidence": "n=28"
+    },
+    {
+     "field": "output_cost_per_video_clip",
+     "status": "covered",
+     "facts": "units.video_clip",
+     "evidence": "n=24"
+    },
+    {
+     "field": "ocr_cost_per_page",
+     "status": "covered",
+     "facts": "units.page",
+     "evidence": "n=22"
+    },
+    {
+     "field": "supports_thinking_cache_preservation",
+     "status": "partial",
+     "facts": "covered by replay.fields: the client records less than the facts schema does",
+     "evidence": "n=17"
+    },
+    {
+     "field": "supports_image_input",
+     "status": "covered",
+     "facts": "modalities.input includes image",
+     "evidence": "n=15"
+    },
+    {
+     "field": "supports_image_size",
+     "status": "missing",
+     "facts": "controls.size.support on the image route",
+     "evidence": "n=15; all false in snapshot"
+    },
+    {
+     "field": "supported_regions",
+     "status": "partial",
+     "facts": "access.regions",
+     "evidence": "n=19; facts region is a single string"
+    },
+    {
+     "field": "alias_of",
+     "status": "partial",
+     "facts": "identity.canonical",
+     "evidence": "n=110; direction differs"
+    },
+    {
+     "field": "supports_continuation",
+     "status": "partial",
+     "facts": "covered by sessions.server_state: the client records less than the facts schema does",
+     "evidence": "n=11"
+    },
+    {
+     "field": "supports_speed",
+     "status": "covered",
+     "facts": "service_tiers.available includes fast",
+     "evidence": "n=7"
+    },
+    {
+     "field": "supports_fast_mode",
+     "status": "covered",
+     "facts": "service_tiers.available includes fast",
+     "evidence": "n=5"
+    },
+    {
+     "field": "off_peak_pricing",
+     "status": "missing",
+     "facts": "pricing.tokens.overrides (service_tier, mode, batch, thinking, up_to_input_tokens, utc_hours, region)",
+     "evidence": "n=13"
+    },
+    {
+     "field": "web_search_billing_unit",
+     "status": "partial",
+     "facts": "pricing.calls_per",
+     "evidence": "n=67; all per_query"
+    },
+    {
+     "field": "search_free_requests",
+     "status": "missing",
+     "facts": "pricing.free_calls",
+     "evidence": "n=60"
+    },
+    {
+     "field": "input_cost_per_request",
+     "status": "covered",
+     "facts": "pricing.calls.<name>",
+     "evidence": "n=4"
+    },
+    {
+     "field": "file_search_cost_per_1k_calls",
+     "status": "covered",
+     "facts": "pricing.calls.file_search",
+     "evidence": "n=1; divide by 1000"
+    },
+    {
+     "field": "file_search_cost_per_gb_per_day",
+     "status": "partial",
+     "facts": "pricing.storage.gb_day",
+     "evidence": "n=1; per-day unit"
+    },
+    {
+     "field": "computer_use_input_cost_per_1k_tokens",
+     "status": "missing",
+     "facts": "none: a tool-specific token rate; describe the tool as its own route",
+     "evidence": "n=1"
+    },
+    {
+     "field": "guardrail_cost_per_unit",
+     "status": "covered",
+     "facts": "units.guardrail",
+     "evidence": "n=1"
+    },
+    {
+     "field": "comment",
+     "status": "client_policy",
+     "why": "n=14; free text",
+     "evidence": "n=14; free text"
+    },
+    {
+     "field": "sample_spec",
+     "status": "client_policy",
+     "why": "documentation entry, not a model",
+     "evidence": "documentation entry, not a model"
+    }
+   ]
+  },
+  {
+   "name": "OpenAI Codex CLI",
+   "sources": [
+    "github.com/openai/codex @1df7f6d4 (codex-rs/config/src/config_toml.rs, codex-rs/model-provider-info/src/lib.rs, codex-rs/protocol/src/openai_models.rs, codex-rs/models-manager/models.json); live cache ~/.codex/models_cache.json (client_version 0.169.0, read-only)"
+   ],
+   "fields": [
+    {
+     "field": "model_providers.<id>.name",
+     "status": "partial",
+     "facts": "covered by scope.provider: the client records less than the facts schema does",
+     "evidence": "lib.rs:155 name: String; config_toml.rs:1016 must not be empty"
+    },
+    {
+     "field": "model_providers.<id>.base_url",
+     "status": "covered",
+     "facts": "scope.base_url",
+     "evidence": "lib.rs:157; in-flight scope.base_url"
+    },
+    {
+     "field": "openai_base_url (top-level override of openai provider base)",
+     "status": "covered",
+     "facts": "scope.base_url",
+     "evidence": "config_toml.rs:449-450"
+    },
+    {
+     "field": "model_providers.<id>.wire_api (only 'responses'; 'chat' rejected)",
+     "status": "partial",
+     "facts": "scope.wire",
+     "evidence": "lib.rs:113 CHAT_WIRE_API_REMOVED_ERROR; lib.rs:120-123 WireApi::Responses"
+    },
+    {
+     "field": "model_providers.<id>.env_key",
+     "status": "client_policy",
+     "why": "lib.rs:176; name of the env var the client reads. The auth scheme itself maps to access.auth (apiKey).",
+     "evidence": "lib.rs:176; name of the env var the client reads. The auth scheme itself maps to access.auth (apiKey)."
+    },
+    {
+     "field": "model_providers.<id>.env_key_instructions",
+     "status": "client_policy",
+     "why": "lib.rs:180 UI text",
+     "evidence": "lib.rs:180 UI text"
+    },
+    {
+     "field": "model_providers.<id>.experimental_bearer_token",
+     "status": "client_policy",
+     "why": "lib.rs:184 credential value; access.auth http:bearer is the scheme",
+     "evidence": "lib.rs:184 credential value; access.auth http:bearer is the scheme"
+    },
+    {
+     "field": "model_providers.<id>.auth (command-based credential)",
+     "status": "client_policy",
+     "why": "lib.rs:186 ModelProviderAuthInfo; how the client obtains a token",
+     "evidence": "lib.rs:186 ModelProviderAuthInfo; how the client obtains a token"
+    },
+    {
+     "field": "model_providers.<id>.query_params",
+     "status": "missing",
+     "facts": "access.query",
+     "evidence": "lib.rs:206-207 query_params: Option<HashMap>"
+    },
+    {
+     "field": "model_providers.<id>.http_headers",
+     "status": "covered",
+     "facts": "access.headers",
+     "evidence": "lib.rs:209-210 RedactedString map"
+    },
+    {
+     "field": "model_providers.<id>.env_http_headers",
+     "status": "covered",
+     "facts": "access.headers",
+     "evidence": "lib.rs:214-215 header name to env var; the value is client-side indirection"
+    },
+    {
+     "field": "model_providers.<id>.request_max_retries",
+     "status": "client_policy",
+     "why": "lib.rs:216-217; default 4 (lib.rs:76), hard cap 100 (lib.rs:82-83). Retry count is client behaviour.",
+     "evidence": "lib.rs:216-217; default 4 (lib.rs:76), hard cap 100 (lib.rs:82-83). Retry count is client behaviour."
+    },
+    {
+     "field": "model_providers.<id>.stream_max_retries",
+     "status": "client_policy",
+     "why": "lib.rs:218-219; default/cap at lib.rs:80-81",
+     "evidence": "lib.rs:218-219; default/cap at lib.rs:80-81"
+    },
+    {
+     "field": "model_providers.<id>.stream_idle_timeout_ms",
+     "status": "client_policy",
+     "why": "lib.rs:220-222",
+     "evidence": "lib.rs:220-222"
+    },
+    {
+     "field": "model_providers.<id>.websocket_connect_timeout_ms",
+     "status": "client_policy",
+     "why": "lib.rs:223-225; default 15000 at lib.rs:79",
+     "evidence": "lib.rs:223-225; default 15000 at lib.rs:79"
+    },
+    {
+     "field": "model_providers.<id>.requires_openai_auth",
+     "status": "partial",
+     "facts": "covered by access.auth: the client records less than the facts schema does",
+     "evidence": "lib.rs:226-232"
+    },
+    {
+     "field": "model_providers.<id>.supports_websockets",
+     "status": "covered",
+     "facts": "sessions.transports",
+     "evidence": "lib.rs:233-235 (transport name 'websocket')"
+    },
+    {
+     "field": "model_providers.<id>.supports_standalone_web_search",
+     "status": "partial",
+     "facts": "covered by tools.web_search: the client records less than the facts schema does",
+     "evidence": "lib.rs:236-238"
+    },
+    {
+     "field": "model_providers.<id>.include_internal_metadata",
+     "status": "client_policy",
+     "why": "lib.rs:241-243",
+     "evidence": "lib.rs:241-243"
+    },
+    {
+     "field": "model_providers.<id>.capabilities.cyber_access_programs",
+     "status": "covered",
+     "facts": "access.programs",
+     "evidence": "capabilities.rs:17 (Option<bool>); models.json entries use available_access_programs (openai_models.rs:445)"
+    },
+    {
+     "field": "model_providers.<id>.capabilities.external_web_access",
+     "status": "partial",
+     "facts": "covered by tools.web_search: the client records less than the facts schema does",
+     "evidence": "capabilities.rs:19"
+    },
+    {
+     "field": "model_providers.<id>.capabilities.remote_compaction (supported/unsupported enum)",
+     "status": "partial",
+     "facts": "covered by sessions.compaction: the client records less than the facts schema does",
+     "evidence": "capabilities.rs:21, 27-29"
+    },
+    {
+     "field": "model_providers.<id>.model_catalog_url",
+     "status": "missing",
+     "facts": "access.catalog_url",
+     "evidence": "lib.rs:166-170; catalog requests use the provider's credentials"
+    },
+    {
+     "field": "model_providers.<id>.usage_url",
+     "status": "partial",
+     "facts": "an Arazzo step reading the usage operation fills balance (live phase)",
+     "evidence": "lib.rs:172-174"
+    },
+    {
+     "field": "model_providers.<id>.project_id / location (GCP)",
+     "status": "missing",
+     "facts": "client_policy: the project is the caller's account; location is scope.region",
+     "evidence": "lib.rs:193-196"
+    },
+    {
+     "field": "model_providers.<id>.aws.region",
+     "status": "covered",
+     "facts": "scope.region",
+     "evidence": "lib.rs:249-253"
+    },
+    {
+     "field": "model_providers.<id>.aws.profile / credential_export / auth_refresh",
+     "status": "client_policy",
+     "why": "lib.rs:249-257 client credential plumbing",
+     "evidence": "lib.rs:249-257 client credential plumbing"
+    },
+    {
+     "field": "model_providers.<id>.gateway_oauth / oauth_session",
+     "status": "partial",
+     "facts": "covered by access.auth: the client records less than the facts schema does",
+     "evidence": "lib.rs:39-47, 188"
+    },
+    {
+     "field": "model_context_window (config)",
+     "status": "client_policy",
+     "why": "config_toml.rs:188-189. User override of the window; the route's own window is limit.context.",
+     "evidence": "config_toml.rs:188-189. User override of the window; the route's own window is limit.context."
+    },
+    {
+     "field": "model_auto_compact_token_limit (+ _scope, post_turn_compact_threshold_percent)",
+     "status": "client_policy",
+     "why": "config_toml.rs:192-202 user choice",
+     "evidence": "config_toml.rs:192-202 user choice"
+    },
+    {
+     "field": "model_max_output_tokens",
+     "status": "client_policy",
+     "why": "NOT FOUND in config_toml.rs at pinned SHA; not mapped",
+     "evidence": "NOT FOUND in config_toml.rs at pinned SHA; not mapped"
+    },
+    {
+     "field": "model (config) / model_provider (config)",
+     "status": "client_policy",
+     "why": "config_toml.rs:179, 186; client selection. The selected model's facts are the scope.model document.",
+     "evidence": "config_toml.rs:179, 186; client selection. The selected model's facts are the scope.model document."
+    },
+    {
+     "field": "model_reasoning_effort (config) / plan_mode_reasoning_effort",
+     "status": "client_policy",
+     "why": "config_toml.rs:414-415 user choice; levels come from catalog supported_reasoning_levels",
+     "evidence": "config_toml.rs:414-415 user choice; levels come from catalog supported_reasoning_levels"
+    },
+    {
+     "field": "catalog supported_reasoning_levels[].effort (none, minimal, low, medium, high, xhigh, max, ultra)",
+     "status": "covered",
+     "facts": "reasoning.levels",
+     "evidence": "models.json model entries; ReasoningEffort enum openai_models.rs:76-85"
+    },
+    {
+     "field": "catalog default_reasoning_level",
+     "status": "covered",
+     "facts": "reasoning.default",
+     "evidence": "openai_models.rs:432"
+    },
+    {
+     "field": "model_reasoning_summary (config) / catalog default_reasoning_summary",
+     "status": "covered",
+     "facts": "reasoning.display",
+     "evidence": "config_toml.rs:416; openai_models.rs:460"
+    },
+    {
+     "field": "catalog supports_reasoning_summary_parameter / model_supports_reasoning_summaries",
+     "status": "partial",
+     "facts": "reasoning.display.support",
+     "evidence": "openai_models.rs:458; config_toml.rs:414-416 (no separate config key found)"
+    },
+    {
+     "field": "model_verbosity (config) / catalog support_verbosity, default_verbosity",
+     "status": "partial",
+     "facts": "covered by controls[\"text.verbosity\"]: the client records less than the facts schema does",
+     "evidence": "config_toml.rs:417-418; openai_models.rs:461-462; client.rs (model_verbosity -> VerbosityConfig)"
+    },
+    {
+     "field": "service_tier (config)",
+     "status": "client_policy",
+     "why": "config_toml.rs:429 user choice; request field sent at client.rs:200",
+     "evidence": "config_toml.rs:429 user choice; request field sent at client.rs:200"
+    },
+    {
+     "field": "catalog service_tiers[] (id, name, description) and default_service_tier",
+     "status": "partial",
+     "facts": "service_tiers.available, service_tiers.default",
+     "evidence": "openai_models.rs:244-247 ModelServiceTier; 279 default_service_tier"
+    },
+    {
+     "field": "catalog additional_speed_tiers",
+     "status": "partial",
+     "facts": "service_tiers.available",
+     "evidence": "openai_models.rs:273; models.json entry 'additional_speed_tiers': ['fast']"
+    },
+    {
+     "field": "catalog supported_in_api",
+     "status": "partial",
+     "facts": "covered by access.availability: the client records less than the facts schema does",
+     "evidence": "openai_models.rs:436; openai_models.rs:297"
+    },
+    {
+     "field": "catalog input_modalities",
+     "status": "covered",
+     "facts": "modalities.input",
+     "evidence": "openai_models.rs:489; InputModality Text/Image at 194-198"
+    },
+    {
+     "field": "catalog context_window",
+     "status": "covered",
+     "facts": "limit.context",
+     "evidence": "openai_models.rs:470"
+    },
+    {
+     "field": "catalog max_context_window",
+     "status": "partial",
+     "facts": "covered by limit.trained_context: the client records less than the facts schema does",
+     "evidence": "openai_models.rs:473"
+    },
+    {
+     "field": "catalog effective_context_window_percent",
+     "status": "client_policy",
+     "why": "openai_models.rs:485 client headroom",
+     "evidence": "openai_models.rs:485 client headroom"
+    },
+    {
+     "field": "catalog auto_compact_token_limit",
+     "status": "client_policy",
+     "why": "openai_models.rs:478",
+     "evidence": "openai_models.rs:478"
+    },
+    {
+     "field": "catalog truncation_policy {mode bytes|tokens, limit}",
+     "status": "client_policy",
+     "why": "openai_models.rs:357-384; tool-output truncation is client behaviour",
+     "evidence": "openai_models.rs:357-384; tool-output truncation is client behaviour"
+    },
+    {
+     "field": "catalog shell_type (unified_exec, disabled, ...)",
+     "status": "client_policy",
+     "why": "openai_models.rs:332-335; client tool implementation",
+     "evidence": "openai_models.rs:332-335; client tool implementation"
+    },
+    {
+     "field": "catalog apply_patch_tool_type (freeform|function)",
+     "status": "partial",
+     "facts": "function_calling.tool_formats",
+     "evidence": "openai_models.rs:340-343"
+    },
+    {
+     "field": "catalog web_search_tool_type",
+     "status": "partial",
+     "facts": "function_calling.tool_formats",
+     "evidence": "openai_models.rs:348-350"
+    },
+    {
+     "field": "catalog supports_parallel_tool_calls",
+     "status": "covered",
+     "facts": "controls.parallel_tool_calls.support",
+     "evidence": "models.json key 'supports_parallel_tool_calls'"
+    },
+    {
+     "field": "catalog supports_reasoning_effort_updates",
+     "status": "missing",
+     "facts": "reasoning.mid_conversation",
+     "evidence": "openai_models.rs:500; models.json key"
+    },
+    {
+     "field": "catalog prefer_websockets",
+     "status": "partial",
+     "facts": "sessions.transports, listed in order of preference",
+     "evidence": "models.json key 'prefer_websockets'"
+    },
+    {
+     "field": "catalog supports_image_detail_original",
+     "status": "partial",
+     "facts": "covered by controls[\"image.detail\"].values: the client records less than the facts schema does",
+     "evidence": "openai_models.rs:468"
+    },
+    {
+     "field": "catalog supports_search_tool / experimental_supported_tools",
+     "status": "partial",
+     "facts": "covered by tools: the client records less than the facts schema does",
+     "evidence": "openai_models.rs:486, 491"
+    },
+    {
+     "field": "catalog use_responses_lite",
+     "status": "client_policy",
+     "why": "openai_models.rs:496 (client request shape; not verified further)",
+     "evidence": "openai_models.rs:496 (client request shape; not verified further)"
+    },
+    {
+     "field": "catalog model_messages (persistent_instructions, ...)",
+     "status": "covered",
+     "facts": "messages",
+     "evidence": "openai_models.rs:594; models.json model_messages.persistent_instructions. Prompt text the client injects; treat as template or messages in flight."
+    },
+    {
+     "field": "catalog visibility, priority, display_name, description, availability_nux, upgrade",
+     "status": "client_policy",
+     "why": "openai_models.rs:309-313, 432-447; picker/UI behaviour",
+     "evidence": "openai_models.rs:309-313, 432-447; picker/UI behaviour"
+    },
+    {
+     "field": "catalog available_access_programs / available_in_plans",
+     "status": "covered",
+     "facts": "access.programs",
+     "evidence": "openai_models.rs:445; access_programs.rs; plans partially fit scope.plan"
+    },
+    {
+     "field": "catalog slug",
+     "status": "covered",
+     "facts": "scope.model",
+     "evidence": "models.json 'slug'"
+    },
+    {
+     "field": "catalog guardian, auto_review_model_override, requires_sandboxed_review, node_repl_*, multi_agent_*, tool_mode, supports_experimental_context, model_specialty, include_*_usage_instructions, comp_hash, minimal_client_version, allow_only_*",
+     "status": "client_policy",
+     "why": "openai_models.rs:427-527; models.json keys",
+     "evidence": "openai_models.rs:427-527; models.json keys"
+    },
+    {
+     "field": "catalog allow_only_* / visibility modelling",
+     "status": "client_policy",
+     "why": "models.json keys",
+     "evidence": "models.json keys"
+    },
+    {
+     "field": "models_cache.json envelope (fetched_at, etag, client_version, identity, models[])",
+     "status": "client_policy",
+     "why": "~/.codex/models_cache.json top-level keys (read-only)",
+     "evidence": "~/.codex/models_cache.json top-level keys (read-only)"
+    },
+    {
+     "field": "config prompt cache key / include / store (request side)",
+     "status": "covered",
+     "facts": "caching (prompt_cache_key in flight)",
+     "evidence": "client.rs:505-511, 558 prompt_cache_key_changed; in-flight caching affinity/prompt_cache_key"
+    },
+    {
+     "field": "personality, model_instructions_file, model_catalog_json, include_environment_context(_time), hide_agent_reasoning, show_raw_agent_reasoning",
+     "status": "client_policy",
+     "why": "config_toml.rs:276-286, 407-425",
+     "evidence": "config_toml.rs:276-286, 407-425"
+    },
+    {
+     "field": "sessions.server_state / compaction (Codex server-side session storage)",
+     "status": "covered",
+     "facts": "sessions.server_state",
+     "evidence": "codex default Responses stores; see sessions (not individually checked at pinned SHA)"
+    }
+   ]
+  },
+  {
+   "name": "Claude Code",
+   "sources": [
+    "code.claude.com/docs/en/model-config (sections Model aliases, Environment variables, Compaction, 1M context, Extended thinking, Automatic model fallback) and code.claude.com/docs/en/env-vars (variables table)."
+   ],
+   "fields": [
+    {
+     "field": "settings.json model / ANTHROPIC_MODEL",
+     "status": "client_policy",
+     "why": "model-config (Setting your model): selection precedence; the chosen id is scope.model",
+     "evidence": "model-config (Setting your model): selection precedence; the chosen id is scope.model"
+    },
+    {
+     "field": "ANTHROPIC_DEFAULT_MODEL (session default)",
+     "status": "client_policy",
+     "why": "env-vars row ANTHROPIC_DEFAULT_MODEL (v2.1.236+)",
+     "evidence": "env-vars row ANTHROPIC_DEFAULT_MODEL (v2.1.236+)"
+    },
+    {
+     "field": "ANTHROPIC_DEFAULT_OPUS_MODEL / SONNET / HAIKU / FABLE (alias to model id)",
+     "status": "missing",
+     "facts": "client_policy: which model the client uses for an alias",
+     "evidence": "env-vars rows lines 139-152; model-config lines 830-837"
+    },
+    {
+     "field": "ANTHROPIC_DEFAULT_*_MODEL_NAME / _DESCRIPTION",
+     "status": "client_policy",
+     "why": "model-config 905-909 picker display",
+     "evidence": "model-config 905-909 picker display"
+    },
+    {
+     "field": "ANTHROPIC_DEFAULT_*_MODEL_SUPPORTED_CAPABILITIES (for example effort,xhigh_effort,max_effort,thinking,adaptive_thinking,interleaved_thinking)",
+     "status": "partial",
+     "facts": "reasoning.levels, reasoning.modes",
+     "evidence": "model-config 916-926; env-vars 146-155"
+    },
+    {
+     "field": "CLAUDE_CODE_SUBAGENT_MODEL / availableModels / deniedModels / availableModelsMatch / enforceAvailableModels / CLAUDE_CODE_SUBAGENT_MODEL_FORCE",
+     "status": "client_policy",
+     "why": "model-config restrict-model-selection; env-vars 411-414",
+     "evidence": "model-config restrict-model-selection; env-vars 411-414"
+    },
+    {
+     "field": "modelOverrides (settings.json: Anthropic model id to provider id)",
+     "status": "partial",
+     "facts": "identity.canonical on the provider's document (the provider's id for the model)",
+     "evidence": "model-config lines 935-943 (keys are Anthropic model IDs)"
+    },
+    {
+     "field": "ANTHROPIC_CUSTOM_MODEL_OPTION (+ _NAME, _DESCRIPTION, _SUPPORTED_CAPABILITIES)",
+     "status": "client_policy",
+     "why": "env-vars 135-138; model-config 813-826",
+     "evidence": "env-vars 135-138; model-config 813-826"
+    },
+    {
+     "field": "ANTHROPIC_BASE_URL / ANTHROPIC_BEDROCK_BASE_URL / ANTHROPIC_AWS_BASE_URL",
+     "status": "covered",
+     "facts": "scope.base_url",
+     "evidence": "env-vars ANTHROPIC_BASE_URL row; model-config: ANTHROPIC_BASE_URL changes where requests go, not which model answers"
+    },
+    {
+     "field": "ANTHROPIC_API_KEY / ANTHROPIC_AUTH_TOKEN",
+     "status": "covered",
+     "facts": "access.auth",
+     "evidence": "env-vars ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN rows"
+    },
+    {
+     "field": "ANTHROPIC_AWS_WORKSPACE_ID / ANTHROPIC_AWS_API_KEY",
+     "status": "partial",
+     "facts": "covered by access.auth: the client records less than the facts schema does",
+     "evidence": "env-vars rows"
+    },
+    {
+     "field": "MAX_THINKING_TOKENS (fixed thinking budget; capped at one below max output tokens)",
+     "status": "partial",
+     "facts": "covered by reasoning.budget: the client records less than the facts schema does",
+     "evidence": "env-vars line 495"
+    },
+    {
+     "field": "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+     "status": "client_policy",
+     "why": "env-vars line 331 'defaults and caps vary by model'; route ceiling belongs to limit.output",
+     "evidence": "env-vars line 331 'defaults and caps vary by model'; route ceiling belongs to limit.output"
+    },
+    {
+     "field": "CLAUDE_CODE_EFFORT_LEVEL / effortLevel / modelSettings (saved per model) / /effort",
+     "status": "client_policy",
+     "why": "env-vars 286; model-config 518-529, 584-585",
+     "evidence": "env-vars 286; model-config 518-529, 584-585"
+    },
+    {
+     "field": "CLAUDE_CODE_ALWAYS_ENABLE_EFFORT / CLAUDE_CODE_SUBAGENT_EFFORT / CLAUDE_EFFORT",
+     "status": "client_policy",
+     "why": "env-vars lines 196, 411, 447",
+     "evidence": "env-vars lines 196, 411, 447"
+    },
+    {
+     "field": "Adaptive reasoning / thinking param (thinking.type adaptive, output_config.effort)",
+     "status": "partial",
+     "facts": "reasoning.modes includes adaptive",
+     "evidence": "model-config 623-629; env-vars CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING line 225"
+    },
+    {
+     "field": "Thinking cannot be turned off (Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable)",
+     "status": "covered",
+     "facts": "reasoning.can_disable",
+     "evidence": "model-config line 641 (false for these models); line 643 says it differs by provider"
+    },
+    {
+     "field": "CLAUDE_CODE_DISABLE_THINKING (omit thinking param)",
+     "status": "partial",
+     "facts": "covered by reasoning.can_disable: the client records less than the facts schema does",
+     "evidence": "env-vars line 277"
+    },
+    {
+     "field": "DISABLE_INTERLEAVED_THINKING (skip interleaved beta header)",
+     "status": "partial",
+     "facts": "covered by reasoning.interleaved: the client records less than the facts schema does",
+     "evidence": "env-vars line 470"
+    },
+    {
+     "field": "Extended thinking display (alwaysThinkingEnabled, verbose, redacted thinking)",
+     "status": "covered",
+     "facts": "reasoning.display",
+     "evidence": "model-config lines 634-637 (redacted blocks default on API)"
+    },
+    {
+     "field": "Fast mode (CLAUDE_CODE_DISABLE_FAST_MODE, CLAUDE_CODE_SKIP_FAST_MODE_ORG_CHECK, availability check)",
+     "status": "partial",
+     "facts": "modes.fast, with prices as overrides with mode fast",
+     "evidence": "env-vars lines 247, 401-402; fast-mode page not fetched"
+    },
+    {
+     "field": "[1m] suffix on model id (1M context variant of a model)",
+     "status": "missing",
+     "facts": "modes (+ overrides with mode)",
+     "evidence": "model-config lines 40-41, 658-677, 873-883"
+    },
+    {
+     "field": "CLAUDE_CODE_DISABLE_1M_CONTEXT",
+     "status": "client_policy",
+     "why": "env-vars line 224; model-config 675-677",
+     "evidence": "env-vars line 224; model-config 675-677"
+    },
+    {
+     "field": "CLAUDE_CODE_MAX_CONTEXT_TOKENS (assumed window for unknown ids)",
+     "status": "partial",
+     "facts": "covered by limit.context: the client records less than the facts schema does",
+     "evidence": "env-vars line 329; model-config 790-800"
+    },
+    {
+     "field": "CLAUDE_CODE_AUTO_COMPACT_WINDOW / CLAUDE_AUTOCOMPACT_PCT_OVERRIDE / DISABLE_COMPACT / /autocompact",
+     "status": "client_policy",
+     "why": "env-vars lines 185, 205; model-config 694-747",
+     "evidence": "env-vars lines 185, 205; model-config 694-747"
+    },
+    {
+     "field": "CLAUDE_CODE_MAX_RETRIES / CLAUDE_CODE_RETRY_WATCHDOG / API_TIMEOUT_MS / CLAUDE_STREAM_IDLE_TIMEOUT_MS",
+     "status": "client_policy",
+     "why": "env-vars lines 174, 332, 384, 456",
+     "evidence": "env-vars lines 174, 332, 384, 456"
+    },
+    {
+     "field": "Automatic model fallback (refusal fallback: ANTHROPIC_DEFAULT_OPUS_MODEL for fable, allowedFallbackModels)",
+     "status": "covered",
+     "facts": "refusal fallback models",
+     "evidence": "model-config lines 451-500; env-vars fallback rows"
+    },
+    {
+     "field": "ANTHROPIC_SMALL_FAST_MODEL / ANTHROPIC_DEFAULT_HAIKU_MODEL (background tasks)",
+     "status": "client_policy",
+     "why": "env-vars lines 143, 168",
+     "evidence": "env-vars lines 143, 168"
+    },
+    {
+     "field": "CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS / BASH_MAX_OUTPUT_LENGTH / TASK_MAX_OUTPUT_LENGTH",
+     "status": "client_policy",
+     "why": "env-vars lines 177, 306, 526",
+     "evidence": "env-vars lines 177, 306, 526"
+    },
+    {
+     "field": "CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST",
+     "status": "client_policy",
+     "why": "env-vars line 374",
+     "evidence": "env-vars line 374"
+    },
+    {
+     "field": "CLAUDE_CODE_DISABLE_REPLAYED_THINKING_PROBE (client retries without earlier thinking)",
+     "status": "partial",
+     "facts": "covered by replay: the client records less than the facts schema does",
+     "evidence": "env-vars line 270"
+    }
+   ]
+  },
+  {
+   "name": "Gemini CLI",
+   "sources": [
+    "github.com/google-gemini/gemini-cli @d2d10b90 (packages/core/src/config/defaultModelConfigs.ts, packages/core/src/config/models.ts, packages/core/src/services/modelConfigService.ts, packages/core/src/core/tokenLimits.ts, packages/cli/src/config/settingsSchema.ts)"
+   ],
+   "fields": [
+    {
+     "field": "modelConfigs.aliases / customAliases (alias {extends, modelConfig})",
+     "status": "client_policy",
+     "why": "defaultModelConfigs.ts:22-205; modelConfigService.ts:59-62, 125-127; settingsSchema.ts:1162-1181",
+     "evidence": "defaultModelConfigs.ts:22-205; modelConfigService.ts:59-62, 125-127; settingsSchema.ts:1162-1181"
+    },
+    {
+     "field": "modelConfigs.overrides / customOverrides (match: model, overrideScope, isRetry)",
+     "status": "client_policy",
+     "why": "modelConfigService.ts:50-56, 128-129; settingsSchema.ts:1191",
+     "evidence": "modelConfigService.ts:50-56, 128-129; settingsSchema.ts:1191"
+    },
+    {
+     "field": "modelConfigs.modelDefinitions[model] displayName, tier, family, isPreview, isVisible, dialogDescription",
+     "status": "partial",
+     "facts": "covered by identity.family / access.availability: the client records less than the facts schema does",
+     "evidence": "modelConfigService.ts:67-75"
+    },
+    {
+     "field": "modelDefinitions[model].features.thinking",
+     "status": "covered",
+     "facts": "reasoning",
+     "evidence": "modelConfigService.ts:76-79 (presence of reasoning object)"
+    },
+    {
+     "field": "modelDefinitions[model].features.multimodalToolUse",
+     "status": "covered",
+     "facts": "modalities.input.tool_result",
+     "evidence": "modelConfigService.ts:79-81 ('supported in Gemini 3')"
+    },
+    {
+     "field": "generateContentConfig.thinkingConfig.thinkingBudget",
+     "status": "covered",
+     "facts": "reasoning.budget",
+     "evidence": "defaultModelConfigs.ts:49; models.ts:180"
+    },
+    {
+     "field": "generateContentConfig.thinkingConfig.thinkingLevel (ThinkingLevel.HIGH)",
+     "status": "partial",
+     "facts": "covered by reasoning.levels: the client records less than the facts schema does",
+     "evidence": "defaultModelConfigs.ts:59, 284; @google/genai enum not in repo"
+    },
+    {
+     "field": "generateContentConfig.thinkingConfig.includeThoughts",
+     "status": "covered",
+     "facts": "reasoning.display",
+     "evidence": "defaultModelConfigs.ts:35-36"
+    },
+    {
+     "field": "generateContentConfig.temperature / topP / topK",
+     "status": "covered",
+     "facts": "controls.temperature / controls.top_p / controls.top_k",
+     "evidence": "defaultModelConfigs.ts:26-40"
+    },
+    {
+     "field": "generateContentConfig.maxOutputTokens (client values for internal tasks: 1024, 16000, 120)",
+     "status": "client_policy",
+     "why": "defaultModelConfigs.ts:178, 191, 204",
+     "evidence": "defaultModelConfigs.ts:178, 191, 204"
+    },
+    {
+     "field": "tokenLimit() (DEFAULT_TOKEN_LIMIT 1,048,576; GEMMA_4 256,000) and outputTokenLimit() (DEFAULT_OUTPUT_TOKEN_LIMIT 65,536)",
+     "status": "partial",
+     "facts": "covered by limit.context / limit.output: the client records less than the facts schema does",
+     "evidence": "tokenLimits.ts:33-80"
+    },
+    {
+     "field": "modelChains (fallback chain per policy)",
+     "status": "client_policy",
+     "why": "modelConfigService.ts:133; settingsSchema.ts:1253-1258",
+     "evidence": "modelConfigService.ts:133; settingsSchema.ts:1253-1258"
+    },
+    {
+     "field": "modelIdResolutions / classifierIdResolutions (conditions: hasAccessToPreview, hasAccessToProModel, useLatestFlash ...)",
+     "status": "partial",
+     "facts": "access.programs for the entitlement; the choice of model is client policy",
+     "evidence": "modelConfigService.ts:100-132; models.ts:145-150"
+    },
+    {
+     "field": "auto / pro / flash / flash-lite aliases and DEFAULT_GEMINI_MODEL_AUTO",
+     "status": "client_policy",
+     "why": "models.ts:167-175",
+     "evidence": "models.ts:167-175"
+    },
+    {
+     "field": "modelConfigs default model ids (model: gemini-3.5-flash, gemma-4-31b-it, ...)",
+     "status": "covered",
+     "facts": "scope.model",
+     "evidence": "defaultModelConfigs.ts:72-150"
+    },
+    {
+     "field": "maxSessionTurns / thinking display setting (settingsSchema.ts:566, 1084)",
+     "status": "client_policy",
+     "why": "settingsSchema.ts:566, 1084",
+     "evidence": "settingsSchema.ts:566, 1084"
+    }
+   ]
+  },
+  {
+   "name": "Aider",
+   "sources": [
+    "github.com/Aider-AI/aider @5dc9490b (aider/resources/model-settings.yml, aider/resources/model-metadata.json, aider/models.py: ModelSettings:128-150, ModelInfoManager:161+)"
+   ],
+   "fields": [
+    {
+     "field": "model-settings.yml name",
+     "status": "covered",
+     "facts": "scope.model",
+     "evidence": "model-settings.yml:1 - name"
+    },
+    {
+     "field": "edit_format / editor_edit_format / editor_model_name / weak_model_name / reminder / use_repo_map / lazy / overeager / examples_as_sys_msg / send_undo_reply / system_prompt_prefix / use_system_prompt",
+     "status": "client_policy",
+     "why": "models.py:131-150; model-settings.yml lines 2-42",
+     "evidence": "models.py:131-150; model-settings.yml lines 2-42"
+    },
+    {
+     "field": "extra_params (free-form request body merged into kwargs, incl. extra_body.reasoning)",
+     "status": "partial",
+     "facts": "access.body (required members) / controls.<field>.recommended (provider-recommended values)",
+     "evidence": "models.py:139, 795-805, 1010-1011; model-settings.yml extra_params entries"
+    },
+    {
+     "field": "extra_headers",
+     "status": "covered",
+     "facts": "access.headers",
+     "evidence": "model-settings.yml key extra_headers"
+    },
+    {
+     "field": "max_tokens (model-settings.yml)",
+     "status": "partial",
+     "facts": "covered by limit.output: the client records less than the facts schema does",
+     "evidence": "model-settings.yml key max_tokens"
+    },
+    {
+     "field": "temperature / use_temperature (bool or float) / top_p",
+     "status": "covered",
+     "facts": "controls.temperature",
+     "evidence": "models.py:143; model-settings.yml keys"
+    },
+    {
+     "field": "streaming",
+     "status": "covered",
+     "facts": "streaming usage / finish reason",
+     "evidence": "models.py:144"
+    },
+    {
+     "field": "cache_control / caches_by_default",
+     "status": "partial",
+     "facts": "caching.implicit.on_by_default, caching.explicit.param",
+     "evidence": "models.py:140-141"
+    },
+    {
+     "field": "include_reasoning",
+     "status": "partial",
+     "facts": "reasoning.display.support",
+     "evidence": "model-settings.yml key include_reasoning"
+    },
+    {
+     "field": "reasoning_tag / remove_reasoning (reasoning embedded in content text)",
+     "status": "missing",
+     "facts": "reasoning.in_text_tag",
+     "evidence": "models.py:147-148"
+    },
+    {
+     "field": "accepts_settings (list of settings the model takes: reasoning_effort, thinking_tokens, ...)",
+     "status": "covered",
+     "facts": "controls / reasoning.param",
+     "evidence": "models.py:150, 429-551"
+    },
+    {
+     "field": "reasoning_effort / thinking_tokens setters (extra_body.reasoning.effort; thinking.budget_tokens)",
+     "status": "covered",
+     "facts": "reasoning.param / reasoning.budget",
+     "evidence": "models.py:791-864"
+    },
+    {
+     "field": "model-metadata.json max_input_tokens / max_output_tokens / max_tokens",
+     "status": "covered",
+     "facts": "limit.input / limit.output",
+     "evidence": "aider/resources/model-metadata.json (deepseek entry)"
+    },
+    {
+     "field": "model-metadata.json input_cost_per_token / output_cost_per_token (USD per token)",
+     "status": "covered",
+     "facts": "pricing.tokens",
+     "evidence": "model-metadata.json deepseek entry"
+    },
+    {
+     "field": "model-metadata.json cache_read_input_token_cost / input_cost_per_token_cache_hit",
+     "status": "covered",
+     "facts": "pricing.tokens.cache_read",
+     "evidence": "model-metadata.json deepseek entry"
+    },
+    {
+     "field": "model-metadata.json cache_creation_input_token_cost",
+     "status": "partial",
+     "facts": "pricing.tokens.cache_write (key \"unspecified\" when no lifetime)",
+     "evidence": "model-metadata.json deepseek entry"
+    },
+    {
+     "field": "model-metadata.json input_cost_per_token_batches / output_cost_per_token_batches",
+     "status": "partial",
+     "facts": "batch",
+     "evidence": "model-metadata.json keys"
+    },
+    {
+     "field": "model-metadata.json input_cost_per_image / input_cost_per_audio_token / input_cost_per_video_per_second / input_cost_per_character / output_cost_per_character",
+     "status": "covered",
+     "facts": "pricing.units",
+     "evidence": "model-metadata.json keys; pricing.units is a map of price per non-token unit"
+    },
+    {
+     "field": "model-metadata.json supports_function_calling / supports_parallel_function_calling / supports_tool_choice",
+     "status": "partial",
+     "facts": "function_calling.available, function_calling.parallel",
+     "evidence": "model-metadata.json keys"
+    },
+    {
+     "field": "model-metadata.json supports_vision / supports_pdf_input / supports_audio_input / supports_audio_output / supports_video_input",
+     "status": "covered",
+     "facts": "modalities.input / modalities.output",
+     "evidence": "model-metadata.json keys"
+    },
+    {
+     "field": "model-metadata.json supports_reasoning",
+     "status": "covered",
+     "facts": "reasoning",
+     "evidence": "model-metadata.json keys"
+    },
+    {
+     "field": "model-metadata.json supports_prompt_caching",
+     "status": "covered",
+     "facts": "caching",
+     "evidence": "model-metadata.json keys"
+    },
+    {
+     "field": "model-metadata.json supports_response_schema",
+     "status": "partial",
+     "facts": "covered by controls[\"response_format\"].values: the client records less than the facts schema does",
+     "evidence": "model-metadata.json keys"
+    },
+    {
+     "field": "model-metadata.json supports_system_messages / supports_assistant_prefill",
+     "status": "covered",
+     "facts": "messages",
+     "evidence": "model-metadata.json keys; in-flight messages section"
+    },
+    {
+     "field": "model-metadata.json max_images_per_prompt / max_pdf_size_mb / max_audio_per_prompt / max_videos_per_prompt / max_*_length",
+     "status": "partial",
+     "facts": "limit.images_per_request, limit.pdf, limit.audio_seconds, limit.video_seconds",
+     "evidence": "model-metadata.json keys"
+    },
+    {
+     "field": "model-metadata.json tool_use_system_prompt_tokens",
+     "status": "missing",
+     "facts": "function_calling.overhead_tokens",
+     "evidence": "model-metadata.json key"
+    },
+    {
+     "field": "model-metadata.json rpm / tpm",
+     "status": "covered",
+     "facts": "rate_limits.requests_per_minute / rate_limits.tokens_per_minute",
+     "evidence": "model-metadata.json keys"
+    },
+    {
+     "field": "model-metadata.json supported_endpoints / supported_modalities / supported_output_modalities",
+     "status": "covered",
+     "facts": "scope.openapi (partial) / modalities",
+     "evidence": "model-metadata.json keys"
+    },
+    {
+     "field": "model-metadata.json deprecation_date",
+     "status": "covered",
+     "facts": "lifecycle.deprecation",
+     "evidence": "model-metadata.json keys"
+    },
+    {
+     "field": "model-metadata.json litellm_provider / mode / source",
+     "status": "partial",
+     "facts": "scope.provider, identity.type, <section>.source",
+     "evidence": "model-metadata.json keys"
+    },
+    {
+     "field": "model-metadata.json.aider.model.metadata.json (user override filename)",
+     "status": "partial",
+     "facts": "client_policy: a file the client reads",
+     "evidence": "NOT verified: filename not found in aider/models.py at pinned SHA"
+    }
+   ]
+  },
+  {
+   "name": "opencode",
+   "sources": [
+    "sst/opencode @ b9cc1597b96cafbbeffcaad3bbf9ddc5086b26b9: packages/core/src/v1/config/provider.ts (Model 8-75, Info 77-112), packages/core/src/variant.ts (29-79), packages/core/src/model.ts (31-41). Same SHA as anomalyco/opencode."
+   ],
+   "fields": [
+    {
+     "field": "models.<id>.id",
+     "status": "covered",
+     "facts": "scope.model",
+     "evidence": "provider.ts:9 optional API id override; key is the lookup name"
+    },
+    {
+     "field": "models.<id>.name",
+     "status": "client_policy",
+     "why": "provider.ts:10 display label",
+     "evidence": "provider.ts:10 display label"
+    },
+    {
+     "field": "family",
+     "status": "covered",
+     "facts": "identity.family",
+     "evidence": "provider.ts:11"
+    },
+    {
+     "field": "release_date",
+     "status": "covered",
+     "facts": "identity.released",
+     "evidence": "provider.ts:12"
+    },
+    {
+     "field": "attachment",
+     "status": "partial",
+     "facts": "covered by modalities.input: the client records less than the facts schema does",
+     "evidence": "provider.ts:13 boolean only; says attachments are accepted but not which modalities"
+    },
+    {
+     "field": "reasoning (boolean)",
+     "status": "partial",
+     "facts": "covered by reasoning: the client records less than the facts schema does",
+     "evidence": "provider.ts:14 boolean; facts reasoning object is absent here and carries no levels"
+    },
+    {
+     "field": "interleaved (boolean | string | {field})",
+     "status": "partial",
+     "facts": "covered by reasoning.interleaved, reasoning.output: the client records less than the facts schema does",
+     "evidence": "provider.ts:17-25; the string or field form names the response field, not a JSON Pointer as reasoning.output requires"
+    },
+    {
+     "field": "temperature",
+     "status": "covered",
+     "facts": "controls.temperature.support",
+     "evidence": "provider.ts:15"
+    },
+    {
+     "field": "tool_call",
+     "status": "partial",
+     "facts": "function_calling.available",
+     "evidence": "provider.ts:16 boolean; facts has no canonical function-calling string"
+    },
+    {
+     "field": "cost.input / cost.output",
+     "status": "partial",
+     "facts": "covered by pricing.tokens.input, pricing.tokens.output: the client records less than the facts schema does",
+     "evidence": "provider.ts:26-29; the per-unit basis is not stated in this schema, so per=1000000 cannot be confirmed from the file"
+    },
+    {
+     "field": "cost.cache_read",
+     "status": "covered",
+     "facts": "pricing.tokens.cache_read",
+     "evidence": "provider.ts:30"
+    },
+    {
+     "field": "cost.cache_write (single number)",
+     "status": "partial",
+     "facts": "pricing.tokens.cache_write (key \"unspecified\" when no lifetime)",
+     "evidence": "provider.ts:31; facts keys cache_write by lifetime (ISO duration), opencode gives no lifetime"
+    },
+    {
+     "field": "cost.context_over_200k",
+     "status": "covered",
+     "facts": "pricing.tokens.overrides[above_input_tokens=200000]",
+     "evidence": "provider.ts:32-39; threshold is fixed by key name, values are whole-request rates"
+    },
+    {
+     "field": "limit.context / limit.input / limit.output",
+     "status": "covered",
+     "facts": "limit.context, limit.input, limit.output",
+     "evidence": "provider.ts:42-48"
+    },
+    {
+     "field": "modalities.input / modalities.output",
+     "status": "covered",
+     "facts": "modalities.input, modalities.output",
+     "evidence": "provider.ts:49-56 enum text|audio|image|video|pdf"
+    },
+    {
+     "field": "experimental (boolean)",
+     "status": "partial",
+     "facts": "covered by lifecycle.stage: the client records less than the facts schema does",
+     "evidence": "provider.ts:57"
+    },
+    {
+     "field": "status (alpha|beta|deprecated|active)",
+     "status": "partial",
+     "facts": "covered by lifecycle.stage: the client records less than the facts schema does",
+     "evidence": "provider.ts:6, 58; active has no facts equivalent (general is the nearest)"
+    },
+    {
+     "field": "provider.api (base URL)",
+     "status": "covered",
+     "facts": "scope.base_url",
+     "evidence": "provider.ts:60; provider.ts:89 options.baseURL"
+    },
+    {
+     "field": "provider.npm (AI SDK adapter package)",
+     "status": "missing",
+     "facts": "scope.wire",
+     "evidence": "provider.ts:59-61"
+    },
+    {
+     "field": "options (arbitrary record)",
+     "status": "missing",
+     "facts": "access.body (required members) / controls.<field>.recommended (provider-recommended values)",
+     "evidence": "provider.ts:62"
+    },
+    {
+     "field": "headers",
+     "status": "covered",
+     "facts": "access.headers",
+     "evidence": "provider.ts:63"
+    },
+    {
+     "field": "variants.<id> overlay (body / settings templates per level)",
+     "status": "partial",
+     "facts": "covered by reasoning.levels, reasoning.param, reasoning.remap, reasoning.budget: the client records less than the facts schema does",
+     "evidence": "variant.ts:54-67 dialects: thinking.type, reasoningEffort, reasoning.enabled, enableThinking, chat_template_kwargs, budgetTokens; facts gives the level and field name but not the request-body shape for each level"
+    },
+    {
+     "field": "variants.<id>.disabled",
+     "status": "covered",
+     "facts": "reasoning.levels (level omitted)",
+     "evidence": "provider.ts:69"
+    },
+    {
+     "field": "variant budget high/max derived from limit.output",
+     "status": "covered",
+     "facts": "reasoning.budget.max",
+     "evidence": "variant.ts:69-79 derives high = half and max = ceiling - 1 from limit.output"
+    },
+    {
+     "field": "options.setCacheKey",
+     "status": "covered",
+     "facts": "caching.key_param",
+     "evidence": "provider.ts:93 default false"
+    },
+    {
+     "field": "options.apiKey",
+     "status": "client_policy",
+     "why": "provider.ts:88",
+     "evidence": "provider.ts:88"
+    },
+    {
+     "field": "options.timeout / headerTimeout / chunkTimeout",
+     "status": "client_policy",
+     "why": "provider.ts:96-106",
+     "evidence": "provider.ts:96-106"
+    },
+    {
+     "field": "env, whitelist, blacklist",
+     "status": "client_policy",
+     "why": "provider.ts:80, 83-84",
+     "evidence": "provider.ts:80, 83-84"
+    }
+   ]
+  },
+  {
+   "name": "Cline",
+   "sources": [
+    "cline/cline @ fa6a3452b84b64cf6b04c59aebdb42f1386c540a: apps/vscode/src/shared/api.ts ModelInfo (72-116), PriceTier (67-70)"
+   ],
+   "fields": [
+    {
+     "field": "name",
+     "status": "client_policy",
+     "why": "api.ts:73",
+     "evidence": "api.ts:73"
+    },
+    {
+     "field": "maxTokens",
+     "status": "covered",
+     "facts": "limit.output",
+     "evidence": "api.ts:74"
+    },
+    {
+     "field": "contextWindow",
+     "status": "covered",
+     "facts": "limit.context",
+     "evidence": "api.ts:75"
+    },
+    {
+     "field": "maxInputTokens",
+     "status": "covered",
+     "facts": "limit.input",
+     "evidence": "api.ts:76-77 provider input budget, kept separate from context"
+    },
+    {
+     "field": "supportsImages",
+     "status": "partial",
+     "facts": "covered by modalities.input: the client records less than the facts schema does",
+     "evidence": "api.ts:78 boolean; does not say which image formats or limits"
+    },
+    {
+     "field": "supportsPromptCache (hardcoded per comment)",
+     "status": "partial",
+     "facts": "covered by caching.implicit.available or caching.explicit.available: the client records less than the facts schema does",
+     "evidence": "api.ts:79; no mode, lifetime or param is stated"
+    },
+    {
+     "field": "supportsReasoning",
+     "status": "partial",
+     "facts": "covered by reasoning: the client records less than the facts schema does",
+     "evidence": "api.ts:80 boolean; no levels or param"
+    },
+    {
+     "field": "inputPrice / outputPrice",
+     "status": "covered",
+     "facts": "pricing.tokens.input, pricing.tokens.output (per=1000000)",
+     "evidence": "api.ts:81-82; PriceTier comment api.ts:69 says price per million tokens"
+    },
+    {
+     "field": "cacheWritesPrice / cacheReadsPrice",
+     "status": "partial",
+     "facts": "pricing.tokens.cache_write (key \"unspecified\" when no lifetime)",
+     "evidence": "api.ts:91-92; cache_write has no lifetime key"
+    },
+    {
+     "field": "thinkingConfig.maxBudget",
+     "status": "covered",
+     "facts": "reasoning.budget.max",
+     "evidence": "api.ts:84"
+    },
+    {
+     "field": "thinkingConfig.outputPrice / outputPriceTiers",
+     "status": "missing",
+     "facts": "pricing.tokens.overrides (service_tier, mode, batch, thinking, up_to_input_tokens, utc_hours, region)",
+     "evidence": "api.ts:85-86 rate applies when budget > 0"
+    },
+    {
+     "field": "thinkingConfig.geminiThinkingLevel / supportsThinkingLevel",
+     "status": "partial",
+     "facts": "covered by reasoning.levels, reasoning.param: the client records less than the facts schema does",
+     "evidence": "api.ts:87-88 preset low|high string, no param name"
+    },
+    {
+     "field": "supportsGlobalEndpoint",
+     "status": "partial",
+     "facts": "access.regions",
+     "evidence": "api.ts:90 flag without the endpoint value"
+    },
+    {
+     "field": "tiers[] {contextWindow, input/output/cache prices}",
+     "status": "partial",
+     "facts": "pricing.tokens.overrides (service_tier, mode, batch, thinking, up_to_input_tokens, utc_hours, region)",
+     "evidence": "api.ts:94-100; tiers are picked by context window and carry absolute prices, while facts service_tiers holds only multipliers and overrides key on input size"
+    },
+    {
+     "field": "temperature",
+     "status": "covered",
+     "facts": "controls.temperature.default",
+     "evidence": "api.ts:101"
+    },
+    {
+     "field": "apiFormat",
+     "status": "missing",
+     "facts": "scope.wire",
+     "evidence": "api.ts:102"
+    },
+    {
+     "field": "capabilities (SDK list, verbatim)",
+     "status": "covered",
+     "facts": "capabilities",
+     "evidence": "api.ts:110; absent means unknown"
+    },
+    {
+     "field": "modalities",
+     "status": "covered",
+     "facts": "modalities.input, modalities.output",
+     "evidence": "api.ts:112"
+    },
+    {
+     "field": "operation / operationModes",
+     "status": "partial",
+     "facts": "covered by scope.operation: the client records less than the facts schema does",
+     "evidence": "api.ts:114-116; SDK operation enum, while scope.operation expects an OpenAPI operationId"
+    },
+    {
+     "field": "description",
+     "status": "client_policy",
+     "why": "api.ts ModelInfo.description",
+     "evidence": "api.ts ModelInfo.description"
+    }
+   ]
+  },
+  {
+   "name": "Roo Code",
+   "sources": [
+    "RooCodeInc/Roo-Code @ b867ec9145750d0ae1ff7f02d35406e9bf2a0b16: packages/types/src/model.ts modelInfoSchema (72-140), serviceTiers (51), modelParameters (59), verbosityLevels. Differences from Cline are listed; fields shared with Cline are not repeated."
+   ],
+   "fields": [
+    {
+     "field": "maxTokens",
+     "status": "covered",
+     "facts": "limit.output",
+     "evidence": "model.ts:73"
+    },
+    {
+     "field": "maxThinkingTokens",
+     "status": "partial",
+     "facts": "covered by reasoning.budget.max: the client records less than the facts schema does",
+     "evidence": "model.ts:74; separate from maxTokens; the relation between the two is not stated"
+    },
+    {
+     "field": "contextWindow",
+     "status": "covered",
+     "facts": "limit.context",
+     "evidence": "model.ts:75"
+    },
+    {
+     "field": "promptCacheRetention (in_memory | 24h)",
+     "status": "partial",
+     "facts": "covered by caching.explicit.default_ttl: the client records less than the facts schema does",
+     "evidence": "model.ts:81; 24h maps to PT24H, in_memory is not a duration"
+    },
+    {
+     "field": "supportsVerbosity",
+     "status": "covered",
+     "facts": "controls.verbosity.support",
+     "evidence": "model.ts:83 and verbosityLevels (low|medium|high)"
+    },
+    {
+     "field": "supportsReasoningBudget",
+     "status": "partial",
+     "facts": "covered by reasoning.budget: the client records less than the facts schema does",
+     "evidence": "model.ts:84 boolean; no min or max"
+    },
+    {
+     "field": "supportsReasoningBinary",
+     "status": "covered",
+     "facts": "reasoning.levels (boolean values)",
+     "evidence": "model.ts:86; levels permit booleans"
+    },
+    {
+     "field": "supportsTemperature / defaultTemperature",
+     "status": "covered",
+     "facts": "controls.temperature.support, controls.temperature.default",
+     "evidence": "model.ts:88-89"
+    },
+    {
+     "field": "requiredReasoningBudget",
+     "status": "partial",
+     "facts": "covered by reasoning.can_disable: the client records less than the facts schema does",
+     "evidence": "model.ts:90; required means reasoning cannot be turned off, so can_disable false is the closest fact"
+    },
+    {
+     "field": "supportsReasoningEffort (boolean | disable|none|minimal|low|medium|high|xhigh)",
+     "status": "covered",
+     "facts": "reasoning.levels",
+     "evidence": "model.ts:91-93; disable is a level spelling in this list"
+    },
+    {
+     "field": "requiredReasoningEffort",
+     "status": "partial",
+     "facts": "covered by reasoning.can_disable: the client records less than the facts schema does",
+     "evidence": "model.ts:94"
+    },
+    {
+     "field": "preserveReasoning",
+     "status": "partial",
+     "facts": "covered by replay.fields: the client records less than the facts schema does",
+     "evidence": "model.ts:95 boolean; replay.fields needs the response field names"
+    },
+    {
+     "field": "supportedParameters (max_tokens|temperature|reasoning|include_reasoning)",
+     "status": "partial",
+     "facts": "controls.<field>.support",
+     "evidence": "model.ts:59, 96; an allow list, with no per-field support value"
+    },
+    {
+     "field": "longContextPricing {thresholdTokens, *PriceMultiplier, appliesToServiceTiers}",
+     "status": "partial",
+     "facts": "pricing.tokens.overrides (service_tier, mode, batch, thinking, up_to_input_tokens, utc_hours, region)",
+     "evidence": "model.ts:101-111; multipliers, not absolute rates; threshold is applied to input"
+    },
+    {
+     "field": "reasoningEffort (default)",
+     "status": "covered",
+     "facts": "reasoning.default",
+     "evidence": "model.ts:113"
+    },
+    {
+     "field": "minTokensPerCachePoint / maxCachePoints",
+     "status": "partial",
+     "facts": "caching.<mode>.targets / max_breakpoints",
+     "evidence": "model.ts:115-116; the mode each applies to is not stated"
+    },
+    {
+     "field": "cachableFields (list of request fields)",
+     "status": "missing",
+     "facts": "caching.<mode>.targets / max_breakpoints",
+     "evidence": "model.ts:117"
+    },
+    {
+     "field": "deprecated",
+     "status": "partial",
+     "facts": "covered by lifecycle.stage: the client records less than the facts schema does",
+     "evidence": "model.ts:119 boolean"
+    },
+    {
+     "field": "isStealthModel",
+     "status": "client_policy",
+     "why": "model.ts:121",
+     "evidence": "model.ts:121"
+    },
+    {
+     "field": "isFree",
+     "status": "partial",
+     "facts": "covered by pricing.tokens (zero rates): the client records less than the facts schema does",
+     "evidence": "model.ts:122; flag only, no rates"
+    },
+    {
+     "field": "excludedTools / includedTools",
+     "status": "client_policy",
+     "why": "model.ts:125, 128",
+     "evidence": "model.ts:125, 128"
+    },
+    {
+     "field": "tiers[] {name, contextWindow, prices}",
+     "status": "partial",
+     "facts": "pricing.tokens.overrides (service_tier, mode, batch, thinking, up_to_input_tokens, utc_hours, region)",
+     "evidence": "model.ts:135-143; absolute per-tier prices and per-tier context, facts holds multipliers"
+    },
+    {
+     "field": "serviceTiers enum (default|flex|priority)",
+     "status": "covered",
+     "facts": "service_tiers.available",
+     "evidence": "model.ts:51"
+    }
+   ]
+  },
+  {
+   "name": "Kilo Code",
+   "sources": [
+    "Kilo-Org/kilocode @ d1c58e8f4f6ef7ca1fbea26cba2fc08b4f1f4fac: packages/core/src/v1/config/provider.ts (diff against opencode), packages/opencode/src/provider/provider.ts Model type (1137). Only differences from opencode are listed."
+   ],
+   "fields": [
+    {
+     "field": "reasoning (nullable)",
+     "status": "covered",
+     "facts": "reasoning",
+     "evidence": "kilocode core/v1/config/provider.ts reasoning: Schema.NullOr(Boolean), with comment allowing null to remove the setting; matches facts null meaning not applicable"
+    },
+    {
+     "field": "interleaved literals reasoning | reasoning_content | reasoning_text",
+     "status": "partial",
+     "facts": "covered by reasoning.output: the client records less than the facts schema does",
+     "evidence": "kilocode core/v1/config/provider.ts InterleavedField; names the field, not a JSON Pointer"
+    },
+    {
+     "field": "ai_sdk_provider (enum)",
+     "status": "missing",
+     "facts": "scope.wire",
+     "evidence": "kilocode core/v1/config/provider.ts ai_sdk_provider"
+    },
+    {
+     "field": "prompt (PROMPTS enum)",
+     "status": "client_policy",
+     "why": "kilocode core/v1/config/provider.ts prompt",
+     "evidence": "kilocode core/v1/config/provider.ts prompt"
+    },
+    {
+     "field": "isFree",
+     "status": "partial",
+     "facts": "covered by pricing.tokens (zero rates): the client records less than the facts schema does",
+     "evidence": "kilocode core/v1/config/provider.ts isFree; flag only"
+    },
+    {
+     "field": "metadata, description, failures, failed",
+     "status": "client_policy",
+     "why": "kilocode packages/opencode/src/provider/provider.ts:1139-1168",
+     "evidence": "kilocode packages/opencode/src/provider/provider.ts:1139-1168"
+    }
+   ]
+  },
+  {
+   "name": "Continue",
+   "sources": [
+    "continuedev/continue @ 5522c6f44ca0ac3528b37244818fbfa39b5af470: packages/config-yaml/src/schemas/models.ts (completionOptionsSchema 47-64, embedOptionsSchema 84-89, cacheBehaviorSchema 78-82, chatOptionsSchema 117-124, baseModelFields 178-194); core/config/types.ts ModelDescription (947-962)"
+   ],
+   "fields": [
+    {
+     "field": "provider",
+     "status": "covered",
+     "facts": "scope.provider",
+     "evidence": "models.ts modelSchema provider"
+    },
+    {
+     "field": "model",
+     "status": "covered",
+     "facts": "scope.model",
+     "evidence": "models.ts:180"
+    },
+    {
+     "field": "name",
+     "status": "client_policy",
+     "why": "models.ts:179",
+     "evidence": "models.ts:179"
+    },
+    {
+     "field": "apiKey",
+     "status": "client_policy",
+     "why": "models.ts:181",
+     "evidence": "models.ts:181"
+    },
+    {
+     "field": "apiBase",
+     "status": "covered",
+     "facts": "scope.base_url",
+     "evidence": "models.ts:182"
+    },
+    {
+     "field": "contextLength",
+     "status": "covered",
+     "facts": "limit.context",
+     "evidence": "models.ts:183 and completionOptionsSchema contextLength models.ts:48"
+    },
+    {
+     "field": "maxStopWords",
+     "status": "missing",
+     "facts": "limit.stop_sequences",
+     "evidence": "models.ts:184"
+    },
+    {
+     "field": "roles (chat|autocomplete|embed|rerank|edit|apply|summarize|subagent)",
+     "status": "client_policy",
+     "why": "models.ts:23-32, 185",
+     "evidence": "models.ts:23-32, 185"
+    },
+    {
+     "field": "capabilities (tool_use | image_input | next_edit | string)",
+     "status": "partial",
+     "facts": "function_calling.available, modalities.input",
+     "evidence": "models.ts:37-42, 186; tool_use and image_input are route facts with no direct field, next_edit is not defined in facts"
+    },
+    {
+     "field": "defaultCompletionOptions.maxTokens",
+     "status": "covered",
+     "facts": "controls.max_tokens.default",
+     "evidence": "models.ts:49; a request-side default, not the served maximum"
+    },
+    {
+     "field": "defaultCompletionOptions temperature, topP, topK, minP, presencePenalty, frequencyPenalty, stop, n",
+     "status": "client_policy",
+     "why": "models.ts:50-57, 187",
+     "evidence": "models.ts:50-57, 187"
+    },
+    {
+     "field": "defaultCompletionOptions.reasoning",
+     "status": "partial",
+     "facts": "covered by reasoning: the client records less than the facts schema does",
+     "evidence": "models.ts:58 boolean"
+    },
+    {
+     "field": "defaultCompletionOptions.reasoningBudgetTokens",
+     "status": "partial",
+     "facts": "covered by reasoning.budget: the client records less than the facts schema does",
+     "evidence": "models.ts:59; a value, not the route's min and max"
+    },
+    {
+     "field": "defaultCompletionOptions.promptCaching",
+     "status": "client_policy",
+     "why": "models.ts:60",
+     "evidence": "models.ts:60"
+    },
+    {
+     "field": "defaultCompletionOptions.stream",
+     "status": "covered",
+     "facts": "streaming usage and finish reason",
+     "evidence": "models.ts:61"
+    },
+    {
+     "field": "defaultCompletionOptions.keepAlive",
+     "status": "covered",
+     "facts": "controls.keep_alive",
+     "evidence": "models.ts:62; request field"
+    },
+    {
+     "field": "cacheBehavior.cacheSystemMessage / cacheConversation",
+     "status": "client_policy",
+     "why": "models.ts:78-82",
+     "evidence": "models.ts:78-82"
+    },
+    {
+     "field": "requestOptions.timeout, verifySsl, caBundlePath, proxy, noProxy, clientCertificate",
+     "status": "client_policy",
+     "why": "models.ts:13-16, 19-20",
+     "evidence": "models.ts:13-16, 19-20"
+    },
+    {
+     "field": "requestOptions.headers",
+     "status": "covered",
+     "facts": "access.headers",
+     "evidence": "models.ts:17"
+    },
+    {
+     "field": "requestOptions.extraBodyProperties",
+     "status": "missing",
+     "facts": "access.body (required members) / controls.<field>.recommended (provider-recommended values)",
+     "evidence": "models.ts:18"
+    },
+    {
+     "field": "embedOptions.maxBatchSize",
+     "status": "missing",
+     "facts": "embeddings.max_batch_size",
+     "evidence": "models.ts:86"
+    },
+    {
+     "field": "embedOptions.maxChunkSize",
+     "status": "client_policy",
+     "why": "models.ts:85",
+     "evidence": "models.ts:85"
+    },
+    {
+     "field": "embedOptions.embeddingPrefixes {chunk, query}",
+     "status": "missing",
+     "facts": "embeddings",
+     "evidence": "models.ts:72-76"
+    },
+    {
+     "field": "chatOptions base system messages",
+     "status": "client_policy",
+     "why": "models.ts:118-120",
+     "evidence": "models.ts:118-120"
+    },
+    {
+     "field": "chatOptions.toolOverrides",
+     "status": "client_policy",
+     "why": "models.ts:122",
+     "evidence": "models.ts:122"
+    },
+    {
+     "field": "promptTemplates (apply, chat, edit, autocomplete)",
+     "status": "partial",
+     "facts": "covered by template: the client records less than the facts schema does",
+     "evidence": "models.ts promptTemplatesSchema; facts template holds one format per route, rendered by server or client, while Continue keys templates by task"
+    },
+    {
+     "field": "useLegacyCompletionsEndpoint / useResponsesApi",
+     "status": "missing",
+     "facts": "scope.wire",
+     "evidence": "models.ts baseModelFields (lines 193-194)"
+    },
+    {
+     "field": "env",
+     "status": "client_policy",
+     "why": "models.ts baseModelFields env",
+     "evidence": "models.ts baseModelFields env"
+    },
+    {
+     "field": "autocompleteOptions",
+     "status": "client_policy",
+     "why": "models.ts autocompleteOptionsSchema",
+     "evidence": "models.ts autocompleteOptionsSchema"
+    }
+   ]
+  },
+  {
+   "name": "Goose",
+   "sources": [
+    "block/goose @ e70309c463fad67f584102b490b605df35033bb2: crates/goose/src/model_config.rs (construction 202-217, apply_canonical_limits 83-101, apply_openai_request_params 164-190, get_goose_cache_ttl 237), crates/goose/src/model_catalog.rs (CATALOG_URL line 7). ModelConfig struct definition lives in the oi-kit-providers crate and was not read."
+   ],
+   "fields": [
+    {
+     "field": "model_name",
+     "status": "covered",
+     "facts": "scope.model",
+     "evidence": "model_config.rs:208"
+    },
+    {
+     "field": "context_limit",
+     "status": "covered",
+     "facts": "limit.context",
+     "evidence": "model_config.rs:209; filled from catalog by apply_canonical_limits (83-101)"
+    },
+    {
+     "field": "temperature",
+     "status": "covered",
+     "facts": "controls.temperature.default",
+     "evidence": "model_config.rs:210, 111"
+    },
+    {
+     "field": "max_tokens",
+     "status": "partial",
+     "facts": "covered by controls.max_tokens.default: the client records less than the facts schema does",
+     "evidence": "model_config.rs:211, 119 default from config; a client cap, not the served limit.output"
+    },
+    {
+     "field": "toolshim, toolshim_model",
+     "status": "client_policy",
+     "why": "model_config.rs:212-213, 115-116",
+     "evidence": "model_config.rs:212-213, 115-116"
+    },
+    {
+     "field": "request_params (merged)",
+     "status": "missing",
+     "facts": "access.body (required members) / controls.<field>.recommended (provider-recommended values)",
+     "evidence": "model_config.rs:214; merges used at 164-190"
+    },
+    {
+     "field": "store (request param)",
+     "status": "covered",
+     "facts": "controls.store.support",
+     "evidence": "model_config.rs:164-172 sets store in request params"
+    },
+    {
+     "field": "access_programs.cyber",
+     "status": "partial",
+     "facts": "covered by access.programs: the client records less than the facts schema does",
+     "evidence": "model_config.rs:174-190 and daybreak_access_program 192-200; the value is a request param taken from a model table"
+    },
+    {
+     "field": "reasoning",
+     "status": "partial",
+     "facts": "covered by reasoning: the client records less than the facts schema does",
+     "evidence": "model_config.rs:215; no levels, param or budget"
+    },
+    {
+     "field": "effort suffix in model name (normalize_effort_suffix)",
+     "status": "client_policy",
+     "why": "model_config.rs:193-194 and the suffix normalization called at 218",
+     "evidence": "model_config.rs:193-194 and the suffix normalization called at 218"
+    },
+    {
+     "field": "supports_vision",
+     "status": "partial",
+     "facts": "covered by modalities.input: the client records less than the facts schema does",
+     "evidence": "model_config.rs:216; apply_canonical_vision at 83-101; boolean only"
+    },
+    {
+     "field": "request_headers",
+     "status": "covered",
+     "facts": "access.headers",
+     "evidence": "model_config.rs:217"
+    },
+    {
+     "field": "prompt cache TTL (get_goose_cache_ttl)",
+     "status": "partial",
+     "facts": "covered by caching.explicit.ttl_param: the client records less than the facts schema does",
+     "evidence": "model_config.rs:237-251; the user sets it, and it is re-derived on resume"
+    },
+    {
+     "field": "canonical registry (models.dev catalog URL)",
+     "status": "covered",
+     "facts": "identity.source, limit.source",
+     "evidence": "model_catalog.rs:7 https://models.dev/api.json"
+    },
+    {
+     "field": "catalog_provider_id (declarative provider)",
+     "status": "partial",
+     "facts": "covered by scope.provider: the client records less than the facts schema does",
+     "evidence": "model_config.rs:91-94 maps the provider name to a catalog provider id"
+    }
+   ]
+  },
+  {
+   "name": "Zed",
+   "sources": [
+    "zed-industries/zed @ 1a3f9de444956e28a311aba3ed87ccc0086626eb: crates/settings_content/src/language_model.rs (AnthropicAvailableModel 93-113, OpenAiCompatibleAvailableModel 457-466, OpenAiCompatibleModelCapabilities 470-481, mode 659); crates/language_models/src/provider/open_ai_compatible.rs:29-37; crates/language_models/src/settings.rs:71-129 (custom_headers, api_url). Zed docs page not fetched."
+   ],
+   "fields": [
+    {
+     "field": "name",
+     "status": "covered",
+     "facts": "scope.model",
+     "evidence": "language_model.rs:458"
+    },
+    {
+     "field": "display_name",
+     "status": "client_policy",
+     "why": "language_model.rs:459",
+     "evidence": "language_model.rs:459"
+    },
+    {
+     "field": "max_tokens (OpenAI-compatible)",
+     "status": "partial",
+     "facts": "covered by limit.context: the client records less than the facts schema does",
+     "evidence": "language_model.rs:460; the Anthropic struct documents max_tokens as the context window (language_model.rs:98-99); the OpenAI-compatible field has no doc comment"
+    },
+    {
+     "field": "max_output_tokens",
+     "status": "covered",
+     "facts": "limit.output",
+     "evidence": "language_model.rs:461 and Anthropic language_model.rs:104"
+    },
+    {
+     "field": "max_completion_tokens",
+     "status": "partial",
+     "facts": "covered by limit.output, controls.max_completion_tokens.support: the client records less than the facts schema does",
+     "evidence": "language_model.rs:462; overlaps max_output_tokens and names the wire field"
+    },
+    {
+     "field": "reasoning_effort",
+     "status": "partial",
+     "facts": "covered by reasoning.default: the client records less than the facts schema does",
+     "evidence": "language_model.rs:463, enum re-exported from language_model_core (not fetched); a single default, not the levels list"
+    },
+    {
+     "field": "capabilities.tools",
+     "status": "partial",
+     "facts": "function_calling.available",
+     "evidence": "language_model.rs:471; boolean, not per hosted tool"
+    },
+    {
+     "field": "capabilities.images",
+     "status": "partial",
+     "facts": "covered by modalities.input: the client records less than the facts schema does",
+     "evidence": "language_model.rs:472; boolean"
+    },
+    {
+     "field": "capabilities.parallel_tool_calls",
+     "status": "covered",
+     "facts": "controls.parallel_tool_calls.support",
+     "evidence": "language_model.rs:473"
+    },
+    {
+     "field": "capabilities.prompt_cache_key",
+     "status": "covered",
+     "facts": "caching.key_param",
+     "evidence": "language_model.rs:474"
+    },
+    {
+     "field": "capabilities.chat_completions (default true)",
+     "status": "missing",
+     "facts": "scope.wire",
+     "evidence": "language_model.rs:475-476"
+    },
+    {
+     "field": "capabilities.interleaved_reasoning",
+     "status": "covered",
+     "facts": "reasoning.interleaved",
+     "evidence": "language_model.rs:477-478"
+    },
+    {
+     "field": "capabilities.max_tokens_parameter",
+     "status": "partial",
+     "facts": "covered by controls.max_tokens.support: the client records less than the facts schema does",
+     "evidence": "language_model.rs:479-480; selects the wire field name, not support"
+    },
+    {
+     "field": "tool_override (Anthropic)",
+     "status": "missing",
+     "facts": "client_policy: which model the client sends tool calls to",
+     "evidence": "language_model.rs:100-101"
+    },
+    {
+     "field": "cache_configuration (Anthropic)",
+     "status": "partial",
+     "facts": "caching.<mode>.targets / max_breakpoints",
+     "evidence": "language_model.rs:102-103; the type definition was not fetched"
+    },
+    {
+     "field": "default_temperature",
+     "status": "covered",
+     "facts": "controls.temperature.default",
+     "evidence": "language_model.rs:105-106"
+    },
+    {
+     "field": "extra_beta_headers (Anthropic)",
+     "status": "covered",
+     "facts": "access.headers",
+     "evidence": "language_model.rs:107-108"
+    },
+    {
+     "field": "supports_fast_mode (Anthropic)",
+     "status": "partial",
+     "facts": "modes (+ overrides with mode)",
+     "evidence": "language_model.rs:109-110; boolean for a fast tier"
+    },
+    {
+     "field": "mode (ModelMode, thinking)",
+     "status": "partial",
+     "facts": "reasoning.modes",
+     "evidence": "language_model.rs:111-112, 659 re-export; enum not fetched"
+    },
+    {
+     "field": "custom_headers (provider)",
+     "status": "covered",
+     "facts": "access.headers",
+     "evidence": "settings.rs:71-129 custom_headers_from"
+    },
+    {
+     "field": "api_url (provider)",
+     "status": "covered",
+     "facts": "scope.base_url",
+     "evidence": "settings.rs (api_url per provider settings)"
+    },
+    {
+     "field": "api_key (provider)",
+     "status": "client_policy",
+     "why": "settings.rs",
+     "evidence": "settings.rs"
+    }
+   ]
+  }
+ ]
+}
