@@ -15,3 +15,7 @@ Status: version 0, not deployed by any provider. Facts in the examples were read
     python -m pytest tests
 
 The tests validate the schemas, every example, and every workflow against the published Arazzo 1.1 schema, and check that each step names an operation in its source description and each output names a facts path. `scripts/describe.py` refreshes the descriptor digests in `examples/listing.json` after a workflow changes. `scripts/resolve.py` resolves every workflow statically (facts documents only, no network) into `examples/effective/`, the input a client adapter reads first; `spec/recipe.md` is the recipe for such an adapter. `spec/coverage.md` maps the model configuration of models.dev, LiteLLM, Pi, Codex CLI, Claude Code, Gemini CLI, Aider, opencode, Cline, Roo Code, Kilo Code, Continue, Goose and Zed onto the facts schema.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
