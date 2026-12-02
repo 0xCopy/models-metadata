@@ -161,6 +161,30 @@ def test_layers_merge_with_jq_star():
     assert run(".model.limit.context", profile) == 1050000
 
 
+@pytest.mark.skipif(shutil.which("jq") is None, reason="jq not installed")
+def test_tier_multiplier_and_account_limits_read_with_jq():
+    docs = {p.stem: load(p) for p in FACTS_DOCS}
+    run = lambda expr, data: json.loads(subprocess.run(["jq", "-c", expr], input=json.dumps(data),
+                                                     capture_output=True, text=True, check=True).stdout)
+    api = docs["openai.gpt-6.1-sol.api"]
+    # Flex input price per million: the rate times the tier's multiplier, no unit conversion.
+    assert run(".pricing.tokens.input * .service_tiers.price_multiplier.flex", api) == 1
+    profile = {"provider": docs["anthropic.claude-sonnet-5.5.api"], "account": docs["anthropic.claude-sonnet-5.5.start-tier"]}
+    effective = run("(.provider * .account).rate_limits", profile)
+    assert effective["input_tokens_per_minute"] == 2000000 and effective["counts_cache_reads"] is False
+    assert run(".provider.replay.fields.thinking", profile) == "required"
+
+
+def test_every_new_section_is_exercised_or_declared_schema_only():
+    """A section with no example must be listed here, so an untested field is a visible decision."""
+    schema_only = {"template", "balance", "lifecycle", "function_calling", "streaming"}
+    used = {key for p in FACTS_DOCS for key in load(p)} - {"$schema", "layer", "as_of", "scope"}
+    workflow_outputs = {name.split(".")[1] for p in ARAZZO_DOCS for wf in load(p)["workflows"]
+                        for name in wf["outputs"] if "." in name}
+    sections = set(SCHEMAS["facts.v0.json"]["properties"]) - {"$schema", "layer", "as_of", "scope"}
+    assert sections - used - workflow_outputs <= schema_only, sections - used - workflow_outputs - schema_only
+
+
 def test_same_model_three_routes_three_prices():
     docs = {p.stem: load(p) for p in FACTS_DOCS}
     per_million = {}

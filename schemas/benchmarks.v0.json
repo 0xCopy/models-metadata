@@ -60,12 +60,31 @@
             "basis": {
               "enum": [
                 "published",
+                "reported",
                 "measured",
+                "contracted",
                 "assumed"
-              ]
+              ],
+              "description": "published: a docs page or public catalog. reported: returned by the provider's API for this account. measured: observed by a client. contracted: negotiated terms. assumed: illustrative."
             },
             "note": {
               "type": "string"
+            },
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "vram_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "kv_bytes_per_token": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sliding_window": {
+              "type": "integer",
+              "minimum": 0
             }
           },
           "patternProperties": {
@@ -167,9 +186,12 @@
           "basis": {
             "enum": [
               "published",
+              "reported",
               "measured",
+              "contracted",
               "assumed"
-            ]
+            ],
+            "description": "published: a docs page or public catalog. reported: returned by the provider's API for this account. measured: observed by a client. contracted: negotiated terms. assumed: illustrative."
           },
           "note": {
             "type": "string"

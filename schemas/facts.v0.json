@@ -47,9 +47,164 @@
         },
         "region": {
           "type": "string"
+        },
+        "tier": {
+          "type": "string",
+          "description": "Service tier this document describes, in the provider's spelling, when its facts differ by more than a price multiplier."
+        },
+        "protocol": {
+          "type": "string",
+          "description": "Wire protocol for a route with no OpenAPI description, for example acp or json-rpc over stdio."
+        },
+        "wire": {
+          "type": "string",
+          "description": "Request and response format family when no operation is named, for example openai-chat-completions, openai-responses, anthropic-messages, gemini-generate-content, ollama-chat."
+        },
+        "base_url": {
+          "type": "string",
+          "description": "Base URL of the route."
         }
       },
       "additionalProperties": false
+    },
+    "identity": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "family": {
+              "type": "string"
+            },
+            "released": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+            },
+            "knowledge_cutoff": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+            },
+            "open_weights": {
+              "type": "boolean"
+            },
+            "parameters": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "active_parameters": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "aliases": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "snapshots": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "source": {
+              "type": "string",
+              "description": "URL of the page or API response the values come from."
+            },
+            "basis": {
+              "enum": [
+                "published",
+                "reported",
+                "measured",
+                "contracted",
+                "assumed"
+              ],
+              "description": "published: a docs page or public catalog. reported: returned by the provider's API for this account. measured: observed by a client. contracted: negotiated terms. assumed: illustrative."
+            },
+            "note": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string",
+              "description": "Display name."
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "access": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "availability": {
+              "enum": [
+                "general",
+                "limited",
+                "preview"
+              ]
+            },
+            "programs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true,
+              "description": "Access programs or entitlements an account must hold to use the model."
+            },
+            "auth": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true,
+              "description": "OpenAPI security scheme types, with the scheme or flow after a colon: apiKey, http:bearer, oauth2:authorizationCode, oauth2:deviceAuthorization, mutualTLS."
+            },
+            "source": {
+              "type": "string",
+              "description": "URL of the page or API response the values come from."
+            },
+            "basis": {
+              "enum": [
+                "published",
+                "reported",
+                "measured",
+                "contracted",
+                "assumed"
+              ],
+              "description": "published: a docs page or public catalog. reported: returned by the provider's API for this account. measured: observed by a client. contracted: negotiated terms. assumed: illustrative."
+            },
+            "note": {
+              "type": "string"
+            },
+            "headers": {
+              "type": "object",
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": "Request headers the route requires, with the fixed value or null when the value is the caller's (for example an API version or beta flag)."
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "limit": {
       "anyOf": [
@@ -79,12 +234,47 @@
             "basis": {
               "enum": [
                 "published",
+                "reported",
                 "measured",
+                "contracted",
                 "assumed"
-              ]
+              ],
+              "description": "published: a docs page or public catalog. reported: returned by the provider's API for this account. measured: observed by a client. contracted: negotiated terms. assumed: illustrative."
             },
             "note": {
               "type": "string"
+            },
+            "request_bytes": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Largest serialized request body accepted."
+            },
+            "images_per_message": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "images_per_request": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "image": {
+              "type": "object",
+              "properties": {
+                "max_width": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "max_height": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "max_bytes": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false,
+              "description": "Largest image accepted, per image."
             }
           },
           "patternProperties": {
@@ -124,12 +314,23 @@
             "basis": {
               "enum": [
                 "published",
+                "reported",
                 "measured",
+                "contracted",
                 "assumed"
-              ]
+              ],
+              "description": "published: a docs page or public catalog. reported: returned by the provider's API for this account. measured: observed by a client. contracted: negotiated terms. assumed: illustrative."
             },
             "note": {
               "type": "string"
+            },
+            "tool_result": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true,
+              "description": "Input modalities accepted inside a tool result."
             }
           },
           "patternProperties": {
@@ -162,6 +363,111 @@
       },
       "description": "Hosted tool name to support."
     },
+    "function_calling": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "strict": {
+              "enum": [
+                "supported",
+                "ignored",
+                "rejected",
+                "unsupported"
+              ],
+              "description": "supported: honored. ignored: accepted and not applied. rejected: the request fails. unsupported: documented as not supported, effect not stated."
+            },
+            "parallel": {
+              "enum": [
+                "supported",
+                "ignored",
+                "rejected",
+                "unsupported"
+              ],
+              "description": "supported: honored. ignored: accepted and not applied. rejected: the request fails. unsupported: documented as not supported, effect not stated."
+            },
+            "grammar": {
+              "enum": [
+                "supported",
+                "ignored",
+                "rejected",
+                "unsupported"
+              ],
+              "description": "supported: honored. ignored: accepted and not applied. rejected: the request fails. unsupported: documented as not supported, effect not stated."
+            },
+            "eager_input_streaming": {
+              "enum": [
+                "supported",
+                "ignored",
+                "rejected",
+                "unsupported"
+              ],
+              "description": "supported: honored. ignored: accepted and not applied. rejected: the request fails. unsupported: documented as not supported, effect not stated."
+            },
+            "cache_control_on_tools": {
+              "enum": [
+                "supported",
+                "ignored",
+                "rejected",
+                "unsupported"
+              ],
+              "description": "supported: honored. ignored: accepted and not applied. rejected: the request fails. unsupported: documented as not supported, effect not stated."
+            },
+            "additional_tools": {
+              "enum": [
+                "supported",
+                "ignored",
+                "rejected",
+                "unsupported"
+              ],
+              "description": "supported: honored. ignored: accepted and not applied. rejected: the request fails. unsupported: documented as not supported, effect not stated."
+            },
+            "client_tool_search": {
+              "enum": [
+                "supported",
+                "ignored",
+                "rejected",
+                "unsupported"
+              ],
+              "description": "supported: honored. ignored: accepted and not applied. rejected: the request fails. unsupported: documented as not supported, effect not stated."
+            },
+            "choice": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true,
+              "description": "Accepted tool_choice values."
+            },
+            "source": {
+              "type": "string",
+              "description": "URL of the page or API response the values come from."
+            },
+            "basis": {
+              "enum": [
+                "published",
+                "reported",
+                "measured",
+                "contracted",
+                "assumed"
+              ],
+              "description": "published: a docs page or public catalog. reported: returned by the provider's API for this account. measured: observed by a client. contracted: negotiated terms. assumed: illustrative."
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false,
+          "description": "Function and custom tool definitions the route accepts."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
     "reasoning": {
       "anyOf": [
         {
@@ -192,9 +498,132 @@
             "basis": {
               "enum": [
                 "published",
+                "reported",
                 "measured",
+                "contracted",
                 "assumed"
-              ]
+              ],
+              "description": "published: a docs page or public catalog. reported: returned by the provider's API for this account. measured: observed by a client. contracted: negotiated terms. assumed: illustrative."
+            },
+            "note": {
+              "type": "string"
+            },
+            "can_disable": {
+              "type": "boolean"
+            },
+            "remap": {
+              "type": "object",
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": "Requested level to the value the server applies or the wire carries; null marks a level the route does not accept."
+            },
+            "budget": {
+              "type": "object",
+              "properties": {
+                "param": {
+                  "type": "string",
+                  "description": "JSON Pointer (RFC 6901)."
+                },
+                "min": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "max": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false,
+              "description": "Token budget for reasoning, where the route takes one."
+            },
+            "display": {
+              "type": "object",
+              "properties": {
+                "param": {
+                  "type": "string",
+                  "description": "JSON Pointer (RFC 6901)."
+                },
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true
+                },
+                "default": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "description": "Whether reasoning text or a summary is returned."
+            },
+            "output": {
+              "type": "string",
+              "description": "JSON Pointer to the reasoning text in a response."
+            },
+            "interleaved": {
+              "type": "boolean",
+              "description": "Reasoning can occur between tool calls within one response."
+            },
+            "enable_param": {
+              "type": "string",
+              "description": "JSON Pointer to the on/off switch for reasoning, when it is separate from the level (for example /chat_template_kwargs/enable_thinking)."
+            },
+            "mid_conversation": {
+              "enum": [
+                "supported",
+                "ignored",
+                "rejected",
+                "unsupported"
+              ],
+              "description": "Changing the level mid-conversation without invalidating the cache."
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false,
+          "description": "levels are the values the request field accepts, in the provider's spelling. An empty levels array means the model accepts no reasoning parameters at all."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "replay": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "fields": {
+              "type": "object",
+              "additionalProperties": {
+                "enum": [
+                  "required",
+                  "accepted",
+                  "ignored",
+                  "rejected"
+                ]
+              },
+              "description": "Response fields or blocks, in the provider's spelling, and whether the next request must send them back unchanged."
+            },
+            "source": {
+              "type": "string",
+              "description": "URL of the page or API response the values come from."
+            },
+            "basis": {
+              "enum": [
+                "published",
+                "reported",
+                "measured",
+                "contracted",
+                "assumed"
+              ],
+              "description": "published: a docs page or public catalog. reported: returned by the provider's API for this account. measured: observed by a client. contracted: negotiated terms. assumed: illustrative."
             },
             "note": {
               "type": "string"
@@ -204,7 +633,108 @@
             "^x-": true
           },
           "additionalProperties": false,
-          "description": "Levels are the values the request field accepts, in the provider's own spelling."
+          "description": "What a client must send back on the next turn for the conversation to continue (encrypted reasoning, signatures, item ids)."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "messages": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "developer_role": {
+              "enum": [
+                "supported",
+                "ignored",
+                "rejected",
+                "unsupported"
+              ],
+              "description": "supported: honored. ignored: accepted and not applied. rejected: the request fails. unsupported: documented as not supported, effect not stated."
+            },
+            "system_mid_conversation": {
+              "enum": [
+                "supported",
+                "ignored",
+                "rejected",
+                "unsupported"
+              ],
+              "description": "supported: honored. ignored: accepted and not applied. rejected: the request fails. unsupported: documented as not supported, effect not stated."
+            },
+            "tools_mid_conversation": {
+              "enum": [
+                "supported",
+                "ignored",
+                "rejected",
+                "unsupported"
+              ],
+              "description": "supported: honored. ignored: accepted and not applied. rejected: the request fails. unsupported: documented as not supported, effect not stated."
+            },
+            "tool_result_name": {
+              "enum": [
+                "required",
+                "accepted",
+                "ignored",
+                "rejected"
+              ]
+            },
+            "assistant_after_tool_result": {
+              "enum": [
+                "required",
+                "accepted"
+              ],
+              "description": "A user message after tool results needs an assistant message in between."
+            },
+            "assistant_content_null": {
+              "enum": [
+                "supported",
+                "ignored",
+                "rejected",
+                "unsupported"
+              ],
+              "description": "A tool-call-only assistant message may carry null content (else empty string)."
+            },
+            "tools_with_tool_history": {
+              "enum": [
+                "required",
+                "accepted"
+              ],
+              "description": "Requests whose history holds tool calls must also send a tools array."
+            },
+            "reasoning_in_history": {
+              "enum": [
+                "blocks",
+                "text",
+                "field",
+                "dropped"
+              ],
+              "description": "How replayed reasoning must appear: native blocks, text with delimiters, an empty or filled reasoning field, or dropped."
+            },
+            "source": {
+              "type": "string",
+              "description": "URL of the page or API response the values come from."
+            },
+            "basis": {
+              "enum": [
+                "published",
+                "reported",
+                "measured",
+                "contracted",
+                "assumed"
+              ],
+              "description": "published: a docs page or public catalog. reported: returned by the provider's API for this account. measured: observed by a client. contracted: negotiated terms. assumed: illustrative."
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false,
+          "description": "Message-shape rules of the route's wire."
         },
         {
           "type": "null"
@@ -238,7 +768,7 @@
               "recommended": {
                 "type": "object",
                 "additionalProperties": true,
-                "description": "Value recommended by the provider, keyed by task."
+                "description": "Value recommended by the provider, keyed by task or by reasoning level (the level names in reasoning.levels)."
               },
               "source": {
                 "type": "string",
@@ -247,12 +777,28 @@
               "basis": {
                 "enum": [
                   "published",
+                  "reported",
                   "measured",
+                  "contracted",
                   "assumed"
-                ]
+                ],
+                "description": "published: a docs page or public catalog. reported: returned by the provider's API for this account. measured: observed by a client. contracted: negotiated terms. assumed: illustrative."
               },
               "note": {
                 "type": "string"
+              },
+              "values": {
+                "type": "object",
+                "additionalProperties": {
+                  "enum": [
+                    "supported",
+                    "ignored",
+                    "rejected",
+                    "unsupported"
+                  ],
+                  "description": "supported: honored. ignored: accepted and not applied. rejected: the request fails. unsupported: documented as not supported, effect not stated."
+                },
+                "description": "Support for particular values of the field, for example response_format types."
               }
             },
             "patternProperties": {
@@ -294,9 +840,12 @@
             "basis": {
               "enum": [
                 "published",
+                "reported",
                 "measured",
+                "contracted",
                 "assumed"
-              ]
+              ],
+              "description": "published: a docs page or public catalog. reported: returned by the provider's API for this account. measured: observed by a client. contracted: negotiated terms. assumed: illustrative."
             },
             "note": {
               "type": "string"
@@ -363,6 +912,46 @@
                 "ttl_param": {
                   "type": "string",
                   "description": "Request field that selects the lifetime."
+                },
+                "observed": {
+                  "type": "object",
+                  "properties": {
+                    "read_back": {
+                      "type": "boolean",
+                      "description": "A later request inside the lifetime read the prefix."
+                    },
+                    "rewrites_on_hit": {
+                      "type": "boolean",
+                      "description": "A hit still wrote as many tokens as it read."
+                    },
+                    "lifetime": {
+                      "type": "string",
+                      "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$",
+                      "description": "Longest gap after which a read still succeeded, when shorter than the documented lifetime."
+                    },
+                    "hits": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "misses": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "sessions": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "since": {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+                    },
+                    "until": {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "What a client observed, as opposed to what the provider documents."
                 }
               },
               "additionalProperties": false
@@ -413,6 +1002,46 @@
                 "ttl_param": {
                   "type": "string",
                   "description": "Request field that selects the lifetime."
+                },
+                "observed": {
+                  "type": "object",
+                  "properties": {
+                    "read_back": {
+                      "type": "boolean",
+                      "description": "A later request inside the lifetime read the prefix."
+                    },
+                    "rewrites_on_hit": {
+                      "type": "boolean",
+                      "description": "A hit still wrote as many tokens as it read."
+                    },
+                    "lifetime": {
+                      "type": "string",
+                      "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$",
+                      "description": "Longest gap after which a read still succeeded, when shorter than the documented lifetime."
+                    },
+                    "hits": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "misses": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "sessions": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "since": {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+                    },
+                    "until": {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "What a client observed, as opposed to what the provider documents."
                 }
               },
               "additionalProperties": false
@@ -437,9 +1066,146 @@
             "basis": {
               "enum": [
                 "published",
+                "reported",
                 "measured",
+                "contracted",
                 "assumed"
-              ]
+              ],
+              "description": "published: a docs page or public catalog. reported: returned by the provider's API for this account. measured: observed by a client. contracted: negotiated terms. assumed: illustrative."
+            },
+            "note": {
+              "type": "string"
+            },
+            "key_param": {
+              "type": "string",
+              "description": "Request field that routes requests to the same cache (for example /prompt_cache_key)."
+            },
+            "affinity": {
+              "type": "object",
+              "properties": {
+                "headers": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true
+                },
+                "param": {
+                  "type": "string",
+                  "description": "JSON Pointer (RFC 6901)."
+                }
+              },
+              "additionalProperties": false,
+              "description": "Session-affinity headers or field that keep requests on the replica holding the cache."
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "streaming": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "available": {
+              "type": "boolean"
+            },
+            "usage": {
+              "enum": [
+                "supported",
+                "ignored",
+                "rejected",
+                "unsupported"
+              ],
+              "description": "supported: honored. ignored: accepted and not applied. rejected: the request fails. unsupported: documented as not supported, effect not stated."
+            },
+            "usage_param": {
+              "type": "string",
+              "description": "Request field that asks for usage in the stream, for example /stream_options/include_usage."
+            },
+            "finish_reason": {
+              "type": "boolean",
+              "description": "Streamed responses carry a finish reason."
+            },
+            "tool_call_deltas_param": {
+              "type": "string",
+              "description": "JSON Pointer (RFC 6901)."
+            },
+            "source": {
+              "type": "string",
+              "description": "URL of the page or API response the values come from."
+            },
+            "basis": {
+              "enum": [
+                "published",
+                "reported",
+                "measured",
+                "contracted",
+                "assumed"
+              ],
+              "description": "published: a docs page or public catalog. reported: returned by the provider's API for this account. measured: observed by a client. contracted: negotiated terms. assumed: illustrative."
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "service_tiers": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "param": {
+              "type": "string",
+              "description": "JSON Pointer (RFC 6901)."
+            },
+            "default": {
+              "type": "string"
+            },
+            "available": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "price_multiplier": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number",
+                "minimum": 0
+              },
+              "description": "Tier name to multiplier on the token prices."
+            },
+            "source": {
+              "type": "string",
+              "description": "URL of the page or API response the values come from."
+            },
+            "basis": {
+              "enum": [
+                "published",
+                "reported",
+                "measured",
+                "contracted",
+                "assumed"
+              ],
+              "description": "published: a docs page or public catalog. reported: returned by the provider's API for this account. measured: observed by a client. contracted: negotiated terms. assumed: illustrative."
             },
             "note": {
               "type": "string"
@@ -689,9 +1455,12 @@
             "basis": {
               "enum": [
                 "published",
+                "reported",
                 "measured",
+                "contracted",
                 "assumed"
-              ]
+              ],
+              "description": "published: a docs page or public catalog. reported: returned by the provider's API for this account. measured: observed by a client. contracted: negotiated terms. assumed: illustrative."
             },
             "note": {
               "type": "string"
@@ -712,6 +1481,128 @@
                   "type": "null"
                 }
               ]
+            },
+            "regional_multiplier": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Multiplier for regional processing."
+            },
+            "reported_cost": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "JSON Pointer to the charged cost in a response."
+                },
+                "operation": {
+                  "type": "string",
+                  "description": "operationId that returns charged cost for past requests."
+                }
+              },
+              "additionalProperties": false,
+              "description": "Where the provider reports what it actually charged."
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "rate_limits": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "requests_per_minute": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "tokens_per_minute": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "input_tokens_per_minute": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "output_tokens_per_minute": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "requests_per_day": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "tokens_per_day": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "concurrent": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "counts_cache_reads": {
+              "type": "boolean",
+              "description": "Cache reads count toward the input token limit."
+            },
+            "spend_cap_month": {
+              "type": "number",
+              "minimum": 0
+            },
+            "headers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true,
+              "description": "Response headers that report the remaining limit."
+            },
+            "windows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "period": {
+                    "type": "string",
+                    "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+                  },
+                  "used_percent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "resets_at": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "source": {
+              "type": "string",
+              "description": "URL of the page or API response the values come from."
+            },
+            "basis": {
+              "enum": [
+                "published",
+                "reported",
+                "measured",
+                "contracted",
+                "assumed"
+              ],
+              "description": "published: a docs page or public catalog. reported: returned by the provider's API for this account. measured: observed by a client. contracted: negotiated terms. assumed: illustrative."
+            },
+            "note": {
+              "type": "string"
             }
           },
           "patternProperties": {
@@ -762,12 +1653,83 @@
             "basis": {
               "enum": [
                 "published",
+                "reported",
                 "measured",
+                "contracted",
                 "assumed"
-              ]
+              ],
+              "description": "published: a docs page or public catalog. reported: returned by the provider's API for this account. measured: observed by a client. contracted: negotiated terms. assumed: illustrative."
             },
             "note": {
               "type": "string"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "routing": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "aggregator": {
+              "type": "boolean",
+              "description": "The route resells models served by other upstreams."
+            },
+            "upstreams": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "upstream_field": {
+              "type": "string",
+              "description": "JSON Pointer to the upstream that served a response."
+            },
+            "model_author": {
+              "type": "boolean",
+              "description": "The route is the model's own publisher."
+            },
+            "source": {
+              "type": "string",
+              "description": "URL of the page or API response the values come from."
+            },
+            "basis": {
+              "enum": [
+                "published",
+                "reported",
+                "measured",
+                "contracted",
+                "assumed"
+              ],
+              "description": "published: a docs page or public catalog. reported: returned by the provider's API for this account. measured: observed by a client. contracted: negotiated terms. assumed: illustrative."
+            },
+            "note": {
+              "type": "string"
+            },
+            "preferences_param": {
+              "type": "string",
+              "description": "Request field holding upstream routing preferences (for example /provider)."
+            },
+            "fallback_models": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true,
+              "description": "Models the route may serve instead, for example on refusal, and that a request may name."
+            },
+            "fallback_param": {
+              "type": "string",
+              "description": "JSON Pointer (RFC 6901)."
             }
           },
           "patternProperties": {
@@ -814,53 +1776,31 @@
             "basis": {
               "enum": [
                 "published",
+                "reported",
                 "measured",
+                "contracted",
                 "assumed"
-              ]
+              ],
+              "description": "published: a docs page or public catalog. reported: returned by the provider's API for this account. measured: observed by a client. contracted: negotiated terms. assumed: illustrative."
             },
             "note": {
               "type": "string"
-            }
-          },
-          "patternProperties": {
-            "^x-": true
-          },
-          "additionalProperties": false
-        },
-        {
-          "type": "null"
-        }
-      ]
-    },
-    "lifecycle": {
-      "anyOf": [
-        {
-          "type": "object",
-          "properties": {
-            "deprecation": {
-              "type": "string",
-              "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
             },
-            "sunset": {
-              "type": "string",
-              "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 0
             },
-            "replacement": {
-              "type": "string"
+            "vram_bytes": {
+              "type": "integer",
+              "minimum": 0
             },
-            "source": {
-              "type": "string",
-              "description": "URL of the page or API response the values come from."
+            "kv_bytes_per_token": {
+              "type": "integer",
+              "minimum": 0
             },
-            "basis": {
-              "enum": [
-                "published",
-                "measured",
-                "assumed"
-              ]
-            },
-            "note": {
-              "type": "string"
+            "sliding_window": {
+              "type": "integer",
+              "minimum": 0
             }
           },
           "patternProperties": {
@@ -901,9 +1841,12 @@
             "basis": {
               "enum": [
                 "published",
+                "reported",
                 "measured",
+                "contracted",
                 "assumed"
-              ]
+              ],
+              "description": "published: a docs page or public catalog. reported: returned by the provider's API for this account. measured: observed by a client. contracted: negotiated terms. assumed: illustrative."
             },
             "note": {
               "type": "string"
@@ -914,6 +1857,64 @@
           },
           "additionalProperties": false,
           "description": "Account balances at the time read (basis measured)."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "lifecycle": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "deprecation": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+            },
+            "sunset": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+            },
+            "replacement": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string",
+              "description": "URL of the page or API response the values come from."
+            },
+            "basis": {
+              "enum": [
+                "published",
+                "reported",
+                "measured",
+                "contracted",
+                "assumed"
+              ],
+              "description": "published: a docs page or public catalog. reported: returned by the provider's API for this account. measured: observed by a client. contracted: negotiated terms. assumed: illustrative."
+            },
+            "note": {
+              "type": "string"
+            },
+            "stage": {
+              "enum": [
+                "alpha",
+                "beta",
+                "preview",
+                "general",
+                "legacy",
+                "deprecated"
+              ]
+            },
+            "released": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
         },
         {
           "type": "null"

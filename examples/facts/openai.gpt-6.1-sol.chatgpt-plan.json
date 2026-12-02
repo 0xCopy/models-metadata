@@ -8,23 +8,21 @@
     "plan": "chatgpt",
     "client": "sign-in-with-chatgpt"
   },
-  "pricing": {
-    "billing": "subscription",
-    "tokens": null,
-    "source": "https://developers.openai.com/siwc/llms-full.txt",
-    "basis": "published",
-    "note": "Plan usage, then optional credits; limits are set per app by the user."
-  },
-  "sessions": {
-    "server_state": false,
-    "background": false,
-    "transports": [
-      "https+sse",
-      "websocket"
+  "access": {
+    "auth": [
+      "oauth2:authorizationCode"
     ],
     "source": "https://developers.openai.com/siwc/llms-full.txt",
     "basis": "published",
-    "note": "store must be false. WebSocket continuation reaches only responses on the same connection."
+    "note": "Sign in with ChatGPT, with PKCE."
+  },
+  "tools": {
+    "image_generation": "unsupported",
+    "file_search": "unsupported",
+    "code_interpreter": "unsupported",
+    "computer_use": "unsupported",
+    "mcp": "unsupported",
+    "tool_search": "unsupported"
   },
   "controls": {
     "temperature": {
@@ -73,12 +71,22 @@
       "basis": "published"
     }
   },
-  "tools": {
-    "image_generation": "unsupported",
-    "file_search": "unsupported",
-    "code_interpreter": "unsupported",
-    "computer_use": "unsupported",
-    "mcp": "unsupported",
-    "tool_search": "unsupported"
+  "pricing": {
+    "billing": "subscription",
+    "tokens": null,
+    "source": "https://developers.openai.com/siwc/llms-full.txt",
+    "basis": "published",
+    "note": "Plan usage, then optional credits; limits are set per app by the user."
+  },
+  "sessions": {
+    "server_state": false,
+    "background": false,
+    "transports": [
+      "https+sse",
+      "websocket"
+    ],
+    "source": "https://developers.openai.com/siwc/llms-full.txt",
+    "basis": "published",
+    "note": "store must be false. WebSocket continuation reaches only responses on the same connection."
   }
 }

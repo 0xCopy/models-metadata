@@ -48,19 +48,30 @@ Every member is optional and every section may carry `source` (URL), `basis` (`p
 
 | Section | Members |
 | --- | --- |
-| `scope` | `provider`, `model`, `openapi` and `operation` (the route), `api_version`, `plan`, `client`, `region` |
-| `limit` | `context`, `input`, `output`, `trained_context` |
-| `modalities` | `input`, `output` |
+| `scope` | `provider`, `model`, `openapi` and `operation` (the route), `wire` and `base_url` when there is no OpenAPI, `protocol`, `api_version`, `tier`, `plan`, `client`, `region` |
+| `identity` | `name`, `family`, `released`, `knowledge_cutoff`, `open_weights`, `parameters`, `active_parameters`, `aliases`, `snapshots` |
+| `access` | `availability`, `programs` (entitlements an account must hold), `auth` (OpenAPI security scheme types), `headers` the route requires |
+| `limit` | `context`, `input`, `output`, `trained_context`, `request_bytes`, `images_per_message`, `images_per_request`, `image` |
+| `modalities` | `input`, `output`, `tool_result` |
 | `capabilities`, `tools` | names; tool name to `supported`, `ignored`, `rejected` or `unsupported` |
-| `reasoning` | `param` (JSON Pointer into the request), `levels`, `default` |
-| `controls` | per request field: `support`, `default`, `min`, `max`, `recommended` by task |
+| `function_calling` | `strict`, `parallel`, `grammar`, `eager_input_streaming`, `cache_control_on_tools`, `additional_tools`, `client_tool_search`, `choice` |
+| `reasoning` | `param` (JSON Pointer into the request), `enable_param`, `levels` (empty: no reasoning parameters accepted), `default`, `can_disable`, `remap` (null: level not accepted), `budget`, `display`, `output`, `interleaved`, `mid_conversation` |
+| `replay` | `fields`: response fields the next request must send back (`required`, `accepted`, `ignored`, `rejected`) |
+| `messages` | `developer_role`, `system_mid_conversation`, `tools_mid_conversation`, `tool_result_name`, `assistant_after_tool_result`, `assistant_content_null`, `tools_with_tool_history`, `reasoning_in_history` |
+| `controls` | per request field: `support`, `values`, `default`, `min`, `max`, `recommended` by task or reasoning level |
 | `template` | `format`, `text`, `rendered_by`, `kwargs` |
-| `caching` | `implicit` and `explicit`, each with `available`, `on_by_default`, `param`, `min_tokens`, `ttl`, `default_ttl`, `ttl_param`, `ttl_is` (`minimum`, `sliding`, `best_effort`), `refresh_on_hit`, `max_writes`; `usage` pointers to the read and write counters |
-| `pricing` | `billing`, `currency`, and one object per kind of charge: `tokens` (`per`, rates, `cache_write` keyed by lifetime, `overrides` above an input size), `time` (`gpu_hour`, `gpu`, `gpus`, `market`, `increment`, `minimum`), `transfer` (`unit_bytes`, `ingress`, `egress`), `storage` (`gb_month`), `calls`, `units`, `recurring`, `x402` |
+| `caching` | `implicit` and `explicit`, each with `available`, `on_by_default`, `param`, `min_tokens`, `ttl`, `default_ttl`, `ttl_param`, `ttl_is` (`minimum`, `sliding`, `best_effort`), `refresh_on_hit`, `max_writes`, `observed` (read back, rewrites on hit, observed lifetime, counts); `usage` pointers to the read and write counters; `key_param`; `affinity` |
+| `streaming` | `available`, `usage`, `usage_param`, `finish_reason`, `tool_call_deltas_param` |
+| `service_tiers` | `param`, `default`, `available`, `price_multiplier` |
+| `pricing` | `billing`, `currency`, `regional_multiplier`, `reported_cost`, and one object per kind of charge: `tokens` (`per`, rates, `cache_write` keyed by lifetime, `overrides` above an input size), `time` (`gpu_hour`, `gpu`, `gpus`, `market`, `increment`, `minimum`), `transfer` (`unit_bytes`, `ingress`, `egress`), `storage` (`gb_month`), `calls`, `units`, `recurring`, `x402` |
+| `rate_limits` | per-minute and per-day requests and tokens, `concurrent`, `counts_cache_reads`, `spend_cap_month`, `headers`, `windows` (name, period, percent used, reset) |
 | `sessions` | `server_state`, `compaction`, `background`, `resume`, `steer`, `subagents`, `transports` |
-| `deployment` | `engine`, `format`, `quantization`, `precision`, `profile`, `gpu`, `gpus` |
+| `routing` | `aggregator`, `upstreams`, `upstream_field`, `model_author`, `preferences_param`, `fallback_models`, `fallback_param` |
+| `deployment` | `engine`, `format`, `quantization`, `precision`, `profile`, `gpu`, `gpus`, `size_bytes`, `vram_bytes`, `kv_bytes_per_token`, `sliding_window` |
 | `balance` | `credits_included`, `credits_purchased`, `allowance`, `period_until` |
-| `lifecycle` | `deprecation`, `sunset`, `replacement` |
+| `lifecycle` | `stage`, `released`, `deprecation`, `sunset`, `replacement` |
+
+`basis` says where a section's values come from: `published` (docs or a public catalog), `reported` (the provider's API, for this account), `measured` (observed by a client), `contracted` (negotiated terms) or `assumed` (illustrative). A client's own policy (retry counts, when it compacts, which model it uses for which role) is not a route fact and has no field.
 
 Rates are in the unit the source publishes. `tokens.per` says how many tokens one price buys (1 for a catalog priced per token, 1000000 for a price page per million), because Arazzo outputs select values and cannot convert them. A rented-GPU host fills `time`, `transfer` and `storage` and sets `tokens` to `null`.
 

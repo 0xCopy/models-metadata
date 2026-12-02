@@ -31,5 +31,12 @@
     "source": "https://openrouter.ai/api/v1/models",
     "basis": "published",
     "note": "Catalog fields prompt, completion, input_cache_read, input_cache_write, input_cache_write_1h, carried in the catalog's per-token unit. input_cache_write is read as the 5-minute write because the 1-hour write is listed separately."
+  },
+  "routing": {
+    "aggregator": true,
+    "upstream_field": "/provider",
+    "source": "https://openrouter.ai/docs/api/reference/overview",
+    "basis": "published",
+    "note": "A response names the upstream that served it, and echoes service_tier."
   }
 }

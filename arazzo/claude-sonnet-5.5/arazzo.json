@@ -16,7 +16,7 @@
   "workflows": [
     {
       "workflowId": "anthropic",
-      "summary": "Anthropic API",
+      "summary": "Anthropic API, start tier",
       "steps": [
         {
           "stepId": "provider_facts",
@@ -36,10 +36,30 @@
           "outputs": {
             "facts": "$response.body"
           }
+        },
+        {
+          "stepId": "tier_facts",
+          "operationId": "$sourceDescriptions.facts.getFacts",
+          "parameters": [
+            {
+              "name": "document",
+              "in": "path",
+              "value": "anthropic.claude-sonnet-5.5.start-tier.json"
+            }
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            }
+          ],
+          "outputs": {
+            "facts": "$response.body"
+          }
         }
       ],
       "outputs": {
-        "provider": "$steps.provider_facts.outputs.facts"
+        "provider": "$steps.provider_facts.outputs.facts",
+        "account": "$steps.tier_facts.outputs.facts"
       }
     },
     {

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://0xcopy.github.io/models-metadata/schemas/facts.v0.json",
+  "layer": "account",
+  "as_of": "2026-12-02",
+  "scope": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5.5",
+    "plan": "start tier"
+  },
+  "rate_limits": {
+    "requests_per_minute": 4000,
+    "input_tokens_per_minute": 2000000,
+    "output_tokens_per_minute": 400000,
+    "spend_cap_month": 500,
+    "source": "https://platform.claude.com/docs/en/api/rate-limits",
+    "basis": "published",
+    "note": "Start tier of the Messages API. Build and Scale tiers raise these; the Custom tier has no spend cap."
+  }
+}

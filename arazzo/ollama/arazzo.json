@@ -101,6 +101,16 @@
               "context": "$response.body",
               "type": "jsonpath",
               "selector": "$.models[?@.model == '{$inputs.model}'].context_length"
+            },
+            "size": {
+              "context": "$response.body",
+              "type": "jsonpath",
+              "selector": "$.models[?@.model == '{$inputs.model}'].size"
+            },
+            "vram": {
+              "context": "$response.body",
+              "type": "jsonpath",
+              "selector": "$.models[?@.model == '{$inputs.model}'].size_vram"
             }
           }
         }
@@ -113,7 +123,9 @@
         "provider.template.text": "$steps.show.outputs.template",
         "provider.deployment.format": "$steps.show.outputs.format",
         "provider.deployment.quantization": "$steps.show.outputs.quantization",
-        "provider.limit.context": "$steps.running.outputs.context"
+        "provider.limit.context": "$steps.running.outputs.context",
+        "provider.deployment.size_bytes": "$steps.running.outputs.size",
+        "provider.deployment.vram_bytes": "$steps.running.outputs.vram"
       }
     },
     {

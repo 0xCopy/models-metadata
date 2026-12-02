@@ -6,6 +6,14 @@
     "provider": "openai",
     "model": "gpt-6.1-sol"
   },
+  "identity": {
+    "knowledge_cutoff": "2026-04-30",
+    "snapshots": [
+      "gpt-6.1-sol"
+    ],
+    "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+    "basis": "published"
+  },
   "limit": {
     "context": 1050000,
     "input": 922000,
@@ -24,6 +32,15 @@
     "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
     "basis": "published"
   },
+  "capabilities": [
+    "streaming",
+    "structured_outputs",
+    "function_calling",
+    "file_search",
+    "image_input",
+    "web_search",
+    "prompt_caching"
+  ],
   "reasoning": {
     "param": "/reasoning/effort",
     "levels": [
@@ -35,15 +52,8 @@
     ],
     "default": "medium",
     "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
-    "basis": "published"
-  },
-  "capabilities": [
-    "streaming",
-    "structured_outputs",
-    "function_calling",
-    "file_search",
-    "image_input",
-    "web_search",
-    "prompt_caching"
-  ]
+    "basis": "published",
+    "can_disable": false,
+    "note": "The documented levels do not include none."
+  }
 }
