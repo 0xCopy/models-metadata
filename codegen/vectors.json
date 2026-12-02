@@ -1,0 +1,527 @@
+{
+ "profiles": "examples/effective",
+ "cases": [
+  {
+   "id": "cost-base",
+   "call": "cost",
+   "args": {
+    "usage": {
+     "input": 100000,
+     "output": 2000,
+     "cache_read": 50000
+    }
+   },
+   "expect": {
+    "amount": 0.225,
+    "currency": "USD",
+    "basis": "published",
+    "unknown": []
+   },
+   "route": "openai.api"
+  },
+  {
+   "id": "cost-long-context-override",
+   "call": "cost",
+   "args": {
+    "usage": {
+     "input": 250000,
+     "output": 1000,
+     "cache_read": 30000
+    }
+   },
+   "expect": {
+    "amount": 1.021,
+    "currency": "USD",
+    "basis": "published",
+    "unknown": []
+   },
+   "route": "openai.api"
+  },
+  {
+   "id": "cost-at-threshold-is-base",
+   "call": "cost",
+   "args": {
+    "usage": {
+     "input": 272000,
+     "output": 0
+    }
+   },
+   "expect": {
+    "amount": 0.544,
+    "currency": "USD",
+    "basis": "published",
+    "unknown": []
+   },
+   "route": "openai.api"
+  },
+  {
+   "id": "cost-service-tier",
+   "call": "cost",
+   "args": {
+    "usage": {
+     "input": 100000,
+     "output": 2000,
+     "cache_read": 50000
+    },
+    "service_tier": "flex"
+   },
+   "expect": {
+    "amount": 0.1125,
+    "currency": "USD",
+    "basis": "published",
+    "unknown": []
+   },
+   "route": "openai.api"
+  },
+  {
+   "id": "cost-batch",
+   "call": "cost",
+   "args": {
+    "usage": {
+     "input": 100000,
+     "output": 2000,
+     "cache_read": 50000
+    },
+    "batch": true
+   },
+   "expect": {
+    "amount": 0.1125,
+    "currency": "USD",
+    "basis": "published",
+    "unknown": []
+   },
+   "route": "openai.api"
+  },
+  {
+   "id": "cost-regional",
+   "call": "cost",
+   "args": {
+    "usage": {
+     "input": 100000,
+     "output": 2000,
+     "cache_read": 50000
+    },
+    "regional": true
+   },
+   "expect": {
+    "amount": 0.2475,
+    "currency": "USD",
+    "basis": "published",
+    "unknown": []
+   },
+   "route": "openai.api"
+  },
+  {
+   "id": "cost-tier-not-priced",
+   "call": "cost",
+   "args": {
+    "usage": {
+     "input": 1,
+     "output": 1
+    },
+    "service_tier": "scale"
+   },
+   "expect": {
+    "amount": null,
+    "currency": "USD",
+    "basis": "published",
+    "unknown": [
+     "no price_multiplier for service_tier scale"
+    ]
+   },
+   "route": "openai.api"
+  },
+  {
+   "id": "cost-cache-write-lifetime",
+   "call": "cost",
+   "args": {
+    "usage": {
+     "input": 10000,
+     "output": 0,
+     "cache_write": {
+      "PT12H": 20000
+     }
+    }
+   },
+   "expect": {
+    "amount": 0.12,
+    "currency": "USD",
+    "basis": "published",
+    "unknown": []
+   },
+   "route": "openai.api"
+  },
+  {
+   "id": "cost-cache-write-unpriced-lifetime",
+   "call": "cost",
+   "args": {
+    "usage": {
+     "input": 10,
+     "output": 0,
+     "cache_write": {
+      "PT12H": 100
+     }
+    }
+   },
+   "expect": {
+    "amount": null,
+    "currency": "USD",
+    "basis": "published",
+    "unknown": [
+     "no cache_write rate for PT12H"
+    ]
+   },
+   "route": "claude-sonnet-5.5.anthropic"
+  },
+  {
+   "id": "cost-per-token-catalog",
+   "call": "cost",
+   "args": {
+    "usage": {
+     "input": 1000,
+     "output": 500
+    }
+   },
+   "expect": {
+    "amount": 0.007,
+    "currency": "USD",
+    "basis": "published",
+    "unknown": []
+   },
+   "route": "claude-sonnet-5.5.openrouter"
+  },
+  {
+   "id": "cost-subscription",
+   "call": "cost",
+   "args": {
+    "usage": {
+     "input": 1000,
+     "output": 10
+    }
+   },
+   "expect": {
+    "amount": null,
+    "currency": "USD",
+    "basis": "published",
+    "unknown": [
+     "tokens null: billing subscription"
+    ]
+   },
+   "route": "openai.codex_on_chatgpt_plan"
+  },
+  {
+   "id": "shape-anthropic-drops-rejected",
+   "call": "shape_request",
+   "args": {
+    "body": {
+     "model": "claude-sonnet-5.5",
+     "max_tokens": 1000,
+     "temperature": 0.7,
+     "messages": []
+    }
+   },
+   "expect": {
+    "body": {
+     "model": "claude-sonnet-5.5",
+     "max_tokens": 1000,
+     "messages": []
+    },
+    "headers": {
+     "anthropic-version": "2026-10-21"
+    },
+    "missing_headers": [
+     "x-api-key"
+    ],
+    "dropped": [
+     {
+      "field": "temperature",
+      "support": "rejected"
+     }
+    ],
+    "unsupported": []
+   },
+   "route": "claude-sonnet-5.5.anthropic"
+  },
+  {
+   "id": "shape-anthropic-reasoning-levels-unknown",
+   "call": "shape_request",
+   "args": {
+    "body": {
+     "model": "m"
+    },
+    "reasoning": "high"
+   },
+   "expect": {
+    "body": {
+     "model": "m"
+    },
+    "headers": {
+     "anthropic-version": "2026-10-21"
+    },
+    "missing_headers": [
+     "x-api-key"
+    ],
+    "dropped": [],
+    "unsupported": [
+     {
+      "what": "reasoning",
+      "value": "high",
+      "why": "levels unknown"
+     }
+    ]
+   },
+   "route": "claude-sonnet-5.5.anthropic"
+  },
+  {
+   "id": "shape-openai-reasoning-and-tier",
+   "call": "shape_request",
+   "args": {
+    "body": {
+     "model": "gpt-6.1-sol",
+     "input": "hi",
+     "top_p": 0.9
+    },
+    "reasoning": "high",
+    "service_tier": "flex"
+   },
+   "expect": {
+    "body": {
+     "model": "gpt-6.1-sol",
+     "input": "hi",
+     "reasoning": {
+      "effort": "high"
+     },
+     "service_tier": "flex"
+    },
+    "headers": {},
+    "missing_headers": [],
+    "dropped": [
+     {
+      "field": "top_p",
+      "support": "unsupported"
+     }
+    ],
+    "unsupported": []
+   },
+   "route": "openai.api"
+  },
+  {
+   "id": "shape-openai-level-not-listed",
+   "call": "shape_request",
+   "args": {
+    "body": {
+     "model": "gpt-6.1-sol"
+    },
+    "reasoning": "minimal",
+    "service_tier": "ultrafast"
+   },
+   "expect": {
+    "body": {
+     "model": "gpt-6.1-sol"
+    },
+    "headers": {},
+    "missing_headers": [],
+    "dropped": [],
+    "unsupported": [
+     {
+      "what": "reasoning",
+      "value": "minimal",
+      "why": "not in levels"
+     },
+     {
+      "what": "service_tier",
+      "value": "ultrafast",
+      "why": "not available"
+     }
+    ]
+   },
+   "route": "openai.api"
+  },
+  {
+   "id": "shape-remap-and-stream-usage",
+   "call": "shape_request",
+   "args": {
+    "body": {
+     "model": "x",
+     "stream": true
+    },
+    "reasoning": "medium"
+   },
+   "expect": {
+    "body": {
+     "model": "x",
+     "stream": true,
+     "reasoning_effort": "high",
+     "stream_options": {
+      "include_usage": true
+     }
+    },
+    "headers": {},
+    "missing_headers": [],
+    "dropped": [],
+    "unsupported": []
+   },
+   "profile": {
+    "reasoning": {
+     "param": "/reasoning_effort",
+     "levels": [
+      "low",
+      "high"
+     ],
+     "remap": {
+      "medium": "high",
+      "none": null
+     }
+    },
+    "streaming": {
+     "usage_param": "/stream_options/include_usage"
+    },
+    "pricing": {
+     "currency": "USD",
+     "basis": "assumed",
+     "tokens": {
+      "per": 1000000,
+      "input": 1,
+      "output": 2,
+      "reasoning": 3,
+      "overrides": [
+       {
+        "up_to_input_tokens": 1000,
+        "input": 0.5
+       },
+       {
+        "thinking": true,
+        "output": 4
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "shape-remap-null",
+   "call": "shape_request",
+   "args": {
+    "body": {
+     "model": "x"
+    },
+    "reasoning": "none"
+   },
+   "expect": {
+    "body": {
+     "model": "x"
+    },
+    "headers": {},
+    "missing_headers": [],
+    "dropped": [],
+    "unsupported": [
+     {
+      "what": "reasoning",
+      "value": "none",
+      "why": "remapped to null"
+     }
+    ]
+   },
+   "profile": {
+    "reasoning": {
+     "param": "/reasoning_effort",
+     "levels": [
+      "low",
+      "high"
+     ],
+     "remap": {
+      "medium": "high",
+      "none": null
+     }
+    },
+    "streaming": {
+     "usage_param": "/stream_options/include_usage"
+    },
+    "pricing": {
+     "currency": "USD",
+     "basis": "assumed",
+     "tokens": {
+      "per": 1000000,
+      "input": 1,
+      "output": 2,
+      "reasoning": 3,
+      "overrides": [
+       {
+        "up_to_input_tokens": 1000,
+        "input": 0.5
+       },
+       {
+        "thinking": true,
+        "output": 4
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "cost-up-to-and-thinking-overrides",
+   "call": "cost",
+   "args": {
+    "usage": {
+     "input": 800,
+     "output": 100,
+     "reasoning": 50
+    }
+   },
+   "expect": {
+    "amount": 0.00095,
+    "currency": "USD",
+    "basis": "assumed",
+    "unknown": []
+   },
+   "profile": {
+    "reasoning": {
+     "param": "/reasoning_effort",
+     "levels": [
+      "low",
+      "high"
+     ],
+     "remap": {
+      "medium": "high",
+      "none": null
+     }
+    },
+    "streaming": {
+     "usage_param": "/stream_options/include_usage"
+    },
+    "pricing": {
+     "currency": "USD",
+     "basis": "assumed",
+     "tokens": {
+      "per": 1000000,
+      "input": 1,
+      "output": 2,
+      "reasoning": 3,
+      "overrides": [
+       {
+        "up_to_input_tokens": 1000,
+        "input": 0.5
+       },
+       {
+        "thinking": true,
+        "output": 4
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "limits-openai",
+   "call": "limits",
+   "args": {},
+   "expect": {
+    "context": 1050000,
+    "input": 922000,
+    "output": 128000
+   },
+   "route": "openai.api"
+  }
+ ]
+}
