@@ -1,0 +1,15 @@
+{
+  "name": "models-metadata",
+  "version": "0.1.0",
+  "description": "Follow a models listing's describedby token to its route profile and run the profile's Arazzo workflow with @usearazzo/runner.",
+  "type": "module",
+  "exports": "./src/index.mjs",
+  "bin": { "models-metadata": "bin/models-metadata.mjs" },
+  "files": ["src", "bin", "README.md"],
+  "engines": { "node": ">=20.10" },
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "dependencies": { "@usearazzo/runner": "1.0.1-alpha.38" },
+  "repository": { "type": "git", "url": "git+https://github.com/0xCopy/models-metadata.git", "directory": "packages/js" },
+  "homepage": "https://0xcopy.github.io/models-metadata/",
+  "license": "MIT"
+}

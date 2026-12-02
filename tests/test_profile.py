@@ -200,8 +200,10 @@ def test_same_model_three_routes_three_prices():
 def test_nothing_names_one_agent_harness():
     """The profile is vendor- and client-neutral; the word is assembled so this file passes too."""
     word = "her" + "mes"
-    for path in ROOT.rglob("*"):
-        if path.is_file() and ".git" not in path.parts and path.suffix in {".json", ".md", ".py", ".yml"}:
+    tracked = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    for name in filter(None, tracked.split("\0")):
+        path = ROOT / name
+        if path.is_file() and path.suffix in {".json", ".md", ".py", ".yml", ".mjs", ".toml"}:
             assert word not in path.read_text(encoding="utf-8").lower(), path
 
 

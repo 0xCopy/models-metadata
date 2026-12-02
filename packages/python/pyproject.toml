@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "models-metadata"
+version = "0.1.0"
+description = "Follow a models listing's describedby token to its route profile and run the profile's Arazzo workflow with arazzo-runner."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["arazzo-runner==0.9.6"]
+
+[project.scripts]
+models-metadata = "models_metadata.__main__:main"
+
+[project.urls]
+Homepage = "https://0xcopy.github.io/models-metadata/"
+Source = "https://github.com/0xCopy/models-metadata/tree/main/packages/python"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/models_metadata"]
