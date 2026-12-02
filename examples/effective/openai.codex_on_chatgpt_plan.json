@@ -1,0 +1,508 @@
+{
+  "workflow": "arazzo/openai/arazzo.json#codex_on_chatgpt_plan",
+  "layers": {
+    "model": {
+      "$schema": "https://0xcopy.github.io/models-metadata/schemas/facts.v0.json",
+      "layer": "model",
+      "as_of": "2026-12-02",
+      "scope": {
+        "provider": "openai",
+        "model": "gpt-6.1-sol"
+      },
+      "identity": {
+        "knowledge_cutoff": "2026-04-30",
+        "snapshots": [
+          "gpt-6.1-sol"
+        ],
+        "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+        "basis": "published"
+      },
+      "limit": {
+        "context": 1050000,
+        "input": 922000,
+        "output": 128000,
+        "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+        "basis": "published"
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ],
+        "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+        "basis": "published"
+      },
+      "capabilities": [
+        "streaming",
+        "structured_outputs",
+        "function_calling",
+        "file_search",
+        "image_input",
+        "web_search",
+        "prompt_caching"
+      ],
+      "reasoning": {
+        "param": "/reasoning/effort",
+        "levels": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "default": "medium",
+        "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+        "basis": "published",
+        "can_disable": false,
+        "note": "The documented levels do not include none."
+      }
+    },
+    "provider": {
+      "$schema": "https://0xcopy.github.io/models-metadata/schemas/facts.v0.json",
+      "layer": "provider",
+      "as_of": "2026-12-02",
+      "scope": {
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "openapi": "https://raw.githubusercontent.com/openai/openai-openapi/14222d8cfd7aa32b1ba966558067cf38b1a24e75/openapi.json",
+        "operation": "createResponse"
+      },
+      "access": {
+        "auth": [
+          "http:bearer"
+        ],
+        "source": "https://raw.githubusercontent.com/openai/openai-openapi/14222d8cfd7aa32b1ba966558067cf38b1a24e75/openapi.json",
+        "basis": "published"
+      },
+      "tools": {
+        "web_search": "supported",
+        "file_search": "supported",
+        "image_generation": "supported",
+        "code_interpreter": "supported",
+        "hosted_shell": "supported",
+        "apply_patch": "supported",
+        "skills": "supported",
+        "computer_use": "supported",
+        "mcp": "supported",
+        "tool_search": "supported"
+      },
+      "controls": {
+        "temperature": {
+          "support": "unsupported",
+          "source": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md",
+          "basis": "published",
+          "note": "Remove when reasoning effort is not none; this model has no none level."
+        },
+        "top_p": {
+          "support": "unsupported",
+          "source": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md",
+          "basis": "published",
+          "note": "Remove when reasoning effort is not none; this model has no none level."
+        },
+        "top_logprobs": {
+          "support": "unsupported",
+          "source": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md",
+          "basis": "published",
+          "note": "Remove when reasoning effort is not none; this model has no none level."
+        }
+      },
+      "caching": {
+        "implicit": {
+          "available": true,
+          "min_tokens": 1024,
+          "ttl": [
+            "PT30M",
+            "PT12H"
+          ],
+          "default_ttl": "PT30M",
+          "ttl_param": "/prompt_cache_options/ttl",
+          "ttl_is": "minimum",
+          "max_writes": 4
+        },
+        "explicit": {
+          "available": true,
+          "min_tokens": 1024,
+          "ttl": [
+            "PT30M",
+            "PT12H"
+          ],
+          "default_ttl": "PT30M",
+          "ttl_param": "/prompt_cache_options/ttl",
+          "ttl_is": "minimum",
+          "max_writes": 4,
+          "param": "/prompt_cache_options/mode"
+        },
+        "usage": {
+          "read": "/usage/input_tokens_details/cached_tokens",
+          "write": "/usage/input_tokens_details/cache_write_tokens"
+        },
+        "source": "https://developers.openai.com/api/docs/guides/prompt-caching",
+        "basis": "published",
+        "note": "A breakpoint counts toward the four writes whether implicit or explicit."
+      },
+      "service_tiers": {
+        "param": "/service_tier",
+        "default": "auto",
+        "available": [
+          "auto",
+          "default",
+          "flex",
+          "scale",
+          "priority",
+          "fast"
+        ],
+        "price_multiplier": {
+          "default": 1,
+          "flex": 0.5,
+          "fast": 2,
+          "ultrafast": 6
+        },
+        "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+        "basis": "published",
+        "note": "available is the ServiceTier enum in the pinned OpenAPI description, which does not list ultrafast; the multipliers are from the model page. Batch (v1/batch) is also 50% lower but is a separate endpoint."
+      },
+      "pricing": {
+        "billing": "metered",
+        "currency": "USD",
+        "tokens": {
+          "per": 1000000,
+          "input": 2,
+          "output": 10,
+          "cache_read": 0.1,
+          "cache_write": {
+            "PT30M": 2.5,
+            "PT12H": 5
+          },
+          "overrides": [
+            {
+              "above_input_tokens": 272000,
+              "input": 4,
+              "output": 15,
+              "cache_read": 0.2,
+              "cache_write": {
+                "PT30M": 5,
+                "PT12H": 10
+              }
+            }
+          ]
+        },
+        "source": "https://developers.openai.com/api/docs/pricing",
+        "basis": "published",
+        "note": "Standard tier. Regional processing adds 10% where available (model page).",
+        "regional_multiplier": 1.1
+      },
+      "sessions": {
+        "server_state": true,
+        "source": "https://developers.openai.com/api/docs/guides/conversation-state",
+        "basis": "published"
+      }
+    },
+    "account": {
+      "$schema": "https://0xcopy.github.io/models-metadata/schemas/facts.v0.json",
+      "layer": "account",
+      "as_of": "2026-12-02",
+      "scope": {
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "plan": "chatgpt",
+        "client": "sign-in-with-chatgpt"
+      },
+      "access": {
+        "auth": [
+          "oauth2:authorizationCode"
+        ],
+        "source": "https://developers.openai.com/siwc/llms-full.txt",
+        "basis": "published",
+        "note": "Sign in with ChatGPT, with PKCE."
+      },
+      "tools": {
+        "image_generation": "unsupported",
+        "file_search": "unsupported",
+        "code_interpreter": "unsupported",
+        "computer_use": "unsupported",
+        "mcp": "unsupported",
+        "tool_search": "unsupported"
+      },
+      "controls": {
+        "temperature": {
+          "support": "unsupported",
+          "source": "https://developers.openai.com/siwc/llms-full.txt",
+          "basis": "published"
+        },
+        "top_p": {
+          "support": "unsupported",
+          "source": "https://developers.openai.com/siwc/llms-full.txt",
+          "basis": "published"
+        },
+        "top_logprobs": {
+          "support": "unsupported",
+          "source": "https://developers.openai.com/siwc/llms-full.txt",
+          "basis": "published"
+        },
+        "max_output_tokens": {
+          "support": "unsupported",
+          "source": "https://developers.openai.com/siwc/llms-full.txt",
+          "basis": "published"
+        },
+        "truncation": {
+          "support": "unsupported",
+          "source": "https://developers.openai.com/siwc/llms-full.txt",
+          "basis": "published"
+        },
+        "prompt_cache_retention": {
+          "support": "unsupported",
+          "source": "https://developers.openai.com/siwc/llms-full.txt",
+          "basis": "published"
+        },
+        "previous_response_id": {
+          "support": "unsupported",
+          "source": "https://developers.openai.com/siwc/llms-full.txt",
+          "basis": "published"
+        },
+        "background": {
+          "support": "unsupported",
+          "source": "https://developers.openai.com/siwc/llms-full.txt",
+          "basis": "published"
+        },
+        "conversation": {
+          "support": "unsupported",
+          "source": "https://developers.openai.com/siwc/llms-full.txt",
+          "basis": "published"
+        }
+      },
+      "pricing": {
+        "billing": "subscription",
+        "tokens": null,
+        "source": "https://developers.openai.com/siwc/llms-full.txt",
+        "basis": "published",
+        "note": "Plan usage, then optional credits; limits are set per app by the user."
+      },
+      "sessions": {
+        "server_state": false,
+        "background": false,
+        "transports": [
+          "https+sse",
+          "websocket"
+        ],
+        "source": "https://developers.openai.com/siwc/llms-full.txt",
+        "basis": "published",
+        "note": "store must be false. WebSocket continuation reaches only responses on the same connection."
+      },
+      "limit": {
+        "context": 500000
+      }
+    }
+  },
+  "effective": {
+    "$schema": "https://0xcopy.github.io/models-metadata/schemas/facts.v0.json",
+    "layer": "account",
+    "as_of": "2026-12-02",
+    "scope": {
+      "provider": "openai",
+      "model": "gpt-6.1-sol",
+      "openapi": "https://raw.githubusercontent.com/openai/openai-openapi/14222d8cfd7aa32b1ba966558067cf38b1a24e75/openapi.json",
+      "operation": "createResponse",
+      "plan": "chatgpt",
+      "client": "sign-in-with-chatgpt"
+    },
+    "identity": {
+      "knowledge_cutoff": "2026-04-30",
+      "snapshots": [
+        "gpt-6.1-sol"
+      ],
+      "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+      "basis": "published"
+    },
+    "limit": {
+      "context": 500000,
+      "input": 922000,
+      "output": 128000,
+      "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+      "basis": "published"
+    },
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ],
+      "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+      "basis": "published"
+    },
+    "capabilities": [
+      "streaming",
+      "structured_outputs",
+      "function_calling",
+      "file_search",
+      "image_input",
+      "web_search",
+      "prompt_caching"
+    ],
+    "reasoning": {
+      "param": "/reasoning/effort",
+      "levels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default": "medium",
+      "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+      "basis": "published",
+      "can_disable": false,
+      "note": "The documented levels do not include none."
+    },
+    "access": {
+      "auth": [
+        "oauth2:authorizationCode"
+      ],
+      "source": "https://developers.openai.com/siwc/llms-full.txt",
+      "basis": "published",
+      "note": "Sign in with ChatGPT, with PKCE."
+    },
+    "tools": {
+      "web_search": "supported",
+      "file_search": "unsupported",
+      "image_generation": "unsupported",
+      "code_interpreter": "unsupported",
+      "hosted_shell": "supported",
+      "apply_patch": "supported",
+      "skills": "supported",
+      "computer_use": "unsupported",
+      "mcp": "unsupported",
+      "tool_search": "unsupported"
+    },
+    "controls": {
+      "temperature": {
+        "support": "unsupported",
+        "source": "https://developers.openai.com/siwc/llms-full.txt",
+        "basis": "published",
+        "note": "Remove when reasoning effort is not none; this model has no none level."
+      },
+      "top_p": {
+        "support": "unsupported",
+        "source": "https://developers.openai.com/siwc/llms-full.txt",
+        "basis": "published",
+        "note": "Remove when reasoning effort is not none; this model has no none level."
+      },
+      "top_logprobs": {
+        "support": "unsupported",
+        "source": "https://developers.openai.com/siwc/llms-full.txt",
+        "basis": "published",
+        "note": "Remove when reasoning effort is not none; this model has no none level."
+      },
+      "max_output_tokens": {
+        "support": "unsupported",
+        "source": "https://developers.openai.com/siwc/llms-full.txt",
+        "basis": "published"
+      },
+      "truncation": {
+        "support": "unsupported",
+        "source": "https://developers.openai.com/siwc/llms-full.txt",
+        "basis": "published"
+      },
+      "prompt_cache_retention": {
+        "support": "unsupported",
+        "source": "https://developers.openai.com/siwc/llms-full.txt",
+        "basis": "published"
+      },
+      "previous_response_id": {
+        "support": "unsupported",
+        "source": "https://developers.openai.com/siwc/llms-full.txt",
+        "basis": "published"
+      },
+      "background": {
+        "support": "unsupported",
+        "source": "https://developers.openai.com/siwc/llms-full.txt",
+        "basis": "published"
+      },
+      "conversation": {
+        "support": "unsupported",
+        "source": "https://developers.openai.com/siwc/llms-full.txt",
+        "basis": "published"
+      }
+    },
+    "caching": {
+      "implicit": {
+        "available": true,
+        "min_tokens": 1024,
+        "ttl": [
+          "PT30M",
+          "PT12H"
+        ],
+        "default_ttl": "PT30M",
+        "ttl_param": "/prompt_cache_options/ttl",
+        "ttl_is": "minimum",
+        "max_writes": 4
+      },
+      "explicit": {
+        "available": true,
+        "min_tokens": 1024,
+        "ttl": [
+          "PT30M",
+          "PT12H"
+        ],
+        "default_ttl": "PT30M",
+        "ttl_param": "/prompt_cache_options/ttl",
+        "ttl_is": "minimum",
+        "max_writes": 4,
+        "param": "/prompt_cache_options/mode"
+      },
+      "usage": {
+        "read": "/usage/input_tokens_details/cached_tokens",
+        "write": "/usage/input_tokens_details/cache_write_tokens"
+      },
+      "source": "https://developers.openai.com/api/docs/guides/prompt-caching",
+      "basis": "published",
+      "note": "A breakpoint counts toward the four writes whether implicit or explicit."
+    },
+    "service_tiers": {
+      "param": "/service_tier",
+      "default": "auto",
+      "available": [
+        "auto",
+        "default",
+        "flex",
+        "scale",
+        "priority",
+        "fast"
+      ],
+      "price_multiplier": {
+        "default": 1,
+        "flex": 0.5,
+        "fast": 2,
+        "ultrafast": 6
+      },
+      "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+      "basis": "published",
+      "note": "available is the ServiceTier enum in the pinned OpenAPI description, which does not list ultrafast; the multipliers are from the model page. Batch (v1/batch) is also 50% lower but is a separate endpoint."
+    },
+    "pricing": {
+      "billing": "subscription",
+      "currency": "USD",
+      "tokens": null,
+      "source": "https://developers.openai.com/siwc/llms-full.txt",
+      "basis": "published",
+      "note": "Plan usage, then optional credits; limits are set per app by the user.",
+      "regional_multiplier": 1.1
+    },
+    "sessions": {
+      "server_state": false,
+      "source": "https://developers.openai.com/siwc/llms-full.txt",
+      "basis": "published",
+      "background": false,
+      "transports": [
+        "https+sse",
+        "websocket"
+      ],
+      "note": "store must be false. WebSocket continuation reaches only responses on the same connection."
+    }
+  },
+  "live": []
+}

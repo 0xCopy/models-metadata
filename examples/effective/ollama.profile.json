@@ -1,0 +1,17 @@
+{
+  "workflow": "arazzo/ollama/arazzo.json#profile",
+  "layers": {},
+  "effective": {},
+  "live": [
+    "model.capabilities",
+    "model.limit.trained_context",
+    "model.reasoning.default",
+    "model.reasoning.levels",
+    "provider.deployment.format",
+    "provider.deployment.quantization",
+    "provider.deployment.size_bytes",
+    "provider.deployment.vram_bytes",
+    "provider.limit.context",
+    "provider.template.text"
+  ]
+}

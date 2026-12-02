@@ -1,0 +1,68 @@
+{
+  "workflow": "arazzo/claude-sonnet-5.5/arazzo.json#nous",
+  "layers": {
+    "provider": {
+      "$schema": "https://0xcopy.github.io/models-metadata/schemas/facts.v0.json",
+      "layer": "provider",
+      "as_of": "2026-12-02",
+      "scope": {
+        "provider": "nous",
+        "model": "anthropic/claude-sonnet-5.5"
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 128000,
+        "source": "https://inference-api.nousresearch.com/v1/models",
+        "basis": "published"
+      },
+      "pricing": {
+        "billing": "metered",
+        "currency": "USD",
+        "tokens": {
+          "per": 1,
+          "input": 1.6e-06,
+          "output": 8e-06,
+          "cache_read": 8e-08,
+          "cache_write": {
+            "PT5M": 2e-06
+          }
+        },
+        "source": "https://inference-api.nousresearch.com/v1/models",
+        "basis": "published",
+        "note": "The catalog also lists original prices (0.000002 input, 0.00001 output); the charged prices are 20% lower. No 1-hour write price is listed, so a 1-hour write is unpriced here."
+      }
+    }
+  },
+  "effective": {
+    "$schema": "https://0xcopy.github.io/models-metadata/schemas/facts.v0.json",
+    "layer": "provider",
+    "as_of": "2026-12-02",
+    "scope": {
+      "provider": "nous",
+      "model": "anthropic/claude-sonnet-5.5"
+    },
+    "limit": {
+      "context": 1000000,
+      "output": 128000,
+      "source": "https://inference-api.nousresearch.com/v1/models",
+      "basis": "published"
+    },
+    "pricing": {
+      "billing": "metered",
+      "currency": "USD",
+      "tokens": {
+        "per": 1,
+        "input": 1.6e-06,
+        "output": 8e-06,
+        "cache_read": 8e-08,
+        "cache_write": {
+          "PT5M": 2e-06
+        }
+      },
+      "source": "https://inference-api.nousresearch.com/v1/models",
+      "basis": "published",
+      "note": "The catalog also lists original prices (0.000002 input, 0.00001 output); the charged prices are 20% lower. No 1-hour write price is listed, so a 1-hour write is unpriced here."
+    }
+  },
+  "live": []
+}
