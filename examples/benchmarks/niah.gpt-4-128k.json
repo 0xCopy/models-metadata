@@ -1,0 +1,1150 @@
+{
+  "$schema": "https://0xcopy.github.io/models-metadata/schemas/benchmarks.v0.json",
+  "as_of": "2026-12-02",
+  "subject": {
+    "provider": "openai",
+    "label": "GPT-4 128K (tested 2023-11-08)",
+    "measured_on": "elsewhere"
+  },
+  "results": [
+    {
+      "benchmark": "needle-in-a-haystack",
+      "version": "021385d68d3202e37893e9d3cd29011c569abe30",
+      "url": "https://github.com/gkamradt/needle-in-a-haystack",
+      "metric": "retrieval score (1-10)",
+      "higher_is_better": true,
+      "x": "context_tokens",
+      "y": "score",
+      "by": "depth_percent",
+      "points": [
+        {
+          "context_tokens": 1000,
+          "depth_percent": 0,
+          "score": 10
+        },
+        {
+          "context_tokens": 1000,
+          "depth_percent": 7,
+          "score": 10
+        },
+        {
+          "context_tokens": 1000,
+          "depth_percent": 14,
+          "score": 10
+        },
+        {
+          "context_tokens": 1000,
+          "depth_percent": 21,
+          "score": 10
+        },
+        {
+          "context_tokens": 1000,
+          "depth_percent": 29,
+          "score": 10
+        },
+        {
+          "context_tokens": 1000,
+          "depth_percent": 36,
+          "score": 10
+        },
+        {
+          "context_tokens": 1000,
+          "depth_percent": 43,
+          "score": 10
+        },
+        {
+          "context_tokens": 1000,
+          "depth_percent": 50,
+          "score": 10
+        },
+        {
+          "context_tokens": 1000,
+          "depth_percent": 57,
+          "score": 10
+        },
+        {
+          "context_tokens": 1000,
+          "depth_percent": 64,
+          "score": 10
+        },
+        {
+          "context_tokens": 1000,
+          "depth_percent": 71,
+          "score": 10
+        },
+        {
+          "context_tokens": 1000,
+          "depth_percent": 79,
+          "score": 10
+        },
+        {
+          "context_tokens": 1000,
+          "depth_percent": 86,
+          "score": 10
+        },
+        {
+          "context_tokens": 1000,
+          "depth_percent": 93,
+          "score": 10
+        },
+        {
+          "context_tokens": 10071,
+          "depth_percent": 0,
+          "score": 10
+        },
+        {
+          "context_tokens": 10071,
+          "depth_percent": 7,
+          "score": 10
+        },
+        {
+          "context_tokens": 1000,
+          "depth_percent": 100,
+          "score": 10
+        },
+        {
+          "context_tokens": 10071,
+          "depth_percent": 14,
+          "score": 10
+        },
+        {
+          "context_tokens": 10071,
+          "depth_percent": 21,
+          "score": 10
+        },
+        {
+          "context_tokens": 10071,
+          "depth_percent": 29,
+          "score": 10
+        },
+        {
+          "context_tokens": 10071,
+          "depth_percent": 36,
+          "score": 10
+        },
+        {
+          "context_tokens": 10071,
+          "depth_percent": 43,
+          "score": 10
+        },
+        {
+          "context_tokens": 10071,
+          "depth_percent": 50,
+          "score": 10
+        },
+        {
+          "context_tokens": 10071,
+          "depth_percent": 57,
+          "score": 10
+        },
+        {
+          "context_tokens": 10071,
+          "depth_percent": 64,
+          "score": 10
+        },
+        {
+          "context_tokens": 10071,
+          "depth_percent": 71,
+          "score": 10
+        },
+        {
+          "context_tokens": 10071,
+          "depth_percent": 79,
+          "score": 10
+        },
+        {
+          "context_tokens": 10071,
+          "depth_percent": 86,
+          "score": 10
+        },
+        {
+          "context_tokens": 10071,
+          "depth_percent": 93,
+          "score": 10
+        },
+        {
+          "context_tokens": 10071,
+          "depth_percent": 100,
+          "score": 10
+        },
+        {
+          "context_tokens": 19143,
+          "depth_percent": 0,
+          "score": 10
+        },
+        {
+          "context_tokens": 19143,
+          "depth_percent": 7,
+          "score": 10
+        },
+        {
+          "context_tokens": 19143,
+          "depth_percent": 14,
+          "score": 10
+        },
+        {
+          "context_tokens": 19143,
+          "depth_percent": 21,
+          "score": 10
+        },
+        {
+          "context_tokens": 19143,
+          "depth_percent": 29,
+          "score": 10
+        },
+        {
+          "context_tokens": 19143,
+          "depth_percent": 36,
+          "score": 10
+        },
+        {
+          "context_tokens": 19143,
+          "depth_percent": 43,
+          "score": 10
+        },
+        {
+          "context_tokens": 19143,
+          "depth_percent": 50,
+          "score": 10
+        },
+        {
+          "context_tokens": 19143,
+          "depth_percent": 57,
+          "score": 10
+        },
+        {
+          "context_tokens": 19143,
+          "depth_percent": 64,
+          "score": 10
+        },
+        {
+          "context_tokens": 19143,
+          "depth_percent": 71,
+          "score": 10
+        },
+        {
+          "context_tokens": 19143,
+          "depth_percent": 79,
+          "score": 10
+        },
+        {
+          "context_tokens": 19143,
+          "depth_percent": 86,
+          "score": 10
+        },
+        {
+          "context_tokens": 19143,
+          "depth_percent": 93,
+          "score": 10
+        },
+        {
+          "context_tokens": 19143,
+          "depth_percent": 100,
+          "score": 10
+        },
+        {
+          "context_tokens": 28214,
+          "depth_percent": 0,
+          "score": 10
+        },
+        {
+          "context_tokens": 28214,
+          "depth_percent": 7,
+          "score": 10
+        },
+        {
+          "context_tokens": 28214,
+          "depth_percent": 14,
+          "score": 10
+        },
+        {
+          "context_tokens": 28214,
+          "depth_percent": 21,
+          "score": 10
+        },
+        {
+          "context_tokens": 28214,
+          "depth_percent": 29,
+          "score": 10
+        },
+        {
+          "context_tokens": 28214,
+          "depth_percent": 36,
+          "score": 10
+        },
+        {
+          "context_tokens": 28214,
+          "depth_percent": 43,
+          "score": 10
+        },
+        {
+          "context_tokens": 28214,
+          "depth_percent": 50,
+          "score": 10
+        },
+        {
+          "context_tokens": 28214,
+          "depth_percent": 57,
+          "score": 10
+        },
+        {
+          "context_tokens": 28214,
+          "depth_percent": 64,
+          "score": 10
+        },
+        {
+          "context_tokens": 28214,
+          "depth_percent": 71,
+          "score": 10
+        },
+        {
+          "context_tokens": 28214,
+          "depth_percent": 79,
+          "score": 10
+        },
+        {
+          "context_tokens": 28214,
+          "depth_percent": 86,
+          "score": 10
+        },
+        {
+          "context_tokens": 28214,
+          "depth_percent": 93,
+          "score": 10
+        },
+        {
+          "context_tokens": 28214,
+          "depth_percent": 100,
+          "score": 10
+        },
+        {
+          "context_tokens": 37286,
+          "depth_percent": 0,
+          "score": 10
+        },
+        {
+          "context_tokens": 37286,
+          "depth_percent": 7,
+          "score": 10
+        },
+        {
+          "context_tokens": 37286,
+          "depth_percent": 14,
+          "score": 10
+        },
+        {
+          "context_tokens": 37286,
+          "depth_percent": 21,
+          "score": 10
+        },
+        {
+          "context_tokens": 37286,
+          "depth_percent": 29,
+          "score": 10
+        },
+        {
+          "context_tokens": 37286,
+          "depth_percent": 36,
+          "score": 10
+        },
+        {
+          "context_tokens": 37286,
+          "depth_percent": 43,
+          "score": 10
+        },
+        {
+          "context_tokens": 37286,
+          "depth_percent": 50,
+          "score": 10
+        },
+        {
+          "context_tokens": 37286,
+          "depth_percent": 57,
+          "score": 10
+        },
+        {
+          "context_tokens": 37286,
+          "depth_percent": 64,
+          "score": 10
+        },
+        {
+          "context_tokens": 37286,
+          "depth_percent": 71,
+          "score": 10
+        },
+        {
+          "context_tokens": 37286,
+          "depth_percent": 79,
+          "score": 10
+        },
+        {
+          "context_tokens": 37286,
+          "depth_percent": 86,
+          "score": 10
+        },
+        {
+          "context_tokens": 37286,
+          "depth_percent": 93,
+          "score": 10
+        },
+        {
+          "context_tokens": 37286,
+          "depth_percent": 100,
+          "score": 10
+        },
+        {
+          "context_tokens": 46357,
+          "depth_percent": 0,
+          "score": 10
+        },
+        {
+          "context_tokens": 46357,
+          "depth_percent": 7,
+          "score": 10
+        },
+        {
+          "context_tokens": 46357,
+          "depth_percent": 14,
+          "score": 10
+        },
+        {
+          "context_tokens": 46357,
+          "depth_percent": 29,
+          "score": 10
+        },
+        {
+          "context_tokens": 46357,
+          "depth_percent": 36,
+          "score": 10
+        },
+        {
+          "context_tokens": 46357,
+          "depth_percent": 43,
+          "score": 10
+        },
+        {
+          "context_tokens": 46357,
+          "depth_percent": 50,
+          "score": 10
+        },
+        {
+          "context_tokens": 46357,
+          "depth_percent": 21,
+          "score": 10
+        },
+        {
+          "context_tokens": 46357,
+          "depth_percent": 57,
+          "score": 10
+        },
+        {
+          "context_tokens": 46357,
+          "depth_percent": 64,
+          "score": 10
+        },
+        {
+          "context_tokens": 46357,
+          "depth_percent": 71,
+          "score": 10
+        },
+        {
+          "context_tokens": 46357,
+          "depth_percent": 79,
+          "score": 10
+        },
+        {
+          "context_tokens": 46357,
+          "depth_percent": 86,
+          "score": 10
+        },
+        {
+          "context_tokens": 46357,
+          "depth_percent": 93,
+          "score": 10
+        },
+        {
+          "context_tokens": 46357,
+          "depth_percent": 100,
+          "score": 10
+        },
+        {
+          "context_tokens": 55429,
+          "depth_percent": 0,
+          "score": 10
+        },
+        {
+          "context_tokens": 55429,
+          "depth_percent": 7,
+          "score": 10
+        },
+        {
+          "context_tokens": 55429,
+          "depth_percent": 14,
+          "score": 10
+        },
+        {
+          "context_tokens": 55429,
+          "depth_percent": 21,
+          "score": 10
+        },
+        {
+          "context_tokens": 55429,
+          "depth_percent": 29,
+          "score": 10
+        },
+        {
+          "context_tokens": 55429,
+          "depth_percent": 36,
+          "score": 10
+        },
+        {
+          "context_tokens": 55429,
+          "depth_percent": 43,
+          "score": 10
+        },
+        {
+          "context_tokens": 55429,
+          "depth_percent": 50,
+          "score": 10
+        },
+        {
+          "context_tokens": 55429,
+          "depth_percent": 57,
+          "score": 10
+        },
+        {
+          "context_tokens": 55429,
+          "depth_percent": 64,
+          "score": 10
+        },
+        {
+          "context_tokens": 55429,
+          "depth_percent": 71,
+          "score": 10
+        },
+        {
+          "context_tokens": 55429,
+          "depth_percent": 79,
+          "score": 10
+        },
+        {
+          "context_tokens": 55429,
+          "depth_percent": 86,
+          "score": 10
+        },
+        {
+          "context_tokens": 55429,
+          "depth_percent": 93,
+          "score": 10
+        },
+        {
+          "context_tokens": 55429,
+          "depth_percent": 100,
+          "score": 10
+        },
+        {
+          "context_tokens": 64500,
+          "depth_percent": 0,
+          "score": 10
+        },
+        {
+          "context_tokens": 64500,
+          "depth_percent": 7,
+          "score": 10
+        },
+        {
+          "context_tokens": 64500,
+          "depth_percent": 14,
+          "score": 10
+        },
+        {
+          "context_tokens": 64500,
+          "depth_percent": 21,
+          "score": 10
+        },
+        {
+          "context_tokens": 64500,
+          "depth_percent": 29,
+          "score": 10
+        },
+        {
+          "context_tokens": 64500,
+          "depth_percent": 36,
+          "score": 10
+        },
+        {
+          "context_tokens": 64500,
+          "depth_percent": 43,
+          "score": 10
+        },
+        {
+          "context_tokens": 64500,
+          "depth_percent": 50,
+          "score": 10
+        },
+        {
+          "context_tokens": 64500,
+          "depth_percent": 57,
+          "score": 10
+        },
+        {
+          "context_tokens": 64500,
+          "depth_percent": 64,
+          "score": 10
+        },
+        {
+          "context_tokens": 64500,
+          "depth_percent": 71,
+          "score": 10
+        },
+        {
+          "context_tokens": 64500,
+          "depth_percent": 79,
+          "score": 10
+        },
+        {
+          "context_tokens": 64500,
+          "depth_percent": 86,
+          "score": 10
+        },
+        {
+          "context_tokens": 64500,
+          "depth_percent": 93,
+          "score": 10
+        },
+        {
+          "context_tokens": 64500,
+          "depth_percent": 100,
+          "score": 10
+        },
+        {
+          "context_tokens": 73571,
+          "depth_percent": 0,
+          "score": 10
+        },
+        {
+          "context_tokens": 73571,
+          "depth_percent": 7,
+          "score": 10
+        },
+        {
+          "context_tokens": 73571,
+          "depth_percent": 14,
+          "score": 3
+        },
+        {
+          "context_tokens": 73571,
+          "depth_percent": 21,
+          "score": 10
+        },
+        {
+          "context_tokens": 73571,
+          "depth_percent": 29,
+          "score": 10
+        },
+        {
+          "context_tokens": 73571,
+          "depth_percent": 36,
+          "score": 10
+        },
+        {
+          "context_tokens": 73571,
+          "depth_percent": 43,
+          "score": 10
+        },
+        {
+          "context_tokens": 73571,
+          "depth_percent": 50,
+          "score": 10
+        },
+        {
+          "context_tokens": 73571,
+          "depth_percent": 57,
+          "score": 10
+        },
+        {
+          "context_tokens": 73571,
+          "depth_percent": 64,
+          "score": 10
+        },
+        {
+          "context_tokens": 73571,
+          "depth_percent": 71,
+          "score": 10
+        },
+        {
+          "context_tokens": 73571,
+          "depth_percent": 79,
+          "score": 10
+        },
+        {
+          "context_tokens": 73571,
+          "depth_percent": 86,
+          "score": 10
+        },
+        {
+          "context_tokens": 73571,
+          "depth_percent": 93,
+          "score": 10
+        },
+        {
+          "context_tokens": 73571,
+          "depth_percent": 100,
+          "score": 10
+        },
+        {
+          "context_tokens": 82643,
+          "depth_percent": 0,
+          "score": 10
+        },
+        {
+          "context_tokens": 82643,
+          "depth_percent": 7,
+          "score": 3
+        },
+        {
+          "context_tokens": 82643,
+          "depth_percent": 14,
+          "score": 3
+        },
+        {
+          "context_tokens": 82643,
+          "depth_percent": 21,
+          "score": 10
+        },
+        {
+          "context_tokens": 82643,
+          "depth_percent": 29,
+          "score": 10
+        },
+        {
+          "context_tokens": 82643,
+          "depth_percent": 36,
+          "score": 10
+        },
+        {
+          "context_tokens": 82643,
+          "depth_percent": 43,
+          "score": 7
+        },
+        {
+          "context_tokens": 82643,
+          "depth_percent": 50,
+          "score": 10
+        },
+        {
+          "context_tokens": 82643,
+          "depth_percent": 57,
+          "score": 10
+        },
+        {
+          "context_tokens": 82643,
+          "depth_percent": 64,
+          "score": 10
+        },
+        {
+          "context_tokens": 82643,
+          "depth_percent": 71,
+          "score": 10
+        },
+        {
+          "context_tokens": 82643,
+          "depth_percent": 79,
+          "score": 10
+        },
+        {
+          "context_tokens": 82643,
+          "depth_percent": 86,
+          "score": 10
+        },
+        {
+          "context_tokens": 82643,
+          "depth_percent": 93,
+          "score": 10
+        },
+        {
+          "context_tokens": 82643,
+          "depth_percent": 100,
+          "score": 10
+        },
+        {
+          "context_tokens": 91714,
+          "depth_percent": 0,
+          "score": 10
+        },
+        {
+          "context_tokens": 91714,
+          "depth_percent": 7,
+          "score": 10
+        },
+        {
+          "context_tokens": 91714,
+          "depth_percent": 14,
+          "score": 10
+        },
+        {
+          "context_tokens": 91714,
+          "depth_percent": 21,
+          "score": 10
+        },
+        {
+          "context_tokens": 91714,
+          "depth_percent": 29,
+          "score": 10
+        },
+        {
+          "context_tokens": 91714,
+          "depth_percent": 36,
+          "score": 10
+        },
+        {
+          "context_tokens": 91714,
+          "depth_percent": 43,
+          "score": 10
+        },
+        {
+          "context_tokens": 91714,
+          "depth_percent": 50,
+          "score": 10
+        },
+        {
+          "context_tokens": 91714,
+          "depth_percent": 57,
+          "score": 10
+        },
+        {
+          "context_tokens": 91714,
+          "depth_percent": 64,
+          "score": 10
+        },
+        {
+          "context_tokens": 91714,
+          "depth_percent": 71,
+          "score": 10
+        },
+        {
+          "context_tokens": 91714,
+          "depth_percent": 79,
+          "score": 10
+        },
+        {
+          "context_tokens": 91714,
+          "depth_percent": 86,
+          "score": 10
+        },
+        {
+          "context_tokens": 91714,
+          "depth_percent": 93,
+          "score": 10
+        },
+        {
+          "context_tokens": 91714,
+          "depth_percent": 100,
+          "score": 10
+        },
+        {
+          "context_tokens": 100786,
+          "depth_percent": 0,
+          "score": 10
+        },
+        {
+          "context_tokens": 100786,
+          "depth_percent": 7,
+          "score": 1
+        },
+        {
+          "context_tokens": 100786,
+          "depth_percent": 14,
+          "score": 3
+        },
+        {
+          "context_tokens": 100786,
+          "depth_percent": 21,
+          "score": 10
+        },
+        {
+          "context_tokens": 100786,
+          "depth_percent": 29,
+          "score": 3
+        },
+        {
+          "context_tokens": 100786,
+          "depth_percent": 36,
+          "score": 10
+        },
+        {
+          "context_tokens": 100786,
+          "depth_percent": 43,
+          "score": 3
+        },
+        {
+          "context_tokens": 100786,
+          "depth_percent": 50,
+          "score": 10
+        },
+        {
+          "context_tokens": 100786,
+          "depth_percent": 57,
+          "score": 10
+        },
+        {
+          "context_tokens": 100786,
+          "depth_percent": 64,
+          "score": 10
+        },
+        {
+          "context_tokens": 100786,
+          "depth_percent": 71,
+          "score": 10
+        },
+        {
+          "context_tokens": 100786,
+          "depth_percent": 79,
+          "score": 10
+        },
+        {
+          "context_tokens": 100786,
+          "depth_percent": 86,
+          "score": 10
+        },
+        {
+          "context_tokens": 100786,
+          "depth_percent": 93,
+          "score": 10
+        },
+        {
+          "context_tokens": 100786,
+          "depth_percent": 100,
+          "score": 10
+        },
+        {
+          "context_tokens": 109857,
+          "depth_percent": 0,
+          "score": 10
+        },
+        {
+          "context_tokens": 109857,
+          "depth_percent": 7,
+          "score": 10
+        },
+        {
+          "context_tokens": 109857,
+          "depth_percent": 14,
+          "score": 3
+        },
+        {
+          "context_tokens": 109857,
+          "depth_percent": 21,
+          "score": 10
+        },
+        {
+          "context_tokens": 109857,
+          "depth_percent": 29,
+          "score": 10
+        },
+        {
+          "context_tokens": 109857,
+          "depth_percent": 36,
+          "score": 10
+        },
+        {
+          "context_tokens": 109857,
+          "depth_percent": 43,
+          "score": 10
+        },
+        {
+          "context_tokens": 109857,
+          "depth_percent": 50,
+          "score": 10
+        },
+        {
+          "context_tokens": 109857,
+          "depth_percent": 57,
+          "score": 10
+        },
+        {
+          "context_tokens": 109857,
+          "depth_percent": 64,
+          "score": 10
+        },
+        {
+          "context_tokens": 109857,
+          "depth_percent": 71,
+          "score": 10
+        },
+        {
+          "context_tokens": 109857,
+          "depth_percent": 79,
+          "score": 10
+        },
+        {
+          "context_tokens": 109857,
+          "depth_percent": 86,
+          "score": 10
+        },
+        {
+          "context_tokens": 109857,
+          "depth_percent": 93,
+          "score": 10
+        },
+        {
+          "context_tokens": 109857,
+          "depth_percent": 100,
+          "score": 10
+        },
+        {
+          "context_tokens": 118929,
+          "depth_percent": 0,
+          "score": 10
+        },
+        {
+          "context_tokens": 118929,
+          "depth_percent": 7,
+          "score": 1
+        },
+        {
+          "context_tokens": 118929,
+          "depth_percent": 14,
+          "score": 10
+        },
+        {
+          "context_tokens": 118929,
+          "depth_percent": 21,
+          "score": 5
+        },
+        {
+          "context_tokens": 118929,
+          "depth_percent": 29,
+          "score": 10
+        },
+        {
+          "context_tokens": 118929,
+          "depth_percent": 36,
+          "score": 10
+        },
+        {
+          "context_tokens": 118929,
+          "depth_percent": 43,
+          "score": 10
+        },
+        {
+          "context_tokens": 118929,
+          "depth_percent": 50,
+          "score": 3
+        },
+        {
+          "context_tokens": 118929,
+          "depth_percent": 57,
+          "score": 10
+        },
+        {
+          "context_tokens": 118929,
+          "depth_percent": 64,
+          "score": 10
+        },
+        {
+          "context_tokens": 118929,
+          "depth_percent": 71,
+          "score": 10
+        },
+        {
+          "context_tokens": 118929,
+          "depth_percent": 79,
+          "score": 10
+        },
+        {
+          "context_tokens": 118929,
+          "depth_percent": 86,
+          "score": 10
+        },
+        {
+          "context_tokens": 118929,
+          "depth_percent": 93,
+          "score": 10
+        },
+        {
+          "context_tokens": 118929,
+          "depth_percent": 100,
+          "score": 10
+        },
+        {
+          "context_tokens": 128000,
+          "depth_percent": 7,
+          "score": 3
+        },
+        {
+          "context_tokens": 128000,
+          "depth_percent": 0,
+          "score": 10
+        },
+        {
+          "context_tokens": 128000,
+          "depth_percent": 14,
+          "score": 1
+        },
+        {
+          "context_tokens": 128000,
+          "depth_percent": 21,
+          "score": 3
+        },
+        {
+          "context_tokens": 128000,
+          "depth_percent": 29,
+          "score": 10
+        },
+        {
+          "context_tokens": 128000,
+          "depth_percent": 36,
+          "score": 10
+        },
+        {
+          "context_tokens": 128000,
+          "depth_percent": 43,
+          "score": 3
+        },
+        {
+          "context_tokens": 128000,
+          "depth_percent": 50,
+          "score": 10
+        },
+        {
+          "context_tokens": 128000,
+          "depth_percent": 57,
+          "score": 10
+        },
+        {
+          "context_tokens": 128000,
+          "depth_percent": 64,
+          "score": 10
+        },
+        {
+          "context_tokens": 128000,
+          "depth_percent": 71,
+          "score": 10
+        },
+        {
+          "context_tokens": 128000,
+          "depth_percent": 79,
+          "score": 3
+        },
+        {
+          "context_tokens": 128000,
+          "depth_percent": 86,
+          "score": 3
+        },
+        {
+          "context_tokens": 128000,
+          "depth_percent": 93,
+          "score": 10
+        },
+        {
+          "context_tokens": 128000,
+          "depth_percent": 100,
+          "score": 10
+        }
+      ],
+      "source": "https://raw.githubusercontent.com/gkamradt/needle-in-a-haystack/021385d68d3202e37893e9d3cd29011c569abe30/original_results/OpenAI_Original_Results/OpenAI_OriginalResults.json",
+      "basis": "published"
+    }
+  ]
+}

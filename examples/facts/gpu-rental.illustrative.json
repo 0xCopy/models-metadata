@@ -1,0 +1,41 @@
+{
+  "$schema": "https://0xcopy.github.io/models-metadata/schemas/facts.v0.json",
+  "layer": "provider",
+  "as_of": "2026-12-02",
+  "scope": {
+    "provider": "example-gpu-rental",
+    "model": "llama3.1:8b",
+    "region": "example-region"
+  },
+  "deployment": {
+    "engine": "llama.cpp",
+    "format": "gguf",
+    "quantization": "Q8_0",
+    "gpu": "A40 48GB",
+    "gpus": 1,
+    "basis": "measured"
+  },
+  "pricing": {
+    "billing": "metered",
+    "currency": "USD",
+    "tokens": null,
+    "time": {
+      "gpu_hour": 0.4,
+      "gpu": "A40 48GB",
+      "gpus": 1,
+      "market": "on_demand",
+      "increment": "PT1S",
+      "minimum": "PT1M"
+    },
+    "transfer": {
+      "unit_bytes": 1073741824,
+      "ingress": 0,
+      "egress": 0.09
+    },
+    "storage": {
+      "gb_month": 0.07
+    },
+    "basis": "assumed",
+    "note": "Illustrative numbers, not a quote. A pass-through host bills rented GPU time, data moved and storage instead of tokens."
+  }
+}

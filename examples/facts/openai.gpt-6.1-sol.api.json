@@ -1,0 +1,111 @@
+{
+  "$schema": "https://0xcopy.github.io/models-metadata/schemas/facts.v0.json",
+  "layer": "provider",
+  "as_of": "2026-12-02",
+  "scope": {
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "openapi": "https://raw.githubusercontent.com/openai/openai-openapi/14222d8cfd7aa32b1ba966558067cf38b1a24e75/openapi.json",
+    "operation": "createResponse"
+  },
+  "pricing": {
+    "billing": "metered",
+    "currency": "USD",
+    "tokens": {
+      "per": 1000000,
+      "input": 2,
+      "output": 10,
+      "cache_read": 0.1,
+      "cache_write": {
+        "PT30M": 2.5,
+        "PT12H": 5
+      },
+      "overrides": [
+        {
+          "above_input_tokens": 272000,
+          "input": 4,
+          "output": 15,
+          "cache_read": 0.2,
+          "cache_write": {
+            "PT30M": 5,
+            "PT12H": 10
+          }
+        }
+      ]
+    },
+    "source": "https://developers.openai.com/api/docs/pricing",
+    "basis": "published",
+    "note": "Standard tier. Batch and Flex are 50% lower; Fast is 2x (model page)."
+  },
+  "caching": {
+    "implicit": {
+      "available": true,
+      "min_tokens": 1024,
+      "ttl": [
+        "PT30M",
+        "PT12H"
+      ],
+      "default_ttl": "PT30M",
+      "ttl_param": "/prompt_cache_options/ttl",
+      "ttl_is": "minimum",
+      "max_writes": 4
+    },
+    "explicit": {
+      "available": true,
+      "min_tokens": 1024,
+      "ttl": [
+        "PT30M",
+        "PT12H"
+      ],
+      "default_ttl": "PT30M",
+      "ttl_param": "/prompt_cache_options/ttl",
+      "ttl_is": "minimum",
+      "max_writes": 4,
+      "param": "/prompt_cache_options/mode"
+    },
+    "usage": {
+      "read": "/usage/input_tokens_details/cached_tokens",
+      "write": "/usage/input_tokens_details/cache_write_tokens"
+    },
+    "source": "https://developers.openai.com/api/docs/guides/prompt-caching",
+    "basis": "published",
+    "note": "A breakpoint counts toward the four writes whether implicit or explicit."
+  },
+  "sessions": {
+    "server_state": true,
+    "source": "https://developers.openai.com/api/docs/guides/conversation-state",
+    "basis": "published"
+  },
+  "controls": {
+    "temperature": {
+      "support": "unsupported",
+      "source": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md",
+      "basis": "published",
+      "note": "Remove when reasoning effort is not none; this model has no none level."
+    },
+    "top_p": {
+      "support": "unsupported",
+      "source": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md",
+      "basis": "published",
+      "note": "Remove when reasoning effort is not none; this model has no none level."
+    },
+    "top_logprobs": {
+      "support": "unsupported",
+      "source": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md",
+      "basis": "published",
+      "note": "Remove when reasoning effort is not none; this model has no none level."
+    }
+  },
+  "tools": {
+    "web_search": "supported",
+    "file_search": "supported",
+    "image_generation": "supported",
+    "code_interpreter": "supported",
+    "hosted_shell": "supported",
+    "apply_patch": "supported",
+    "skills": "supported",
+    "computer_use": "supported",
+    "mcp": "supported",
+    "tool_search": "supported"
+  }
+}

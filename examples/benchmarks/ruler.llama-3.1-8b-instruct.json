@@ -1,0 +1,53 @@
+{
+  "$schema": "https://0xcopy.github.io/models-metadata/schemas/benchmarks.v0.json",
+  "as_of": "2026-12-02",
+  "subject": {
+    "model": "meta-llama/Meta-Llama-3.1-8B-Instruct",
+    "label": "Llama3.1 (8B)",
+    "measured_on": "elsewhere"
+  },
+  "results": [
+    {
+      "benchmark": "RULER",
+      "version": "db43f92ff634bbce1c33d1fb15858aec4bba509a",
+      "url": "https://github.com/NVIDIA/RULER",
+      "metric": "accuracy (%)",
+      "higher_is_better": true,
+      "x": "context_tokens",
+      "y": "accuracy",
+      "points": [
+        {
+          "context_tokens": 4096,
+          "accuracy": 95.5
+        },
+        {
+          "context_tokens": 8192,
+          "accuracy": 93.8
+        },
+        {
+          "context_tokens": 16384,
+          "accuracy": 91.6
+        },
+        {
+          "context_tokens": 32768,
+          "accuracy": 87.4
+        },
+        {
+          "context_tokens": 65536,
+          "accuracy": 84.7
+        },
+        {
+          "context_tokens": 131072,
+          "accuracy": 77.0
+        }
+      ],
+      "value": 88.3,
+      "threshold": 85.6,
+      "claimed_context": 131072,
+      "effective_context": 32768,
+      "source": "https://github.com/NVIDIA/RULER/blob/db43f92ff634bbce1c33d1fb15858aec4bba509a/README.md",
+      "basis": "published",
+      "note": "threshold is Llama-2-7B at 4K; effective_context is the longest length above it. Lengths per scripts/config_models.sh."
+    }
+  ]
+}

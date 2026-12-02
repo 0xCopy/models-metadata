@@ -1,0 +1,72 @@
+{
+  "$schema": "https://0xcopy.github.io/models-metadata/schemas/facts.v0.json",
+  "layer": "provider",
+  "as_of": "2026-12-02",
+  "scope": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5.5",
+    "api_version": "2026-10-21"
+  },
+  "pricing": {
+    "billing": "metered",
+    "currency": "USD",
+    "tokens": {
+      "per": 1000000,
+      "input": 2,
+      "output": 10,
+      "cache_read": 0.1,
+      "cache_write": {
+        "PT5M": 2.5,
+        "PT1H": 4
+      }
+    },
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+    "basis": "published",
+    "note": "Cache hits and refreshes are 0.05x base input on this model."
+  },
+  "caching": {
+    "implicit": {
+      "available": false
+    },
+    "explicit": {
+      "available": true,
+      "param": "/cache_control",
+      "min_tokens": 512,
+      "ttl": [
+        "PT5M",
+        "PT1H"
+      ],
+      "default_ttl": "PT5M",
+      "ttl_param": "/cache_control/ttl",
+      "ttl_is": "sliding",
+      "refresh_on_hit": true
+    },
+    "usage": {
+      "read": "/usage/cache_read_input_tokens",
+      "write": "/usage/cache_creation_input_tokens"
+    },
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+    "basis": "published",
+    "note": "Automatic caching is one top-level cache_control field; nothing is cached without it. min_tokens is for the Claude API, AWS, Google Cloud and Foundry."
+  },
+  "controls": {
+    "temperature": {
+      "support": "rejected",
+      "source": "https://platform.claude.com/docs/en/api/migration-2026-10-21",
+      "basis": "published",
+      "note": "400 even at the default value."
+    },
+    "top_p": {
+      "support": "rejected",
+      "source": "https://platform.claude.com/docs/en/api/migration-2026-10-21",
+      "basis": "published",
+      "note": "400 even at the default value."
+    },
+    "top_k": {
+      "support": "rejected",
+      "source": "https://platform.claude.com/docs/en/api/migration-2026-10-21",
+      "basis": "published",
+      "note": "400 even at the default value."
+    }
+  }
+}

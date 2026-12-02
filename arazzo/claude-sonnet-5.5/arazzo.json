@@ -1,0 +1,102 @@
+{
+  "arazzo": "1.1.0",
+  "$self": "https://0xcopy.github.io/models-metadata/arazzo/claude-sonnet-5.5/arazzo.json",
+  "info": {
+    "title": "Claude Sonnet 5.5 on three routes",
+    "version": "0.1.0",
+    "description": "One model, three provider layers: Anthropic's API, OpenRouter and Nous. Each route has its own prices and limits."
+  },
+  "sourceDescriptions": [
+    {
+      "name": "facts",
+      "url": "../../openapi/facts-host.v0.json",
+      "type": "openapi"
+    }
+  ],
+  "workflows": [
+    {
+      "workflowId": "anthropic",
+      "summary": "Anthropic API",
+      "steps": [
+        {
+          "stepId": "provider_facts",
+          "operationId": "$sourceDescriptions.facts.getFacts",
+          "parameters": [
+            {
+              "name": "document",
+              "in": "path",
+              "value": "anthropic.claude-sonnet-5.5.api.json"
+            }
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            }
+          ],
+          "outputs": {
+            "facts": "$response.body"
+          }
+        }
+      ],
+      "outputs": {
+        "provider": "$steps.provider_facts.outputs.facts"
+      }
+    },
+    {
+      "workflowId": "openrouter",
+      "summary": "OpenRouter",
+      "steps": [
+        {
+          "stepId": "provider_facts",
+          "operationId": "$sourceDescriptions.facts.getFacts",
+          "parameters": [
+            {
+              "name": "document",
+              "in": "path",
+              "value": "openrouter.claude-sonnet-5.5.json"
+            }
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            }
+          ],
+          "outputs": {
+            "facts": "$response.body"
+          }
+        }
+      ],
+      "outputs": {
+        "provider": "$steps.provider_facts.outputs.facts"
+      }
+    },
+    {
+      "workflowId": "nous",
+      "summary": "Nous inference API",
+      "steps": [
+        {
+          "stepId": "provider_facts",
+          "operationId": "$sourceDescriptions.facts.getFacts",
+          "parameters": [
+            {
+              "name": "document",
+              "in": "path",
+              "value": "nous.claude-sonnet-5.5.json"
+            }
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            }
+          ],
+          "outputs": {
+            "facts": "$response.body"
+          }
+        }
+      ],
+      "outputs": {
+        "provider": "$steps.provider_facts.outputs.facts"
+      }
+    }
+  ]
+}

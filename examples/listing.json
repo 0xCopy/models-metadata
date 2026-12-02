@@ -1,0 +1,31 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "gpt-6.1-sol",
+      "object": "model",
+      "created": 1777507200,
+      "owned_by": "openai",
+      "shutdown_date": null,
+      "describedby": [
+        {
+          "mediaType": "application/vnd.oai.workflows+json;version=1.1.0",
+          "digest": "sha256:413da9d82f0bac2467e5387a40bfe9d2aed738c2bf3dc1d20e431dac1f2ee353",
+          "size": 5330,
+          "urls": [
+            "https://0xcopy.github.io/models-metadata/arazzo/openai/arazzo.json"
+          ],
+          "annotations": {
+            "org.opencontainers.image.title": "profile"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-4o",
+      "object": "model",
+      "created": 1715367049,
+      "owned_by": "system"
+    }
+  ]
+}

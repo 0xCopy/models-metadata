@@ -1,0 +1,84 @@
+{
+  "$schema": "https://0xcopy.github.io/models-metadata/schemas/facts.v0.json",
+  "layer": "account",
+  "as_of": "2026-12-02",
+  "scope": {
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "plan": "chatgpt",
+    "client": "sign-in-with-chatgpt"
+  },
+  "pricing": {
+    "billing": "subscription",
+    "tokens": null,
+    "source": "https://developers.openai.com/siwc/llms-full.txt",
+    "basis": "published",
+    "note": "Plan usage, then optional credits; limits are set per app by the user."
+  },
+  "sessions": {
+    "server_state": false,
+    "background": false,
+    "transports": [
+      "https+sse",
+      "websocket"
+    ],
+    "source": "https://developers.openai.com/siwc/llms-full.txt",
+    "basis": "published",
+    "note": "store must be false. WebSocket continuation reaches only responses on the same connection."
+  },
+  "controls": {
+    "temperature": {
+      "support": "unsupported",
+      "source": "https://developers.openai.com/siwc/llms-full.txt",
+      "basis": "published"
+    },
+    "top_p": {
+      "support": "unsupported",
+      "source": "https://developers.openai.com/siwc/llms-full.txt",
+      "basis": "published"
+    },
+    "top_logprobs": {
+      "support": "unsupported",
+      "source": "https://developers.openai.com/siwc/llms-full.txt",
+      "basis": "published"
+    },
+    "max_output_tokens": {
+      "support": "unsupported",
+      "source": "https://developers.openai.com/siwc/llms-full.txt",
+      "basis": "published"
+    },
+    "truncation": {
+      "support": "unsupported",
+      "source": "https://developers.openai.com/siwc/llms-full.txt",
+      "basis": "published"
+    },
+    "prompt_cache_retention": {
+      "support": "unsupported",
+      "source": "https://developers.openai.com/siwc/llms-full.txt",
+      "basis": "published"
+    },
+    "previous_response_id": {
+      "support": "unsupported",
+      "source": "https://developers.openai.com/siwc/llms-full.txt",
+      "basis": "published"
+    },
+    "background": {
+      "support": "unsupported",
+      "source": "https://developers.openai.com/siwc/llms-full.txt",
+      "basis": "published"
+    },
+    "conversation": {
+      "support": "unsupported",
+      "source": "https://developers.openai.com/siwc/llms-full.txt",
+      "basis": "published"
+    }
+  },
+  "tools": {
+    "image_generation": "unsupported",
+    "file_search": "unsupported",
+    "code_interpreter": "unsupported",
+    "computer_use": "unsupported",
+    "mcp": "unsupported",
+    "tool_search": "unsupported"
+  }
+}

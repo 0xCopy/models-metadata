@@ -1,0 +1,928 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://0xcopy.github.io/models-metadata/schemas/facts.v0.json",
+  "title": "Model facts v0 (proposal)",
+  "description": "How one route serves one model, at one layer (model, provider or account). Every member is optional. Absent: unknown at this layer. null: documented as not applying here, which overrides a less specific layer. Arrays replace. See spec/profile.md.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "layer": {
+      "enum": [
+        "model",
+        "provider",
+        "account"
+      ]
+    },
+    "as_of": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "openapi": {
+          "type": "string",
+          "description": "URL of the OpenAPI or AsyncAPI description of the route."
+        },
+        "operation": {
+          "type": "string",
+          "description": "operationId in that description."
+        },
+        "api_version": {
+          "type": "string"
+        },
+        "plan": {
+          "type": "string"
+        },
+        "client": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "limit": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "context": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "input": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "output": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "trained_context": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "source": {
+              "type": "string",
+              "description": "URL of the page or API response the values come from."
+            },
+            "basis": {
+              "enum": [
+                "published",
+                "measured",
+                "assumed"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false,
+          "description": "Token limits as served on this route. trained_context is the model's own maximum."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "modalities": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "output": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "source": {
+              "type": "string",
+              "description": "URL of the page or API response the values come from."
+            },
+            "basis": {
+              "enum": [
+                "published",
+                "measured",
+                "assumed"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "tools": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "supported",
+          "ignored",
+          "rejected",
+          "unsupported"
+        ],
+        "description": "supported: honored. ignored: accepted and not applied. rejected: the request fails. unsupported: documented as not supported, effect not stated."
+      },
+      "description": "Hosted tool name to support."
+    },
+    "reasoning": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "param": {
+              "type": "string"
+            },
+            "levels": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "string",
+                  "boolean"
+                ]
+              }
+            },
+            "default": {
+              "type": [
+                "string",
+                "boolean"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "description": "URL of the page or API response the values come from."
+            },
+            "basis": {
+              "enum": [
+                "published",
+                "measured",
+                "assumed"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false,
+          "description": "Levels are the values the request field accepts, in the provider's own spelling."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "controls": {
+      "type": "object",
+      "description": "Sampling and request controls, keyed by request field name.",
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "support": {
+                "enum": [
+                  "supported",
+                  "ignored",
+                  "rejected",
+                  "unsupported"
+                ],
+                "description": "supported: honored. ignored: accepted and not applied. rejected: the request fails. unsupported: documented as not supported, effect not stated."
+              },
+              "default": true,
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "recommended": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Value recommended by the provider, keyed by task."
+              },
+              "source": {
+                "type": "string",
+                "description": "URL of the page or API response the values come from."
+              },
+              "basis": {
+                "enum": [
+                  "published",
+                  "measured",
+                  "assumed"
+                ]
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "template": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "format": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            },
+            "rendered_by": {
+              "enum": [
+                "server",
+                "client"
+              ]
+            },
+            "kwargs": {
+              "type": "object",
+              "description": "Template variables the request may set, with their defaults."
+            },
+            "source": {
+              "type": "string",
+              "description": "URL of the page or API response the values come from."
+            },
+            "basis": {
+              "enum": [
+                "published",
+                "measured",
+                "assumed"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "caching": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "implicit": {
+              "type": "object",
+              "properties": {
+                "available": {
+                  "type": "boolean"
+                },
+                "on_by_default": {
+                  "type": "boolean"
+                },
+                "param": {
+                  "type": "string",
+                  "description": "Request field that turns it on or sets breakpoints."
+                },
+                "min_tokens": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "ttl": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+                  },
+                  "uniqueItems": true
+                },
+                "default_ttl": {
+                  "type": "string",
+                  "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+                },
+                "ttl_is": {
+                  "enum": [
+                    "minimum",
+                    "sliding",
+                    "best_effort"
+                  ]
+                },
+                "refresh_on_hit": {
+                  "type": "boolean"
+                },
+                "max_writes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "ttl_param": {
+                  "type": "string",
+                  "description": "Request field that selects the lifetime."
+                }
+              },
+              "additionalProperties": false
+            },
+            "explicit": {
+              "type": "object",
+              "properties": {
+                "available": {
+                  "type": "boolean"
+                },
+                "on_by_default": {
+                  "type": "boolean"
+                },
+                "param": {
+                  "type": "string",
+                  "description": "Request field that turns it on or sets breakpoints."
+                },
+                "min_tokens": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "ttl": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+                  },
+                  "uniqueItems": true
+                },
+                "default_ttl": {
+                  "type": "string",
+                  "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+                },
+                "ttl_is": {
+                  "enum": [
+                    "minimum",
+                    "sliding",
+                    "best_effort"
+                  ]
+                },
+                "refresh_on_hit": {
+                  "type": "boolean"
+                },
+                "max_writes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "ttl_param": {
+                  "type": "string",
+                  "description": "Request field that selects the lifetime."
+                }
+              },
+              "additionalProperties": false
+            },
+            "usage": {
+              "type": "object",
+              "properties": {
+                "read": {
+                  "type": "string"
+                },
+                "write": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "description": "JSON Pointers to the cache counters in a response."
+            },
+            "source": {
+              "type": "string",
+              "description": "URL of the page or API response the values come from."
+            },
+            "basis": {
+              "enum": [
+                "published",
+                "measured",
+                "assumed"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "pricing": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "billing": {
+              "enum": [
+                "metered",
+                "subscription",
+                "credits",
+                "free",
+                "x402"
+              ]
+            },
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "tokens": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "per": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "input": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "output": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "reasoning": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "cache_read": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "cache_write": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string",
+                        "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+                      },
+                      "additionalProperties": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "description": "Price per write, keyed by cache lifetime (ISO 8601 duration)."
+                    },
+                    "overrides": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "above_input_tokens": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "input": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "output": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "reasoning": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "cache_read": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "cache_write": {
+                            "type": "object",
+                            "propertyNames": {
+                              "type": "string",
+                              "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+                            },
+                            "additionalProperties": {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            "description": "Price per write, keyed by cache lifetime (ISO 8601 duration)."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Rates for the whole request when its input exceeds the threshold."
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "time": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "gpu_hour": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "gpu": {
+                      "type": "string"
+                    },
+                    "gpus": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "market": {
+                      "enum": [
+                        "on_demand",
+                        "spot",
+                        "interruptible",
+                        "reserved"
+                      ]
+                    },
+                    "increment": {
+                      "type": "string",
+                      "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+                    },
+                    "minimum": {
+                      "type": "string",
+                      "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "transfer": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "unit_bytes": {
+                      "enum": [
+                        1000000000,
+                        1073741824
+                      ]
+                    },
+                    "ingress": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "egress": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Price per unit_bytes moved."
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "calls": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number",
+                "minimum": 0
+              },
+              "description": "Price per call, keyed by tool or endpoint."
+            },
+            "units": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number",
+                "minimum": 0
+              },
+              "description": "Price per non-token unit, for example audio_minute."
+            },
+            "recurring": {
+              "type": "object",
+              "properties": {
+                "month": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "year": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false
+            },
+            "x402": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "schemes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true
+                },
+                "networks": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true
+                }
+              },
+              "additionalProperties": false
+            },
+            "source": {
+              "type": "string",
+              "description": "URL of the page or API response the values come from."
+            },
+            "basis": {
+              "enum": [
+                "published",
+                "measured",
+                "assumed"
+              ]
+            },
+            "note": {
+              "type": "string"
+            },
+            "storage": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "gb_month": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sessions": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "server_state": {
+              "type": "boolean",
+              "description": "The provider stores responses or conversations that later requests can reference."
+            },
+            "compaction": {
+              "type": "boolean"
+            },
+            "background": {
+              "type": "boolean"
+            },
+            "resume": {
+              "type": "boolean"
+            },
+            "steer": {
+              "type": "boolean"
+            },
+            "subagents": {
+              "type": "boolean"
+            },
+            "transports": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "source": {
+              "type": "string",
+              "description": "URL of the page or API response the values come from."
+            },
+            "basis": {
+              "enum": [
+                "published",
+                "measured",
+                "assumed"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "deployment": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "engine": {
+              "type": "string"
+            },
+            "format": {
+              "type": "string"
+            },
+            "quantization": {
+              "type": "string"
+            },
+            "precision": {
+              "type": "string"
+            },
+            "profile": {
+              "type": "string"
+            },
+            "gpu": {
+              "type": "string"
+            },
+            "gpus": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "source": {
+              "type": "string",
+              "description": "URL of the page or API response the values come from."
+            },
+            "basis": {
+              "enum": [
+                "published",
+                "measured",
+                "assumed"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "lifecycle": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "deprecation": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+            },
+            "sunset": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+            },
+            "replacement": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string",
+              "description": "URL of the page or API response the values come from."
+            },
+            "basis": {
+              "enum": [
+                "published",
+                "measured",
+                "assumed"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "balance": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "credits_included": {
+              "type": "number",
+              "minimum": 0
+            },
+            "credits_purchased": {
+              "type": "number",
+              "minimum": 0
+            },
+            "allowance": {
+              "type": "number",
+              "minimum": 0
+            },
+            "period_until": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+            },
+            "source": {
+              "type": "string",
+              "description": "URL of the page or API response the values come from."
+            },
+            "basis": {
+              "enum": [
+                "published",
+                "measured",
+                "assumed"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false,
+          "description": "Account balances at the time read (basis measured)."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

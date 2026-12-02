@@ -1,0 +1,166 @@
+{
+  "arazzo": "1.1.0",
+  "$self": "https://0xcopy.github.io/models-metadata/arazzo/ollama/arazzo.json",
+  "info": {
+    "title": "Ollama model profile",
+    "version": "0.1.0",
+    "description": "Reads the model, provider and account layers from Ollama's own API. Nothing here is restated: every value comes from a response."
+  },
+  "sourceDescriptions": [
+    {
+      "name": "ollama",
+      "url": "https://docs.ollama.com/openapi.yaml",
+      "type": "openapi"
+    }
+  ],
+  "workflows": [
+    {
+      "workflowId": "profile",
+      "summary": "Model and provider layers for one local model",
+      "inputs": {
+        "type": "object",
+        "required": [
+          "model",
+          "context"
+        ],
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "context": {
+            "type": "integer",
+            "description": "Context to load the model with (num_ctx). The operator's choice, which is why it is the provider layer and not the model's."
+          }
+        }
+      },
+      "steps": [
+        {
+          "stepId": "show",
+          "operationId": "$sourceDescriptions.ollama.show",
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "model": "$inputs.model"
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            }
+          ],
+          "outputs": {
+            "capabilities": "$response.body#/capabilities",
+            "thinking_values": "$response.body#/thinking/values",
+            "thinking_default": "$response.body#/thinking/default",
+            "template": "$response.body#/template",
+            "format": "$response.body#/details/format",
+            "quantization": "$response.body#/details/quantization_level",
+            "trained_context": {
+              "context": "$response.body",
+              "type": "jsonpointer",
+              "selector": "/model_info/{$response.body#/model_info/general.architecture}.context_length"
+            }
+          }
+        },
+        {
+          "stepId": "load",
+          "description": "An empty prompt loads the model without generating (Ollama FAQ: preload a model).",
+          "operationId": "$sourceDescriptions.ollama.generate",
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "model": "$inputs.model",
+              "prompt": "",
+              "stream": false,
+              "options": {
+                "num_ctx": "$inputs.context"
+              }
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            }
+          ]
+        },
+        {
+          "stepId": "running",
+          "operationId": "$sourceDescriptions.ollama.ps",
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            },
+            {
+              "context": "$response.body",
+              "type": "jsonpath",
+              "condition": "$.models[?@.model == '{$inputs.model}']"
+            }
+          ],
+          "outputs": {
+            "context": {
+              "context": "$response.body",
+              "type": "jsonpath",
+              "selector": "$.models[?@.model == '{$inputs.model}'].context_length"
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "model.capabilities": "$steps.show.outputs.capabilities",
+        "model.reasoning.levels": "$steps.show.outputs.thinking_values",
+        "model.reasoning.default": "$steps.show.outputs.thinking_default",
+        "model.limit.trained_context": "$steps.show.outputs.trained_context",
+        "provider.template.text": "$steps.show.outputs.template",
+        "provider.deployment.format": "$steps.show.outputs.format",
+        "provider.deployment.quantization": "$steps.show.outputs.quantization",
+        "provider.limit.context": "$steps.running.outputs.context"
+      }
+    },
+    {
+      "workflowId": "account",
+      "summary": "Account layer from Ollama's cloud",
+      "inputs": {
+        "type": "object",
+        "required": [
+          "api_key"
+        ],
+        "properties": {
+          "api_key": {
+            "type": "string",
+            "format": "password"
+          }
+        }
+      },
+      "steps": [
+        {
+          "stepId": "balance",
+          "operationId": "$sourceDescriptions.ollama.balance",
+          "parameters": [
+            {
+              "name": "Authorization",
+              "in": "header",
+              "value": "Bearer {$inputs.api_key}"
+            }
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            }
+          ],
+          "outputs": {
+            "included": "$response.body#/included/balance_usd",
+            "allowance": "$response.body#/included/allowance_usd",
+            "until": "$response.body#/included/period/until",
+            "purchased": "$response.body#/purchased/balance_usd"
+          }
+        }
+      ],
+      "outputs": {
+        "account.balance.credits_included": "$steps.balance.outputs.included",
+        "account.balance.allowance": "$steps.balance.outputs.allowance",
+        "account.balance.period_until": "$steps.balance.outputs.until",
+        "account.balance.credits_purchased": "$steps.balance.outputs.purchased"
+      }
+    }
+  ]
+}

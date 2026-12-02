@@ -1,0 +1,17 @@
+# models-metadata
+
+A proposal for describing how a route serves a model (limits, controls, caching, prices, sessions, benchmarks) as [Arazzo 1.1](https://spec.openapis.org/arazzo/v1.1.0.html) workflows over the OpenAPI descriptions providers already publish.
+
+- Specification: [spec/profile.md](spec/profile.md)
+- Schemas: [schemas/](schemas/) (facts, benchmarks, listing extension)
+- Workflows: [arazzo/](arazzo/)
+- Examples: [examples/](examples/)
+
+Status: version 0, not deployed by any provider. Facts in the examples were read from the cited pages on 2026-12-02.
+
+## Checks
+
+    python -m pip install jsonschema pytest
+    python -m pytest tests
+
+The tests validate the schemas, every example, and every workflow against the published Arazzo 1.1 schema, and check that each step names an operation in its source description and each output names a facts path. `tools/describe.py` refreshes the descriptor digests in `examples/listing.json` after a workflow changes.

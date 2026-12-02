@@ -1,0 +1,196 @@
+{
+  "arazzo": "1.1.0",
+  "$self": "https://0xcopy.github.io/models-metadata/arazzo/openai/arazzo.json",
+  "info": {
+    "title": "OpenAI model profile: gpt-6.1-sol",
+    "version": "0.1.0",
+    "description": "The models endpoint returns only id, owner, creation time and shutdown date, so the other facts come from facts documents. The shutdown date is read live and overrides the documents."
+  },
+  "sourceDescriptions": [
+    {
+      "name": "openai",
+      "url": "https://raw.githubusercontent.com/openai/openai-openapi/14222d8cfd7aa32b1ba966558067cf38b1a24e75/openapi.json",
+      "type": "openapi"
+    },
+    {
+      "name": "facts",
+      "url": "../../openapi/facts-host.v0.json",
+      "type": "openapi"
+    }
+  ],
+  "workflows": [
+    {
+      "workflowId": "api",
+      "summary": "Metered API route",
+      "inputs": {
+        "type": "object",
+        "required": [
+          "api_key"
+        ],
+        "properties": {
+          "api_key": {
+            "type": "string",
+            "format": "password"
+          }
+        }
+      },
+      "steps": [
+        {
+          "stepId": "retrieve",
+          "operationId": "$sourceDescriptions.openai.retrieveModel",
+          "parameters": [
+            {
+              "name": "model",
+              "in": "path",
+              "value": "gpt-6.1-sol"
+            },
+            {
+              "name": "Authorization",
+              "in": "header",
+              "value": "Bearer {$inputs.api_key}"
+            }
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            }
+          ],
+          "outputs": {
+            "shutdown": "$response.body#/shutdown_date"
+          }
+        },
+        {
+          "stepId": "model_facts",
+          "operationId": "$sourceDescriptions.facts.getFacts",
+          "parameters": [
+            {
+              "name": "document",
+              "in": "path",
+              "value": "openai.gpt-6.1-sol.model.json"
+            }
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            }
+          ],
+          "outputs": {
+            "facts": "$response.body"
+          }
+        },
+        {
+          "stepId": "api_facts",
+          "operationId": "$sourceDescriptions.facts.getFacts",
+          "parameters": [
+            {
+              "name": "document",
+              "in": "path",
+              "value": "openai.gpt-6.1-sol.api.json"
+            }
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            }
+          ],
+          "outputs": {
+            "facts": "$response.body"
+          }
+        }
+      ],
+      "outputs": {
+        "model": "$steps.model_facts.outputs.facts",
+        "provider": "$steps.api_facts.outputs.facts",
+        "model.lifecycle.sunset": "$steps.retrieve.outputs.shutdown"
+      }
+    },
+    {
+      "workflowId": "codex_on_chatgpt_plan",
+      "summary": "Same model through Codex on a ChatGPT plan",
+      "steps": [
+        {
+          "stepId": "model_facts",
+          "operationId": "$sourceDescriptions.facts.getFacts",
+          "parameters": [
+            {
+              "name": "document",
+              "in": "path",
+              "value": "openai.gpt-6.1-sol.model.json"
+            }
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            }
+          ],
+          "outputs": {
+            "facts": "$response.body"
+          }
+        },
+        {
+          "stepId": "api_facts",
+          "operationId": "$sourceDescriptions.facts.getFacts",
+          "parameters": [
+            {
+              "name": "document",
+              "in": "path",
+              "value": "openai.gpt-6.1-sol.api.json"
+            }
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            }
+          ],
+          "outputs": {
+            "facts": "$response.body"
+          }
+        },
+        {
+          "stepId": "plan_facts",
+          "operationId": "$sourceDescriptions.facts.getFacts",
+          "parameters": [
+            {
+              "name": "document",
+              "in": "path",
+              "value": "openai.gpt-6.1-sol.chatgpt-plan.json"
+            }
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            }
+          ],
+          "outputs": {
+            "facts": "$response.body"
+          }
+        },
+        {
+          "stepId": "codex_facts",
+          "operationId": "$sourceDescriptions.facts.getFacts",
+          "parameters": [
+            {
+              "name": "document",
+              "in": "path",
+              "value": "openai.gpt-6.1-sol.codex.json"
+            }
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            }
+          ],
+          "outputs": {
+            "context": "$response.body#/limit/context"
+          }
+        }
+      ],
+      "outputs": {
+        "model": "$steps.model_facts.outputs.facts",
+        "provider": "$steps.api_facts.outputs.facts",
+        "account": "$steps.plan_facts.outputs.facts",
+        "account.limit.context": "$steps.codex_facts.outputs.context"
+      }
+    }
+  ]
+}

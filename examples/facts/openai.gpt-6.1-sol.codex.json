@@ -1,0 +1,17 @@
+{
+  "$schema": "https://0xcopy.github.io/models-metadata/schemas/facts.v0.json",
+  "layer": "account",
+  "as_of": "2026-12-02",
+  "scope": {
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "plan": "chatgpt",
+    "client": "codex"
+  },
+  "limit": {
+    "context": 500000,
+    "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+    "basis": "published",
+    "note": "Default context window in Codex and ChatGPT Work; no long-context surcharge on subscription usage."
+  }
+}
