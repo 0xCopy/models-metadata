@@ -9,8 +9,8 @@
   "speed": 1.0
  },
  "rate": 24000,
- "duration": 192.451,
- "words": 498,
+ "duration": 211.179,
+ "words": 545,
  "sounds": {
   "send": "The Return key going down, then one short line blip: the request leaves the machine.",
   "fields3": "Three small dry ticks, evenly spaced: three fields of a profile document landing.",
@@ -84,6 +84,13 @@
    "after": 3,
    "start": 172.911,
    "room": 0.74
+  },
+  {
+   "sound": "fields3",
+   "scene": "payoff",
+   "after": 9,
+   "start": 196.38,
+   "room": 1.04
   }
  ],
  "scenes": [
@@ -405,9 +412,27 @@
      "say": "Try the examples, or bring your own route. Version zero is MIT licensed.",
      "start": 186.557,
      "end": 191.251
+    },
+    {
+     "i": 9,
+     "say": "If you write specs, study models, or ship models, your review is what this needs now.",
+     "start": 191.511,
+     "end": 196.3
+    },
+    {
+     "i": 10,
+     "say": "Write to northrup dot james at gmail dot com, or open an issue as jnorthrup at 0xcopy slash models-metadata.",
+     "start": 197.5,
+     "end": 205.528
+    },
+    {
+     "i": 11,
+     "say": "Bring your client's or provider's customization, and help make the spec better.",
+     "start": 205.788,
+     "end": 209.979
     }
    ],
-   "end": 192.451
+   "end": 211.179
   }
  ]
 }

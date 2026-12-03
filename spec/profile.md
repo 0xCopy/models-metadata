@@ -124,3 +124,13 @@ Benchmarks: [RULER for Llama 3.1 8B](../examples/benchmarks/ruler.llama-3.1-8b-i
 - No AsyncAPI binding for stdio JSON-RPC was found, so app-server and stdio MCP sessions cannot be called as steps yet; the account layer for them stays a facts document.
 - Probes that confirm a behavior by running inference (for example a rejected control returning 400) cost money and are not included.
 - Which Arazzo runners implement 1.1 has not been checked.
+
+## Contributing
+
+This is version 0 of a proposal, and its value depends on review from outside one person's rulebook. Spec writers, researchers studying model serving or evaluation, and model or platform teams are the audience that can find its errors.
+
+- Write to northrup.james@gmail.com.
+- Open an issue or a pull request as jnorthrup on [0xcopy/models-metadata](https://github.com/0xcopy/models-metadata) (GitHub also reads northrup.james@gmail.com).
+- Bring your client's or provider's customization: an adapter recipe ([spec/recipe.md](recipe.md)), a facts document for a route you serve, or a coverage mapping for a client you use.
+
+The most useful contribution is a case this spec gets wrong: a route whose metadata cannot be said in these sections, or a client whose rulebook maps onto them badly.

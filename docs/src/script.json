@@ -226,6 +226,18 @@
         {
           "say": "Try the examples, or bring your own route. Version zero is MIT licensed.",
           "speak": "Try the examples, or bring your own route. Version zero is M I T licensed."
+        },
+        {
+          "say": "If you write specs, study models, or ship models, your review is what this needs now.",
+          "after": {"sound": "fields3", "gap": 1.2}
+        },
+        {
+          "say": "Write to northrup dot james at gmail dot com, or open an issue as jnorthrup at 0xcopy slash models-metadata.",
+          "speak": "Write to northrup dot james at gmail dot com, or open an issue as j northrup at zero x copy slash models metadata."
+        },
+        {
+          "say": "Bring your client's or provider's customization, and help make the spec better.",
+          "speak": "Bring your client's or provider's customization, and help make the spec better."
         }
       ]
     }

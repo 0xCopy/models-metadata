@@ -32,6 +32,13 @@ Both run every workflow in `arazzo/` over a loopback copy of this repo and must 
 - `.github/workflows/generate.yml`: on a change to the spec, schemas, workflows or facts, regenerate the descriptor digests and `examples/effective/`, commit them on `main` (a pull request fails instead when they are stale), and test both packages.
 - `.github/workflows/release.yml`: a tag `vX.Y.Z` checks that every derived file matches the tagged spec, builds both packages at `X.Y.Z`, attaches them to the GitHub release, and publishes to PyPI and npm when the repository variables `PUBLISH_PYPI` / `PUBLISH_NPM` are `true` (PyPI trusted publishing; npm `NPM_TOKEN` secret).
 
+## Contributing
+
+Version 0 is a proposal and review is the work right now. Spec writers, researchers, and model or platform teams: bring a case this spec gets wrong, a client's or provider's customization, or a facts document for a route you serve.
+
+- Email: northrup.james@gmail.com
+- GitHub: [jnorthrup](https://github.com/jnorthrup) on [0xcopy/models-metadata](https://github.com/0xcopy/models-metadata) - issues and pull requests welcome.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
