@@ -7,37 +7,63 @@
 <style>.m{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.s{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}.w{fill:#f4f6f8}.r{fill:#e10600}.c{fill:#22d3ee}.a{fill:#ffb400}.g{fill:#8a96a3}.p{fill:#0f1620;stroke:#24303d;stroke-width:3}.pill{fill:none;stroke:#8a96a3;stroke-width:3;stroke-dasharray:10 8}</style>
 <rect width="1920" height="1080" fill="url(#bg)"/>
 <rect width="1920" height="1080" fill="url(#grid)" opacity=".5"/>
+
 <g data-cue="0" data-fx="rise">
-<rect x="120" y="160" width="700" height="190" rx="18" fill="#160a0a" stroke="#e10600" stroke-width="3"/>
-<circle cx="180" cy="215" r="14" fill="#e10600"/>
-<text class="s w" x="215" y="226" font-size="34" font-weight="800">NEW MODEL · SHIPPED TODAY</text>
-<text class="s g" x="160" y="290" font-size="30">your harness drives it tonight</text>
-<text class="m c" x="160" y="330" font-size="26">release/2026-12-02</text>
+<text class="s c" x="120" y="180" font-size="44" font-weight="800">THE MODELS ENDPOINT</text>
+<text class="s w" x="120" y="240" font-size="30">every provider has one; the spellings differ:</text>
+<rect class="pill" x="120" y="270" width="250" height="64" rx="32"/><text class="m g" x="245" y="312" font-size="28" text-anchor="middle">/v1/models</text>
+<rect class="pill" x="390" y="270" width="250" height="64" rx="32"/><text class="m g" x="515" y="312" font-size="28" text-anchor="middle">/api/models</text>
+<rect class="pill" x="660" y="270" width="290" height="64" rx="32"/><text class="m g" x="805" y="312" font-size="28" text-anchor="middle">/api/v1/models</text>
+<rect class="pill" x="970" y="270" width="220" height="64" rx="32"/><text class="m g" x="1080" y="312" font-size="28" text-anchor="middle">/models</text>
 </g>
+
 <g data-cue="1" data-fx="rise">
-<rect class="p" x="120" y="420" width="700" height="150" rx="18"/>
-<rect x="120" y="420" width="700" height="44" rx="18" fill="#16212c"/>
-<circle cx="150" cy="442" r="7" fill="#e10600"/><circle cx="172" cy="442" r="7" fill="#ffb400"/><circle cx="194" cy="442" r="7" fill="#22d3ee"/>
-<text class="m w" x="160" y="516" font-size="34" font-weight="700">$ GET /v1/models</text>
-<g transform="translate(500,486)"><use href="#cursor"/></g>
+<rect x="120" y="390" width="1680" height="90" rx="14" fill="#0e2a30" stroke="#22d3ee" stroke-width="3"/>
+<text class="s c" x="160" y="448" font-size="34" font-weight="800">this spec: how that call manages metadata · and delivers it per model</text>
 </g>
-<path data-sound="send" data-fx="draw" d="M850,495H960" fill="none" stroke="#22d3ee" stroke-width="8" stroke-linecap="round"/>
-<path d="M940,478L965,495L940,512" fill="none" stroke="#22d3ee" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+<g data-cue="0" data-fx="rise">
+<rect class="p" x="120" y="530" width="700" height="140" rx="18"/>
+<rect x="120" y="530" width="700" height="42" rx="18" fill="#16212c"/>
+<circle cx="148" cy="551" r="6" fill="#e10600"/><circle cx="168" cy="551" r="6" fill="#ffb400"/><circle cx="188" cy="551" r="6" fill="#22d3ee"/>
+<text class="m w" x="156" y="628" font-size="34" font-weight="700">$ GET /v1/models</text>
+<g transform="translate(500,596)"><use href="#cursor"/></g>
+</g>
+<path data-sound="send" data-fx="draw" d="M860,600H940" fill="none" stroke="#22d3ee" stroke-width="8" stroke-linecap="round"/>
+<path d="M925,583L950,600L925,617" fill="none" stroke="#22d3ee" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
 <g data-cue="2" data-fx="slide-right">
-<rect class="p" x="990" y="160" width="810" height="410" rx="18"/>
-<rect x="990" y="160" width="810" height="52" rx="18" fill="#16212c"/>
-<text class="m c" x="1020" y="196" font-size="26" font-weight="700">200 OK · application/json</text>
+<rect class="p" x="1010" y="470" width="790" height="266" rx="18"/>
+<rect x="1010" y="470" width="790" height="46" rx="18" fill="#16212c"/>
+<text class="m c" x="1038" y="502" font-size="26" font-weight="700">200 OK · application/json</text>
 </g>
-<g data-sound="fields3" data-n="0" data-fx="slide-right"><rect x="1020" y="240" width="750" height="86" rx="10" fill="#16212c"/><text class="m c" x="1046" y="292" font-size="32">"id"</text><text class="m w" x="1160" y="292" font-size="32">"model-x"</text></g>
-<g data-sound="fields3" data-n="1" data-fx="slide-right"><rect x="1020" y="340" width="750" height="86" rx="10" fill="#16212c"/><text class="m c" x="1046" y="392" font-size="32">"owned_by"</text><text class="m w" x="1240" y="392" font-size="32">"acme"</text></g>
-<g data-sound="fields3" data-n="2" data-fx="slide-right"><rect x="1020" y="440" width="750" height="86" rx="10" fill="#16212c"/><text class="m c" x="1046" y="492" font-size="32">"created"</text><text class="m w" x="1220" y="492" font-size="32">1735689600</text></g>
+<g data-sound="fields3" data-n="0" data-fx="slide-right"><rect x="1038" y="534" width="734" height="56" rx="10" fill="#16212c"/><text class="m c" x="1060" y="573" font-size="28">"id"</text><text class="m w" x="1160" y="573" font-size="28">"model-x"</text></g>
+<g data-sound="fields3" data-n="1" data-fx="slide-right"><rect x="1038" y="600" width="734" height="56" rx="10" fill="#16212c"/><text class="m c" x="1060" y="639" font-size="28">"owned_by"</text><text class="m w" x="1230" y="639" font-size="28">"acme"</text></g>
+<g data-sound="fields3" data-n="2" data-fx="slide-right"><rect x="1038" y="666" width="734" height="56" rx="10" fill="#16212c"/><text class="m c" x="1060" y="705" font-size="28">"created"</text><text class="m w" x="1210" y="705" font-size="28">1735689600</text></g>
+
 <g data-cue="3" data-fx="rise">
-<text class="s g" x="120" y="680" font-size="30" font-weight="700">OTHER PROVIDERS ADD DIFFERENT FIELDS</text>
-<rect class="pill" x="120" y="710" width="300" height="70" rx="35"/><text class="m g" x="270" y="755" font-size="26" text-anchor="middle">context_length</text>
-<rect class="pill" x="440" y="710" width="300" height="70" rx="35"/><text class="m g" x="590" y="755" font-size="26" text-anchor="middle">max_tokens</text>
-<rect class="pill" x="760" y="710" width="300" height="70" rx="35"/><text class="m g" x="910" y="755" font-size="26" text-anchor="middle">pricing</text>
-<rect class="pill" x="1080" y="710" width="300" height="70" rx="35"/><text class="m g" x="1230" y="755" font-size="26" text-anchor="middle">modalities</text>
-<rect class="pill" x="1400" y="710" width="300" height="70" rx="35"/><text class="m g" x="1550" y="755" font-size="26" text-anchor="middle">capabilities</text>
-<text class="s g" x="120" y="840" font-size="28">…each in its own shape, each read by its own rulebook</text>
+<text class="s g" x="120" y="772" font-size="26" font-weight="700">OTHERS ADD:</text>
+<rect class="pill" x="320" y="732" width="230" height="56" rx="28"/><text class="m g" x="435" y="769" font-size="26" text-anchor="middle">context_length</text>
+<rect class="pill" x="550" y="732" width="200" height="56" rx="28"/><text class="m g" x="650" y="769" font-size="26" text-anchor="middle">max_tokens</text>
+<rect class="pill" x="770" y="732" width="170" height="56" rx="28"/><text class="m g" x="855" y="769" font-size="26" text-anchor="middle">pricing</text>
+<rect class="pill" x="960" y="732" width="220" height="56" rx="28"/><text class="m g" x="1070" y="769" font-size="26" text-anchor="middle">modalities</text>
+</g>
+
+<g data-cue="4" data-fx="pop">
+<rect x="120" y="812" width="300" height="56" rx="28" fill="#2a1e00" stroke="#ffb400" stroke-width="3"/>
+<text class="m a" x="270" y="849" font-size="30" font-weight="800" text-anchor="middle">context?</text>
+<text class="s g" x="450" y="849" font-size="28">the one field nobody returns</text>
+<text class="s g" x="1150" y="849" font-size="28">dozens of conventions · most wasted</text>
+</g>
+
+<g data-cue="5" data-fx="rise">
+<rect x="1150" y="872" width="70" height="40" rx="8" fill="#16212c" stroke="#24303d" stroke-width="2"/><path d="M1160,906L1210,878" stroke="#e10600" stroke-width="3"/>
+<rect x="1230" y="872" width="70" height="40" rx="8" fill="#16212c" stroke="#24303d" stroke-width="2"/><path d="M1240,906L1290,878" stroke="#e10600" stroke-width="3"/>
+<rect x="1310" y="872" width="70" height="40" rx="8" fill="#16212c" stroke="#24303d" stroke-width="2"/><path d="M1320,906L1370,878" stroke="#e10600" stroke-width="3"/>
+<rect x="1390" y="872" width="70" height="40" rx="8" fill="#16212c" stroke="#24303d" stroke-width="2"/>
+<rect x="1470" y="872" width="70" height="40" rx="8" fill="#0e2a30" stroke="#22d3ee" stroke-width="2"/>
+<rect x="1550" y="872" width="70" height="40" rx="8" fill="#16212c" stroke="#24303d" stroke-width="2"/><path d="M1560,906L1610,878" stroke="#e10600" stroke-width="3"/>
+<rect x="1630" y="872" width="70" height="40" rx="8" fill="#16212c" stroke="#24303d" stroke-width="2"/><path d="M1640,906L1690,878" stroke="#e10600" stroke-width="3"/>
+
 </g>
 </svg>

@@ -9,8 +9,8 @@
   "speed": 1.0
  },
  "rate": 24000,
- "duration": 177.296,
- "words": 466,
+ "duration": 192.451,
+ "words": 498,
  "sounds": {
   "send": "The Return key going down, then one short line blip: the request leaves the machine.",
   "fields3": "Three small dry ticks, evenly spaced: three fields of a profile document landing.",
@@ -25,64 +25,64 @@
   {
    "sound": "send",
    "scene": "arrive",
-   "after": 1,
-   "start": 9.174,
+   "after": 0,
+   "start": 10.665,
    "room": 0.54
   },
   {
    "sound": "fields3",
    "scene": "arrive",
    "after": 2,
-   "start": 12.749,
+   "start": 18.803,
    "room": 0.84
   },
   {
    "sound": "stamps14",
    "scene": "irony",
    "after": 3,
-   "start": 41.593,
+   "start": 56.748,
    "room": 1.54
   },
   {
    "sound": "reject",
    "scene": "irony",
    "after": 6,
-   "start": 67.933,
+   "start": 83.088,
    "room": 0.64
   },
   {
    "sound": "typing",
    "scene": "generate",
    "after": 1,
-   "start": 98.915,
+   "start": 114.07,
    "room": 0.94
   },
   {
    "sound": "latch",
    "scene": "generate",
    "after": 2,
-   "start": 105.539,
+   "start": 120.694,
    "room": 0.44
   },
   {
    "sound": "mismatch",
    "scene": "payoff",
    "after": 0,
-   "start": 146.581,
+   "start": 161.736,
    "room": 1.04
   },
   {
    "sound": "reject",
    "scene": "payoff",
    "after": 2,
-   "start": 154.211,
+   "start": 169.366,
    "room": 0.74
   },
   {
    "sound": "error",
    "scene": "payoff",
    "after": 3,
-   "start": 157.756,
+   "start": 172.911,
    "room": 0.74
   }
  ],
@@ -94,308 +94,320 @@
    "sentences": [
     {
      "i": 0,
-     "say": "A new model shipped this morning, and your harness has to drive it tonight.",
+     "say": "Every provider has a models endpoint: /v1/models, /api/models, /api/v1/models. Most people never call it.",
      "start": 0.6,
-     "end": 4.328
+     "end": 10.585
     },
     {
      "i": 1,
-     "say": "So you ask the provider what it has: GET /v1/models.",
-     "start": 4.588,
-     "end": 9.094
+     "say": "This spec defines how that call manages metadata, and delivers it per model.",
+     "start": 11.285,
+     "end": 15.588
     },
     {
      "i": 2,
      "say": "You might get an ID, an owner and a creation date.",
-     "start": 9.794,
-     "end": 12.669
+     "start": 15.848,
+     "end": 18.723
     },
     {
      "i": 3,
      "say": "Other providers add different fields.",
-     "start": 13.669,
-     "end": 15.586
+     "start": 19.723,
+     "end": 21.64
+    },
+    {
+     "i": 4,
+     "say": "None of them says the one thing you need: the context the route actually serves.",
+     "start": 21.9,
+     "end": 26.112
+    },
+    {
+     "i": 5,
+     "say": "Dozens of metadata conventions are in use, and most of the fields are wasted.",
+     "start": 26.372,
+     "end": 30.741
     }
    ],
-   "end": 15.936
+   "end": 31.091
   },
   {
    "id": "missing",
    "title": "What the listing leaves out",
-   "start": 15.936,
+   "start": 31.091,
    "sentences": [
     {
      "i": 0,
      "say": "There is no common field for the context the route actually serves.",
-     "start": 16.286,
-     "end": 19.853
+     "start": 31.441,
+     "end": 35.008
     },
     {
      "i": 1,
      "say": "Will it honor temperature, ignore it, or reject it?",
-     "start": 20.113,
-     "end": 22.736
+     "start": 35.268,
+     "end": 37.891
     },
     {
      "i": 2,
      "say": "What about cache behavior, token prices, inputs and outputs, or the chat template?",
-     "start": 22.996,
-     "end": 27.773
+     "start": 38.151,
+     "end": 42.928
     }
    ],
-   "end": 28.123
+   "end": 43.278
   },
   {
    "id": "irony",
    "title": "The irony",
-   "start": 28.123,
+   "start": 43.278,
    "sentences": [
     {
      "i": 0,
      "say": "Here is the irony.",
-     "start": 28.473,
-     "end": 29.508
+     "start": 43.628,
+     "end": 44.663
     },
     {
      "i": 1,
      "say": "The most intelligent software on earth runs on specs. Yet there's no common way to tell a harness what a route can do or what it costs.",
-     "start": 29.768,
-     "end": 37.823
+     "start": 44.923,
+     "end": 52.978
     },
     {
      "i": 2,
      "say": "So harnesses keep their own rulebooks.",
-     "start": 38.083,
-     "end": 39.955
+     "start": 53.238,
+     "end": 55.11
     },
     {
      "i": 3,
      "say": "We read fourteen of them.",
-     "start": 40.215,
-     "end": 41.513
+     "start": 55.37,
+     "end": 56.668
     },
     {
      "i": 4,
      "say": "LiteLLM alone tracks 285 different keys across more than 7,000 entries.",
-     "start": 43.213,
-     "end": 49.853
+     "start": 58.368,
+     "end": 65.009
     },
     {
      "i": 5,
      "say": "The rules are things like: which wire format to speak, which settings to drop, where the reasoning level goes, what must be sent back on the next turn, and where a cache breakpoint may sit.",
-     "start": 50.113,
-     "end": 60.757
+     "start": 65.269,
+     "end": 75.912
     },
     {
      "i": 6,
      "say": "Get one wrong and you pay for it: a rejected request, a stray special token in the prompt, a cache that never hits.",
-     "start": 61.017,
-     "end": 67.853
+     "start": 76.172,
+     "end": 83.008
     }
    ],
-   "end": 69.003
+   "end": 84.158
   },
   {
    "id": "toolkit",
    "title": "The toolkit",
-   "start": 69.003,
+   "start": 84.158,
    "sentences": [
     {
      "i": 0,
      "say": "models-metadata is a version zero proposal, not a provider feature today.",
-     "start": 69.353,
-     "end": 74.026
+     "start": 84.508,
+     "end": 89.181
     },
     {
      "i": 1,
      "say": "In the proposal, an optional listing field, describedby, points to a workflow.",
-     "start": 74.286,
-     "end": 78.846
+     "start": 89.441,
+     "end": 94.001
     },
     {
      "i": 2,
      "say": "The route profile is written as an Arazzo workflow.",
-     "start": 79.106,
-     "end": 81.863
+     "start": 94.261,
+     "end": 97.018
     },
     {
      "i": 3,
      "say": "It calls documented operations and fills gaps from a facts document.",
-     "start": 82.123,
-     "end": 86.217
+     "start": 97.278,
+     "end": 101.373
     },
     {
      "i": 4,
      "say": "Three layers come back: the model publisher, the serving host, and your account.",
-     "start": 86.477,
-     "end": 90.731
+     "start": 101.633,
+     "end": 105.886
     },
     {
      "i": 5,
      "say": "The more specific layer wins.",
-     "start": 90.991,
-     "end": 92.619
+     "start": 106.146,
+     "end": 107.774
     }
    ],
-   "end": 92.969
+   "end": 108.124
   },
   {
    "id": "generate",
    "title": "Code generation, and the walk-through",
-   "start": 92.969,
+   "start": 108.124,
    "sentences": [
     {
      "i": 0,
      "say": "For code generation, reuse the Arazzo tooling.",
-     "start": 93.319,
-     "end": 96.057
+     "start": 108.474,
+     "end": 111.212
     },
     {
      "i": 1,
      "say": "Try the example listing from this repository.",
-     "start": 96.317,
-     "end": 98.835
+     "start": 111.472,
+     "end": 113.99
     },
     {
      "i": 2,
      "say": "The Python and JavaScript packages follow the pointer, check the digest, then run the workflow.",
-     "start": 99.935,
-     "end": 105.459
+     "start": 115.09,
+     "end": 120.614
     },
     {
      "i": 3,
      "say": "One command gives one effective profile.",
-     "start": 106.059,
-     "end": 108.414
+     "start": 121.214,
+     "end": 123.569
     },
     {
      "i": 4,
      "say": "Map it to your client's settings and test the result against a known good fixture.",
-     "start": 108.674,
-     "end": 112.948
+     "start": 123.829,
+     "end": 128.103
     }
    ],
-   "end": 113.298
+   "end": 128.453
   },
   {
    "id": "who",
    "title": "Who it is for",
-   "start": 113.298,
+   "start": 128.453,
    "sentences": [
     {
      "i": 0,
      "say": "If you build a client, read the route's profile before you send a request.",
-     "start": 113.648,
-     "end": 117.454
+     "start": 128.803,
+     "end": 132.61
     },
     {
      "i": 1,
      "say": "If you serve models, publish the facts your client needs before it connects.",
-     "start": 117.714,
-     "end": 121.794
+     "start": 132.87,
+     "end": 136.95
     },
     {
      "i": 2,
      "say": "For hosts and aggregators like OpenRouter, Ollama or vLLM, start with upstream facts, then describe what you actually serve.",
-     "start": 122.054,
-     "end": 130.985
+     "start": 137.21,
+     "end": 146.14
     },
     {
      "i": 3,
      "say": "The served context comes from the host, not a Hugging Face model card.",
-     "start": 131.245,
-     "end": 135.185
+     "start": 146.4,
+     "end": 150.34
     }
    ],
-   "end": 135.535
+   "end": 150.69
   },
   {
    "id": "proxy",
    "title": "Proxies: the host in the middle",
-   "start": 135.535,
+   "start": 150.69,
    "sentences": [
     {
      "i": 0,
      "say": "A proxy needs this most.",
-     "start": 135.885,
-     "end": 137.327
+     "start": 151.04,
+     "end": 152.482
     },
     {
      "i": 1,
      "say": "In the middle, you are the host: your limits, your prices, your cache.",
-     "start": 137.587,
-     "end": 140.982
+     "start": 152.742,
+     "end": 156.138
     },
     {
      "i": 2,
      "say": "That is an entirely different profile, and it is yours to publish.",
-     "start": 141.242,
-     "end": 144.957
+     "start": 156.398,
+     "end": 160.112
     }
    ],
-   "end": 145.307
+   "end": 160.462
   },
   {
    "id": "payoff",
    "title": "What changes",
-   "start": 145.307,
+   "start": 160.462,
    "sentences": [
     {
      "i": 0,
      "say": "What changes?",
-     "start": 145.657,
-     "end": 146.501
+     "start": 160.812,
+     "end": 161.656
     },
     {
      "i": 1,
      "say": "The model card says 200 thousand tokens of context.",
-     "start": 147.701,
-     "end": 151.194
+     "start": 162.856,
+     "end": 166.349
     },
     {
      "i": 2,
      "say": "The route in front of you serves 32 thousand.",
-     "start": 151.454,
-     "end": 154.131
+     "start": 166.609,
+     "end": 169.286
     },
     {
      "i": 3,
      "say": "You planned a long document and got a hard error.",
-     "start": 155.031,
-     "end": 157.676
+     "start": 170.186,
+     "end": 172.831
     },
     {
      "i": 4,
      "say": "Know the served limit and the price before you spend.",
-     "start": 158.576,
-     "end": 161.327
+     "start": 173.731,
+     "end": 176.482
     },
     {
      "i": 5,
      "say": "Leave out settings the route says it rejects.",
-     "start": 161.587,
-     "end": 163.914
+     "start": 176.742,
+     "end": 179.069
     },
     {
      "i": 6,
      "say": "That saves avoidable retries, not every retry.",
-     "start": 164.174,
-     "end": 167.153
+     "start": 179.329,
+     "end": 182.308
     },
     {
      "i": 7,
      "say": "Use the route's template to keep stray special tokens out of the prompt.",
-     "start": 167.413,
-     "end": 171.142
+     "start": 182.568,
+     "end": 186.297
     },
     {
      "i": 8,
      "say": "Try the examples, or bring your own route. Version zero is MIT licensed.",
-     "start": 171.402,
-     "end": 176.096
+     "start": 186.557,
+     "end": 191.251
     }
    ],
-   "end": 177.296
+   "end": 192.451
   }
  ]
 }

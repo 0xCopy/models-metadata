@@ -29,27 +29,15 @@
       "id": "arrive",
       "title": "Why you are here",
       "sentences": [
-        {
-          "say": "A new model shipped this morning, and your harness has to drive it tonight."
-        },
-        {
-          "say": "So you ask the provider what it has: GET /v1/models.",
-          "speak": "So you ask the provider what it has. Get, slash v one, slash models.",
-          "after": {
-            "sound": "send",
-            "gap": 0.7
-          }
-        },
-        {
-          "say": "You might get an ID, an owner and a creation date.",
-          "after": {
-            "sound": "fields3",
-            "gap": 1.0
-          }
-        },
-        {
-          "say": "Other providers add different fields."
-        }
+        {"say": "Every provider has a models endpoint: /v1/models, /api/models, /api/v1/models. Most people never call it.",
+         "after": {"sound": "send", "gap": 0.7}},
+        {"say": "This spec defines how that call manages metadata, and delivers it per model.",
+         "speak": "This spec defines how that call manages metadata, and delivers it per model."},
+        {"say": "You might get an ID, an owner and a creation date.",
+         "after": {"sound": "fields3", "gap": 1.0}},
+        {"say": "Other providers add different fields."},
+        {"say": "None of them says the one thing you need: the context the route actually serves."},
+        {"say": "Dozens of metadata conventions are in use, and most of the fields are wasted."}
       ]
     },
     {

@@ -29,8 +29,9 @@
 <rect x="280" y="770" width="940" height="80" rx="10" fill="#e10600"/><text class="w" x="320" y="823">YOUR ACCOUNT</text>
 </g>
 <g data-cue="5" data-fx="pop">
-<path d="M1300,620Q1420,700 1300,810" fill="none" stroke="#ffb400" stroke-width="8"/><path d="M1270,790L1300,815L1320,780" fill="none" stroke="#ffb400" stroke-width="8"/>
-<text class="s a" x="1360" y="700" font-size="44" font-weight="900">MORE SPECIFIC</text>
-<text class="s a" x="1360" y="760" font-size="44" font-weight="900">WINS</text>
+<path d="M1240,560V860" stroke="#ffb400" stroke-width="6"/>
+<path d="M1240,890l-18,-38h36z" fill="#ffb400"/>
+<text class="s a" x="1280" y="640" font-size="40" font-weight="900">MORE SPECIFIC</text>
+<text class="s a" x="1280" y="690" font-size="40" font-weight="900">WINS</text>
 </g>
 </svg>
