@@ -40,11 +40,15 @@ The more specific layer wins. In particular the host, not the model card, decide
     (.model * .provider * .account).limit.context     # effective
     .model.limit.context                              # what the publisher says
 
-jq's `*` is the merge: objects merge recursively, anything else from the right replaces. Absent means unknown at that layer. `null` means documented as not applying, and replaces the lower layer's value (a subscription route sets `pricing.tokens` to `null`). Arrays replace whole.
+The merge is defined here, normatively: objects merge recursively, a key present in a more specific layer replaces the same key in a less specific one, absent means unknown at that layer, `null` means documented as not applying and replaces the lower layer's value (a subscription route sets `pricing.tokens` to `null`), and arrays replace whole. jq's `*` has no role in the definition; it is an appraisal tool, used to check that a document merges the way this section says, and RFC 7386 (JSON Merge Patch) is not the model because its `null` deletes a key rather than recording "not applicable".
 
 ## Facts sections
 
 Every member is optional and every section may carry `source` (URL), `basis` (`published`, `measured` or `assumed`) and `note`. Unknown members are refused except `x-` extensions.
+
+## Encoding: JSON and YAML
+
+A facts or benchmarks document may be JSON (RFC 8259) or YAML 1.2. Both carry the same data model, so [schemas/facts.v0.json](../schemas/facts.v0.json) - a JSON Schema - applies to a YAML document that parses to the same model. YAML is first-class because it carries comments: a publisher can keep the reasoning (`source`, `basis`, why a value is `null`, which page it was read from) beside the value, where JSON forces it into separate members or a side document. A consumer must accept either encoding; a descriptor's `digest` is over the bytes as published, so the encoding is part of the revision, and the `mediaType` says which one it is (`application/json` or `application/yaml`).
 
 | Section | Members |
 | --- | --- |
@@ -79,12 +83,21 @@ Rates are in the unit the source publishes. `tokens.per` says how many tokens on
 
 The profile does not restate a route's request schema. Parameter types, ranges and defaults that the route's OpenAPI description declares stay there; `controls` records only what changes per model, version or plan, and ranges only for routes with no OpenAPI. Streaming event shapes belong in OpenAPI 3.2's `itemSchema`. An x402 payment over HTTP is a 402 response with a `PAYMENT-REQUIRED` header, which OpenAPI can declare; the facts document only says the route accepts it.
 
+## The metadata of the Llama and GPT-4 era
+
+Two generations set the vocabulary this profile replaces, and both kept the useful facts outside the API:
+
+- GPT-4 generation (OpenAI, 2023-2024): `GET /v1/models` returned `id`, `object`, `created` and `owned_by` - nothing about limits, prices or modalities. Everything else lived on separate pages: context windows per snapshot (8,192 for `gpt-4`, 32,768 for `gpt-4-32k`, 128,000 for the turbo and 4o snapshots), prices per 1,000 tokens on the pricing page, knowledge cutoff and modalities in the docs, deprecation dates on a deprecations page. The dated snapshot id (`gpt-4-0613`) was the only revision mechanism, and it was a string convention, not a field.
+- Llama generation (Meta, 2023-2024): the Hugging Face model card carried the parameters (7B to 405B), the trained context (4,096 for Llama 2, 8,192 for Llama 3, 131,072 for Llama 3.1), the license, the tokenizer and the model-index benchmarks. The served context was a deployment setting (vLLM's `max_model_len`, Ollama's `num_ctx`), never on the card.
+
+Mapped to this profile: `identity.parameters`, `identity.snapshots` and `identity.aliases`, `limit.trained_context` versus `limit.context`, `modalities`, `identity.knowledge_cutoff`, `pricing.tokens`, `lifecycle.deprecation` and `lifecycle.sunset`, and the benchmarks document. The era's metadata was accurate prose in many places and machine-readable in few; a client comparing two routes read the card, the docs and the price page and encoded the result itself - the private rulebook this profile exists to replace.
+
 ## Examples
 
 | Workflow | Shows |
 | --- | --- |
 | [arazzo/ollama](../arazzo/ollama/arazzo.json) | Every value read live: `show` gives the model layer (trained context, thinking levels, template, quantization); loading with the operator's `num_ctx` and reading `ps` gives the served context; `balance` gives the account layer on Ollama's cloud. |
-| [arazzo/openai](../arazzo/openai/arazzo.json) | The listing serves only id, owner, creation and shutdown date, so the shutdown date is read live and the rest comes from facts documents. One workflow for the metered API, one for Codex on a ChatGPT plan, where the account layer removes token prices, rejects stored state and narrows the context to 500,000. |
+| [arazzo/openai](../arazzo/openai/arazzo.json) | The listing serves id, object, created and owned_by, plus shutdown_date when announced (compatible hosts may add context, output-cap and pricing fields); the shutdown date is read live and the rest comes from facts documents. One workflow for the metered API, one for Codex on a ChatGPT plan, where the account layer removes token prices, rejects stored state and narrows the context to 500,000. |
 | [arazzo/claude-sonnet-5.5](../arazzo/claude-sonnet-5.5/arazzo.json) | One model on three provider layers (Anthropic, OpenRouter, Nous) with different prices, cache lifetimes and units. |
 
 Benchmarks: [RULER for Llama 3.1 8B](../examples/benchmarks/ruler.llama-3.1-8b-instruct.json) (accuracy by context length, claimed 128K, effective 32K) and [needle-in-a-haystack for GPT-4 128K](../examples/benchmarks/niah.gpt-4-128k.json) (225 points by length and depth). [examples/listing.json](../examples/listing.json) shows a listing item pointing at a workflow.
@@ -98,7 +111,8 @@ Benchmarks: [RULER for Llama 3.1 8B](../examples/benchmarks/ruler.llama-3.1-8b-i
 | OCI descriptor | `describedby` items, unchanged; digest grammar for revisions. |
 | JSON Pointer (RFC 6901) | `param`, `usage` and output selectors. |
 | ISO 8601 durations | Cache lifetimes and billing increments. |
-| jq `*` | The layer merge, instead of a new merge algorithm. |
+| jq `*` | Appraisal only: one way to check a document against the merge rules defined above. Not a semantic dependency, and not in the borrow column. |
+| JSON Merge Patch (RFC 7386) | Declined for the merge: its `null` deletes a key, where a facts layer needs `null` to mean "documented as not applying". |
 | vLLM `max_model_len`, NIM `NIM_MAX_MODEL_LEN`, Fireworks `trainingContextLength`, Ollama `num_ctx` | Served context separate from trained context. |
 | OpenRouter pricing `overrides`, OpenAI long-context pricing | `tokens.overrides` above an input size. |
 | NIM model profiles, Together deployment profiles | `deployment`, and benchmark subjects that name one. |

@@ -4,7 +4,7 @@
   "info": {
     "title": "OpenAI model profile: gpt-6.1-sol",
     "version": "0.1.0",
-    "description": "The models endpoint returns only id, owner, creation time and shutdown date, so the other facts come from facts documents. The shutdown date is read live and overrides the documents."
+    "description": "The models endpoint returns id, object, created and owned_by, plus shutdown_date when a shutdown is announced; compatible hosts may also carry context-length, output-cap and pricing fields, which this profile does not rely on. Facts the response does not carry come from facts documents, and the live shutdown date overrides them."
   },
   "sourceDescriptions": [
     {

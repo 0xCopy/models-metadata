@@ -10,8 +10,8 @@
       "describedby": [
         {
           "mediaType": "application/vnd.oai.workflows+json;version=1.1.0",
-          "digest": "sha256:413da9d82f0bac2467e5387a40bfe9d2aed738c2bf3dc1d20e431dac1f2ee353",
-          "size": 5330,
+          "digest": "sha256:390eff546fde9700044f9851c1240d866497e887c318979d11644d230fa6a58a",
+          "size": 5478,
           "urls": [
             "https://0xcopy.github.io/models-metadata/arazzo/openai/arazzo.json"
           ],
