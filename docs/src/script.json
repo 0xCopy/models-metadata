@@ -6,13 +6,14 @@
   "sounds": {
     "send": "The Return key going down, then one short line blip: the request leaves the machine.",
     "fields3": "Three small dry ticks, evenly spaced: the three fields of the reply landing, and nothing after them.",
-    "stamps14": "Fourteen rubber-stamp thumps in a quick row: one for each client and registry rulebook that was read.",
+    "stamps14": "A dozen-plus rubber-stamp thumps in a quick row: one for each client and registry rulebook that was read.",
     "reject": "A flat, short refusal buzzer: the provider answering HTTP 400 to a setting it rejects.",
+    "mismatch": "Two soft ascending tones over a low hum: two numbers that should agree, and do not.",
+    "error": "A hard double thud with a short error beep: a request refused because it was too long.",
     "typing": "A burst of keystrokes ending in Return: the one command being typed.",
     "latch": "A metal latch closing with one click: the sha256 digest matched, the document is the one that was named.",
-    "wheelgun": "A pit-lane wheel gun: two short pneumatic impact-wrench bursts, wheel off, wheel on.",
-    "dtmf": "The telephone keypad tones of the digits 1 9 2 5 3 0 0 7 1 3 6, as a phone dials them. Use the true DTMF frequency pairs so the number can be decoded from the sound.",
-    "flyby": "One racing car passing the microphone at speed: engine pitch rising in, Doppler drop as it passes, gone."
+    "wheelgun": "Two short pneumatic impact-wrench bursts, like a pit-lane wheel change: wheel off, wheel on.",
+    "dtmf": "The telephone keypad tones of the digits shown on the dialing card, as a phone dials them. Use the true DTMF frequency pairs so the number can be decoded from the sound."
   },
   "scenes": [
     {
@@ -87,7 +88,7 @@
       "title": "Who it is for",
       "sentences": [
         {"say": "If you build a client, read the route's profile before you send a request."},
-        {"say": "If you serve models, publish the facts your pit crew needs before the car rolls in.",
+        {"say": "If you serve models, publish the facts your client needs before it connects.",
          "after": {"sound": "wheelgun", "gap": 1.2}},
         {"say": "For hosts and aggregators like OpenRouter, Ollama or vLLM, start with upstream facts, then describe what you actually serve.",
          "speak": "For hosts and aggregators like Open Router, Oh-lahma, or V L L M, start with upstream facts, then describe what you actually serve."},
@@ -101,8 +102,7 @@
         {"say": "A proxy needs this most."},
         {"say": "In the middle, you are the host: your limits, your prices, your cache."},
         {"say": "That is an entirely different profile, and it is yours to publish."},
-        {"say": "For help with your organization's profile, call or write on WhatsApp: +1 925 300 7136, 24/7.",
-         "speak": "For help with your organization's profile, call or write on Whats App: plus one. Nine two five. Three zero zero. Seven one, three six. We're here twenty-four seven.",
+        {"say": "For help with your organization's profile, call or write on WhatsApp, around the clock.",
          "after": {"sound": "dtmf", "gap": 1.7}}
       ]
     },
@@ -110,13 +110,18 @@
       "id": "payoff",
       "title": "What changes",
       "sentences": [
-        {"say": "What changes?"},
-        {"say": "Know the published cache rules and prices before you spend."},
+        {"say": "What changes?",
+         "after": {"sound": "mismatch", "gap": 1.2}},
+        {"say": "The model card says 200 thousand tokens of context."},
+        {"say": "The route in front of you serves 32 thousand.",
+         "after": {"sound": "reject", "gap": 0.9},
+         "speak": "The route in front of you serves thirty two thousand."},
+        {"say": "You planned a long document and got a hard error.",
+         "after": {"sound": "error", "gap": 0.9}},
+        {"say": "Know the served limit and the price before you spend."},
         {"say": "Leave out settings the route says it rejects."},
         {"say": "That saves avoidable retries, not every retry."},
         {"say": "Use the route's template to keep stray special tokens out of the prompt."},
-        {"say": "Think Formula One with better mileage: the pit crew knows what fits before the car rolls in.",
-         "after": {"sound": "flyby", "gap": 2.5}},
         {"say": "Try the examples, or bring your own route. Version zero is MIT licensed.",
          "speak": "Try the examples, or bring your own route. Version zero is M I T licensed."}
       ]

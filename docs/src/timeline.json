@@ -9,18 +9,19 @@
   "speed": 1.0
  },
  "rate": 24000,
- "duration": 187.772,
- "words": 474,
+ "duration": 185.1,
+ "words": 480,
  "sounds": {
   "send": "The Return key going down, then one short line blip: the request leaves the machine.",
   "fields3": "Three small dry ticks, evenly spaced: the three fields of the reply landing, and nothing after them.",
-  "stamps14": "Fourteen rubber-stamp thumps in a quick row: one for each client and registry rulebook that was read.",
+  "stamps14": "A dozen-plus rubber-stamp thumps in a quick row: one for each client and registry rulebook that was read.",
   "reject": "A flat, short refusal buzzer: the provider answering HTTP 400 to a setting it rejects.",
+  "mismatch": "Two soft ascending tones over a low hum: two numbers that should agree, and do not.",
+  "error": "A hard double thud with a short error beep: a request refused because it was too long.",
   "typing": "A burst of keystrokes ending in Return: the one command being typed.",
   "latch": "A metal latch closing with one click: the sha256 digest matched, the document is the one that was named.",
-  "wheelgun": "A pit-lane wheel gun: two short pneumatic impact-wrench bursts, wheel off, wheel on.",
-  "dtmf": "The telephone keypad tones of the digits 1 9 2 5 3 0 0 7 1 3 6, as a phone dials them. Use the true DTMF frequency pairs so the number can be decoded from the sound.",
-  "flyby": "One racing car passing the microphone at speed: engine pitch rising in, Doppler drop as it passes, gone."
+  "wheelgun": "Two short pneumatic impact-wrench bursts, like a pit-lane wheel change: wheel off, wheel on.",
+  "dtmf": "The telephone keypad tones of the digits shown on the dialing card, as a phone dials them. Use the true DTMF frequency pairs so the number can be decoded from the sound."
  },
  "slots": [
   {
@@ -69,22 +70,36 @@
    "sound": "wheelgun",
    "scene": "who",
    "after": 1,
-   "start": 122.427,
+   "start": 121.874,
    "room": 1.04
   },
   {
    "sound": "dtmf",
    "scene": "proxy",
    "after": 3,
-   "start": 157.618,
+   "start": 151.141,
    "room": 1.54
   },
   {
-   "sound": "flyby",
+   "sound": "mismatch",
    "scene": "payoff",
-   "after": 5,
-   "start": 179.458,
-   "room": 2.34
+   "after": 0,
+   "start": 154.385,
+   "room": 1.04
+  },
+  {
+   "sound": "reject",
+   "scene": "payoff",
+   "after": 2,
+   "start": 162.015,
+   "room": 0.74
+  },
+  {
+   "sound": "error",
+   "scene": "payoff",
+   "after": 3,
+   "start": 165.56,
+   "room": 0.74
   }
  ],
  "scenes": [
@@ -291,106 +306,118 @@
     },
     {
      "i": 1,
-     "say": "If you serve models, publish the facts your pit crew needs before the car rolls in.",
+     "say": "If you serve models, publish the facts your client needs before it connects.",
      "start": 117.714,
-     "end": 122.347
+     "end": 121.794
     },
     {
      "i": 2,
      "say": "For hosts and aggregators like OpenRouter, Ollama or vLLM, start with upstream facts, then describe what you actually serve.",
-     "start": 123.547,
-     "end": 132.477
+     "start": 122.994,
+     "end": 131.925
     },
     {
      "i": 3,
      "say": "The served context comes from the host, not a Hugging Face model card.",
-     "start": 132.737,
-     "end": 136.677
+     "start": 132.185,
+     "end": 136.125
     }
    ],
-   "end": 137.027
+   "end": 136.475
   },
   {
    "id": "proxy",
    "title": "Proxies: the host in the middle",
-   "start": 137.027,
+   "start": 136.475,
    "sentences": [
     {
      "i": 0,
      "say": "A proxy needs this most.",
-     "start": 137.377,
-     "end": 138.819
+     "start": 136.825,
+     "end": 138.267
     },
     {
      "i": 1,
      "say": "In the middle, you are the host: your limits, your prices, your cache.",
-     "start": 139.079,
-     "end": 142.475
+     "start": 138.527,
+     "end": 141.922
     },
     {
      "i": 2,
      "say": "That is an entirely different profile, and it is yours to publish.",
-     "start": 142.735,
-     "end": 146.449
+     "start": 142.182,
+     "end": 145.897
     },
     {
      "i": 3,
-     "say": "For help with your organization's profile, call or write on WhatsApp: +1 925 300 7136, 24/7.",
-     "start": 146.709,
-     "end": 157.538
+     "say": "For help with your organization's profile, call or write on WhatsApp, around the clock.",
+     "start": 146.157,
+     "end": 151.061
     }
    ],
-   "end": 159.588
+   "end": 153.111
   },
   {
    "id": "payoff",
    "title": "What changes",
-   "start": 159.588,
+   "start": 153.111,
    "sentences": [
     {
      "i": 0,
      "say": "What changes?",
-     "start": 159.938,
-     "end": 160.782
+     "start": 153.461,
+     "end": 154.305
     },
     {
      "i": 1,
-     "say": "Know the published cache rules and prices before you spend.",
-     "start": 161.042,
-     "end": 164.129
+     "say": "The model card says 200 thousand tokens of context.",
+     "start": 155.505,
+     "end": 158.998
     },
     {
      "i": 2,
-     "say": "Leave out settings the route says it rejects.",
-     "start": 164.389,
-     "end": 166.715
+     "say": "The route in front of you serves 32 thousand.",
+     "start": 159.258,
+     "end": 161.935
     },
     {
      "i": 3,
-     "say": "That saves avoidable retries, not every retry.",
-     "start": 166.975,
-     "end": 169.954
+     "say": "You planned a long document and got a hard error.",
+     "start": 162.835,
+     "end": 165.48
     },
     {
      "i": 4,
-     "say": "Use the route's template to keep stray special tokens out of the prompt.",
-     "start": 170.214,
-     "end": 173.943
+     "say": "Know the served limit and the price before you spend.",
+     "start": 166.38,
+     "end": 169.131
     },
     {
      "i": 5,
-     "say": "Think Formula One with better mileage: the pit crew knows what fits before the car rolls in.",
-     "start": 174.203,
-     "end": 179.378
+     "say": "Leave out settings the route says it rejects.",
+     "start": 169.391,
+     "end": 171.717
     },
     {
      "i": 6,
+     "say": "That saves avoidable retries, not every retry.",
+     "start": 171.977,
+     "end": 174.956
+    },
+    {
+     "i": 7,
+     "say": "Use the route's template to keep stray special tokens out of the prompt.",
+     "start": 175.216,
+     "end": 178.945
+    },
+    {
+     "i": 8,
      "say": "Try the examples, or bring your own route. Version zero is MIT licensed.",
-     "start": 181.878,
-     "end": 186.572
+     "start": 179.205,
+     "end": 183.9
     }
    ],
-   "end": 187.772
+   "end": 185.1
   }
  ]
 }

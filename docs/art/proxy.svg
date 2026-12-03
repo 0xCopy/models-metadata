@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070b11"/><stop offset="1" stop-color="#15202c"/></linearGradient></defs>
-<style>.m{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.s{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}.w{fill:#f4f6f8}.r{fill:#e10600}.c{fill:#22d3ee}.a{fill:#ffb400}.g{fill:#8a96a3}.p{fill:#101720;stroke:#2c3a48;stroke-width:3}.dg{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:56px;font-weight:800;fill:#22d3ee;text-anchor:middle}</style>
+<style>.m{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.s{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}.w{fill:#f4f6f8}.r{fill:#e10600}.c{fill:#22d3ee}.a{fill:#ffb400}.g{fill:#8a96a3}.p{fill:#101720;stroke:#2c3a48;stroke-width:3}.dg{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:56px;font-weight:800;fill:#22d3ee;text-anchor:middle}.dn{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:26px;font-weight:700;fill:#8a96a3;text-anchor:middle}</style>
 <rect width="1920" height="1080" fill="url(#bg)"/>
 <g data-cue="0" data-fx="fade" class="s" font-weight="800">
 <rect class="p" x="120" y="170" width="400" height="200" rx="18"/><text class="w" x="320" y="285" font-size="40" text-anchor="middle">CLIENT</text>
@@ -19,20 +19,20 @@
 <g data-cue="3" data-fx="rise">
 <rect x="120" y="600" width="1000" height="250" rx="22" fill="#25d366"/>
 <text class="s" x="160" y="660" font-size="32" font-weight="700" fill="#071018">Call or WhatsApp · 24/7</text>
-<text class="m" x="160" y="760" font-size="72" font-weight="900" fill="#071018">+1 925 300 7136</text>
+<text class="m" x="160" y="760" font-size="72" font-weight="900" fill="#071018">your host</text>
 <text class="s" x="160" y="820" font-size="28" fill="#071018">help with your organization's profile</text>
 <rect class="p" x="1160" y="600" width="640" height="250" rx="22"/>
-<text class="s g" x="1200" y="655" font-size="28" font-weight="700">DIALING</text>
+<text class="s g" x="1200" y="655" font-size="28" font-weight="700">DIAL TONES</text>
 </g>
-<text data-sound="dtmf" data-n="0" class="dg" x="1215" y="760">1</text>
-<text data-sound="dtmf" data-n="1" class="dg" x="1270" y="760">9</text>
-<text data-sound="dtmf" data-n="2" class="dg" x="1325" y="760">2</text>
-<text data-sound="dtmf" data-n="3" class="dg" x="1380" y="760">5</text>
-<text data-sound="dtmf" data-n="4" class="dg" x="1435" y="760">3</text>
-<text data-sound="dtmf" data-n="5" class="dg" x="1490" y="760">0</text>
-<text data-sound="dtmf" data-n="6" class="dg" x="1545" y="760">0</text>
-<text data-sound="dtmf" data-n="7" class="dg" x="1600" y="760">7</text>
-<text data-sound="dtmf" data-n="8" class="dg" x="1655" y="760">1</text>
-<text data-sound="dtmf" data-n="9" class="dg" x="1710" y="760">3</text>
-<text data-sound="dtmf" data-n="10" class="dg" x="1765" y="760">6</text>
+<text data-sound="dtmf" data-n="0" class="dg" x="1215" y="740">♩</text><text class="dn" x="1215" y="800">0</text>
+<text data-sound="dtmf" data-n="1" class="dg" x="1270" y="740">♩</text><text class="dn" x="1270" y="800">1</text>
+<text data-sound="dtmf" data-n="2" class="dg" x="1325" y="740">♩</text><text class="dn" x="1325" y="800">2</text>
+<text data-sound="dtmf" data-n="3" class="dg" x="1380" y="740">♩</text><text class="dn" x="1380" y="800">3</text>
+<text data-sound="dtmf" data-n="4" class="dg" x="1435" y="740">♩</text><text class="dn" x="1435" y="800">4</text>
+<text data-sound="dtmf" data-n="5" class="dg" x="1490" y="740">♩</text><text class="dn" x="1490" y="800">5</text>
+<text data-sound="dtmf" data-n="6" class="dg" x="1545" y="740">♩</text><text class="dn" x="1545" y="800">6</text>
+<text data-sound="dtmf" data-n="7" class="dg" x="1600" y="740">♩</text><text class="dn" x="1600" y="800">7</text>
+<text data-sound="dtmf" data-n="8" class="dg" x="1655" y="740">♩</text><text class="dn" x="1655" y="800">8</text>
+<text data-sound="dtmf" data-n="9" class="dg" x="1710" y="740">♩</text><text class="dn" x="1710" y="800">9</text>
+<text data-sound="dtmf" data-n="10" class="dg" x="1765" y="740">♩</text><text class="dn" x="1765" y="800">10</text>
 </svg>

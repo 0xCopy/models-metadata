@@ -19,7 +19,7 @@ import soundfile as sf
 HERE = Path(__file__).resolve().parent
 DOCS = HERE.parent
 RATE = 24000
-rng = np.random.default_rng(19253007136)
+rng = np.random.default_rng(20261202)
 
 
 def env(n: int, attack: float = 0.004, decay: float = 0.12) -> np.ndarray:
@@ -97,19 +97,20 @@ def build_sound(name: str, room: float) -> np.ndarray:
             put(burst.astype(np.float32), at)
             put(thump(110, 0.1, 0.3), at + 0.02)
     elif name == "dtmf":
-        digits = "19253007136"
+        digits = "0123456789"[: int(round(room / 0.14))] or "0"
         step = room / len(digits)
         for k, d in enumerate(digits):
             put(dtmf_pair(d), k * step)
-    elif name == "flyby":
-        nf = int(room * RATE)
-        t = np.arange(nf) / RATE
-        p = t / room
-        freq = 70 + 190 * np.exp(-((p - 0.55) ** 2) / 0.05)
-        phase = np.cumsum(freq) / RATE
-        saw = 2 * ((phase % 1) - 0.5)
-        amp = np.exp(-((p - 0.55) ** 2) / 0.08)
-        out += (0.30 * amp * (0.7 * saw + 0.3 * rng.standard_normal(nf))).astype(np.float32)
+    elif name == "mismatch":
+        put(tone(330, 0.22, 0.18, 0.2), 0.0)
+        put(tone(494, 0.22, 0.18, 0.2), 0.32)
+        hum = int(room * RATE)
+        h = np.arange(hum) / RATE
+        out[:hum] += (0.06 * np.sin(2 * np.pi * 60 * h)).astype(np.float32)
+    elif name == "error":
+        put(thump(70, 0.12, 0.55), 0.0)
+        put(thump(70, 0.12, 0.45), 0.18)
+        put(tone(1400, 0.16, 0.12, 0.06), 0.36)
     return out
 
 

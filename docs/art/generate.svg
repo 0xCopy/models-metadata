@@ -16,7 +16,7 @@
 </g>
 <g data-sound="latch" data-fx="pop">
 <rect x="1690" y="368" width="70" height="46" rx="6" fill="#22d3ee"/><path d="M1705,368V352a20,20 0 0 1 40,0V368" fill="none" stroke="#22d3ee" stroke-width="8"/>
-<text class="s c" x="1660" y="400" font-size="28" font-weight="800" text-anchor="end">✓ match</text>
+<text class="s c" x="1860" y="400" font-size="28" font-weight="800" text-anchor="end">✓ match</text>
 </g>
 <g data-cue="3" data-fx="rise">
 <rect x="120" y="550" width="1680" height="150" rx="18" fill="#22d3ee"/>
