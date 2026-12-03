@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install "jsonschema==4.26.0" "pytest==9.1.1"
+      - run: python -m pip install "jsonschema==4.26.0" "pytest==9.1.1" "PyYAML==6.0.3"
       - name: Regenerate descriptor digests and effective profiles
         run: |
           python scripts/describe.py
