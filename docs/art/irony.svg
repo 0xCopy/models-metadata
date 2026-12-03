@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070b11"/><stop offset="1" stop-color="#1a1416"/></linearGradient>
+<g id="st"><rect width="88" height="88" rx="8" fill="#2a0a0a" stroke="#e10600" stroke-width="6"/><text x="44" y="54" text-anchor="middle" font-size="26" font-weight="800" fill="#ff4d40" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">READ</text></g>
+</defs>
+<style>.m{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.s{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}.w{fill:#f4f6f8}.r{fill:#e10600}.c{fill:#22d3ee}.a{fill:#ffb400}.g{fill:#8a96a3}.k{fill:#101720;stroke:#2c3a48;stroke-width:3}</style>
+<rect width="1920" height="1080" fill="url(#bg)"/>
+<g data-cue="0" data-fx="pop"><text class="s r" x="120" y="230" font-size="80" font-weight="900">THE IRONY</text></g>
+<g data-cue="1" data-fx="rise">
+<text class="s c" x="120" y="310" font-size="36" font-weight="700">✓ the smartest software runs on specs</text>
+<text class="s w" x="120" y="370" font-size="36" font-weight="700">✗ no common spec for what a route</text>
+<text class="s w" x="164" y="420" font-size="36" font-weight="700">can do, or what it costs</text>
+</g>
+<g data-cue="2"><text class="s a" x="1100" y="230" font-size="36" font-weight="800">HARNESS RULEBOOKS</text></g>
+<g data-cue="3"><text class="s w" x="1800" y="230" font-size="36" font-weight="800" text-anchor="end">14 read</text></g>
+<use data-sound="stamps14" data-n="0" data-fx="pop" href="#st" x="1100" y="270"/>
+<use data-sound="stamps14" data-n="1" data-fx="pop" href="#st" x="1202" y="270"/>
+<use data-sound="stamps14" data-n="2" data-fx="pop" href="#st" x="1304" y="270"/>
+<use data-sound="stamps14" data-n="3" data-fx="pop" href="#st" x="1406" y="270"/>
+<use data-sound="stamps14" data-n="4" data-fx="pop" href="#st" x="1508" y="270"/>
+<use data-sound="stamps14" data-n="5" data-fx="pop" href="#st" x="1610" y="270"/>
+<use data-sound="stamps14" data-n="6" data-fx="pop" href="#st" x="1712" y="270"/>
+<use data-sound="stamps14" data-n="7" data-fx="pop" href="#st" x="1100" y="372"/>
+<use data-sound="stamps14" data-n="8" data-fx="pop" href="#st" x="1202" y="372"/>
+<use data-sound="stamps14" data-n="9" data-fx="pop" href="#st" x="1304" y="372"/>
+<use data-sound="stamps14" data-n="10" data-fx="pop" href="#st" x="1406" y="372"/>
+<use data-sound="stamps14" data-n="11" data-fx="pop" href="#st" x="1508" y="372"/>
+<use data-sound="stamps14" data-n="12" data-fx="pop" href="#st" x="1610" y="372"/>
+<use data-sound="stamps14" data-n="13" data-fx="pop" href="#st" x="1712" y="372"/>
+<g data-cue="4" data-fx="slide-left">
+<text class="m c" x="120" y="560" font-size="96" font-weight="800">285</text>
+<text class="s w" x="340" y="530" font-size="34" font-weight="700">keys, across 7,000+ entries</text>
+<text class="s g" x="340" y="575" font-size="30">LiteLLM alone</text>
+</g>
+<g data-cue="5" data-fx="rise" class="s" font-size="28" font-weight="700">
+<rect class="k" x="120" y="630" width="320" height="70" rx="35"/><text class="w" x="280" y="675" text-anchor="middle">wire format</text>
+<rect class="k" x="460" y="630" width="320" height="70" rx="35"/><text class="w" x="620" y="675" text-anchor="middle">dropped settings</text>
+<rect class="k" x="800" y="630" width="320" height="70" rx="35"/><text class="w" x="960" y="675" text-anchor="middle">reasoning level</text>
+<rect class="k" x="1140" y="630" width="320" height="70" rx="35"/><text class="w" x="1300" y="675" text-anchor="middle">next-turn echo</text>
+<rect class="k" x="1480" y="630" width="320" height="70" rx="35"/><text class="w" x="1640" y="675" text-anchor="middle">cache breakpoint</text>
+</g>
+<g data-cue="6" data-fx="rise" class="s" font-size="32">
+<text class="w" x="120" y="790">✗ rejected request</text><text class="w" x="520" y="790">✗ stray special token</text><text class="w" x="980" y="790">✗ cache never hits</text>
+</g>
+<g data-sound="reject" data-fx="pop">
+<rect x="1380" y="730" width="420" height="110" rx="12" fill="#e10600"/>
+<text class="m w" x="1590" y="808" font-size="64" font-weight="900" text-anchor="middle">HTTP 400</text>
+</g>
+</svg>

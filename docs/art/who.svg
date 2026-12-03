@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070b11"/><stop offset="1" stop-color="#15202c"/></linearGradient>
+<linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff2a1a"/><stop offset="1" stop-color="#9b0400"/></linearGradient>
+<g id="car">
+<rect x="-440" y="-104" width="100" height="18" fill="#e10600"/><rect x="-405" y="-88" width="14" height="96" fill="#222"/>
+<path d="M-400,36L-385,-18L-200,-30L-90,-74L10,-74L60,-40L330,-10L440,22L440,44L-400,44Z" fill="url(#bd)"/>
+<path d="M-200,-30L-90,-74L-70,-28Z" fill="#6d0300"/>
+<path d="M-30,-62Q20,-104 84,-42" fill="none" stroke="#111" stroke-width="12"/>
+<path d="M-170,8H230" stroke="#f4f6f8" stroke-width="6"/>
+<rect x="380" y="36" width="120" height="14" fill="#e10600"/>
+<circle cx="-280" cy="44" r="62" fill="#111"/><circle cx="-280" cy="44" r="28" fill="#2a2a2a" stroke="#ffb400" stroke-width="6"/>
+<circle cx="300" cy="48" r="56" fill="#111"/><circle cx="300" cy="48" r="24" fill="#2a2a2a" stroke="#ffb400" stroke-width="6"/>
+</g>
+</defs>
+<style>.m{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.s{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}.w{fill:#f4f6f8}.r{fill:#e10600}.c{fill:#22d3ee}.a{fill:#ffb400}.g{fill:#8a96a3}.p{fill:#101720;stroke:#2c3a48;stroke-width:3}</style>
+<rect width="1920" height="1080" fill="url(#bg)"/>
+<path d="M880,480H1800" stroke="#ffb400" stroke-width="4" stroke-dasharray="30 20"/>
+<g data-cue="0" data-fx="slide-left">
+<rect class="p" x="120" y="160" width="700" height="300" rx="18"/>
+<text class="s c" x="160" y="230" font-size="40" font-weight="800">YOU BUILD A CLIENT</text>
+<text class="s w" x="160" y="310" font-size="34">1 read the route's profile</text>
+<text class="s w" x="160" y="380" font-size="34">2 then send the request</text>
+</g>
+<g data-cue="1" data-fx="slide-right">
+<text class="s a" x="900" y="200" font-size="36" font-weight="800">YOU SERVE MODELS · facts first</text>
+<g transform="translate(1340,360) scale(0.8)"><use href="#car"/></g>
+</g>
+<g data-sound="wheelgun" data-n="0" data-fx="pop"><path d="M1030,420l-60,-30M1030,440h-70M1030,460l-60,30" stroke="#ffb400" stroke-width="6"/><text class="m a" x="940" y="545" font-size="30" font-weight="800">WHEEL OFF</text></g>
+<g data-sound="wheelgun" data-n="1" data-fx="pop"><rect x="1120" y="505" width="200" height="56" rx="8" fill="#3ddc84"/><text class="m" x="1220" y="545" font-size="30" font-weight="800" text-anchor="middle" fill="#071018">ON ✓</text></g>
+<g data-cue="2" data-fx="rise" class="s" font-size="32" font-weight="700">
+<rect class="p" x="120" y="610" width="290" height="80" rx="40"/><text class="w" x="265" y="662" text-anchor="middle">OpenRouter</text>
+<rect class="p" x="430" y="610" width="230" height="80" rx="40"/><text class="w" x="545" y="662" text-anchor="middle">Ollama</text>
+<rect class="p" x="680" y="610" width="200" height="80" rx="40"/><text class="w" x="780" y="662" text-anchor="middle">vLLM</text>
+<text class="a" x="930" y="665" font-size="44">→</text>
+<text class="g" x="990" y="662">upstream facts</text><text class="a" x="1250" y="665" font-size="44">→</text>
+<text class="c" x="1310" y="662">what you actually serve</text>
+</g>
+<g data-cue="3" data-fx="rise" class="s" font-size="34" font-weight="800">
+<rect x="120" y="740" width="820" height="100" rx="14" fill="#22d3ee"/><text x="160" y="805" fill="#071018">✓ served context: from the host</text>
+<rect x="980" y="740" width="820" height="100" rx="14" fill="none" stroke="#e10600" stroke-width="4"/><text class="r" x="1020" y="805">✗ not the Hugging Face model card</text>
+</g>
+</svg>

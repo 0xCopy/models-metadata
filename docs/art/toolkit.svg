@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070b11"/><stop offset="1" stop-color="#15202c"/></linearGradient></defs>
+<style>.m{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.s{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}.w{fill:#f4f6f8}.r{fill:#e10600}.c{fill:#22d3ee}.a{fill:#ffb400}.g{fill:#8a96a3}.d{fill:#071018}.p{fill:#101720;stroke:#2c3a48;stroke-width:3}</style>
+<rect width="1920" height="1080" fill="url(#bg)"/>
+<g data-cue="0" data-fx="pop">
+<rect x="120" y="140" width="1100" height="74" rx="37" fill="none" stroke="#ffb400" stroke-width="4"/>
+<text class="s a" x="160" y="190" font-size="34" font-weight="800">v0 PROPOSAL · not a provider feature today</text>
+</g>
+<g data-cue="1" data-fx="slide-left">
+<rect class="p" x="120" y="250" width="640" height="270" rx="18"/>
+<text class="s g" x="150" y="300" font-size="28" font-weight="700">LISTING ENTRY · optional field</text>
+<text class="m w" x="150" y="360" font-size="32">"id": "model-x",</text>
+<text class="m a" x="150" y="415" font-size="32" font-weight="700">"describedby": [ … ]</text>
+<text class="m c" x="170" y="470" font-size="30">descriptor → arazzo.json</text>
+</g>
+<path data-cue="1" data-fx="draw" d="M760,400H830" stroke="#ffb400" stroke-width="10" fill="none"/>
+<g data-cue="2" data-fx="slide-right">
+<rect class="p" x="840" y="250" width="960" height="270" rx="18" style="stroke:#22d3ee"/>
+<text class="s c" x="880" y="305" font-size="34" font-weight="800">ARAZZO WORKFLOW · route profile</text>
+<circle cx="910" cy="360" r="20" fill="#22d3ee"/><path d="M930,360H1100" stroke="#22d3ee" stroke-width="5"/><circle cx="1120" cy="360" r="20" fill="#22d3ee"/><path d="M1140,360H1310" stroke="#22d3ee" stroke-width="5"/><circle cx="1330" cy="360" r="20" fill="#22d3ee"/>
+</g>
+<g data-cue="3" data-fx="rise">
+<rect x="880" y="410" width="430" height="80" rx="12" fill="#1d2833"/><text class="s w" x="1095" y="462" font-size="28" text-anchor="middle">documented operations</text>
+<rect x="1340" y="410" width="420" height="80" rx="12" fill="#1d2833" stroke="#ffb400" stroke-width="3"/><text class="s a" x="1550" y="462" font-size="28" text-anchor="middle">facts doc fills gaps</text>
+</g>
+<g data-cue="4" data-fx="rise" class="s" font-size="34" font-weight="800">
+<rect x="120" y="580" width="1100" height="80" rx="10" fill="#3a4654"/><text class="w" x="160" y="633">MODEL PUBLISHER</text>
+<rect x="200" y="675" width="1020" height="80" rx="10" fill="#22d3ee"/><text class="d" x="240" y="728">SERVING HOST</text>
+<rect x="280" y="770" width="940" height="80" rx="10" fill="#e10600"/><text class="w" x="320" y="823">YOUR ACCOUNT</text>
+</g>
+<g data-cue="5" data-fx="pop">
+<path d="M1300,620Q1420,700 1300,810" fill="none" stroke="#ffb400" stroke-width="8"/><path d="M1270,790L1300,815L1320,780" fill="none" stroke="#ffb400" stroke-width="8"/>
+<text class="s a" x="1360" y="700" font-size="44" font-weight="900">MORE SPECIFIC</text>
+<text class="s a" x="1360" y="760" font-size="44" font-weight="900">WINS</text>
+</g>
+</svg>
