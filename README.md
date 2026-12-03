@@ -2,6 +2,10 @@
 
 A proposal for describing how a route serves a model (limits, controls, caching, prices, sessions, benchmarks) as [Arazzo 1.1](https://spec.openapis.org/arazzo/v1.1.0.html) workflows over the OpenAPI descriptions providers already publish.
 
+![GET /v1/models: the listing carries describedby, and a key outside the grammar is a warning](docs/listing.gif)
+
+The whole spec hangs off one response: `GET /v1/models`. A listing item says which grammar its route profile is written in (`describedby`, an OCI content descriptor), and a client validates the profile against that grammar - warning on anything outside it, never failing the request.
+
 - Specification: [spec/profile.md](spec/profile.md)
 - Schemas: [schemas/](schemas/) (facts, benchmarks, listing extension)
 - Workflows: [arazzo/](arazzo/)
