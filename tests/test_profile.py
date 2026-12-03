@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import yaml
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 
@@ -23,7 +24,13 @@ LAYERS = ("model", "provider", "account")
 
 
 def load(path: Path):
-    return json.loads(path.read_text(encoding="utf-8"))
+    # A facts or benchmarks document may be JSON or YAML (spec/profile.md, "Encoding").
+    text = path.read_text(encoding="utf-8")
+    return json.loads(text) if path.suffix == ".json" else yaml.safe_load(text)
+
+
+def documents(folder: Path):
+    return sorted(p for p in folder.iterdir() if p.suffix in {".json", ".yaml", ".yml"})
 
 
 SCHEMAS = {p.name: load(p) for p in (ROOT / "schemas").glob("*.json")}
@@ -32,8 +39,8 @@ ARAZZO_SCHEMA = load(VENDOR / "arazzo-1.1-schema-2026-04-15.json")
 OPERATIONS = load(VENDOR / "operations.json")
 FACTS_HOST = load(ROOT / "openapi" / "facts-host.v0.json")
 ARAZZO_DOCS = sorted((ROOT / "arazzo").glob("*/arazzo.json"))
-FACTS_DOCS = sorted((ROOT / "examples" / "facts").glob("*.json"))
-BENCH_DOCS = sorted((ROOT / "examples" / "benchmarks").glob("*.json"))
+FACTS_DOCS = documents(ROOT / "examples" / "facts")
+BENCH_DOCS = documents(ROOT / "examples" / "benchmarks")
 
 
 def validator(name: str) -> Draft202012Validator:

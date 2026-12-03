@@ -142,6 +142,7 @@ def run_render(args):
     tmp_dir = Path(tempfile.mkdtemp(prefix="film_render_"))
     video_tmp = tmp_dir / "video.mp4"
     tmp_out = tmp_dir / "final.mp4"
+    tmp_mp4 = tmp_out          # the MP4 is an intermediate; the WebM is the deliverable
     srt_tmp = tmp_dir / "captions.srt"
 
     ffmpeg = None
@@ -256,10 +257,27 @@ def run_render(args):
             shutil.copyfile(srt_tmp, srt_dest)
             print(f"wrote {n} SRT cues -> {srt_dest}", file=sys.stderr)
 
-        shutil.move(str(tmp_out), str(out_path))
+        shutil.move(str(tmp_out), str(tmp_mp4))
         ok = True
-        print(f"rendered {frame_count} frames ({total:.2f}s @ {args.fps}fps) -> {out_path}",
-              file=sys.stderr)
+        print(f"rendered {frame_count} frames ({total:.2f}s @ {args.fps}fps)", file=sys.stderr)
+
+        # The deliverable is WebM: VP9 video with Opus audio, the web copy that
+        # plays in a <video> element as-is. The MP4 is only an intermediate.
+        out_path = out_path.with_suffix(".webm")
+        webm_cmd = [
+            "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+            "-i", str(tmp_mp4),
+            "-map", "0:v:0", "-map", "0:a:0",
+            "-c:v", "libvpx-vp9", "-crf", str(args.vp9_crf), "-b:v", "0",
+            "-row-mt", "1", "-deadline", "good", "-cpu-used", "2",
+            "-pix_fmt", "yuv420p",
+            "-c:a", "libopus", "-b:a", "96k",
+            str(out_path),
+        ]
+        res = subprocess.run(webm_cmd, capture_output=True, text=True)
+        if res.returncode != 0:
+            raise RuntimeError(f"webm encode failed: {res.stderr.strip()[-800:]}")
+        print(f"webm -> {out_path} ({out_path.stat().st_size / 1e6:.1f} MB)", file=sys.stderr)
         return 0
     finally:
         if ffmpeg is not None:
@@ -287,6 +305,7 @@ def parse_args(argv=None):
     p.add_argument("--seconds", type=float, default=None,
                    help="limit render to the initial N seconds (smoke test)")
     p.add_argument("--srt", action="store_true", help="also write SRT from timeline cues")
+    p.add_argument("--vp9-crf", type=int, default=34, help="VP9 quality (lower is better; 34 is good)")
     p.add_argument("--progress", action="store_true", help="print frame progress")
     args = p.parse_args(argv)
     if args.width != 1280 or args.height != 720:

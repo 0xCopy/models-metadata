@@ -50,6 +50,8 @@ Every member is optional and every section may carry `source` (URL), `basis` (`p
 
 A facts or benchmarks document may be JSON (RFC 8259) or YAML 1.2. Both carry the same data model, so [schemas/facts.v0.json](../schemas/facts.v0.json) - a JSON Schema - applies to a YAML document that parses to the same model. YAML is first-class because it carries comments: a publisher can keep the reasoning (`source`, `basis`, why a value is `null`, which page it was read from) beside the value, where JSON forces it into separate members or a side document. A consumer must accept either encoding; a descriptor's `digest` is over the bytes as published, so the encoding is part of the revision, and the `mediaType` says which one it is (`application/json` or `application/yaml`).
 
+One YAML pitfall is the publisher's: quote scalar strings that look like other types (`as_of: "2026-12-02"`, `version: "1.10"`), because an unquoted date or number is a different value in YAML 1.1 and 1.2 and the schema will refuse it. [examples/facts/anthropic.claude-sonnet-5.5.api-annotated.yaml](../examples/facts/anthropic.claude-sonnet-5.5.api-annotated.yaml) is the same facts as its JSON sibling, commented.
+
 | Section | Members |
 | --- | --- |
 | `scope` | `provider`, `model`, `openapi` and `operation` (the route), `wire` and `base_url` when there is no OpenAPI, `protocol`, `api_version`, `tier`, `plan`, `client`, `region` |
@@ -85,12 +87,7 @@ The profile does not restate a route's request schema. Parameter types, ranges a
 
 ## The metadata of the Llama and GPT-4 era
 
-Two generations set the vocabulary this profile replaces, and both kept the useful facts outside the API:
-
-- GPT-4 generation (OpenAI, 2023-2024): `GET /v1/models` returned `id`, `object`, `created` and `owned_by` - nothing about limits, prices or modalities. Everything else lived on separate pages: context windows per snapshot (8,192 for `gpt-4`, 32,768 for `gpt-4-32k`, 128,000 for the turbo and 4o snapshots), prices per 1,000 tokens on the pricing page, knowledge cutoff and modalities in the docs, deprecation dates on a deprecations page. The dated snapshot id (`gpt-4-0613`) was the only revision mechanism, and it was a string convention, not a field.
-- Llama generation (Meta, 2023-2024): the Hugging Face model card carried the parameters (7B to 405B), the trained context (4,096 for Llama 2, 8,192 for Llama 3, 131,072 for Llama 3.1), the license, the tokenizer and the model-index benchmarks. The served context was a deployment setting (vLLM's `max_model_len`, Ollama's `num_ctx`), never on the card.
-
-Mapped to this profile: `identity.parameters`, `identity.snapshots` and `identity.aliases`, `limit.trained_context` versus `limit.context`, `modalities`, `identity.knowledge_cutoff`, `pricing.tokens`, `lifecycle.deprecation` and `lifecycle.sunset`, and the benchmarks document. The era's metadata was accurate prose in many places and machine-readable in few; a client comparing two routes read the card, the docs and the price page and encoded the result itself - the private rulebook this profile exists to replace.
+Recorded with its reasoning in [era.yaml](era.yaml), written in YAML because the record is mostly comment: two generations set the vocabulary this profile replaces, and both kept the useful facts outside the API. GPT-4's `GET /v1/models` returned `id`, `object`, `created` and `owned_by`, with context windows, prices, modalities and deprecation dates on separate pages and the dated snapshot id as the only revision mechanism. Llama's model card carried parameters, trained context, license and benchmarks, while the served context was a deployment setting (`max_model_len`, `num_ctx`) that the card never mentioned.
 
 ## Examples
 

@@ -9,19 +9,17 @@
   "speed": 1.0
  },
  "rate": 24000,
- "duration": 185.1,
- "words": 480,
+ "duration": 177.296,
+ "words": 466,
  "sounds": {
   "send": "The Return key going down, then one short line blip: the request leaves the machine.",
-  "fields3": "Three small dry ticks, evenly spaced: the three fields of the reply landing, and nothing after them.",
+  "fields3": "Three small dry ticks, evenly spaced: three fields of a profile document landing.",
   "stamps14": "A dozen-plus rubber-stamp thumps in a quick row: one for each client and registry rulebook that was read.",
   "reject": "A flat, short refusal buzzer: the provider answering HTTP 400 to a setting it rejects.",
   "mismatch": "Two soft ascending tones over a low hum: two numbers that should agree, and do not.",
   "error": "A hard double thud with a short error beep: a request refused because it was too long.",
   "typing": "A burst of keystrokes ending in Return: the one command being typed.",
-  "latch": "A metal latch closing with one click: the sha256 digest matched, the document is the one that was named.",
-  "wheelgun": "Two short pneumatic impact-wrench bursts, like a pit-lane wheel change: wheel off, wheel on.",
-  "dtmf": "The telephone keypad tones of the digits shown on the dialing card, as a phone dials them. Use the true DTMF frequency pairs so the number can be decoded from the sound."
+  "latch": "A metal latch closing with one click: the sha256 digest matched, the document is the one that was named."
  },
  "slots": [
   {
@@ -67,38 +65,24 @@
    "room": 0.44
   },
   {
-   "sound": "wheelgun",
-   "scene": "who",
-   "after": 1,
-   "start": 121.874,
-   "room": 1.04
-  },
-  {
-   "sound": "dtmf",
-   "scene": "proxy",
-   "after": 3,
-   "start": 151.141,
-   "room": 1.54
-  },
-  {
    "sound": "mismatch",
    "scene": "payoff",
    "after": 0,
-   "start": 154.385,
+   "start": 146.581,
    "room": 1.04
   },
   {
    "sound": "reject",
    "scene": "payoff",
    "after": 2,
-   "start": 162.015,
+   "start": 154.211,
    "room": 0.74
   },
   {
    "sound": "error",
    "scene": "payoff",
    "after": 3,
-   "start": 165.56,
+   "start": 157.756,
    "room": 0.74
   }
  ],
@@ -313,111 +297,105 @@
     {
      "i": 2,
      "say": "For hosts and aggregators like OpenRouter, Ollama or vLLM, start with upstream facts, then describe what you actually serve.",
-     "start": 122.994,
-     "end": 131.925
+     "start": 122.054,
+     "end": 130.985
     },
     {
      "i": 3,
      "say": "The served context comes from the host, not a Hugging Face model card.",
-     "start": 132.185,
-     "end": 136.125
+     "start": 131.245,
+     "end": 135.185
     }
    ],
-   "end": 136.475
+   "end": 135.535
   },
   {
    "id": "proxy",
    "title": "Proxies: the host in the middle",
-   "start": 136.475,
+   "start": 135.535,
    "sentences": [
     {
      "i": 0,
      "say": "A proxy needs this most.",
-     "start": 136.825,
-     "end": 138.267
+     "start": 135.885,
+     "end": 137.327
     },
     {
      "i": 1,
      "say": "In the middle, you are the host: your limits, your prices, your cache.",
-     "start": 138.527,
-     "end": 141.922
+     "start": 137.587,
+     "end": 140.982
     },
     {
      "i": 2,
      "say": "That is an entirely different profile, and it is yours to publish.",
-     "start": 142.182,
-     "end": 145.897
-    },
-    {
-     "i": 3,
-     "say": "For help with your organization's profile, call or write on WhatsApp, around the clock.",
-     "start": 146.157,
-     "end": 151.061
+     "start": 141.242,
+     "end": 144.957
     }
    ],
-   "end": 153.111
+   "end": 145.307
   },
   {
    "id": "payoff",
    "title": "What changes",
-   "start": 153.111,
+   "start": 145.307,
    "sentences": [
     {
      "i": 0,
      "say": "What changes?",
-     "start": 153.461,
-     "end": 154.305
+     "start": 145.657,
+     "end": 146.501
     },
     {
      "i": 1,
      "say": "The model card says 200 thousand tokens of context.",
-     "start": 155.505,
-     "end": 158.998
+     "start": 147.701,
+     "end": 151.194
     },
     {
      "i": 2,
      "say": "The route in front of you serves 32 thousand.",
-     "start": 159.258,
-     "end": 161.935
+     "start": 151.454,
+     "end": 154.131
     },
     {
      "i": 3,
      "say": "You planned a long document and got a hard error.",
-     "start": 162.835,
-     "end": 165.48
+     "start": 155.031,
+     "end": 157.676
     },
     {
      "i": 4,
      "say": "Know the served limit and the price before you spend.",
-     "start": 166.38,
-     "end": 169.131
+     "start": 158.576,
+     "end": 161.327
     },
     {
      "i": 5,
      "say": "Leave out settings the route says it rejects.",
-     "start": 169.391,
-     "end": 171.717
+     "start": 161.587,
+     "end": 163.914
     },
     {
      "i": 6,
      "say": "That saves avoidable retries, not every retry.",
-     "start": 171.977,
-     "end": 174.956
+     "start": 164.174,
+     "end": 167.153
     },
     {
      "i": 7,
      "say": "Use the route's template to keep stray special tokens out of the prompt.",
-     "start": 175.216,
-     "end": 178.945
+     "start": 167.413,
+     "end": 171.142
     },
     {
      "i": 8,
      "say": "Try the examples, or bring your own route. Version zero is MIT licensed.",
-     "start": 179.205,
-     "end": 183.9
+     "start": 171.402,
+     "end": 176.096
     }
    ],
-   "end": 185.1
+   "end": 177.296
   }
  ]
 }

@@ -1,129 +1,244 @@
 {
   "title": "Right the first time",
   "subtitle": "models-metadata: route profiles for models, as Arazzo workflows",
-  "voice": {"engine": "kokoro", "model": "mlx-community/Kokoro-82M-8bit", "voice": "af_heart", "lang": "a", "speed": 1.0},
-  "gaps": {"lead_in": 0.6, "sentence": 0.26, "scene": 0.7, "lead_out": 1.2},
+  "voice": {
+    "engine": "kokoro",
+    "model": "mlx-community/Kokoro-82M-8bit",
+    "voice": "af_heart",
+    "lang": "a",
+    "speed": 1.0
+  },
+  "gaps": {
+    "lead_in": 0.6,
+    "sentence": 0.26,
+    "scene": 0.7,
+    "lead_out": 1.2
+  },
   "sounds": {
     "send": "The Return key going down, then one short line blip: the request leaves the machine.",
-    "fields3": "Three small dry ticks, evenly spaced: the three fields of the reply landing, and nothing after them.",
+    "fields3": "Three small dry ticks, evenly spaced: three fields of a profile document landing.",
     "stamps14": "A dozen-plus rubber-stamp thumps in a quick row: one for each client and registry rulebook that was read.",
     "reject": "A flat, short refusal buzzer: the provider answering HTTP 400 to a setting it rejects.",
     "mismatch": "Two soft ascending tones over a low hum: two numbers that should agree, and do not.",
     "error": "A hard double thud with a short error beep: a request refused because it was too long.",
     "typing": "A burst of keystrokes ending in Return: the one command being typed.",
-    "latch": "A metal latch closing with one click: the sha256 digest matched, the document is the one that was named.",
-    "wheelgun": "Two short pneumatic impact-wrench bursts, like a pit-lane wheel change: wheel off, wheel on.",
-    "dtmf": "The telephone keypad tones of the digits shown on the dialing card, as a phone dials them. Use the true DTMF frequency pairs so the number can be decoded from the sound."
+    "latch": "A metal latch closing with one click: the sha256 digest matched, the document is the one that was named."
   },
   "scenes": [
     {
       "id": "arrive",
       "title": "Why you are here",
       "sentences": [
-        {"say": "A new model shipped this morning, and your harness has to drive it tonight."},
-        {"say": "So you ask the provider what it has: GET /v1/models.",
-         "speak": "So you ask the provider what it has. Get, slash v one, slash models.",
-         "after": {"sound": "send", "gap": 0.7}},
-        {"say": "You might get an ID, an owner and a creation date.",
-         "after": {"sound": "fields3", "gap": 1.0}},
-        {"say": "Other providers add different fields."}
+        {
+          "say": "A new model shipped this morning, and your harness has to drive it tonight."
+        },
+        {
+          "say": "So you ask the provider what it has: GET /v1/models.",
+          "speak": "So you ask the provider what it has. Get, slash v one, slash models.",
+          "after": {
+            "sound": "send",
+            "gap": 0.7
+          }
+        },
+        {
+          "say": "You might get an ID, an owner and a creation date.",
+          "after": {
+            "sound": "fields3",
+            "gap": 1.0
+          }
+        },
+        {
+          "say": "Other providers add different fields."
+        }
       ]
     },
     {
       "id": "missing",
       "title": "What the listing leaves out",
       "sentences": [
-        {"say": "There is no common field for the context the route actually serves."},
-        {"say": "Will it honor temperature, ignore it, or reject it?"},
-        {"say": "What about cache behavior, token prices, inputs and outputs, or the chat template?"}
+        {
+          "say": "There is no common field for the context the route actually serves."
+        },
+        {
+          "say": "Will it honor temperature, ignore it, or reject it?"
+        },
+        {
+          "say": "What about cache behavior, token prices, inputs and outputs, or the chat template?"
+        }
       ]
     },
     {
       "id": "irony",
       "title": "The irony",
       "sentences": [
-        {"say": "Here is the irony."},
-        {"say": "The most intelligent software on earth runs on specs. Yet there's no common way to tell a harness what a route can do or what it costs."},
-        {"say": "So harnesses keep their own rulebooks."},
-        {"say": "We read fourteen of them.",
-         "after": {"sound": "stamps14", "gap": 1.7}},
-        {"say": "LiteLLM alone tracks 285 different keys across more than 7,000 entries.",
-         "speak": "Light L L M alone tracks two hundred and eighty five different keys, across more than seven thousand entries."},
-        {"say": "The rules are things like: which wire format to speak, which settings to drop, where the reasoning level goes, what must be sent back on the next turn, and where a cache breakpoint may sit."},
-        {"say": "Get one wrong and you pay for it: a rejected request, a stray special token in the prompt, a cache that never hits.",
-         "after": {"sound": "reject", "gap": 0.8}}
+        {
+          "say": "Here is the irony."
+        },
+        {
+          "say": "The most intelligent software on earth runs on specs. Yet there's no common way to tell a harness what a route can do or what it costs."
+        },
+        {
+          "say": "So harnesses keep their own rulebooks."
+        },
+        {
+          "say": "We read fourteen of them.",
+          "after": {
+            "sound": "stamps14",
+            "gap": 1.7
+          }
+        },
+        {
+          "say": "LiteLLM alone tracks 285 different keys across more than 7,000 entries.",
+          "speak": "Light L L M alone tracks two hundred and eighty five different keys, across more than seven thousand entries."
+        },
+        {
+          "say": "The rules are things like: which wire format to speak, which settings to drop, where the reasoning level goes, what must be sent back on the next turn, and where a cache breakpoint may sit."
+        },
+        {
+          "say": "Get one wrong and you pay for it: a rejected request, a stray special token in the prompt, a cache that never hits.",
+          "after": {
+            "sound": "reject",
+            "gap": 0.8
+          }
+        }
       ]
     },
     {
       "id": "toolkit",
       "title": "The toolkit",
       "sentences": [
-        {"say": "models-metadata is a version zero proposal, not a provider feature today.",
-         "speak": "Models metadata is a version zero proposal, not a provider feature today."},
-        {"say": "In the proposal, an optional listing field, describedby, points to a workflow.",
-         "speak": "In the proposal, an optional listing field, described by, points to a workflow."},
-        {"say": "The route profile is written as an Arazzo workflow.",
-         "speak": "The route profile is written as an [Arazzo](/əɹˈɑtsO/) workflow."},
-        {"say": "It calls documented operations and fills gaps from a facts document."},
-        {"say": "Three layers come back: the model publisher, the serving host, and your account."},
-        {"say": "The more specific layer wins."}
+        {
+          "say": "models-metadata is a version zero proposal, not a provider feature today.",
+          "speak": "Models metadata is a version zero proposal, not a provider feature today."
+        },
+        {
+          "say": "In the proposal, an optional listing field, describedby, points to a workflow.",
+          "speak": "In the proposal, an optional listing field, described by, points to a workflow."
+        },
+        {
+          "say": "The route profile is written as an Arazzo workflow.",
+          "speak": "The route profile is written as an [Arazzo](/əɹˈɑtsO/) workflow."
+        },
+        {
+          "say": "It calls documented operations and fills gaps from a facts document."
+        },
+        {
+          "say": "Three layers come back: the model publisher, the serving host, and your account."
+        },
+        {
+          "say": "The more specific layer wins."
+        }
       ]
     },
     {
       "id": "generate",
       "title": "Code generation, and the walk-through",
       "sentences": [
-        {"say": "For code generation, reuse the Arazzo tooling.",
-         "speak": "For code generation, reuse the [Arazzo](/əɹˈɑtsO/) tooling."},
-        {"say": "Try the example listing from this repository.",
-         "after": {"sound": "typing", "gap": 1.1}},
-        {"say": "The Python and JavaScript packages follow the pointer, check the digest, then run the workflow.",
-         "after": {"sound": "latch", "gap": 0.6}},
-        {"say": "One command gives one effective profile."},
-        {"say": "Map it to your client's settings and test the result against a known good fixture."}
+        {
+          "say": "For code generation, reuse the Arazzo tooling.",
+          "speak": "For code generation, reuse the [Arazzo](/əɹˈɑtsO/) tooling."
+        },
+        {
+          "say": "Try the example listing from this repository.",
+          "after": {
+            "sound": "typing",
+            "gap": 1.1
+          }
+        },
+        {
+          "say": "The Python and JavaScript packages follow the pointer, check the digest, then run the workflow.",
+          "after": {
+            "sound": "latch",
+            "gap": 0.6
+          }
+        },
+        {
+          "say": "One command gives one effective profile."
+        },
+        {
+          "say": "Map it to your client's settings and test the result against a known good fixture."
+        }
       ]
     },
     {
       "id": "who",
       "title": "Who it is for",
       "sentences": [
-        {"say": "If you build a client, read the route's profile before you send a request."},
-        {"say": "If you serve models, publish the facts your client needs before it connects.",
-         "after": {"sound": "wheelgun", "gap": 1.2}},
-        {"say": "For hosts and aggregators like OpenRouter, Ollama or vLLM, start with upstream facts, then describe what you actually serve.",
-         "speak": "For hosts and aggregators like Open Router, Oh-lahma, or V L L M, start with upstream facts, then describe what you actually serve."},
-        {"say": "The served context comes from the host, not a Hugging Face model card."}
+        {
+          "say": "If you build a client, read the route's profile before you send a request."
+        },
+        {
+          "say": "If you serve models, publish the facts your client needs before it connects."
+        },
+        {
+          "say": "For hosts and aggregators like OpenRouter, Ollama or vLLM, start with upstream facts, then describe what you actually serve.",
+          "speak": "For hosts and aggregators like Open Router, Oh-lahma, or V L L M, start with upstream facts, then describe what you actually serve."
+        },
+        {
+          "say": "The served context comes from the host, not a Hugging Face model card."
+        }
       ]
     },
     {
       "id": "proxy",
       "title": "Proxies: the host in the middle",
       "sentences": [
-        {"say": "A proxy needs this most."},
-        {"say": "In the middle, you are the host: your limits, your prices, your cache."},
-        {"say": "That is an entirely different profile, and it is yours to publish."},
-        {"say": "For help with your organization's profile, call or write on WhatsApp, around the clock.",
-         "after": {"sound": "dtmf", "gap": 1.7}}
+        {
+          "say": "A proxy needs this most."
+        },
+        {
+          "say": "In the middle, you are the host: your limits, your prices, your cache."
+        },
+        {
+          "say": "That is an entirely different profile, and it is yours to publish."
+        }
       ]
     },
     {
       "id": "payoff",
       "title": "What changes",
       "sentences": [
-        {"say": "What changes?",
-         "after": {"sound": "mismatch", "gap": 1.2}},
-        {"say": "The model card says 200 thousand tokens of context."},
-        {"say": "The route in front of you serves 32 thousand.",
-         "after": {"sound": "reject", "gap": 0.9},
-         "speak": "The route in front of you serves thirty two thousand."},
-        {"say": "You planned a long document and got a hard error.",
-         "after": {"sound": "error", "gap": 0.9}},
-        {"say": "Know the served limit and the price before you spend."},
-        {"say": "Leave out settings the route says it rejects."},
-        {"say": "That saves avoidable retries, not every retry."},
-        {"say": "Use the route's template to keep stray special tokens out of the prompt."},
-        {"say": "Try the examples, or bring your own route. Version zero is MIT licensed.",
-         "speak": "Try the examples, or bring your own route. Version zero is M I T licensed."}
+        {
+          "say": "What changes?",
+          "after": {
+            "sound": "mismatch",
+            "gap": 1.2
+          }
+        },
+        {
+          "say": "The model card says 200 thousand tokens of context."
+        },
+        {
+          "say": "The route in front of you serves 32 thousand.",
+          "after": {
+            "sound": "reject",
+            "gap": 0.9
+          },
+          "speak": "The route in front of you serves thirty two thousand."
+        },
+        {
+          "say": "You planned a long document and got a hard error.",
+          "after": {
+            "sound": "error",
+            "gap": 0.9
+          }
+        },
+        {
+          "say": "Know the served limit and the price before you spend."
+        },
+        {
+          "say": "Leave out settings the route says it rejects."
+        },
+        {
+          "say": "That saves avoidable retries, not every retry."
+        },
+        {
+          "say": "Use the route's template to keep stray special tokens out of the prompt."
+        },
+        {
+          "say": "Try the examples, or bring your own route. Version zero is MIT licensed.",
+          "speak": "Try the examples, or bring your own route. Version zero is M I T licensed."
+        }
       ]
     }
   ]

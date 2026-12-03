@@ -13,7 +13,7 @@ offline capture.
     python docs/src/voice.py     # script.json -> build/voice.wav + timeline.json (Kokoro, af_heart)
     python docs/src/foley.py     # timeline slots -> sound effects mixed under the voice -> film.m4a
     python docs/src/check_art.py # art/*.svg against the cue contract (ART.md)
-    python docs/src/render.py --srt   # headless Chrome frames -> MP4 + SRT for YouTube
+    python docs/src/render.py --srt   # headless Chrome frames -> SRT captions + WebM (VP9/Opus) for the web page
 
 The voice cache lives outside git (`~/.cache/models-metadata-voice`), keyed by
 a hash of model, voice, speed and text, so a reworded sentence costs only itself.
