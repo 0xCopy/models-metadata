@@ -1,0 +1,2938 @@
+{
+  "spec": "models-metadata v0",
+  "facts_schema": "schemas/facts.v0.json",
+  "listing_schema": "schemas/listing.v0.json",
+  "layers": [
+    "model",
+    "provider",
+    "account"
+  ],
+  "top": {
+    "layer": {
+      "enum": [
+        "model",
+        "provider",
+        "account"
+      ]
+    },
+    "as_of": {
+      "types": [
+        "string"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+    }
+  },
+  "sections": {
+    "$schema": {
+      "types": [
+        "string"
+      ]
+    },
+    "scope": {
+      "types": [
+        "object"
+      ],
+      "properties": {
+        "provider": {
+          "types": [
+            "string"
+          ]
+        },
+        "model": {
+          "types": [
+            "string"
+          ]
+        },
+        "openapi": {
+          "types": [
+            "string"
+          ]
+        },
+        "operation": {
+          "types": [
+            "string"
+          ]
+        },
+        "api_version": {
+          "types": [
+            "string"
+          ]
+        },
+        "plan": {
+          "types": [
+            "string"
+          ]
+        },
+        "client": {
+          "types": [
+            "string"
+          ]
+        },
+        "region": {
+          "types": [
+            "string"
+          ]
+        },
+        "tier": {
+          "types": [
+            "string"
+          ]
+        },
+        "protocol": {
+          "types": [
+            "string"
+          ]
+        },
+        "wire": {
+          "types": [
+            "string"
+          ]
+        },
+        "base_url": {
+          "types": [
+            "string"
+          ]
+        }
+      },
+      "additional": false
+    },
+    "identity": {
+      "types": [
+        "object"
+      ],
+      "properties": {
+        "family": {
+          "types": [
+            "string"
+          ]
+        },
+        "released": {
+          "types": [
+            "string"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+        },
+        "knowledge_cutoff": {
+          "types": [
+            "string"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+        },
+        "open_weights": {
+          "types": [
+            "boolean"
+          ]
+        },
+        "parameters": {
+          "types": [
+            "integer"
+          ]
+        },
+        "active_parameters": {
+          "types": [
+            "integer"
+          ]
+        },
+        "aliases": {
+          "types": [
+            "array"
+          ],
+          "items": {
+            "types": [
+              "string"
+            ]
+          }
+        },
+        "snapshots": {
+          "types": [
+            "array"
+          ],
+          "items": {
+            "types": [
+              "string"
+            ]
+          }
+        },
+        "source": {
+          "types": [
+            "string"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "published",
+            "reported",
+            "measured",
+            "contracted",
+            "assumed"
+          ]
+        },
+        "note": {
+          "types": [
+            "string"
+          ]
+        },
+        "name": {
+          "types": [
+            "string"
+          ]
+        },
+        "type": {
+          "enum": [
+            "chat",
+            "image",
+            "video",
+            "embedding",
+            "reranking",
+            "decision",
+            "transcription",
+            "speech",
+            "realtime",
+            "extraction",
+            "audio"
+          ]
+        },
+        "updated": {
+          "types": [
+            "string"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+        },
+        "license": {
+          "types": [
+            "string"
+          ]
+        },
+        "canonical": {
+          "types": [
+            "string"
+          ]
+        }
+      },
+      "additional": false,
+      "pattern_properties": [
+        "^x-"
+      ],
+      "nullable": true
+    },
+    "access": {
+      "types": [
+        "object"
+      ],
+      "properties": {
+        "availability": {
+          "enum": [
+            "general",
+            "limited",
+            "preview"
+          ]
+        },
+        "programs": {
+          "types": [
+            "array"
+          ],
+          "items": {
+            "types": [
+              "string"
+            ]
+          }
+        },
+        "auth": {
+          "types": [
+            "array"
+          ],
+          "items": {
+            "types": [
+              "string"
+            ]
+          }
+        },
+        "source": {
+          "types": [
+            "string"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "published",
+            "reported",
+            "measured",
+            "contracted",
+            "assumed"
+          ]
+        },
+        "note": {
+          "types": [
+            "string"
+          ]
+        },
+        "headers": {
+          "types": [
+            "object"
+          ],
+          "additional": {
+            "types": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "query": {
+          "types": [
+            "object"
+          ],
+          "additional": {
+            "types": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "body": {
+          "types": [
+            "object"
+          ]
+        },
+        "regions": {
+          "types": [
+            "array"
+          ],
+          "items": {
+            "types": [
+              "string"
+            ]
+          }
+        },
+        "catalog_url": {
+          "types": [
+            "string"
+          ]
+        },
+        "endpoints": {
+          "types": [
+            "object"
+          ],
+          "additional": {
+            "enum": [
+              "supported",
+              "ignored",
+              "rejected",
+              "unsupported"
+            ]
+          }
+        }
+      },
+      "additional": false,
+      "pattern_properties": [
+        "^x-"
+      ],
+      "nullable": true
+    },
+    "limit": {
+      "types": [
+        "object"
+      ],
+      "properties": {
+        "context": {
+          "types": [
+            "integer"
+          ]
+        },
+        "input": {
+          "types": [
+            "integer"
+          ]
+        },
+        "output": {
+          "types": [
+            "integer"
+          ]
+        },
+        "trained_context": {
+          "types": [
+            "integer"
+          ]
+        },
+        "source": {
+          "types": [
+            "string"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "published",
+            "reported",
+            "measured",
+            "contracted",
+            "assumed"
+          ]
+        },
+        "note": {
+          "types": [
+            "string"
+          ]
+        },
+        "request_bytes": {
+          "types": [
+            "integer"
+          ]
+        },
+        "images_per_message": {
+          "types": [
+            "integer"
+          ]
+        },
+        "images_per_request": {
+          "types": [
+            "integer"
+          ]
+        },
+        "image": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "max_width": {
+              "types": [
+                "integer"
+              ]
+            },
+            "max_height": {
+              "types": [
+                "integer"
+              ]
+            },
+            "max_bytes": {
+              "types": [
+                "integer"
+              ]
+            },
+            "min_width": {
+              "types": [
+                "integer"
+              ]
+            },
+            "min_height": {
+              "types": [
+                "integer"
+              ]
+            }
+          },
+          "additional": false
+        },
+        "pdf": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "max_per_request": {
+              "types": [
+                "integer"
+              ]
+            },
+            "max_bytes": {
+              "types": [
+                "integer"
+              ]
+            },
+            "max_pages": {
+              "types": [
+                "integer"
+              ]
+            }
+          },
+          "additional": false
+        },
+        "stop_sequences": {
+          "types": [
+            "integer"
+          ]
+        },
+        "audio_seconds": {
+          "types": [
+            "integer"
+          ]
+        },
+        "video_seconds": {
+          "types": [
+            "integer"
+          ]
+        }
+      },
+      "additional": false,
+      "pattern_properties": [
+        "^x-"
+      ],
+      "nullable": true
+    },
+    "modalities": {
+      "types": [
+        "object"
+      ],
+      "properties": {
+        "input": {
+          "types": [
+            "array"
+          ],
+          "items": {
+            "types": [
+              "string"
+            ]
+          }
+        },
+        "output": {
+          "types": [
+            "array"
+          ],
+          "items": {
+            "types": [
+              "string"
+            ]
+          }
+        },
+        "source": {
+          "types": [
+            "string"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "published",
+            "reported",
+            "measured",
+            "contracted",
+            "assumed"
+          ]
+        },
+        "note": {
+          "types": [
+            "string"
+          ]
+        },
+        "tool_result": {
+          "types": [
+            "array"
+          ],
+          "items": {
+            "types": [
+              "string"
+            ]
+          }
+        }
+      },
+      "additional": false,
+      "pattern_properties": [
+        "^x-"
+      ],
+      "nullable": true
+    },
+    "capabilities": {
+      "types": [
+        "array"
+      ],
+      "items": {
+        "types": [
+          "string"
+        ]
+      }
+    },
+    "tools": {
+      "types": [
+        "object"
+      ],
+      "additional": {
+        "enum": [
+          "supported",
+          "ignored",
+          "rejected",
+          "unsupported"
+        ]
+      }
+    },
+    "function_calling": {
+      "types": [
+        "object"
+      ],
+      "properties": {
+        "strict": {
+          "enum": [
+            "supported",
+            "ignored",
+            "rejected",
+            "unsupported"
+          ]
+        },
+        "parallel": {
+          "enum": [
+            "supported",
+            "ignored",
+            "rejected",
+            "unsupported"
+          ]
+        },
+        "grammar": {
+          "enum": [
+            "supported",
+            "ignored",
+            "rejected",
+            "unsupported"
+          ]
+        },
+        "eager_input_streaming": {
+          "enum": [
+            "supported",
+            "ignored",
+            "rejected",
+            "unsupported"
+          ]
+        },
+        "cache_control_on_tools": {
+          "enum": [
+            "supported",
+            "ignored",
+            "rejected",
+            "unsupported"
+          ]
+        },
+        "additional_tools": {
+          "enum": [
+            "supported",
+            "ignored",
+            "rejected",
+            "unsupported"
+          ]
+        },
+        "client_tool_search": {
+          "enum": [
+            "supported",
+            "ignored",
+            "rejected",
+            "unsupported"
+          ]
+        },
+        "choice": {
+          "types": [
+            "array"
+          ],
+          "items": {
+            "types": [
+              "string"
+            ]
+          }
+        },
+        "source": {
+          "types": [
+            "string"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "published",
+            "reported",
+            "measured",
+            "contracted",
+            "assumed"
+          ]
+        },
+        "note": {
+          "types": [
+            "string"
+          ]
+        },
+        "available": {
+          "types": [
+            "boolean"
+          ]
+        },
+        "schema_defs": {
+          "enum": [
+            "supported",
+            "ignored",
+            "rejected",
+            "unsupported"
+          ]
+        },
+        "schema_keywords": {
+          "enum": [
+            "all",
+            "subset"
+          ]
+        },
+        "with_hosted_tools": {
+          "enum": [
+            "supported",
+            "ignored",
+            "rejected",
+            "unsupported"
+          ]
+        },
+        "overhead_tokens": {
+          "types": [
+            "integer"
+          ]
+        },
+        "tool_formats": {
+          "types": [
+            "object"
+          ],
+          "additional": {
+            "enum": [
+              "function",
+              "freeform",
+              "hosted"
+            ]
+          }
+        }
+      },
+      "additional": false,
+      "pattern_properties": [
+        "^x-"
+      ],
+      "nullable": true
+    },
+    "reasoning": {
+      "types": [
+        "object"
+      ],
+      "properties": {
+        "param": {
+          "types": [
+            "string"
+          ]
+        },
+        "levels": {
+          "types": [
+            "array"
+          ],
+          "items": {
+            "types": [
+              "string",
+              "boolean"
+            ]
+          }
+        },
+        "default": {
+          "types": [
+            "string",
+            "boolean"
+          ]
+        },
+        "source": {
+          "types": [
+            "string"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "published",
+            "reported",
+            "measured",
+            "contracted",
+            "assumed"
+          ]
+        },
+        "note": {
+          "types": [
+            "string"
+          ]
+        },
+        "can_disable": {
+          "types": [
+            "boolean"
+          ]
+        },
+        "remap": {
+          "types": [
+            "object"
+          ],
+          "additional": {
+            "types": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "budget": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "param": {
+              "types": [
+                "string"
+              ]
+            },
+            "min": {
+              "types": [
+                "integer"
+              ]
+            },
+            "max": {
+              "types": [
+                "integer"
+              ]
+            },
+            "default": {
+              "types": [
+                "integer"
+              ]
+            }
+          },
+          "additional": false
+        },
+        "display": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "param": {
+              "types": [
+                "string"
+              ]
+            },
+            "values": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "string"
+                ]
+              }
+            },
+            "default": {
+              "types": [
+                "string"
+              ]
+            },
+            "support": {
+              "enum": [
+                "supported",
+                "ignored",
+                "rejected",
+                "unsupported"
+              ]
+            }
+          },
+          "additional": false
+        },
+        "output": {
+          "types": [
+            "string"
+          ]
+        },
+        "interleaved": {
+          "types": [
+            "boolean"
+          ]
+        },
+        "enable_param": {
+          "types": [
+            "string"
+          ]
+        },
+        "mid_conversation": {
+          "enum": [
+            "supported",
+            "ignored",
+            "rejected",
+            "unsupported"
+          ]
+        },
+        "modes": {
+          "types": [
+            "array"
+          ],
+          "items": {
+            "enum": [
+              "effort",
+              "budget",
+              "adaptive",
+              "toggle"
+            ]
+          }
+        },
+        "in_text_tag": {
+          "types": [
+            "string"
+          ]
+        }
+      },
+      "additional": false,
+      "pattern_properties": [
+        "^x-"
+      ],
+      "nullable": true
+    },
+    "replay": {
+      "types": [
+        "object"
+      ],
+      "properties": {
+        "fields": {
+          "types": [
+            "object"
+          ],
+          "additional": {
+            "enum": [
+              "required",
+              "accepted",
+              "ignored",
+              "rejected"
+            ]
+          }
+        },
+        "source": {
+          "types": [
+            "string"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "published",
+            "reported",
+            "measured",
+            "contracted",
+            "assumed"
+          ]
+        },
+        "note": {
+          "types": [
+            "string"
+          ]
+        }
+      },
+      "additional": false,
+      "pattern_properties": [
+        "^x-"
+      ],
+      "nullable": true
+    },
+    "messages": {
+      "types": [
+        "object"
+      ],
+      "properties": {
+        "developer_role": {
+          "enum": [
+            "supported",
+            "ignored",
+            "rejected",
+            "unsupported"
+          ]
+        },
+        "system_mid_conversation": {
+          "enum": [
+            "supported",
+            "ignored",
+            "rejected",
+            "unsupported"
+          ]
+        },
+        "tools_mid_conversation": {
+          "enum": [
+            "supported",
+            "ignored",
+            "rejected",
+            "unsupported"
+          ]
+        },
+        "tool_result_name": {
+          "enum": [
+            "required",
+            "accepted",
+            "ignored",
+            "rejected"
+          ]
+        },
+        "assistant_after_tool_result": {
+          "enum": [
+            "required",
+            "accepted"
+          ]
+        },
+        "assistant_content_null": {
+          "enum": [
+            "supported",
+            "ignored",
+            "rejected",
+            "unsupported"
+          ]
+        },
+        "tools_with_tool_history": {
+          "enum": [
+            "required",
+            "accepted"
+          ]
+        },
+        "reasoning_in_history": {
+          "enum": [
+            "blocks",
+            "text",
+            "field",
+            "dropped"
+          ]
+        },
+        "source": {
+          "types": [
+            "string"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "published",
+            "reported",
+            "measured",
+            "contracted",
+            "assumed"
+          ]
+        },
+        "note": {
+          "types": [
+            "string"
+          ]
+        },
+        "media_placement": {
+          "types": [
+            "string"
+          ]
+        }
+      },
+      "additional": false,
+      "pattern_properties": [
+        "^x-"
+      ],
+      "nullable": true
+    },
+    "controls": {
+      "types": [
+        "object"
+      ],
+      "additional": {
+        "types": [
+          "object"
+        ],
+        "properties": {
+          "support": {
+            "enum": [
+              "supported",
+              "ignored",
+              "rejected",
+              "unsupported"
+            ]
+          },
+          "default": true,
+          "min": {
+            "types": [
+              "number"
+            ]
+          },
+          "max": {
+            "types": [
+              "number"
+            ]
+          },
+          "recommended": {
+            "types": [
+              "object"
+            ],
+            "additional": true
+          },
+          "source": {
+            "types": [
+              "string"
+            ]
+          },
+          "basis": {
+            "enum": [
+              "published",
+              "reported",
+              "measured",
+              "contracted",
+              "assumed"
+            ]
+          },
+          "note": {
+            "types": [
+              "string"
+            ]
+          },
+          "values": {
+            "types": [
+              "object"
+            ],
+            "additional": {
+              "enum": [
+                "supported",
+                "ignored",
+                "rejected",
+                "unsupported"
+              ]
+            }
+          }
+        },
+        "additional": false,
+        "pattern_properties": [
+          "^x-"
+        ],
+        "nullable": true
+      }
+    },
+    "template": {
+      "types": [
+        "object"
+      ],
+      "properties": {
+        "format": {
+          "types": [
+            "string"
+          ]
+        },
+        "text": {
+          "types": [
+            "string"
+          ]
+        },
+        "rendered_by": {
+          "enum": [
+            "server",
+            "client"
+          ]
+        },
+        "kwargs": {
+          "types": [
+            "object"
+          ]
+        },
+        "source": {
+          "types": [
+            "string"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "published",
+            "reported",
+            "measured",
+            "contracted",
+            "assumed"
+          ]
+        },
+        "note": {
+          "types": [
+            "string"
+          ]
+        }
+      },
+      "additional": false,
+      "pattern_properties": [
+        "^x-"
+      ],
+      "nullable": true
+    },
+    "caching": {
+      "types": [
+        "object"
+      ],
+      "properties": {
+        "implicit": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "available": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "on_by_default": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "param": {
+              "types": [
+                "string"
+              ]
+            },
+            "min_tokens": {
+              "types": [
+                "integer"
+              ]
+            },
+            "ttl": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "string"
+                ],
+                "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+              }
+            },
+            "default_ttl": {
+              "types": [
+                "string"
+              ],
+              "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+            },
+            "ttl_is": {
+              "enum": [
+                "minimum",
+                "sliding",
+                "best_effort"
+              ]
+            },
+            "refresh_on_hit": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "max_writes": {
+              "types": [
+                "integer"
+              ]
+            },
+            "ttl_param": {
+              "types": [
+                "string"
+              ]
+            },
+            "observed": {
+              "types": [
+                "object"
+              ],
+              "properties": {
+                "read_back": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "rewrites_on_hit": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "lifetime": {
+                  "types": [
+                    "string"
+                  ],
+                  "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+                },
+                "hits": {
+                  "types": [
+                    "integer"
+                  ]
+                },
+                "misses": {
+                  "types": [
+                    "integer"
+                  ]
+                },
+                "sessions": {
+                  "types": [
+                    "integer"
+                  ]
+                },
+                "since": {
+                  "types": [
+                    "string"
+                  ],
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+                },
+                "until": {
+                  "types": [
+                    "string"
+                  ],
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+                }
+              },
+              "additional": false
+            },
+            "targets": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "enum": [
+                  "tools",
+                  "system",
+                  "messages"
+                ]
+              }
+            },
+            "max_breakpoints": {
+              "types": [
+                "integer"
+              ]
+            }
+          },
+          "additional": false
+        },
+        "explicit": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "available": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "on_by_default": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "param": {
+              "types": [
+                "string"
+              ]
+            },
+            "min_tokens": {
+              "types": [
+                "integer"
+              ]
+            },
+            "ttl": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "string"
+                ],
+                "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+              }
+            },
+            "default_ttl": {
+              "types": [
+                "string"
+              ],
+              "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+            },
+            "ttl_is": {
+              "enum": [
+                "minimum",
+                "sliding",
+                "best_effort"
+              ]
+            },
+            "refresh_on_hit": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "max_writes": {
+              "types": [
+                "integer"
+              ]
+            },
+            "ttl_param": {
+              "types": [
+                "string"
+              ]
+            },
+            "observed": {
+              "types": [
+                "object"
+              ],
+              "properties": {
+                "read_back": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "rewrites_on_hit": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "lifetime": {
+                  "types": [
+                    "string"
+                  ],
+                  "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+                },
+                "hits": {
+                  "types": [
+                    "integer"
+                  ]
+                },
+                "misses": {
+                  "types": [
+                    "integer"
+                  ]
+                },
+                "sessions": {
+                  "types": [
+                    "integer"
+                  ]
+                },
+                "since": {
+                  "types": [
+                    "string"
+                  ],
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+                },
+                "until": {
+                  "types": [
+                    "string"
+                  ],
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+                }
+              },
+              "additional": false
+            },
+            "targets": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "enum": [
+                  "tools",
+                  "system",
+                  "messages"
+                ]
+              }
+            },
+            "max_breakpoints": {
+              "types": [
+                "integer"
+              ]
+            }
+          },
+          "additional": false
+        },
+        "usage": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "read": {
+              "types": [
+                "string"
+              ]
+            },
+            "write": {
+              "types": [
+                "string"
+              ]
+            }
+          },
+          "additional": false
+        },
+        "source": {
+          "types": [
+            "string"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "published",
+            "reported",
+            "measured",
+            "contracted",
+            "assumed"
+          ]
+        },
+        "note": {
+          "types": [
+            "string"
+          ]
+        },
+        "key_param": {
+          "types": [
+            "string"
+          ]
+        },
+        "affinity": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "headers": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "string"
+                ]
+              }
+            },
+            "param": {
+              "types": [
+                "string"
+              ]
+            }
+          },
+          "additional": false
+        }
+      },
+      "additional": false,
+      "pattern_properties": [
+        "^x-"
+      ],
+      "nullable": true
+    },
+    "streaming": {
+      "types": [
+        "object"
+      ],
+      "properties": {
+        "available": {
+          "types": [
+            "boolean"
+          ]
+        },
+        "usage": {
+          "enum": [
+            "supported",
+            "ignored",
+            "rejected",
+            "unsupported"
+          ]
+        },
+        "usage_param": {
+          "types": [
+            "string"
+          ]
+        },
+        "finish_reason": {
+          "types": [
+            "boolean"
+          ]
+        },
+        "tool_call_deltas_param": {
+          "types": [
+            "string"
+          ]
+        },
+        "source": {
+          "types": [
+            "string"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "published",
+            "reported",
+            "measured",
+            "contracted",
+            "assumed"
+          ]
+        },
+        "note": {
+          "types": [
+            "string"
+          ]
+        }
+      },
+      "additional": false,
+      "pattern_properties": [
+        "^x-"
+      ],
+      "nullable": true
+    },
+    "service_tiers": {
+      "types": [
+        "object"
+      ],
+      "properties": {
+        "param": {
+          "types": [
+            "string"
+          ]
+        },
+        "default": {
+          "types": [
+            "string"
+          ]
+        },
+        "available": {
+          "types": [
+            "array"
+          ],
+          "items": {
+            "types": [
+              "string"
+            ]
+          }
+        },
+        "price_multiplier": {
+          "types": [
+            "object"
+          ],
+          "additional": {
+            "types": [
+              "number"
+            ]
+          }
+        },
+        "source": {
+          "types": [
+            "string"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "published",
+            "reported",
+            "measured",
+            "contracted",
+            "assumed"
+          ]
+        },
+        "note": {
+          "types": [
+            "string"
+          ]
+        }
+      },
+      "additional": false,
+      "pattern_properties": [
+        "^x-"
+      ],
+      "nullable": true
+    },
+    "modes": {
+      "types": [
+        "object"
+      ],
+      "properties": {
+        "source": {
+          "types": [
+            "string"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "published",
+            "reported",
+            "measured",
+            "contracted",
+            "assumed"
+          ]
+        },
+        "note": {
+          "types": [
+            "string"
+          ]
+        }
+      },
+      "additional": {
+        "types": [
+          "object"
+        ],
+        "properties": {
+          "headers": {
+            "types": [
+              "object"
+            ],
+            "additional": {
+              "types": [
+                "string"
+              ]
+            }
+          },
+          "body": {
+            "types": [
+              "object"
+            ]
+          },
+          "service_tier": {
+            "types": [
+              "string"
+            ]
+          },
+          "limit": {
+            "types": [
+              "object"
+            ],
+            "properties": {
+              "context": {
+                "types": [
+                  "integer"
+                ]
+              },
+              "output": {
+                "types": [
+                  "integer"
+                ]
+              }
+            },
+            "additional": false
+          },
+          "note": {
+            "types": [
+              "string"
+            ]
+          }
+        },
+        "additional": false
+      },
+      "pattern_properties": [
+        "^x-"
+      ],
+      "nullable": true
+    },
+    "batch": {
+      "types": [
+        "object"
+      ],
+      "properties": {
+        "available": {
+          "types": [
+            "boolean"
+          ]
+        },
+        "price_multiplier": {
+          "types": [
+            "number"
+          ]
+        },
+        "window": {
+          "types": [
+            "string"
+          ],
+          "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+        },
+        "operation": {
+          "types": [
+            "string"
+          ]
+        },
+        "source": {
+          "types": [
+            "string"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "published",
+            "reported",
+            "measured",
+            "contracted",
+            "assumed"
+          ]
+        },
+        "note": {
+          "types": [
+            "string"
+          ]
+        }
+      },
+      "additional": false,
+      "pattern_properties": [
+        "^x-"
+      ],
+      "nullable": true
+    },
+    "pricing": {
+      "types": [
+        "object"
+      ],
+      "properties": {
+        "billing": {
+          "enum": [
+            "metered",
+            "subscription",
+            "credits",
+            "free",
+            "x402"
+          ]
+        },
+        "currency": {
+          "types": [
+            "string"
+          ],
+          "pattern": "^[A-Z]{3}$"
+        },
+        "tokens": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "per": {
+              "types": [
+                "integer"
+              ]
+            },
+            "input": {
+              "types": [
+                "number"
+              ]
+            },
+            "output": {
+              "types": [
+                "number"
+              ]
+            },
+            "reasoning": {
+              "types": [
+                "number"
+              ]
+            },
+            "cache_read": {
+              "types": [
+                "number"
+              ]
+            },
+            "cache_write": {
+              "types": [
+                "object"
+              ],
+              "additional": {
+                "types": [
+                  "number"
+                ]
+              }
+            },
+            "overrides": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "object"
+                ],
+                "properties": {
+                  "above_input_tokens": {
+                    "types": [
+                      "integer"
+                    ]
+                  },
+                  "up_to_input_tokens": {
+                    "types": [
+                      "integer"
+                    ]
+                  },
+                  "service_tier": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "mode": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "batch": {
+                    "types": [
+                      "boolean"
+                    ]
+                  },
+                  "thinking": {
+                    "types": [
+                      "boolean"
+                    ]
+                  },
+                  "region": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "utc_hours": {
+                    "types": [
+                      "array"
+                    ],
+                    "items": {
+                      "types": [
+                        "integer"
+                      ]
+                    }
+                  },
+                  "utc_days": {
+                    "types": [
+                      "array"
+                    ],
+                    "items": {
+                      "enum": [
+                        "mon",
+                        "tue",
+                        "wed",
+                        "thu",
+                        "fri",
+                        "sat",
+                        "sun"
+                      ]
+                    }
+                  },
+                  "input": {
+                    "types": [
+                      "number"
+                    ]
+                  },
+                  "output": {
+                    "types": [
+                      "number"
+                    ]
+                  },
+                  "reasoning": {
+                    "types": [
+                      "number"
+                    ]
+                  },
+                  "cache_read": {
+                    "types": [
+                      "number"
+                    ]
+                  },
+                  "cache_write": {
+                    "types": [
+                      "object"
+                    ],
+                    "additional": {
+                      "types": [
+                        "number"
+                      ]
+                    }
+                  },
+                  "modalities": {
+                    "types": [
+                      "object"
+                    ],
+                    "additional": {
+                      "types": [
+                        "object"
+                      ],
+                      "properties": {
+                        "input": {
+                          "types": [
+                            "number"
+                          ]
+                        },
+                        "output": {
+                          "types": [
+                            "number"
+                          ]
+                        },
+                        "cache_read": {
+                          "types": [
+                            "number"
+                          ]
+                        },
+                        "cache_write": {
+                          "types": [
+                            "object"
+                          ],
+                          "additional": {
+                            "types": [
+                              "number"
+                            ]
+                          }
+                        }
+                      },
+                      "additional": false
+                    }
+                  }
+                },
+                "additional": false
+              }
+            },
+            "modalities": {
+              "types": [
+                "object"
+              ],
+              "additional": {
+                "types": [
+                  "object"
+                ],
+                "properties": {
+                  "input": {
+                    "types": [
+                      "number"
+                    ]
+                  },
+                  "output": {
+                    "types": [
+                      "number"
+                    ]
+                  },
+                  "cache_read": {
+                    "types": [
+                      "number"
+                    ]
+                  },
+                  "cache_write": {
+                    "types": [
+                      "object"
+                    ],
+                    "additional": {
+                      "types": [
+                        "number"
+                      ]
+                    }
+                  }
+                },
+                "additional": false
+              }
+            }
+          },
+          "additional": false,
+          "nullable": true
+        },
+        "time": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "gpu_hour": {
+              "types": [
+                "number"
+              ]
+            },
+            "gpu": {
+              "types": [
+                "string"
+              ]
+            },
+            "gpus": {
+              "types": [
+                "integer"
+              ]
+            },
+            "market": {
+              "enum": [
+                "on_demand",
+                "spot",
+                "interruptible",
+                "reserved"
+              ]
+            },
+            "increment": {
+              "types": [
+                "string"
+              ],
+              "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+            },
+            "minimum": {
+              "types": [
+                "string"
+              ],
+              "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+            }
+          },
+          "additional": false,
+          "nullable": true
+        },
+        "transfer": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "unit_bytes": {
+              "enum": [
+                1000000000,
+                1073741824
+              ]
+            },
+            "ingress": {
+              "types": [
+                "number"
+              ]
+            },
+            "egress": {
+              "types": [
+                "number"
+              ]
+            }
+          },
+          "additional": false,
+          "nullable": true
+        },
+        "calls": {
+          "types": [
+            "object"
+          ],
+          "additional": {
+            "types": [
+              "number"
+            ]
+          }
+        },
+        "units": {
+          "types": [
+            "object"
+          ],
+          "additional": {
+            "types": [
+              "number"
+            ]
+          }
+        },
+        "recurring": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "month": {
+              "types": [
+                "number"
+              ]
+            },
+            "year": {
+              "types": [
+                "number"
+              ]
+            }
+          },
+          "additional": false
+        },
+        "x402": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "version": {
+              "types": [
+                "integer"
+              ]
+            },
+            "schemes": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "string"
+                ]
+              }
+            },
+            "networks": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "string"
+                ]
+              }
+            }
+          },
+          "additional": false
+        },
+        "source": {
+          "types": [
+            "string"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "published",
+            "reported",
+            "measured",
+            "contracted",
+            "assumed"
+          ]
+        },
+        "note": {
+          "types": [
+            "string"
+          ]
+        },
+        "storage": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "gb_month": {
+              "types": [
+                "number"
+              ]
+            },
+            "gb_day": {
+              "types": [
+                "number"
+              ]
+            }
+          },
+          "additional": false,
+          "nullable": true
+        },
+        "regional_multiplier": {
+          "types": [
+            "number"
+          ]
+        },
+        "reported_cost": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "field": {
+              "types": [
+                "string"
+              ]
+            },
+            "operation": {
+              "types": [
+                "string"
+              ]
+            }
+          },
+          "additional": false
+        },
+        "free_calls": {
+          "types": [
+            "object"
+          ],
+          "additional": {
+            "types": [
+              "integer"
+            ]
+          }
+        },
+        "calls_per": {
+          "types": [
+            "integer"
+          ]
+        }
+      },
+      "additional": false,
+      "pattern_properties": [
+        "^x-"
+      ],
+      "nullable": true
+    },
+    "rate_limits": {
+      "types": [
+        "object"
+      ],
+      "properties": {
+        "requests_per_minute": {
+          "types": [
+            "integer"
+          ]
+        },
+        "tokens_per_minute": {
+          "types": [
+            "integer"
+          ]
+        },
+        "input_tokens_per_minute": {
+          "types": [
+            "integer"
+          ]
+        },
+        "output_tokens_per_minute": {
+          "types": [
+            "integer"
+          ]
+        },
+        "requests_per_day": {
+          "types": [
+            "integer"
+          ]
+        },
+        "tokens_per_day": {
+          "types": [
+            "integer"
+          ]
+        },
+        "concurrent": {
+          "types": [
+            "integer"
+          ]
+        },
+        "concurrency": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "requests": {
+              "types": [
+                "integer"
+              ]
+            },
+            "tokens": {
+              "types": [
+                "integer"
+              ]
+            },
+            "input_tokens": {
+              "types": [
+                "integer"
+              ]
+            },
+            "output_tokens": {
+              "types": [
+                "integer"
+              ]
+            },
+            "streams": {
+              "types": [
+                "integer"
+              ]
+            },
+            "slots": {
+              "types": [
+                "integer"
+              ]
+            },
+            "scope": {
+              "enum": [
+                "request",
+                "key",
+                "account",
+                "deployment",
+                "model"
+              ]
+            },
+            "queue": {
+              "types": [
+                "object"
+              ],
+              "properties": {
+                "depth": {
+                  "types": [
+                    "integer"
+                  ]
+                },
+                "wait": {
+                  "types": [
+                    "string"
+                  ],
+                  "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+                },
+                "policy": {
+                  "enum": [
+                    "fifo",
+                    "priority",
+                    "reject"
+                  ]
+                }
+              },
+              "additional": false
+            },
+            "batch": {
+              "types": [
+                "object"
+              ],
+              "properties": {
+                "requests": {
+                  "types": [
+                    "integer"
+                  ]
+                },
+                "tokens": {
+                  "types": [
+                    "integer"
+                  ]
+                },
+                "window": {
+                  "types": [
+                    "string"
+                  ],
+                  "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+                }
+              },
+              "additional": false
+            }
+          },
+          "additional": false,
+          "pattern_properties": [
+            "^x-"
+          ]
+        },
+        "counts_cache_reads": {
+          "types": [
+            "boolean"
+          ]
+        },
+        "spend_cap_month": {
+          "types": [
+            "number"
+          ]
+        },
+        "headers": {
+          "types": [
+            "array"
+          ],
+          "items": {
+            "types": [
+              "string"
+            ]
+          }
+        },
+        "windows": {
+          "types": [
+            "array"
+          ],
+          "items": {
+            "types": [
+              "object"
+            ],
+            "properties": {
+              "name": {
+                "types": [
+                  "string"
+                ]
+              },
+              "period": {
+                "types": [
+                  "string"
+                ],
+                "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+              },
+              "used_percent": {
+                "types": [
+                  "number"
+                ]
+              },
+              "resets_at": {
+                "types": [
+                  "string"
+                ],
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+              }
+            },
+            "additional": false
+          }
+        },
+        "source": {
+          "types": [
+            "string"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "published",
+            "reported",
+            "measured",
+            "contracted",
+            "assumed"
+          ]
+        },
+        "note": {
+          "types": [
+            "string"
+          ]
+        }
+      },
+      "additional": false,
+      "pattern_properties": [
+        "^x-"
+      ],
+      "nullable": true
+    },
+    "sessions": {
+      "types": [
+        "object"
+      ],
+      "properties": {
+        "server_state": {
+          "types": [
+            "boolean"
+          ]
+        },
+        "compaction": {
+          "types": [
+            "boolean"
+          ]
+        },
+        "background": {
+          "types": [
+            "boolean"
+          ]
+        },
+        "resume": {
+          "types": [
+            "boolean"
+          ]
+        },
+        "steer": {
+          "types": [
+            "boolean"
+          ]
+        },
+        "subagents": {
+          "types": [
+            "boolean"
+          ]
+        },
+        "transports": {
+          "types": [
+            "array"
+          ],
+          "items": {
+            "types": [
+              "string"
+            ]
+          }
+        },
+        "source": {
+          "types": [
+            "string"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "published",
+            "reported",
+            "measured",
+            "contracted",
+            "assumed"
+          ]
+        },
+        "note": {
+          "types": [
+            "string"
+          ]
+        }
+      },
+      "additional": false,
+      "pattern_properties": [
+        "^x-"
+      ],
+      "nullable": true
+    },
+    "routing": {
+      "types": [
+        "object"
+      ],
+      "properties": {
+        "aggregator": {
+          "types": [
+            "boolean"
+          ]
+        },
+        "upstreams": {
+          "types": [
+            "array"
+          ],
+          "items": {
+            "types": [
+              "string"
+            ]
+          }
+        },
+        "upstream_field": {
+          "types": [
+            "string"
+          ]
+        },
+        "model_author": {
+          "types": [
+            "boolean"
+          ]
+        },
+        "source": {
+          "types": [
+            "string"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "published",
+            "reported",
+            "measured",
+            "contracted",
+            "assumed"
+          ]
+        },
+        "note": {
+          "types": [
+            "string"
+          ]
+        },
+        "preferences_param": {
+          "types": [
+            "string"
+          ]
+        },
+        "fallback_models": {
+          "types": [
+            "array"
+          ],
+          "items": {
+            "types": [
+              "string"
+            ]
+          }
+        },
+        "fallback_param": {
+          "types": [
+            "string"
+          ]
+        }
+      },
+      "additional": false,
+      "pattern_properties": [
+        "^x-"
+      ],
+      "nullable": true
+    },
+    "deployment": {
+      "types": [
+        "object"
+      ],
+      "properties": {
+        "engine": {
+          "types": [
+            "string"
+          ]
+        },
+        "format": {
+          "types": [
+            "string"
+          ]
+        },
+        "quantization": {
+          "types": [
+            "string"
+          ]
+        },
+        "precision": {
+          "types": [
+            "string"
+          ]
+        },
+        "profile": {
+          "types": [
+            "string"
+          ]
+        },
+        "gpu": {
+          "types": [
+            "string"
+          ]
+        },
+        "gpus": {
+          "types": [
+            "integer"
+          ]
+        },
+        "source": {
+          "types": [
+            "string"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "published",
+            "reported",
+            "measured",
+            "contracted",
+            "assumed"
+          ]
+        },
+        "note": {
+          "types": [
+            "string"
+          ]
+        },
+        "size_bytes": {
+          "types": [
+            "integer"
+          ]
+        },
+        "vram_bytes": {
+          "types": [
+            "integer"
+          ]
+        },
+        "kv_bytes_per_token": {
+          "types": [
+            "integer"
+          ]
+        },
+        "sliding_window": {
+          "types": [
+            "integer"
+          ]
+        }
+      },
+      "additional": false,
+      "pattern_properties": [
+        "^x-"
+      ],
+      "nullable": true
+    },
+    "embeddings": {
+      "types": [
+        "object"
+      ],
+      "properties": {
+        "dimensions": {
+          "types": [
+            "array"
+          ],
+          "items": {
+            "types": [
+              "integer"
+            ]
+          }
+        },
+        "dimensions_param": {
+          "types": [
+            "string"
+          ]
+        },
+        "max_batch_size": {
+          "types": [
+            "integer"
+          ]
+        },
+        "prefixes": {
+          "types": [
+            "object"
+          ],
+          "additional": {
+            "types": [
+              "string"
+            ]
+          }
+        },
+        "source": {
+          "types": [
+            "string"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "published",
+            "reported",
+            "measured",
+            "contracted",
+            "assumed"
+          ]
+        },
+        "note": {
+          "types": [
+            "string"
+          ]
+        }
+      },
+      "additional": false,
+      "pattern_properties": [
+        "^x-"
+      ],
+      "nullable": true
+    },
+    "balance": {
+      "types": [
+        "object"
+      ],
+      "properties": {
+        "credits_included": {
+          "types": [
+            "number"
+          ]
+        },
+        "credits_purchased": {
+          "types": [
+            "number"
+          ]
+        },
+        "allowance": {
+          "types": [
+            "number"
+          ]
+        },
+        "period_until": {
+          "types": [
+            "string"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+        },
+        "source": {
+          "types": [
+            "string"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "published",
+            "reported",
+            "measured",
+            "contracted",
+            "assumed"
+          ]
+        },
+        "note": {
+          "types": [
+            "string"
+          ]
+        }
+      },
+      "additional": false,
+      "pattern_properties": [
+        "^x-"
+      ],
+      "nullable": true
+    },
+    "lifecycle": {
+      "types": [
+        "object"
+      ],
+      "properties": {
+        "deprecation": {
+          "types": [
+            "string"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+        },
+        "sunset": {
+          "types": [
+            "string"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+        },
+        "replacement": {
+          "types": [
+            "string"
+          ]
+        },
+        "source": {
+          "types": [
+            "string"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "published",
+            "reported",
+            "measured",
+            "contracted",
+            "assumed"
+          ]
+        },
+        "note": {
+          "types": [
+            "string"
+          ]
+        },
+        "stage": {
+          "enum": [
+            "alpha",
+            "beta",
+            "preview",
+            "general",
+            "legacy",
+            "deprecated"
+          ]
+        },
+        "released": {
+          "types": [
+            "string"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+        }
+      },
+      "additional": false,
+      "pattern_properties": [
+        "^x-"
+      ],
+      "nullable": true
+    }
+  },
+  "listing": {
+    "types": [
+      "object"
+    ],
+    "properties": {
+      "describedby": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "ref": "#/$defs/descriptor"
+        }
+      }
+    }
+  },
+  "defs": {
+    "descriptor": {
+      "types": [
+        "object"
+      ],
+      "properties": {
+        "mediaType": {
+          "types": [
+            "string"
+          ]
+        },
+        "artifactType": {
+          "types": [
+            "string"
+          ]
+        },
+        "digest": {
+          "types": [
+            "string"
+          ],
+          "pattern": "^[a-z0-9]+(?:[+._-][a-z0-9]+)*:[a-zA-Z0-9=_-]+$"
+        },
+        "size": {
+          "types": [
+            "integer"
+          ]
+        },
+        "urls": {
+          "types": [
+            "array"
+          ],
+          "items": {
+            "types": [
+              "string"
+            ]
+          }
+        },
+        "data": {
+          "types": [
+            "string"
+          ]
+        },
+        "annotations": {
+          "types": [
+            "object"
+          ],
+          "additional": {
+            "types": [
+              "string"
+            ]
+          }
+        }
+      },
+      "additional": false
+    }
+  },
+  "workflows": [
+    {
+      "path": "arazzo/claude-sonnet-5.5/arazzo.json",
+      "workflowId": "anthropic",
+      "outputs": [
+        "account",
+        "provider"
+      ]
+    },
+    {
+      "path": "arazzo/ollama/arazzo.json",
+      "workflowId": "profile",
+      "outputs": [
+        "model.capabilities",
+        "model.limit.trained_context",
+        "model.reasoning.default",
+        "model.reasoning.levels",
+        "provider.deployment.format",
+        "provider.deployment.quantization",
+        "provider.deployment.size_bytes",
+        "provider.deployment.vram_bytes",
+        "provider.limit.context",
+        "provider.template.text"
+      ]
+    },
+    {
+      "path": "arazzo/openai/arazzo.json",
+      "workflowId": "api",
+      "outputs": [
+        "model",
+        "model.lifecycle.sunset",
+        "provider"
+      ]
+    }
+  ]
+}

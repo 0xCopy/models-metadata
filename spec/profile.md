@@ -70,12 +70,14 @@ One YAML pitfall is the publisher's: quote scalar strings that look like other t
 | `streaming` | `available`, `usage`, `usage_param`, `finish_reason`, `tool_call_deltas_param` |
 | `service_tiers` | `param`, `default`, `available`, `price_multiplier` |
 | `pricing` | `billing`, `currency`, `regional_multiplier`, `reported_cost`, and one object per kind of charge: `tokens` (`per`, rates, `cache_write` keyed by lifetime, `overrides` above an input size), `time` (`gpu_hour`, `gpu`, `gpus`, `market`, `increment`, `minimum`), `transfer` (`unit_bytes`, `ingress`, `egress`), `storage` (`gb_month`), `calls`, `units`, `recurring`, `x402` |
-| `rate_limits` | per-minute and per-day requests and tokens, `concurrent`, `counts_cache_reads`, `spend_cap_month`, `headers`, `windows` (name, period, percent used, reset) |
+| `rate_limits` | per-minute and per-day requests and tokens, `concurrent`, `concurrency` (`requests`, `tokens`, `input_tokens`, `output_tokens`, `streams`, `slots`, `scope`, `queue` (`depth`, `wait`, `policy`), `batch` (`requests`, `tokens`, `window`)), `counts_cache_reads`, `spend_cap_month`, `headers`, `windows` (name, period, percent used, reset) |
 | `sessions` | `server_state`, `compaction`, `background`, `resume`, `steer`, `subagents`, `transports` |
 | `routing` | `aggregator`, `upstreams`, `upstream_field`, `model_author`, `preferences_param`, `fallback_models`, `fallback_param` |
 | `deployment` | `engine`, `format`, `quantization`, `precision`, `profile`, `gpu`, `gpus`, `size_bytes`, `vram_bytes`, `kv_bytes_per_token`, `sliding_window` |
 | `balance` | `credits_included`, `credits_purchased`, `allowance`, `period_until` |
 | `lifecycle` | `stage`, `released`, `deprecation`, `sunset`, `replacement` |
+
+Concurrency is in flight, not per period: `concurrent` is the flat total, and `concurrency` says which resource the number bounds (`requests`, `tokens`, `input_tokens`, `output_tokens`, `streams`, `slots`), what it is counted per (`scope`), what waits past it (`queue.depth`, `queue.wait`, `queue.policy`) and what asynchronous batch work may hold at once (`batch`). A per-minute or per-day quota belongs in the same section's window members, not here.
 
 `basis` says where a section's values come from: `published` (docs or a public catalog), `reported` (the provider's API, for this account), `measured` (observed by a client), `contracted` (negotiated terms) or `assumed` (illustrative). A client's own policy (retry counts, when it compacts, which model it uses for which role) is not a route fact and has no field.
 

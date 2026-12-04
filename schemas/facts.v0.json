@@ -2037,7 +2037,97 @@
             },
             "concurrent": {
               "type": "integer",
-              "minimum": 0
+              "minimum": 0,
+              "description": "In-flight requests allowed. The flat total; concurrency names what it counts and what waits."
+            },
+            "concurrency": {
+              "type": "object",
+              "description": "The shape of the route's concurrency: which resource is bounded, in what unit, and what happens to the rest.",
+              "properties": {
+                "requests": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Requests in flight at once."
+                },
+                "tokens": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Tokens in flight at once, input and output together."
+                },
+                "input_tokens": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "output_tokens": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "streams": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Open streaming responses at once."
+                },
+                "slots": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Decode slots on the deployment (llama.cpp --parallel, vLLM max-num-seqs)."
+                },
+                "scope": {
+                  "enum": [
+                    "request",
+                    "key",
+                    "account",
+                    "deployment",
+                    "model"
+                  ],
+                  "description": "What the counts are per: one request's own share, a credential, an account, a deployment, or the model across routes."
+                },
+                "queue": {
+                  "type": "object",
+                  "description": "What the route does with work past the concurrency bound.",
+                  "properties": {
+                    "depth": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "wait": {
+                      "type": "string",
+                      "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+                    },
+                    "policy": {
+                      "enum": [
+                        "fifo",
+                        "priority",
+                        "reject"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "batch": {
+                  "type": "object",
+                  "description": "Concurrency of asynchronous batch work, where it differs from the synchronous route.",
+                  "properties": {
+                    "requests": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "tokens": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "window": {
+                      "type": "string",
+                      "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "patternProperties": {
+                "^x-": true
+              },
+              "additionalProperties": false
             },
             "counts_cache_reads": {
               "type": "boolean",
