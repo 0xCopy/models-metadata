@@ -1157,6 +1157,69 @@
                   "type": "integer",
                   "minimum": 0,
                   "description": "Most cache markers per request."
+                },
+                "placement": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "block",
+                      "request"
+                    ]
+                  },
+                  "uniqueItems": true,
+                  "description": "Where the cache is requested. block: a marker on a content block ends a cached prefix (a breakpoint). request: one request-level field caches the longest reusable prefix."
+                },
+                "lookback": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "How many content positions before a breakpoint the provider checks for an earlier entry. A prefix that last ended further back than this is not read."
+                },
+                "lookback_collapses": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true,
+                  "description": "Content block types whose consecutive runs count as one lookback position (for example tool_use, tool_result)."
+                },
+                "ttl_order": {
+                  "enum": [
+                    "longest_first",
+                    "any"
+                  ],
+                  "description": "longest_first: when lifetimes are mixed in one request, every longer-lived breakpoint comes before every shorter-lived one."
+                },
+                "ttl_from": {
+                  "enum": [
+                    "request_start",
+                    "response_end"
+                  ],
+                  "description": "When an entry's lifetime starts counting."
+                },
+                "readable_after": {
+                  "enum": [
+                    "response_start",
+                    "response_end"
+                  ],
+                  "description": "When a write first becomes readable by a concurrent or later request."
+                },
+                "scope": {
+                  "enum": [
+                    "organization",
+                    "workspace",
+                    "project",
+                    "api_key",
+                    "key_param"
+                  ],
+                  "description": "The unit that shares entries. Requests in different units never read each other's entries."
+                },
+                "partitions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true,
+                  "description": "JSON Pointers to request fields whose values keep separate caches: a request with one value never reads an entry written with another."
                 }
               },
               "additionalProperties": false
@@ -1264,6 +1327,69 @@
                   "type": "integer",
                   "minimum": 0,
                   "description": "Most cache markers per request."
+                },
+                "placement": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "block",
+                      "request"
+                    ]
+                  },
+                  "uniqueItems": true,
+                  "description": "Where the cache is requested. block: a marker on a content block ends a cached prefix (a breakpoint). request: one request-level field caches the longest reusable prefix."
+                },
+                "lookback": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "How many content positions before a breakpoint the provider checks for an earlier entry. A prefix that last ended further back than this is not read."
+                },
+                "lookback_collapses": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true,
+                  "description": "Content block types whose consecutive runs count as one lookback position (for example tool_use, tool_result)."
+                },
+                "ttl_order": {
+                  "enum": [
+                    "longest_first",
+                    "any"
+                  ],
+                  "description": "longest_first: when lifetimes are mixed in one request, every longer-lived breakpoint comes before every shorter-lived one."
+                },
+                "ttl_from": {
+                  "enum": [
+                    "request_start",
+                    "response_end"
+                  ],
+                  "description": "When an entry's lifetime starts counting."
+                },
+                "readable_after": {
+                  "enum": [
+                    "response_start",
+                    "response_end"
+                  ],
+                  "description": "When a write first becomes readable by a concurrent or later request."
+                },
+                "scope": {
+                  "enum": [
+                    "organization",
+                    "workspace",
+                    "project",
+                    "api_key",
+                    "key_param"
+                  ],
+                  "description": "The unit that shares entries. Requests in different units never read each other's entries."
+                },
+                "partitions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true,
+                  "description": "JSON Pointers to request fields whose values keep separate caches: a request with one value never reads an entry written with another."
                 }
               },
               "additionalProperties": false
@@ -1276,6 +1402,28 @@
                 },
                 "write": {
                   "type": "string"
+                },
+                "write_by_ttl": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+                  },
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "description": "JSON Pointers to write counts split by lifetime, keyed like pricing.tokens.cache_write. Their sum equals write when both are present."
+                },
+                "input": {
+                  "type": "string",
+                  "description": "JSON Pointer to the input token count."
+                },
+                "input_is": {
+                  "enum": [
+                    "uncached_remainder",
+                    "total"
+                  ],
+                  "description": "uncached_remainder: input excludes cache reads and writes, so the prompt is input + read + write. total: input already includes cached tokens, so the uncached part is input - read - write."
                 }
               },
               "additionalProperties": false,
@@ -1546,6 +1694,14 @@
             },
             "note": {
               "type": "string"
+            },
+            "excludes_modes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true,
+              "description": "Keys of modes that a batch request cannot use."
             }
           },
           "patternProperties": {
@@ -1747,6 +1903,40 @@
                               "additionalProperties": false
                             },
                             "description": "Rates for tokens of one modality (audio, image, video), with the same per."
+                          },
+                          "prompt_counts": {
+                            "type": "array",
+                            "items": {
+                              "enum": [
+                                "input",
+                                "cache_read",
+                                "cache_write"
+                              ]
+                            },
+                            "uniqueItems": true,
+                            "description": "Which counts add up to the prompt length that above_input_tokens and up_to_input_tokens compare against. Absent: the source does not say."
+                          },
+                          "relative": {
+                            "type": "object",
+                            "properties": {
+                              "cache_read": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "cache_write": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string",
+                                  "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+                                },
+                                "additionalProperties": {
+                                  "type": "number",
+                                  "minimum": 0
+                                }
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "Cache rates as multipliers of the input rate, as the source states them. A rate given in absolute terms wins; when both are given they must agree. Multipliers carry through every override, mode and tier that changes the input rate."
                           }
                         },
                         "additionalProperties": false
@@ -1793,6 +1983,28 @@
                         "additionalProperties": false
                       },
                       "description": "Rates for tokens of one modality (audio, image, video), with the same per."
+                    },
+                    "relative": {
+                      "type": "object",
+                      "properties": {
+                        "cache_read": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "cache_write": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string",
+                            "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+                          },
+                          "additionalProperties": {
+                            "type": "number",
+                            "minimum": 0
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Cache rates as multipliers of the input rate, as the source states them. A rate given in absolute terms wins; when both are given they must agree. Multipliers carry through every override, mode and tier that changes the input rate."
                     }
                   },
                   "additionalProperties": false
@@ -1994,6 +2206,28 @@
               "type": "integer",
               "minimum": 1,
               "description": "How many calls one calls price buys (1 by default; 1000 for a price per thousand searches)."
+            },
+            "regional": {
+              "type": "object",
+              "properties": {
+                "param": {
+                  "type": "string",
+                  "description": "JSON Pointer to the request field that picks where inference runs."
+                },
+                "multipliers": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "description": "Multiplier on every token rate, by value of param. A value not listed costs 1."
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "description": "Pricing by where inference runs. Supersedes regional_multiplier when both are present."
             }
           },
           "patternProperties": {
