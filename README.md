@@ -1,10 +1,10 @@
 # models-metadata
 
-A proposal for describing how a route serves a model (limits, controls, caching, prices, sessions, benchmarks) as [Arazzo 1.1](https://spec.openapis.org/arazzo/v1.1.0.html) workflows over the OpenAPI descriptions providers already publish.
+The OpenAI-compatible `GET /v1/models` endpoint tells clients which models exist, but not reliably how to use them. This spec lets hosts publish the context they actually serve, which temperature settings they accept, what requests cost, and how many can run in parallel.
 
-![GET /v1/models: the listing carries describedby, and a key outside the grammar is a warning](docs/listing.gif)
+![Before: GET /v1/models finds a model but leaves usage questions unanswered. With the spec: the same listing tells clients how much context fits, whether temperature is accepted, what tokens cost, and how many requests can run at once.](docs/listing.gif)
 
-The whole spec hangs off one response: `GET /v1/models`. A listing item says which grammar its route profile is written in (`describedby`, an OCI content descriptor), and a client validates the profile against that grammar - warning on anything outside it, never failing the request.
+Hosts and clients get one shared format and code generators for both sides, so clients can budget tokens, choose supported settings, estimate cost, and schedule requests without guessing at provider-specific fields. See the [host and client contract](integrations/CONTRACT.md) and the [Arazzo 1.1](https://spec.openapis.org/arazzo/v1.1.0.html) workflows over the OpenAPI descriptions providers already publish.
 
 - Specification: [spec/profile.md](spec/profile.md)
 - Schemas: [schemas/](schemas/) (facts, benchmarks, listing extension)
