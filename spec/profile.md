@@ -99,7 +99,7 @@ Recorded with its reasoning in [era.yaml](era.yaml), written in YAML because the
 | [arazzo/openai](../arazzo/openai/arazzo.json) | The listing serves id, object, created and owned_by, plus shutdown_date when announced (compatible hosts may add context, output-cap and pricing fields); the shutdown date is read live and the rest comes from facts documents. One workflow for the metered API, one for Codex on a ChatGPT plan, where the account layer removes token prices, rejects stored state and narrows the context to 500,000. |
 | [arazzo/claude-sonnet-5.5](../arazzo/claude-sonnet-5.5/arazzo.json) | One model on three provider layers (Anthropic, OpenRouter, Nous) with different prices, cache lifetimes and units. |
 
-Benchmarks: [RULER for Llama 3.1 8B](../examples/benchmarks/ruler.llama-3.1-8b-instruct.json) (accuracy by context length, claimed 128K, effective 32K) and [needle-in-a-haystack for GPT-4 128K](../examples/benchmarks/niah.gpt-4-128k.json) (225 points by length and depth). [examples/listing.json](../examples/listing.json) shows a listing item pointing at a workflow.
+[Benchmark examples](../examples/benchmarks/): needle-in-a-haystack retrieval by context length (mean and worst depth), and RULER accuracy around its effective-context cutoff. Full observations are TSV; JSON examples are short wire-format excerpts. [examples/listing.json](../examples/listing.json) shows a listing item pointing at a workflow.
 
 ## Prior art and what was borrowed
 

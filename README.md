@@ -7,9 +7,10 @@ The OpenAI-compatible `GET /v1/models` endpoint tells clients which models exist
 Hosts and clients get one shared format and code generators for both sides, so clients can budget tokens, choose supported settings, estimate cost, and schedule requests without guessing at provider-specific fields. See the [host and client contract](integrations/CONTRACT.md) and the [Arazzo 1.1](https://spec.openapis.org/arazzo/v1.1.0.html) workflows over the OpenAPI descriptions providers already publish.
 
 - Specification: [spec/profile.md](spec/profile.md)
-- Schemas: [schemas/](schemas/) (facts, benchmarks, listing extension)
-- Workflows: [arazzo/](arazzo/)
-- Examples: [examples/](examples/)
+- Schemas: [facts](schemas/facts.v0.json), [benchmarks](schemas/benchmarks.v0.json), [listing extension](schemas/listing.v0.json)
+- Workflows: [examples in the spec](spec/profile.md#examples)
+- Benchmarks: [needle-in-a-haystack curve and RULER results](examples/benchmarks/)
+- Wire examples: [model listing](examples/listing.json), [route facts](examples/facts/openai.gpt-6.1-sol.api.json)
 
 Status: version 0, not deployed by any provider. Facts in the examples were read from the cited pages on 2026-12-02.
 
@@ -17,6 +18,7 @@ Status: version 0, not deployed by any provider. Facts in the examples were read
 
     python -m pip install jsonschema pytest
     python -m pytest tests
+    node scripts/benchmark-plot.mjs --check
 
 The tests validate the schemas, every example, and every workflow against the published Arazzo 1.1 schema, and check that each step names an operation in its source description and each output names a facts path. `scripts/describe.py` refreshes the descriptor digests in `examples/listing.json` after a workflow changes. `scripts/resolve.py` resolves every workflow statically (facts documents only, no network) into `examples/effective/`, the input a client adapter reads first; `spec/recipe.md` is the recipe for such an adapter. `spec/coverage.md` maps the model configuration of models.dev, LiteLLM, Pi, Codex CLI, Claude Code, Gemini CLI, Aider, opencode, Cline, Roo Code, Kilo Code, Continue, Goose and Zed onto the facts schema.
 
@@ -27,7 +29,7 @@ The generators are the Arazzo runners themselves. Two thin packages pin one each
 | Package | Runner | Use |
 | --- | --- | --- |
 | [`packages/python`](packages/python) (`models-metadata` on PyPI) | Jentic `arazzo-runner` 0.9.6 | `models-metadata <listing>` or `models_metadata.resolve_listing()` |
-| [`packages/js`](packages/js) (`models-metadata` on npm) | `@usearazzo/runner` 1.0.1-alpha.38 | `npx models-metadata <listing>` or `resolveListing()` |
+| [`packages/js`](packages/js/package.json) (`models-metadata` on npm) | `@usearazzo/runner` 1.0.1-alpha.38 | `npx models-metadata <listing>` or `resolveListing()` |
 
 Both run every workflow in `arazzo/` over a loopback copy of this repo and must return exactly the layers in `examples/effective/`. `arazzo-runner` 0.9.6 finds operations by bare `operationId` only; the Python package rewrites `$sourceDescriptions.<name>.<operationId>` to the bare id when exactly one source declares it, and refuses otherwise.
 

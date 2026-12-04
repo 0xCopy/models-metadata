@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 260" width="660" height="260" role="img" aria-labelledby="title description">
+<title id="title">Needle in a haystack: GPT-4 128K</title>
+<desc id="description">Mean retrieval score and worst observed depth by context length. The first dip is at 73,571 tokens. All depths recover at 91,714. At 128,000 tokens the mean is 7.1 out of 10 and the worst is 1.</desc>
+<rect width="660" height="260" rx="8" fill="#f8fafc"/>
+<g font-family="system-ui, sans-serif" font-size="14" fill="#1e293b">
+<text x="53" y="29" text-anchor="start">Retrieval score (1–10)</text>
+<path d="M337 24h23" stroke="#115e59" stroke-width="3"/><text x="367" y="29" text-anchor="start">Mean</text>
+<path d="M443 24h23" stroke="#a03d13" stroke-width="3" stroke-dasharray="6 4"/><text x="473" y="29" text-anchor="start">Worst depth</text>
+<path d="M53 206H630V206" stroke="#cbd5e1" fill="none"/><text x="42" y="211" text-anchor="end">1</text>
+<path d="M53 173.77777777777777H630V173.77777777777777" stroke="#cbd5e1" fill="none"/><text x="42" y="178.77777777777777" text-anchor="end">3</text>
+<path d="M53 141.55555555555554H630V141.55555555555554" stroke="#cbd5e1" fill="none"/><text x="42" y="146.55555555555554" text-anchor="end">5</text>
+<path d="M53 109.33333333333333H630V109.33333333333333" stroke="#cbd5e1" fill="none"/><text x="42" y="114.33333333333333" text-anchor="end">7</text>
+<path d="M53 61H630V61" stroke="#cbd5e1" fill="none"/><text x="42" y="66" text-anchor="end">10</text>
+<path d="M53.0 206H53.0V212" stroke="#64748b" fill="none"/><text x="53.0" y="231" text-anchor="middle">1K</text>
+<path d="M341.5 206H341.5V212" stroke="#64748b" fill="none"/><text x="341.5" y="231" text-anchor="middle">64.5K</text>
+<path d="M382.7 206H382.7V212" stroke="#64748b" fill="none"/><text x="382.7" y="231" text-anchor="middle">73.6K</text>
+<path d="M465.1 206H465.1V212" stroke="#64748b" fill="none"/><text x="465.1" y="231" text-anchor="middle">91.7K</text>
+<path d="M630.0 206H630.0V212" stroke="#64748b" fill="none"/><text x="630.0" y="231" text-anchor="middle">128K</text>
+<polyline points="53.0,61.0 94.2,61.0 135.4,61.0 176.6,61.0 217.9,61.0 259.1,61.0 300.3,61.0 341.5,61.0 382.7,68.5 423.9,79.3 465.1,61.0 506.4,93.2 547.6,68.5 588.8,83.6 630.0,108.3" fill="none" stroke="#115e59" stroke-width="3" stroke-linejoin="round" />
+<polyline points="53.0,61.0 94.2,61.0 135.4,61.0 176.6,61.0 217.9,61.0 259.1,61.0 300.3,61.0 341.5,61.0 382.7,173.8 423.9,173.8 465.1,61.0 506.4,206.0 547.6,173.8 588.8,206.0 630.0,206.0" fill="none" stroke="#a03d13" stroke-width="3" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="342" y="252" text-anchor="middle">Context length (tokens)</text>
+</g>
+</svg>

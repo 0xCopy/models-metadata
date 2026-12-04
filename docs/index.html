@@ -39,9 +39,11 @@
   details ol { margin:0; padding-left:22px; }
   details li { margin:6px 0; font-size:14px; line-height:1.45; }
   #error { color:var(--amber); font-size:14px; }
+  .benchmarks a { color:var(--cyan); }
   html.render body main { padding:0; max-width:none; }
   html.render body #stage { border-radius:0; border:0; box-shadow:none; }
-  html.render body #controls, html.render body details, html.render body h1, html.render body .sub { display:none; }
+  html.render body #controls, html.render body details, html.render body h1, html.render body .sub,
+  html.render body .benchmarks { display:none; }
 </style>
 <script>
   if (new URLSearchParams(location.search).has("render")) document.documentElement.className += " render";
@@ -63,6 +65,7 @@
     <div id="clock">0:00</div>
   </div>
   <p id="error"></p>
+  <p class="benchmarks"><a href="../examples/benchmarks/">Benchmark examples: haystack curve and TSV results</a></p>
   <details id="transcript"><summary>Transcript</summary></details>
 </main>
 <audio id="voice" preload="auto"></audio>
