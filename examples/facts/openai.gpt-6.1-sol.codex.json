@@ -13,5 +13,25 @@
     "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
     "basis": "published",
     "note": "Default context window in Codex and ChatGPT Work; no long-context surcharge on subscription usage."
+  },
+  "access": {
+    "credentials_required": true,
+    "auth": ["oauth2:deviceAuthorization"],
+    "basis": "reported",
+    "note": "Captured per provider route: the ChatGPT-account login is the credential; a route pinned before it resolves strands the session on an empty credential."
+  },
+  "rate_limits": {
+    "windows": [
+      {
+        "name": "usage_limit",
+        "period": "P7D",
+        "used_percent": 100,
+        "resets_at": "2026-12-05T12:00:00Z",
+        "scope": "account",
+        "exhausted": true
+      }
+    ],
+    "basis": "reported",
+    "note": "Captured from the 429 usage_limit_reached response at capture time: the account window is exhausted until resets_at, so the same route cannot succeed before then on any credential of this account."
   }
 }
