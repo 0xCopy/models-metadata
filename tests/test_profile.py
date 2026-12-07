@@ -204,11 +204,15 @@ def test_same_model_three_routes_three_prices():
     assert "PT1H" not in docs["nous.claude-sonnet-5.5"]["pricing"]["tokens"]["cache_write"]
 
 
-def test_nothing_names_one_agent_harness():
-    """The profile is vendor- and client-neutral; the word is assembled so this file passes too."""
+def test_profile_does_not_name_one_agent_harness():
+    """Keep the profile neutral; named adapters and their tests are not the profile."""
     word = "her" + "mes"
+    adapter = f"integrations/{word}/"
+    adapter_test = f"tests/test_{word}_capture.py"
     tracked = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
     for name in filter(None, tracked.split("\0")):
+        if name.startswith(adapter) or name == adapter_test:
+            continue
         path = ROOT / name
         if path.is_file() and path.suffix in {".json", ".md", ".py", ".yml", ".mjs", ".toml"}:
             assert word not in path.read_text(encoding="utf-8").lower(), path

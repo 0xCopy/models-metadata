@@ -196,6 +196,10 @@
               "uniqueItems": true,
               "description": "OpenAPI security scheme types, with the scheme or flow after a colon: apiKey, http:bearer, oauth2:authorizationCode, oauth2:deviceAuthorization, mutualTLS."
             },
+            "credentials_required": {
+              "type": "boolean",
+              "description": "True when the route refuses credentialless requests (a key or login must be resolved before the route is pinned); false for a keyless local route. Absent means unknown: a host must not infer it from auth alone."
+            },
             "source": {
               "type": "string",
               "description": "URL of the page or API response the values come from."
@@ -2164,7 +2168,22 @@
                   },
                   "resets_at": {
                     "type": "string",
-                    "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$",
+                    "description": "When this window reopens. A capture far in the future with exhausted=true is a quota wall: retrying the same route cannot succeed before this time."
+                  },
+                  "scope": {
+                    "type": "string",
+                    "enum": [
+                      "account",
+                      "credential",
+                      "model",
+                      "route"
+                    ],
+                    "description": "What the window is counted per: the account, one credential (key or login), the model, or the route. A credential-scoped exhausted window benches that credential only; an account-scoped one benches every credential of the account."
+                  },
+                  "exhausted": {
+                    "type": "boolean",
+                    "description": "True when the window is currently exhausted (no request succeeds until resets_at), as reported by the provider at capture time."
                   }
                 },
                 "additionalProperties": false
