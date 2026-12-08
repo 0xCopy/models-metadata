@@ -24,8 +24,16 @@ publishes a spec or ships a client, on that list or not.
   Perplexity, Upstage, Writer, Together AI, DeepInfra, SambaNova,
   Xiaomi MiMo, StepFun, Liquid AI, Databricks, Novita, Baseten,
   Sakana AI, Arcee AI, Chutes, AI21 Labs, Aleph Alpha, Reka, TypeSafe,
-  Morph, Prism Inference, Inference.net —
+  Morph, Prism Inference, Inference.net, Relace, Particle AI,
+  Thinking Machines (Tinker) —
   `integrations/<slug>/` each (client checker + server fixture).
+- Checked 2026-12-08 and excluded (no own serving API/spec found):
+  RadixArk, Aion Labs, Cognitive Computations, InclusionAI, KT (model
+  authors served by routers/self-hosting, or enterprise-only gateways).
+  Remaining OpenRouter prefixes (elorian, gryphe, motif-technologies,
+  perceptron, prism-ml, recursive, reflection, ricursiveai, sao10k,
+  scaledown, thedrummer, tngtech, unbiased) are model/fine-tune accounts
+  without a serving API found online.
 - Earlier client/host examples: Pi, OpenCode, Aider (clients);
   kinfer, KoboldCpp, llama.cpp, Ollama, vLLM, LiteLLM (hosts).
 
