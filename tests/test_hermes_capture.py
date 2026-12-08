@@ -9,10 +9,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 _spec = importlib.util.spec_from_file_location(
-    "hermes_oracle", ROOT / "integrations/hermes/models-metadata/oracle.py")
+    "hermes_oracle", ROOT / "integrations/hermes/client/models-metadata/oracle.py")
 oracle = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(oracle)
-GRAMMAR = oracle.Grammar.load(str(ROOT / "integrations/hermes/models-metadata/grammar.v0.paths.tsv"))
+GRAMMAR = oracle.Grammar.load(str(ROOT / "integrations/hermes/client/models-metadata/grammar.v0.paths.tsv"))
 
 
 def _facts(name):
