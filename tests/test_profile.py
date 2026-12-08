@@ -211,7 +211,9 @@ def test_profile_does_not_name_one_agent_harness():
     adapter_test = f"tests/test_{word}_capture.py"
     tracked = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
     for name in filter(None, tracked.split("\0")):
-        if name.startswith(adapter) or name == adapter_test:
+        # The adapter, its test, and the integrations inventory (which by
+        # design names every adapter) are not the profile.
+        if name.startswith(adapter) or name == adapter_test or name == "integrations/VENDORS.md":
             continue
         path = ROOT / name
         if path.is_file() and path.suffix in {".json", ".md", ".py", ".yml", ".mjs", ".toml"}:
