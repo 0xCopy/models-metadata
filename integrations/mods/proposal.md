@@ -17,3 +17,6 @@
   `{"model":"gpt-6.1-sol","layer":"model","context":1050000,"output":128000}`
   with digest and size verified. Not wired into a mods checkout; the checker
   is the contract logic the provider-config path would call.
+
+- Example branch (upstream repo is archived/read-only, nothing fileable):
+  https://github.com/jnorthrup/mods/tree/models-metadata

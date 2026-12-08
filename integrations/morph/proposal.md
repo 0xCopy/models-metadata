@@ -12,3 +12,6 @@
 - Verification: `bun client/check.ts server/listing.json morph-v3-fast` prints
   `{"model":"morph-v3-fast","layer":"model","context":131072,"output":8192}`
   with digest and size verified.
+
+- Issue: https://github.com/morphllm/opencode-morph-plugin/issues/33
+- Draft PR: https://github.com/morphllm/opencode-morph-plugin/pull/32

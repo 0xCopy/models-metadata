@@ -17,3 +17,6 @@
   `{"model":"gpt-6.1-sol","layer":"model","context":1050000,"output":128000}`
   with digest and size verified. Not wired into an aichat checkout; the
   checker is the contract logic the config path would call.
+
+- Issue: https://github.com/sigoden/aichat/issues/1567
+- Draft PR: https://github.com/sigoden/aichat/pull/1566

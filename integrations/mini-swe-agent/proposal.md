@@ -18,3 +18,6 @@
   `{"model":"gpt-6.1-sol","layer":"model","context":1050000,"output":128000}`
   with digest and size verified. Not wired into a mini-SWE-agent checkout;
   the checker is the contract logic the registry path would call.
+
+- Issue: https://github.com/SWE-agent/mini-swe-agent/issues/1099
+- Draft PR: https://github.com/SWE-agent/mini-swe-agent/pull/1098
