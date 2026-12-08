@@ -12,3 +12,6 @@
 - Verification: `bun client/check.ts server/listing.json luminous-extended`
   prints `{"model":"luminous-extended","layer":"model","context":131072,"output":8192}`
   with digest and size verified.
+
+- Example branch (upstream client repo is archived/read-only, nothing fileable):
+  https://github.com/jnorthrup/aleph-alpha-client/tree/models-metadata

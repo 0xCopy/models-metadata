@@ -9,6 +9,8 @@
 - Integration point (host side): the models listing response builder — one
   descriptor per item from the route's own facts (H1-H5); client precedence
   is C4.
-- Verification: `bun client/check.ts server/listing.json arcee-blitz` prints
-  `{"model":"arcee-blitz","layer":"model","context":131072,"output":8192}` with
+- Verification: `bun client/check.ts server/listing.json arcee-blitz` prints `{"model":"arcee-blitz","layer":"model","context":131072,"output":8192}` with
   digest and size verified.
+
+- Issue: https://github.com/arcee-ai/mergekit/issues/743
+- Draft PR: https://github.com/arcee-ai/mergekit/pull/742

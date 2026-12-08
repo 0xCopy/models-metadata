@@ -10,6 +10,8 @@
 - Integration point (host side): the `/v1/models` response builder — one
   descriptor per item from the route's own facts (H1-H5); client precedence
   is C4.
-- Verification: `bun client/check.ts server/listing.json reka-edge-2603` prints
-  `{"model":"reka-edge-2603","layer":"model","context":16384,"output":16384}`
+- Verification: `bun client/check.ts server/listing.json reka-edge-2603` prints `{"model":"reka-edge-2603","layer":"model","context":16384,"output":16384}`
   with digest and size verified.
+
+- Issue: https://github.com/reka-ai/reka-sdk-python/issues/15
+- Draft PR: https://github.com/reka-ai/reka-sdk-python/pull/14

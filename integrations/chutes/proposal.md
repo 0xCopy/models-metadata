@@ -13,3 +13,6 @@
 - Verification: `bun client/check.ts server/listing.json deepseek-ai/DeepSeek-V4-Flash-0731-TEE`
   prints `{"model":"deepseek-ai/DeepSeek-V4-Flash-0731-TEE","layer":"model","context":1000000,"output":8192}`
   with digest and size verified.
+
+- Issue: https://github.com/chutesai/chutes/issues/80
+- Draft PR: https://github.com/chutesai/chutes/pull/79

@@ -8,6 +8,8 @@
   the published shape, contract H4; fixture limits are illustrative).
 - Integration point (host side): the models listing response — one descriptor
   per item from the route's own facts (H1-H5); client precedence is C4.
-- Verification: `bun client/check.ts server/listing.json jamba-1.5-large` prints
-  `{"model":"jamba-1.5-large","layer":"model","context":131072,"output":8192}`
+- Verification: `bun client/check.ts server/listing.json jamba-1.5-large` prints `{"model":"jamba-1.5-large","layer":"model","context":131072,"output":8192}`
   with digest and size verified.
+
+- Issue: https://github.com/AI21Labs/ai21-python/issues/337
+- Draft PR: https://github.com/AI21Labs/ai21-python/pull/336
