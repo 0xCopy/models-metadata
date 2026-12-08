@@ -16,3 +16,6 @@
   `{"model":"anthropic/claude-sonnet-5.5","layer":"provider","context":1000000,"output":128000}`
   with digest and size verified. Not wired into a Kilo checkout; the checker is the
   contract logic the plugin load path would call.
+
+- Issue: https://github.com/Kilo-Org/kilocode/issues/16910
+- Draft PR: https://github.com/Kilo-Org/kilocode/pull/16909

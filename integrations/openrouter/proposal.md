@@ -18,3 +18,6 @@
 - Verification: `check.py server/listing.json openai/gpt-6.1-sol` prints
   `{"model": "openai/gpt-6.1-sol", "layer": "model", "context": 1050000, "output": 128000}`
   with digest and size verified.
+
+- Issue: https://github.com/OpenRouterTeam/openrouter-examples/issues/87
+- Draft PR: https://github.com/OpenRouterTeam/openrouter-examples/pull/86
