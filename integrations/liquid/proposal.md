@@ -12,3 +12,6 @@
 - Verification: `bun client/check.ts server/listing.json lfm3-1.7b` prints
   `{"model":"lfm3-1.7b","layer":"model","context":128000,"output":4096}` with
   digest and size verified.
+
+- Issue: https://github.com/Liquid-ai/Plankton/issues/65
+- Draft PR: https://github.com/Liquid-ai/Plankton/pull/64

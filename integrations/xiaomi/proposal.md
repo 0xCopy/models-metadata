@@ -9,5 +9,8 @@
 - Integration point (host side): the models listing response — one descriptor
   per item from the route's own facts (H1-H5); client precedence is C4.
 - Verification: `bun client/check.ts server/listing.json mimo-v2.6-pro` prints
-  `{"model":"mimo-v2.6-pro","layer":"model","context":131072,"output":8192}`
+  prints `{"model":"mimo-v2.6-pro","layer":"model","context":131072,"output":8192}`
   with digest and size verified.
+
+- Issue: https://github.com/XiaomiMiMo/MiMo-Skills/issues/11
+- Draft PR: https://github.com/XiaomiMiMo/MiMo-Skills/pull/10

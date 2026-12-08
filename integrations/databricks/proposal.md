@@ -13,3 +13,6 @@
 - Verification: `bun client/check.ts server/listing.json databricks-meta-llama-3-3-70b-instruct`
   prints `{"model":"databricks-meta-llama-3-3-70b-instruct","layer":"model","context":131072,"output":8192}`
   with digest and size verified.
+
+- Issue: https://github.com/databricks-academy/llm-foundation-models/issues/8
+- Draft PR: https://github.com/databricks-academy/llm-foundation-models/pull/7

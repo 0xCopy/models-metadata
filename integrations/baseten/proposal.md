@@ -13,3 +13,6 @@
 - Verification: `bun client/check.ts server/listing.json llama-3.3-70b` prints
   `{"model":"llama-3.3-70b","layer":"model","context":131072,"output":8192}` with
   digest and size verified.
+
+- Issue: https://github.com/basetenlabs/baseten-cli/issues/325
+- Draft PR: https://github.com/basetenlabs/baseten-cli/pull/324

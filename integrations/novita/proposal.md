@@ -12,3 +12,6 @@
 - Verification: `bun client/check.ts server/listing.json meta-llama/llama-3.3-70b-instruct`
   prints `{"model":"meta-llama/llama-3.3-70b-instruct","layer":"model","context":131072,"output":8192}`
   with digest and size verified.
+
+- Issue: https://github.com/novitalabs/novita-mcp-server/issues/9
+- Draft PR: https://github.com/novitalabs/novita-mcp-server/pull/8
