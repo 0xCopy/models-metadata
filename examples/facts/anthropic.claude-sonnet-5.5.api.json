@@ -88,15 +88,34 @@
         "system",
         "messages"
       ],
-      "max_breakpoints": 4
+      "max_breakpoints": 4,
+      "placement": [
+        "block",
+        "request"
+      ],
+      "lookback": 20,
+      "lookback_collapses": [
+        "tool_use",
+        "tool_result"
+      ],
+      "ttl_order": "longest_first",
+      "ttl_from": "request_start",
+      "readable_after": "response_start",
+      "scope": "workspace"
     },
     "usage": {
       "read": "/usage/cache_read_input_tokens",
-      "write": "/usage/cache_creation_input_tokens"
+      "write": "/usage/cache_creation_input_tokens",
+      "write_by_ttl": {
+        "PT5M": "/usage/cache_creation/ephemeral_5m_input_tokens",
+        "PT1H": "/usage/cache_creation/ephemeral_1h_input_tokens"
+      },
+      "input": "/usage/input_tokens",
+      "input_is": "uncached_remainder"
     },
     "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
     "basis": "published",
-    "note": "Automatic caching is one top-level cache_control field; nothing is cached without it. min_tokens is for the Claude API, AWS, Google Cloud and Foundry."
+    "note": "Automatic caching is one top-level cache_control field; nothing is cached without it. min_tokens is for the Claude API, AWS, Google Cloud and Foundry. Lookback, its run collapsing and workspace scope are documented for the Claude API; caches are per organization on Amazon Bedrock and Google-managed Google Cloud."
   },
   "pricing": {
     "billing": "metered",
@@ -109,11 +128,25 @@
       "cache_write": {
         "PT5M": 2.5,
         "PT1H": 4
+      },
+      "relative": {
+        "cache_read": 0.05,
+        "cache_write": {
+          "PT5M": 1.25,
+          "PT1H": 2
+        }
       }
     },
     "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
     "basis": "published",
-    "note": "Cache hits and refreshes are 0.05x base input on this model."
+    "note": "Cache hits and refreshes are 0.05x base input on this model.",
+    "regional": {
+      "param": "/inference_geo",
+      "multipliers": {
+        "us": 1.1
+      },
+      "note": "On every token category, cache reads and writes included. Global routing, the default, costs 1."
+    }
   },
   "rate_limits": {
     "counts_cache_reads": false,
@@ -125,5 +158,13 @@
     ],
     "source": "https://platform.claude.com/docs/en/api/rate-limits",
     "basis": "published"
+  },
+  "batch": {
+    "available": true,
+    "price_multiplier": 0.5,
+    "window": "PT24H",
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "basis": "published",
+    "note": "Caching multipliers stack with the batch discount."
   }
 }

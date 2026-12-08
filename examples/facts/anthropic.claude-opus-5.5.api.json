@@ -1,0 +1,127 @@
+{
+  "$schema": "https://0xcopy.github.io/models-metadata/schemas/facts.v0.json",
+  "layer": "provider",
+  "as_of": "2026-12-04",
+  "scope": {
+    "provider": "anthropic",
+    "model": "claude-opus-5.5",
+    "api_version": "2026-10-21"
+  },
+  "caching": {
+    "implicit": {
+      "available": false
+    },
+    "explicit": {
+      "available": true,
+      "param": "/cache_control",
+      "min_tokens": 512,
+      "ttl": [
+        "PT5M",
+        "PT1H"
+      ],
+      "default_ttl": "PT5M",
+      "ttl_param": "/cache_control/ttl",
+      "ttl_is": "sliding",
+      "refresh_on_hit": true,
+      "targets": [
+        "tools",
+        "system",
+        "messages"
+      ],
+      "max_breakpoints": 4,
+      "placement": [
+        "block",
+        "request"
+      ],
+      "lookback": 20,
+      "lookback_collapses": [
+        "tool_use",
+        "tool_result"
+      ],
+      "ttl_order": "longest_first",
+      "ttl_from": "request_start",
+      "readable_after": "response_start",
+      "scope": "workspace",
+      "partitions": [
+        "/speed"
+      ]
+    },
+    "usage": {
+      "read": "/usage/cache_read_input_tokens",
+      "write": "/usage/cache_creation_input_tokens",
+      "write_by_ttl": {
+        "PT5M": "/usage/cache_creation/ephemeral_5m_input_tokens",
+        "PT1H": "/usage/cache_creation/ephemeral_1h_input_tokens"
+      },
+      "input": "/usage/input_tokens",
+      "input_is": "uncached_remainder"
+    },
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+    "basis": "published",
+    "note": "Automatic caching is one top-level cache_control field; nothing is cached without it. min_tokens is for the Claude API, AWS, Google Cloud and Foundry. Lookback, its run collapsing and workspace scope are documented for the Claude API; caches are per organization on Amazon Bedrock and Google-managed Google Cloud. Requests at different speeds do not share cached prefixes (fast-mode page)."
+  },
+  "pricing": {
+    "billing": "metered",
+    "currency": "USD",
+    "tokens": {
+      "per": 1000000,
+      "input": 4,
+      "output": 20,
+      "cache_read": 0.2,
+      "cache_write": {
+        "PT5M": 5,
+        "PT1H": 8
+      },
+      "relative": {
+        "cache_read": 0.05,
+        "cache_write": {
+          "PT5M": 1.25,
+          "PT1H": 2
+        }
+      },
+      "overrides": [
+        {
+          "mode": "fast",
+          "input": 8,
+          "output": 40,
+          "cache_read": 0.4,
+          "cache_write": {
+            "PT5M": 10,
+            "PT1H": 16
+          }
+        }
+      ]
+    },
+    "regional": {
+      "param": "/inference_geo",
+      "multipliers": {
+        "us": 1.1
+      },
+      "note": "On every token category, cache reads and writes included. Global routing, the default, costs 1."
+    },
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "basis": "published",
+    "note": "Fast mode rates are published for input and output; its cache rates here are the caching multipliers applied on top, as the pricing page says."
+  },
+  "batch": {
+    "available": true,
+    "price_multiplier": 0.5,
+    "window": "PT24H",
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "basis": "published",
+    "note": "Caching multipliers stack with the batch discount.",
+    "excludes_modes": [
+      "fast"
+    ]
+  },
+  "modes": {
+    "fast": {
+      "body": {
+        "speed": "fast"
+      },
+      "note": "usage.speed reports fast or standard. Separate rate limit. Not available with the Batch API or Priority Tier."
+    },
+    "source": "https://platform.claude.com/docs/en/build-with-claude/fast-mode",
+    "basis": "published"
+  }
+}

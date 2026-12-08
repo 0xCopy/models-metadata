@@ -7,6 +7,7 @@ The OpenAI-compatible `GET /v1/models` endpoint tells clients which models exist
 Hosts and clients get one shared format and code generators for both sides, so clients can budget tokens, choose supported settings, estimate cost, and schedule requests without guessing at provider-specific fields. See the [host and client contract](integrations/CONTRACT.md) and the [Arazzo 1.1](https://spec.openapis.org/arazzo/v1.1.0.html) workflows over the OpenAPI descriptions providers already publish.
 
 - Specification: [spec/profile.md](spec/profile.md)
+- Cost model: [spec/cost-model.md](spec/cost-model.md)
 - Schemas: [facts](schemas/facts.v0.json), [benchmarks](schemas/benchmarks.v0.json), [listing extension](schemas/listing.v0.json)
 - Workflows: [examples in the spec](spec/profile.md#examples)
 - Benchmarks: [needle-in-a-haystack curve and RULER results](examples/benchmarks/)

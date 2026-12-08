@@ -89,12 +89,29 @@ caching:
     refresh_on_hit: true
     targets: [tools, system, messages]
     max_breakpoints: 4
+    # The lease: block markers or one request-level field; the provider looks back
+    # 20 positions for an earlier entry, and a run of tool_use or tool_result blocks is one position.
+    placement: [block, request]
+    lookback: 20
+    lookback_collapses: [tool_use, tool_result]
+    # Mixed lifetimes: every 1h breakpoint before every 5m one.
+    ttl_order: longest_first
+    ttl_from: request_start
+    readable_after: response_start
+    scope: workspace
   usage:
     read: /usage/cache_read_input_tokens
     write: /usage/cache_creation_input_tokens
+    # The write total split by lifetime, keyed like pricing.tokens.cache_write.
+    write_by_ttl:
+      PT5M: /usage/cache_creation/ephemeral_5m_input_tokens
+      PT1H: /usage/cache_creation/ephemeral_1h_input_tokens
+    # input_tokens counts only what was neither read nor written.
+    input: /usage/input_tokens
+    input_is: uncached_remainder
   source: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
   basis: published
-  note: Automatic caching is one top-level cache_control field; min_tokens is for the Claude API, AWS, Google Cloud and Foundry.
+  note: Automatic caching is one top-level cache_control field; min_tokens is for the Claude API, AWS, Google Cloud and Foundry. Lookback, its run collapsing and workspace scope are documented for the Claude API; caches are per organization on Amazon Bedrock and Google-managed Google Cloud.
 
 pricing:
   billing: metered
@@ -108,9 +125,29 @@ pricing:
     cache_write:
       PT5M: 2.5
       PT1H: 4
+    # The same rates as the multipliers the vendor states; the two must agree.
+    relative:
+      cache_read: 0.05
+      cache_write:
+        PT5M: 1.25
+        PT1H: 2
+  # US-only inference costs 1.1x on every token category.
+  regional:
+    param: /inference_geo
+    multipliers:
+      us: 1.1
+    note: On every token category, cache reads and writes included. Global routing, the default, costs 1.
   source: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
   basis: published
   note: Cache hits and refreshes are 0.05x base input on this model.
+
+batch:
+  available: true
+  price_multiplier: 0.5
+  window: PT24H
+  source: https://platform.claude.com/docs/en/about-claude/pricing
+  basis: published
+  note: Caching multipliers stack with the batch discount.
 
 rate_limits:
   # Cache reads do not count against the input-tokens-per-minute budget.
