@@ -13,6 +13,8 @@ publishes a spec or ships a client, on that list or not.
 - Nous Research (Hermes) — `integrations/hermes/`, NousResearch/hermes-agent#166146.
 - Platform: OpenRouter — `integrations/openrouter/`.
 - Client: Kilo Code — `integrations/kilo/`.
+- Clients/registry: Cline, Roo Code, Continue, Goose, Zed, models.dev —
+  `integrations/<slug>/` each (client checker + server fixture).
 - Earlier client/host examples: Pi, OpenCode, Aider (clients);
   kinfer, KoboldCpp, llama.cpp, Ollama, vLLM, LiteLLM (hosts).
 
