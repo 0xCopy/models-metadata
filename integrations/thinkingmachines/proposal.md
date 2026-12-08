@@ -15,3 +15,6 @@
 - Verification: `bun client/check.ts server/listing.json inkling` prints
   `{"model":"inkling","layer":"model","context":1000000,"output":8192}` with
   digest and size verified.
+
+- Issue: https://github.com/thinking-machines-lab/tinker-cookbook/issues/1061
+- Draft PR: https://github.com/thinking-machines-lab/tinker-cookbook/pull/1060
