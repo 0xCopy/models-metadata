@@ -1271,6 +1271,69 @@
               "types": [
                 "integer"
               ]
+            },
+            "placement": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "enum": [
+                  "block",
+                  "request"
+                ]
+              }
+            },
+            "lookback": {
+              "types": [
+                "integer"
+              ]
+            },
+            "lookback_collapses": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "string"
+                ]
+              }
+            },
+            "ttl_order": {
+              "enum": [
+                "longest_first",
+                "any"
+              ]
+            },
+            "ttl_from": {
+              "enum": [
+                "request_start",
+                "response_end"
+              ]
+            },
+            "readable_after": {
+              "enum": [
+                "response_start",
+                "response_end"
+              ]
+            },
+            "scope": {
+              "enum": [
+                "organization",
+                "workspace",
+                "project",
+                "api_key",
+                "key_param"
+              ]
+            },
+            "partitions": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "string"
+                ]
+              }
             }
           },
           "additional": false
@@ -1406,6 +1469,69 @@
               "types": [
                 "integer"
               ]
+            },
+            "placement": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "enum": [
+                  "block",
+                  "request"
+                ]
+              }
+            },
+            "lookback": {
+              "types": [
+                "integer"
+              ]
+            },
+            "lookback_collapses": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "string"
+                ]
+              }
+            },
+            "ttl_order": {
+              "enum": [
+                "longest_first",
+                "any"
+              ]
+            },
+            "ttl_from": {
+              "enum": [
+                "request_start",
+                "response_end"
+              ]
+            },
+            "readable_after": {
+              "enum": [
+                "response_start",
+                "response_end"
+              ]
+            },
+            "scope": {
+              "enum": [
+                "organization",
+                "workspace",
+                "project",
+                "api_key",
+                "key_param"
+              ]
+            },
+            "partitions": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "string"
+                ]
+              }
             }
           },
           "additional": false
@@ -1423,6 +1549,27 @@
             "write": {
               "types": [
                 "string"
+              ]
+            },
+            "write_by_ttl": {
+              "types": [
+                "object"
+              ],
+              "additional": {
+                "types": [
+                  "string"
+                ]
+              }
+            },
+            "input": {
+              "types": [
+                "string"
+              ]
+            },
+            "input_is": {
+              "enum": [
+                "uncached_remainder",
+                "total"
               ]
             }
           },
@@ -1727,6 +1874,16 @@
           "types": [
             "string"
           ]
+        },
+        "excludes_modes": {
+          "types": [
+            "array"
+          ],
+          "items": {
+            "types": [
+              "string"
+            ]
+          }
         }
       },
       "additional": false,
@@ -1932,6 +2089,41 @@
                       },
                       "additional": false
                     }
+                  },
+                  "prompt_counts": {
+                    "types": [
+                      "array"
+                    ],
+                    "items": {
+                      "enum": [
+                        "input",
+                        "cache_read",
+                        "cache_write"
+                      ]
+                    }
+                  },
+                  "relative": {
+                    "types": [
+                      "object"
+                    ],
+                    "properties": {
+                      "cache_read": {
+                        "types": [
+                          "number"
+                        ]
+                      },
+                      "cache_write": {
+                        "types": [
+                          "object"
+                        ],
+                        "additional": {
+                          "types": [
+                            "number"
+                          ]
+                        }
+                      }
+                    },
+                    "additional": false
                   }
                 },
                 "additional": false
@@ -1974,6 +2166,29 @@
                 },
                 "additional": false
               }
+            },
+            "relative": {
+              "types": [
+                "object"
+              ],
+              "properties": {
+                "cache_read": {
+                  "types": [
+                    "number"
+                  ]
+                },
+                "cache_write": {
+                  "types": [
+                    "object"
+                  ],
+                  "additional": {
+                    "types": [
+                      "number"
+                    ]
+                  }
+                }
+              },
+              "additional": false
             }
           },
           "additional": false,
@@ -2194,6 +2409,34 @@
           "types": [
             "integer"
           ]
+        },
+        "regional": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "param": {
+              "types": [
+                "string"
+              ]
+            },
+            "multipliers": {
+              "types": [
+                "object"
+              ],
+              "additional": {
+                "types": [
+                  "number"
+                ]
+              }
+            },
+            "note": {
+              "types": [
+                "string"
+              ]
+            }
+          },
+          "additional": false
         }
       },
       "additional": false,
