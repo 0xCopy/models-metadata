@@ -9,5 +9,8 @@
 - Integration point (host side): the models listing response — one descriptor
   per item from the route's own facts (H1-H5); client precedence is C4.
 - Verification: `bun client/check.ts server/listing.json sonar` prints
-  `{"model":"sonar","layer":"model","context":128000,"output":4096}` with
+  prints `{"model":"sonar","layer":"model","context":128000,"output":4096}` with
   digest and size verified.
+
+- Issue: https://github.com/perplexityai/modelcontextprotocol/issues/162
+- Draft PR: https://github.com/perplexityai/modelcontextprotocol/pull/161

@@ -13,3 +13,6 @@
 - Verification: `bun client/check.ts server/listing.json MiniMaxAI/MiniMax-M3.1-Flash`
   prints `{"model":"MiniMaxAI/MiniMax-M3.1-Flash","layer":"model","context":1000000,"output":8192}`
   with digest and size verified.
+
+- Issue: https://github.com/togethercomputer/together-cookbook/issues/102
+- Draft PR: https://github.com/togethercomputer/together-cookbook/pull/101

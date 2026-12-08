@@ -13,3 +13,6 @@
 - Verification: `bun client/check.ts server/listing.json Meta-Llama-3.3-70B-Instruct`
   prints `{"model":"Meta-Llama-3.3-70B-Instruct","layer":"model","context":131072,"output":8192}`
   with digest and size verified.
+
+- Issue: https://github.com/sambanova/ai-starter-kit/issues/858
+- Draft PR: https://github.com/sambanova/ai-starter-kit/pull/857
