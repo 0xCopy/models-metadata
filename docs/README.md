@@ -1,3 +1,6 @@
+https://0xcopy.github.io/models-metadata/
+
+
 # docs/: the introduction film
 
 A three minute narrated film about models-metadata: SVG scenes drawn in the
