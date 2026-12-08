@@ -20,7 +20,8 @@ publishes a spec or ships a client, on that list or not.
   MiniMax, Meta Model API, Alibaba DashScope/Qwen, NVIDIA NIM, IBM watsonx,
   Baidu Qianfan, Volcengine Ark, Tencent Hunyuan, Groq, Cerebras, Fireworks,
   Perplexity, Upstage, Writer, Together AI, DeepInfra, SambaNova,
-  Xiaomi MiMo, StepFun, Liquid AI, Databricks, Novita, Baseten —
+  Xiaomi MiMo, StepFun, Liquid AI, Databricks, Novita, Baseten,
+  Sakana AI, Arcee AI, Chutes, AI21 Labs, Aleph Alpha, Reka —
   `integrations/<slug>/` each (client checker + server fixture).
 - Earlier client/host examples: Pi, OpenCode, Aider (clients);
   kinfer, KoboldCpp, llama.cpp, Ollama, vLLM, LiteLLM (hosts).
