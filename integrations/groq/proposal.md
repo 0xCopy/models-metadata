@@ -13,3 +13,5 @@
 - Verification: `bun client/check.ts server/listing.json llama-3.1-8b-instant`
   prints `{"model":"llama-3.1-8b-instant","layer":"model","context":131072,"output":8192}`
   with digest and size verified.
+
+- Draft PR: https://github.com/groq/groq-python/pull/297 (issues are disabled in that repo)

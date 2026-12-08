@@ -12,3 +12,6 @@
 - Verification: `bun client/check.ts server/listing.json accounts/fireworks/models/gpt-oss-120b`
   prints `{"model":"accounts/fireworks/models/gpt-oss-120b","layer":"model","context":131072,"output":8192}`
   with digest and size verified.
+
+- Issue: https://github.com/fw-ai-external/cookbook/issues/763
+- Draft PR: https://github.com/fw-ai-external/cookbook/pull/762

@@ -12,3 +12,6 @@
 - Verification: `bun client/check.ts server/listing.json doubao-seed-2-1-pro-260915`
   prints `{"model":"doubao-seed-2-1-pro-260915","layer":"model","context":131072,"output":8192}`
   with digest and size verified.
+
+- Issue: https://github.com/volcengine/ark-cli/issues/36
+- Draft PR: https://github.com/volcengine/ark-cli/pull/35

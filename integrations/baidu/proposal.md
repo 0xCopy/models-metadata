@@ -12,3 +12,6 @@
 - Verification: `bun client/check.ts server/listing.json ernie-4.0-turbo-8k`
   prints `{"model":"ernie-4.0-turbo-8k","layer":"model","context":131072,"output":8192}`
   with digest and size verified.
+
+- Issue: https://github.com/baidubce/qianfan-deepresearch/issues/2
+- Draft PR: https://github.com/baidubce/qianfan-deepresearch/pull/1

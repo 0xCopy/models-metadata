@@ -12,3 +12,7 @@
 - Verification: `bun client/check.ts server/listing.json gpt-oss-120b` prints
   `{"model":"gpt-oss-120b","layer":"model","context":131072,"output":8192}` with
   digest and size verified.
+
+- Issue: https://github.com/Cerebras/cerebras-cloud-sdk-python/issues/21
+- Example branch (draft PR creation permission-blocked for this token):
+  https://github.com/jnorthrup/cerebras-cloud-sdk-python/tree/models-metadata
