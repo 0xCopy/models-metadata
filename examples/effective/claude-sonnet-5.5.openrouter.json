@@ -15,6 +15,14 @@
         "source": "https://openrouter.ai/api/v1/models",
         "basis": "published"
       },
+      "access": {
+        "credentials_required": true,
+        "auth": [
+          "apiKey"
+        ],
+        "basis": "reported",
+        "note": "Captured per provider route: an OpenRouter key must resolve before the route is pinned. A keyless pin surfaces only at the next rebuild as a generic provider-configuration error."
+      },
       "pricing": {
         "billing": "metered",
         "currency": "USD",
@@ -57,6 +65,14 @@
       "output": 128000,
       "source": "https://openrouter.ai/api/v1/models",
       "basis": "published"
+    },
+    "access": {
+      "credentials_required": true,
+      "auth": [
+        "apiKey"
+      ],
+      "basis": "reported",
+      "note": "Captured per provider route: an OpenRouter key must resolve before the route is pinned. A keyless pin surfaces only at the next rebuild as a generic provider-configuration error."
     },
     "pricing": {
       "billing": "metered",
