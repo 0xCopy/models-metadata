@@ -18,7 +18,8 @@ publishes a spec or ships a client, on that list or not.
 - Live-spec providers (verified serving + published spec, 2026-12-08): Mistral,
   Cohere, DeepSeek, xAI, Amazon Bedrock, Azure OpenAI, Moonshot/Kimi, Zhipu,
   MiniMax, Meta Model API, Alibaba DashScope/Qwen, NVIDIA NIM, IBM watsonx,
-  Baidu Qianfan, Volcengine Ark, Tencent Hunyuan, Groq, Cerebras, Fireworks —
+  Baidu Qianfan, Volcengine Ark, Tencent Hunyuan, Groq, Cerebras, Fireworks,
+  Perplexity, Upstage, Writer, Together AI, DeepInfra, SambaNova —
   `integrations/<slug>/` each (client checker + server fixture).
 - Earlier client/host examples: Pi, OpenCode, Aider (clients);
   kinfer, KoboldCpp, llama.cpp, Ollama, vLLM, LiteLLM (hosts).
