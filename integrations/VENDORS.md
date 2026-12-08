@@ -15,15 +15,16 @@ publishes a spec or ships a client, on that list or not.
 - Client: Kilo Code — `integrations/kilo/`.
 - Clients/registry: Cline, Roo Code, Continue, Goose, Zed, models.dev —
   `integrations/<slug>/` each (client checker + server fixture).
-- Clients: OpenHands, Crush, SWE-agent — `integrations/<slug>/` each
-  (client checker + server fixture).
+- Clients: OpenHands, Crush, SWE-agent, aichat, mods, mini-SWE-agent —
+  `integrations/<slug>/` each (client checker + server fixture).
 - Live-spec providers (verified serving + published spec, 2026-12-08): Mistral,
   Cohere, DeepSeek, xAI, Amazon Bedrock, Azure OpenAI, Moonshot/Kimi, Zhipu,
   MiniMax, Meta Model API, Alibaba DashScope/Qwen, NVIDIA NIM, IBM watsonx,
   Baidu Qianfan, Volcengine Ark, Tencent Hunyuan, Groq, Cerebras, Fireworks,
   Perplexity, Upstage, Writer, Together AI, DeepInfra, SambaNova,
   Xiaomi MiMo, StepFun, Liquid AI, Databricks, Novita, Baseten,
-  Sakana AI, Arcee AI, Chutes, AI21 Labs, Aleph Alpha, Reka, TypeSafe —
+  Sakana AI, Arcee AI, Chutes, AI21 Labs, Aleph Alpha, Reka, TypeSafe,
+  Morph, Prism Inference, Inference.net —
   `integrations/<slug>/` each (client checker + server fixture).
 - Earlier client/host examples: Pi, OpenCode, Aider (clients);
   kinfer, KoboldCpp, llama.cpp, Ollama, vLLM, LiteLLM (hosts).
