@@ -17,3 +17,7 @@
   (the api-layer document carries no top-level `limit.context`). Claude Code itself
   is a closed client; the checker is the contract logic its model resolution would
   call, exercised against the server fixture.
+
+- Issue: https://github.com/anthropics/claude-code/issues/115181
+- Example branch (draft PR creation permission-blocked for this token):
+  https://github.com/jnorthrup/claude-code/tree/models-metadata

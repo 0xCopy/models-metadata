@@ -18,3 +18,6 @@
   `{"model":"gemini-2.5-pro","layer":"model","context":1048576,"output":65536}`
   with digest and size verified. Not wired into a Gemini CLI checkout; the checker
   is the contract logic the model-config resolution would call.
+
+- Issue: https://github.com/google-gemini/gemini-cli/issues/30685
+- Draft PR: https://github.com/google-gemini/gemini-cli/pull/30684

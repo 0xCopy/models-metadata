@@ -17,3 +17,7 @@
   `{"model": "gpt-6.1-sol", "layer": "model", "context": 1050000, "output": 128000}`
   with digest and size verified. Not wired into a Codex checkout; the checker is the
   contract logic the models-manager load path would call.
+
+- Issue: https://github.com/openai/codex/issues/66397
+- Example branch (draft PR creation permission-blocked for this token):
+  https://github.com/jnorthrup/codex/tree/models-metadata
