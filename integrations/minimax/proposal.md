@@ -8,6 +8,7 @@
   the published shape, contract H4; context follows the docs' model table).
 - Integration point (host side): the models listing response — one descriptor
   per item from the route's own facts (H1-H5); client precedence is C4.
-- Verification: `bun client/check.ts server/listing.json MiniMax-M3` prints
-  `{"model":"MiniMax-M3","layer":"model","context":1000000,"output":8192}` with
+- Verification: `bun client/check.ts server/listing.json MiniMax-M3` prints `{"model":"MiniMax-M3","layer":"model","context":1000000,"output":8192}` with
   digest and size verified.
+
+- Issue: https://github.com/MiniMax-AI/MiniMax-M2/issues/137

@@ -14,3 +14,6 @@
 - Verification: `bun client/check.ts server/listing.json amazon.titan-text-express-v1`
   prints `{"model":"amazon.titan-text-express-v1","layer":"model","context":131072,"output":4096}`
   with digest and size verified.
+
+- Issue: https://github.com/aws-samples/amazon-bedrock-samples/issues/744
+- Draft PR: https://github.com/aws-samples/amazon-bedrock-samples/pull/743

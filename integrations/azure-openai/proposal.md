@@ -8,6 +8,7 @@
 - Integration point (host side): the data-plane models listing — one
   descriptor per item from the route's own facts (H1-H5); client precedence
   is C4: user configuration > facts > bundled defaults.
-- Verification: `bun client/check.ts server/listing.json gpt-4o` prints
-  `{"model":"gpt-4o","layer":"model","context":128000,"output":16384}` with
+- Verification: `bun client/check.ts server/listing.json gpt-4o` prints `{"model":"gpt-4o","layer":"model","context":128000,"output":16384}` with
   digest and size verified.
+
+- Issue: https://github.com/Azure/azure-rest-api-specs/issues/48816

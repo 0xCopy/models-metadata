@@ -12,3 +12,6 @@
 - Verification: `bun client/check.ts server/listing.json granite-3-3-8b-instruct`
   prints `{"model":"granite-3-3-8b-instruct","layer":"model","context":131072,"output":8192}`
   with digest and size verified.
+
+- Issue: https://github.com/IBM/watsonx-ai-samples/issues/134
+- Draft PR: https://github.com/IBM/watsonx-ai-samples/pull/133

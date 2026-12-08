@@ -12,3 +12,5 @@
 - Verification: `bun client/check.ts server/listing.json deepseek-v4-pro`
   prints `{"model":"deepseek-v4-pro","layer":"model","context":131072,"output":8192}`
   with digest and size verified.
+
+- Issue: https://github.com/deepseek-ai/awesome-deepseek-integration/issues/842

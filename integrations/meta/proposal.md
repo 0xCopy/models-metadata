@@ -9,6 +9,8 @@
 - Integration point (host side): the `/v1/models` response builder — one
   descriptor per item from the route's own facts (H1-H5); client precedence
   is C4.
-- Verification: `bun client/check.ts server/listing.json muse-spark-1.3` prints
-  `{"model":"muse-spark-1.3","layer":"model","context":1048576,"output":8192}`
+- Verification: `bun client/check.ts server/listing.json muse-spark-1.3` prints `{"model":"muse-spark-1.3","layer":"model","context":1048576,"output":8192}`
   with digest and size verified.
+
+- Issue: https://github.com/meta-llama/llama-api-python/issues/54
+- Draft PR: https://github.com/meta-llama/llama-api-python/pull/53

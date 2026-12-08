@@ -9,6 +9,8 @@
 - Integration point (host side): the compatible-mode models listing — one
   descriptor per item from the route's own facts (H1-H5); client precedence
   is C4.
-- Verification: `bun client/check.ts server/listing.json qwen-max` prints
-  `{"model":"qwen-max","layer":"model","context":131072,"output":8192}` with
+- Verification: `bun client/check.ts server/listing.json qwen-max` prints `{"model":"qwen-max","layer":"model","context":131072,"output":8192}` with
   digest and size verified.
+
+- Issue: https://github.com/dashscope/dashscope-sdk-python/issues/267
+- Draft PR: https://github.com/dashscope/dashscope-sdk-python/pull/266

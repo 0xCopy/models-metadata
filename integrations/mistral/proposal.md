@@ -14,3 +14,7 @@
 - Verification: `bun client/check.ts server/listing.json open-mistral-7b`
   prints `{"model":"open-mistral-7b","layer":"model","context":32768}` with
   digest and size verified.
+
+- Issue: https://github.com/mistralai/mistral-vibe/issues/1811
+- Example branch (draft PR creation permission-blocked for this token):
+  https://github.com/jnorthrup/mistral-vibe/tree/models-metadata

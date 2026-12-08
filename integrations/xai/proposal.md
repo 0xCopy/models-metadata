@@ -9,6 +9,8 @@
 - Integration point (host side): the `/v1/models` response builder — one
   descriptor per item from the route's own facts (H1-H5); client precedence
   is C4.
-- Verification: `bun client/check.ts server/listing.json grok-4` prints
-  `{"model":"grok-4","layer":"model","context":131072,"output":8192}` with
+- Verification: `bun client/check.ts server/listing.json grok-4` prints `{"model":"grok-4","layer":"model","context":131072,"output":8192}` with
   digest and size verified.
+
+- Issue: https://github.com/xai-org/xai-cookbook/issues/96
+- Draft PR: https://github.com/xai-org/xai-cookbook/pull/95

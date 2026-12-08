@@ -11,6 +11,8 @@
 - Integration point (host side): the `/models` response builder — one
   descriptor per item from the route's own facts (H1-H5); client precedence
   is C4.
-- Verification: `bun client/check.ts server/listing.json glm-5.4` prints
-  `{"model":"glm-5.4","layer":"model","context":131072,"output":8192}` with
+- Verification: `bun client/check.ts server/listing.json glm-5.4` prints `{"model":"glm-5.4","layer":"model","context":131072,"output":8192}` with
   digest and size verified.
+
+- Issue: https://github.com/MetaGLM/zhipuai-sdk-python-v4/issues/113
+- Draft PR: https://github.com/MetaGLM/zhipuai-sdk-python-v4/pull/112

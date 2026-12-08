@@ -10,3 +10,6 @@
 - Verification: `bun client/check.ts server/listing.json command-a-03-2025`
   prints `{"model":"command-a-03-2025","layer":"model","context":128000,"output":4096}`
   with digest and size verified.
+
+- Issue: https://github.com/cohere-ai/cohere-python/issues/846
+- Draft PR: https://github.com/cohere-ai/cohere-python/pull/845
