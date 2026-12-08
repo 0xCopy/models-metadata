@@ -19,3 +19,6 @@
   `{"model":"gpt-6.1-sol","layer":"model","context":1050000,"output":128000}`
   with digest and size verified. Not wired into an OpenHands checkout; the
   checker is the contract logic the profile-validation path would call.
+
+- Issue: https://github.com/OpenHands/OpenHands/issues/20457
+- Draft PR: https://github.com/OpenHands/OpenHands/pull/20456

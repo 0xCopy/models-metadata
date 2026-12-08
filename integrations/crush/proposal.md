@@ -17,3 +17,6 @@
   `{"model":"gpt-6.1-sol","layer":"model","context":1050000,"output":128000}`
   with digest and size verified. Not wired into a Crush checkout; the checker
   is the contract logic the provider-config path would call.
+
+- Issue: https://github.com/charmbracelet/crush/issues/4577
+- Draft PR: https://github.com/charmbracelet/crush/pull/4576

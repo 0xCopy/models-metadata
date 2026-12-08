@@ -13,3 +13,7 @@
 - Verification: `bun client/check.ts server/listing.json jev-1.14.0` prints
   `{"model":"jev-1.14.0","layer":"model","context":65536,"output":4096}` with
   digest and size verified.
+
+- Issue: https://github.com/typesafe-ai/typesafe-sdk-python/issues/29
+- Example branch (draft PR creation permission-blocked for this token):
+  https://github.com/jnorthrup/typesafe-sdk-python/tree/models-metadata
