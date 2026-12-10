@@ -22,19 +22,28 @@ def main():
     if len(sys.argv) < 2:
         print(__doc__)
         return 2
-    listing = json.loads(open(sys.argv[1], encoding="utf-8-sig").read())
+    try:
+        with open(sys.argv[1], encoding="utf-8-sig") as handle:
+            listing = json.loads(handle.read())
+    except Exception as e:
+        warn(f"listing is not readable JSON: {e}")
+        return 0
+    if not isinstance(listing, dict):
+        warn("listing is not a JSON object; behaving as without the integration")
+        return 0
     wanted = sys.argv[2] if len(sys.argv) > 2 else None
-    items = listing.get("data") or []
-    item = next((i for i in items if not wanted or i.get("id") == wanted), None)
+    items = listing.get("data") if isinstance(listing.get("data"), list) else []
+    item = next((i for i in items if isinstance(i, dict) and (not wanted or i.get("id") == wanted)), None)
     if item is None:
         warn("model not in listing")
         return 0
-    desc = next((d for d in item.get("describedby") or []
-                 if str(d.get("mediaType", "")).split(";")[0] in ("application/json", "application/yaml")), None)
+    descriptors = item.get("describedby") if isinstance(item.get("describedby"), list) else []
+    desc = next((d for d in descriptors
+                 if isinstance(d, dict) and str(d.get("mediaType", "")).split(";")[0] in ("application/json", "application/yaml")), None)
     if desc is None:
         warn("no application/json describedby descriptor; behaving as without the integration")
         return 0
-    if not desc.get("data"):
+    if not isinstance(desc.get("data"), str) or not desc.get("data"):
         warn("descriptor is urls-only; fetch it with a short timeout and verify the same way (C2)")
         return 0
     try:
@@ -49,11 +58,19 @@ def main():
     if digest != desc.get("digest"):
         warn(f"digest mismatch: descriptor says {desc.get('digest')}, bytes hash to {digest}")
         return 0
-    facts = json.loads(raw)
+    try:
+        facts = json.loads(raw)
+    except Exception as e:
+        warn(f"facts bytes are not JSON: {e}")
+        return 0
+    if not isinstance(facts, dict):
+        warn("facts payload is not a JSON object; behaving as without the integration")
+        return 0
     out = {"model": item.get("id"), "layer": facts.get("layer")}
+    limit = facts.get("limit") if isinstance(facts.get("limit"), dict) else {}
     for key in ("context", "output"):
-        value = (facts.get("limit") or {}).get(key)
-        if isinstance(value, int) and value >= 0:
+        value = limit.get(key)
+        if isinstance(value, int) and not isinstance(value, bool) and value >= 0:
             out[key] = value
         elif value is not None:
             warn(f"limit.{key} is not a non-negative integer: {value!r} (ignored)")
