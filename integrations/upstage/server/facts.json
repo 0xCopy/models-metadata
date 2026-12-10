@@ -13,7 +13,6 @@
   },
   "limit": {
     "context": 512000,
-    "input": 922000,
     "output": 128000,
     "source": "https://console.upstage.ai",
     "basis": "published"

@@ -14,7 +14,6 @@
   },
   "limit": {
     "context": 131072,
-    "input": 922000,
     "output": 8192,
     "source": "https://github.com/sambanova/ai-starter-kit/issues/858",
     "basis": "assumed",

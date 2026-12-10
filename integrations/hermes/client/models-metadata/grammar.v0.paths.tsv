@@ -1,9 +1,6 @@
 $schema	string		
 layer	string	model,provider,account	
 as_of	string		nullable
-layer	any	model,provider,account	
-as_of	string		
-$schema	string		
 scope	object		
 scope.provider	string		
 scope.model	string		

@@ -13,7 +13,6 @@
   },
   "limit": {
     "context": 131072,
-    "input": 922000,
     "output": 8192,
     "source": "https://cloud.baidu.com/doc/qianfan-api/s/Dmba8k71y",
     "basis": "published"

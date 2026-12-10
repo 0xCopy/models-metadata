@@ -14,7 +14,6 @@
   },
   "limit": {
     "context": 131072,
-    "input": 922000,
     "output": 8192,
     "source": "https://api-docs.deepseek.com/api/list-models",
     "basis": "assumed",

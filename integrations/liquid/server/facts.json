@@ -13,7 +13,6 @@
   },
   "limit": {
     "context": 128000,
-    "input": 922000,
     "output": 4096,
     "source": "https://docs.liquid.ai/api/models",
     "basis": "published"

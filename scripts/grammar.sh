@@ -48,8 +48,11 @@ jq -r -L scripts '
    + ([.sections | to_entries[] | .key as $p | spec(.value; $g.defs; $p)])
    + ([.listing | spec(.; $g.defs; "")])
  | flatten
- | .[]
- | select(. != "")
+ | map(select(. != ""))
+ # The three header rows above are authoritative; drop the schema-derived repeats of them.
+ | to_entries
+ | map(select(.key < 3 or ((.value | split("\t")[0]) | IN("$schema", "layer", "as_of") | not)))
+ | .[].value
 ' "$out" > "${out%.json}.paths.tsv"
 
 echo "wrote ${out%.json}.paths.tsv ($(wc -l < "${out%.json}.paths.tsv" | tr -d ' ') paths)"
