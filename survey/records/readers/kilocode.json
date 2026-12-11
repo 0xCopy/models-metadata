@@ -1,0 +1,168 @@
+{
+  "slug": "kilocode",
+  "repo": "Kilo-Org/kilocode",
+  "sha": "b6b344e9bd8c1f22f335d7960495a5188b6f6426",
+  "language": "TypeScript",
+  "retrieved": "2026-12-11",
+  "asks_endpoint": {
+    "yes": true,
+    "endpoints": [
+      "GET {baseURL}/models (VS Code custom provider dialog; ids and names only)",
+      "GET {baseURL}/models for provider id apertis only, and GET the Kilo gateway /models (CLI model-cache)",
+      "GET {api}/health, {api}/v1/models and {api}/props (Anaconda Desktop provider only)",
+      "GET {KILO_MODELS_URL or https://models.dev}/api.json (catalog)"
+    ],
+    "fields_read": [
+      "data[].id and data[].name (VS Code custom provider; window not read)",
+      "data[].id and owned_by (apertis; limits hard-coded to 128000/4096)",
+      "context_length, max_completion_tokens, top_provider.max_completion_tokens (Kilo gateway)",
+      "default_generation_settings.n_ctx, n_ctx, context_size, contextWindowSize (Anaconda Desktop /props)",
+      "limit.context, limit.input, limit.output per model (models.dev api.json)"
+    ],
+    "permalink": "https://github.com/Kilo-Org/kilocode/blob/b6b344e9bd8c1f22f335d7960495a5188b6f6426/packages/kilo-vscode/src/shared/fetch-models.ts#L52-L52",
+    "quote": "const body = (await response.json()) as { data?: Array<{ id?: string; name?: string }> }"
+  },
+  "user_override": {
+    "setting": "provider.<id>.models.<model>.limit.{context,output,input} in kilo.json/kilo.jsonc (docs: custom-models.md 'Token Limits (limit)'); VS Code custom provider dialog has no limit fields (openai-compatible.md:47); catalog source via KILO_MODELS_URL or KILO_MODELS_PATH",
+    "permalink_or_docs_url": "https://github.com/Kilo-Org/kilocode/blob/b6b344e9bd8c1f22f335d7960495a5188b6f6426/packages/kilo-docs/pages/code-with-ai/agents/custom-models.md#L122-L122",
+    "quote": "The model's total context window size (e.g., `131072` for a 128K model)."
+  },
+  "context_resolution": [
+    {
+      "case": "catalog model",
+      "file": "packages/core/src/models-dev.ts",
+      "lines": "171-193",
+      "permalink": "https://github.com/Kilo-Org/kilocode/blob/b6b344e9bd8c1f22f335d7960495a5188b6f6426/packages/core/src/models-dev.ts#L171-L193",
+      "quote": "return yield* HttpClientRequest.get(`${source}/api.json`).pipe(",
+      "behavior": "The catalog is models.dev's api.json, fetched from KILO_MODELS_URL when set (line 171), otherwise https://models.dev, cached on disk and refreshed hourly (line 270)."
+    },
+    {
+      "case": "catalog model",
+      "file": "packages/core/src/models-dev.ts",
+      "lines": "89-93",
+      "permalink": "https://github.com/Kilo-Org/kilocode/blob/b6b344e9bd8c1f22f335d7960495a5188b6f6426/packages/core/src/models-dev.ts#L89-L93",
+      "quote": "context: Schema.Finite,",
+      "behavior": "A catalog model must carry limit.context and limit.output (input is optional) to decode."
+    },
+    {
+      "case": "catalog model",
+      "file": "packages/opencode/src/provider/provider.ts",
+      "lines": "1323-1346",
+      "permalink": "https://github.com/Kilo-Org/kilocode/blob/b6b344e9bd8c1f22f335d7960495a5188b6f6426/packages/opencode/src/provider/provider.ts#L1323-L1346",
+      "quote": "context: model.limit.context,",
+      "behavior": "fromModelsDevModel copies limit.context, limit.input and limit.output from the catalog entry into the runtime Model."
+    },
+    {
+      "case": "catalog model",
+      "file": "packages/kilo-gateway/src/api/models.ts",
+      "lines": "365-368",
+      "permalink": "https://github.com/Kilo-Org/kilocode/blob/b6b344e9bd8c1f22f335d7960495a5188b6f6426/packages/kilo-gateway/src/api/models.ts#L365-L368",
+      "quote": "context: model.context_length,",
+      "behavior": "Kilo Gateway models take limit.context from the gateway /models field context_length (required at models.ts:32) and limit.output from max_completion_tokens or 20% of context_length (line 331-332)."
+    },
+    {
+      "case": "catalog model",
+      "file": "packages/core/src/flag/flag.ts",
+      "lines": "105-107",
+      "permalink": "https://github.com/Kilo-Org/kilocode/blob/b6b344e9bd8c1f22f335d7960495a5188b6f6426/packages/core/src/flag/flag.ts#L105-L107",
+      "quote": "KILO_MODELS_URL: process.env[\"KILO_MODELS_URL\"],",
+      "behavior": "Environment variables KILO_MODELS_URL (alternate catalog host serving /api.json) and KILO_MODELS_PATH (local catalog file, read at models-dev.ts:195) redirect the catalog; CONTRIBUTING.md:267 lists KILO_MODELS_URL as 'Model metadata'."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "packages/kilo-docs/pages/code-with-ai/agents/custom-models.md",
+      "lines": "137-141",
+      "permalink": "https://github.com/Kilo-Org/kilocode/blob/b6b344e9bd8c1f22f335d7960495a5188b6f6426/packages/kilo-docs/pages/code-with-ai/agents/custom-models.md#L137-L141",
+      "quote": "1. **Your config** — values you set under `provider.<id>.models.<model>.limit`",
+      "behavior": "Documented order for a model's window: user config under provider.<id>.models.<model>.limit, then the models.dev snapshot when the model id matches, then 0."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "packages/core/src/v1/config/provider.ts",
+      "lines": "51-57",
+      "permalink": "https://github.com/Kilo-Org/kilocode/blob/b6b344e9bd8c1f22f335d7960495a5188b6f6426/packages/core/src/v1/config/provider.ts#L51-L57",
+      "quote": "context: Schema.Finite,",
+      "behavior": "The config schema for provider.<id>.models.<model>.limit requires both context and output once a limit object is present (input optional)."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "packages/kilo-vscode/src/shared/fetch-models.ts",
+      "lines": "31-66",
+      "permalink": "https://github.com/Kilo-Org/kilocode/blob/b6b344e9bd8c1f22f335d7960495a5188b6f6426/packages/kilo-vscode/src/shared/fetch-models.ts#L31-L66",
+      "quote": "const body = (await response.json()) as { data?: Array<{ id?: string; name?: string }> }",
+      "behavior": "The VS Code custom provider dialog calls GET {baseURL}/models and keeps only id and name of each entry; no window field is read."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "packages/opencode/src/provider/model-cache.ts",
+      "lines": "89-101",
+      "permalink": "https://github.com/Kilo-Org/kilocode/blob/b6b344e9bd8c1f22f335d7960495a5188b6f6426/packages/opencode/src/provider/model-cache.ts#L89-L101",
+      "quote": "limit: { context: 128000, output: 4096 },",
+      "behavior": "The CLI's live /models fetch exists only for provider ids kilo and apertis (model-cache.ts:162-166); every apertis model is given limit context 128000 and output 4096."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "packages/opencode/src/kilocode/anaconda-desktop/discovery.ts",
+      "lines": "187-199",
+      "permalink": "https://github.com/Kilo-Org/kilocode/blob/b6b344e9bd8c1f22f335d7960495a5188b6f6426/packages/opencode/src/kilocode/anaconda-desktop/discovery.ts#L187-L199",
+      "quote": "defaults?.n_ctx,",
+      "behavior": "Anaconda Desktop provider only: GET {api}/props (line 365) and take the first number among default_generation_settings.n_ctx, n_ctx, context_size, contextWindowSize, then the catalog model's contextWindowSize, else 0."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "packages/opencode/src/provider/provider.ts",
+      "lines": "1516-1541",
+      "permalink": "https://github.com/Kilo-Org/kilocode/blob/b6b344e9bd8c1f22f335d7960495a5188b6f6426/packages/opencode/src/provider/provider.ts#L1516-L1541",
+      "quote": "const models = p?.models",
+      "behavior": "A plugin's provider.models hook (type at packages/plugin/src/index.ts:216-219) replaces the model list of an already-known provider id before config models are merged at line 1545 onward."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "packages/opencode/src/provider/provider.ts",
+      "lines": "1624-1628",
+      "permalink": "https://github.com/Kilo-Org/kilocode/blob/b6b344e9bd8c1f22f335d7960495a5188b6f6426/packages/opencode/src/provider/provider.ts#L1624-L1628",
+      "quote": "context: model.limit?.context ?? existingModel?.limit?.context ?? 0,",
+      "behavior": "A config-defined model with no limit.context and no matching catalog entry gets context 0 (and output 0)."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "packages/schema/src/model.ts",
+      "lines": "103-103",
+      "permalink": "https://github.com/Kilo-Org/kilocode/blob/b6b344e9bd8c1f22f335d7960495a5188b6f6426/packages/schema/src/model.ts#L103-L103",
+      "quote": "limit: { context: 0, output: 0 },",
+      "behavior": "The v2 ModelV2.Info.empty default also uses context 0 and output 0."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "packages/opencode/src/session/overflow.ts",
+      "lines": "29-30",
+      "permalink": "https://github.com/Kilo-Org/kilocode/blob/b6b344e9bd8c1f22f335d7960495a5188b6f6426/packages/opencode/src/session/overflow.ts#L29-L30",
+      "quote": "if (input.model.limit.context === 0) return false",
+      "behavior": "With context 0 the overflow check returns false, so automatic compaction never triggers."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "packages/opencode/src/kilocode/session/compaction-chunks.ts",
+      "lines": "110-112",
+      "permalink": "https://github.com/Kilo-Org/kilocode/blob/b6b344e9bd8c1f22f335d7960495a5188b6f6426/packages/opencode/src/kilocode/session/compaction-chunks.ts#L110-L112",
+      "quote": "// Unknown window: try one summary call and let a provider overflow decide.",
+      "behavior": "Manual or recovery compaction on an unknown window makes one summary call and relies on the provider to report overflow."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "packages/opencode/src/provider/transform.ts",
+      "lines": "1796-1798",
+      "permalink": "https://github.com/Kilo-Org/kilocode/blob/b6b344e9bd8c1f22f335d7960495a5188b6f6426/packages/opencode/src/provider/transform.ts#L1796-L1798",
+      "quote": "return Math.min(model.limit.output, outputTokenMax) || outputTokenMax",
+      "behavior": "An unknown output limit (0) falls back to OUTPUT_TOKEN_MAX, defined as 32_000 at transform.ts:23."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "packages/kilo-docs/pages/code-with-ai/agents/custom-models.md",
+      "lines": "143-149",
+      "permalink": "https://github.com/Kilo-Org/kilocode/blob/b6b344e9bd8c1f22f335d7960495a5188b6f6426/packages/kilo-docs/pages/code-with-ai/agents/custom-models.md#L143-L149",
+      "quote": "**Compaction is disabled.** Kilo uses `context` to detect when the conversation exceeds the model's window and needs to be summarized.",
+      "behavior": "The docs state that custom or local models without limits resolve context and output to 0 and lose compaction and context usage tracking."
+    }
+  ]
+}

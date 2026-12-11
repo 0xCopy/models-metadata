@@ -1,0 +1,52 @@
+{
+  "slug": "models-dev",
+  "name": "models.dev",
+  "kind": "registry",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET https://models.dev/api.json",
+    "auth": "none",
+    "url": "https://raw.githubusercontent.com/anomalyco/models.dev/dev/README.md",
+    "quote": "curl https://models.dev/api.json"
+  },
+  "context": {
+    "endpoint": "GET https://models.dev/api.json",
+    "path": "{provider}.models.{model_id}.limit.context",
+    "meaning": "unknown",
+    "url": "https://raw.githubusercontent.com/anomalyco/models.dev/dev/README.md",
+    "quote": "Maximum context window (tokens)"
+  },
+  "max_output": {
+    "endpoint": "GET https://models.dev/api.json",
+    "path": "{provider}.models.{model_id}.limit.output",
+    "meaning": "unknown",
+    "url": "https://raw.githubusercontent.com/anomalyco/models.dev/dev/README.md",
+    "quote": "Maximum output tokens"
+  },
+  "input_modalities": {
+    "endpoint": "GET https://models.dev/api.json",
+    "path": "{provider}.models.{model_id}.modalities.input",
+    "meaning": "input",
+    "url": "https://raw.githubusercontent.com/anomalyco/models.dev/dev/README.md",
+    "quote": "Supported input modalities (e.g., [\"text\", \"image\", \"audio\", \"video\", \"pdf\"])"
+  },
+  "capabilities": {
+    "endpoint": "GET https://models.dev/api.json",
+    "path": "{provider}.models.{model_id}.tool_call; .reasoning; .attachment; .structured_output",
+    "meaning": "unknown",
+    "url": "https://raw.githubusercontent.com/anomalyco/models.dev/dev/README.md",
+    "quote": "`tool_call`: Boolean - Supports tool calling"
+  },
+  "price": {
+    "endpoint": "GET https://models.dev/api.json",
+    "path": "{provider}.models.{model_id}.cost.input and .cost.output",
+    "meaning": "unknown",
+    "url": "https://raw.githubusercontent.com/anomalyco/models.dev/dev/README.md",
+    "quote": "Cost per million input tokens (USD)"
+  },
+  "sample": {
+    "url": "https://models.dev/api.json",
+    "excerpt": "{\n  \"id\": \"gpt-5\",\n  \"reasoning\": true,\n  \"tool_call\": true,\n  \"structured_output\": true,\n  \"modalities\": {\n    \"input\": [\n      \"text\",\n      \"image\"\n    ],\n    \"output\": [\n      \"text\"\n    ]\n  },\n  \"limit\": {\n    \"context\": 400000,\n    \"input\": 272000,\n    \"output\": 128000\n  },\n  \"cost\": {\n    \"input\": 1.25,\n    \"output\": 10\n  }\n}"
+  },
+  "gaps": "README does not say what limit.context counts (its gpt-5.toml example has context 400_000 = input 272_000 + output 128_000); data is keyed per provider (329 providers, 10059 models) so one model repeats with different limits; live: limit.output > limit.context for 25 models (7 of them context 0, 18 positive, e.g. vercel google/gemini-omni-1.2-flash context 131072 output 260640), limit.context is 0 for 147 models, limit.input exists for only 2052 and never exceeds context; no vision flag (attachment plus modalities.input); cost (USD per million tokens) is absent for 428 models; sample is selected keys of openai.models.gpt-5, jq pretty-printed"
+}

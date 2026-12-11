@@ -1,0 +1,165 @@
+{
+  "slug": "continue",
+  "repo": "continuedev/continue",
+  "sha": "5522c6f44ca0ac3528b37244818fbfa39b5af470",
+  "language": "TypeScript",
+  "retrieved": "2026-12-11",
+  "asks_endpoint": {
+    "yes": true,
+    "endpoints": [
+      "GET {apiBase}/models (provider vllm, only when model is AUTODETECT)",
+      "POST {apiBase}/api/show (provider ollama, awaited at the start of _streamComplete, _streamChat and _streamFim)",
+      "GET {apiBase}/info (provider huggingface-tgi, in the constructor)"
+    ],
+    "fields_read": [
+      "data[0].max_model_len (vllm)",
+      "parameters text line 'num_ctx N' (ollama /api/show)",
+      "max_input_length (huggingface-tgi /info)"
+    ],
+    "permalink": "https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/core/llm/llms/Vllm.ts#L84-L86",
+    "quote": "this._contextLength = Number.parseInt(data.max_model_len);"
+  },
+  "user_override": {
+    "setting": "models[].contextLength or models[].defaultCompletionOptions.contextLength in config.yaml (docs: docs/reference.mdx:105; legacy JSON: contextLength, docs/reference/json-reference.mdx:39)",
+    "permalink_or_docs_url": "https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/core/config/yaml/models.ts#L76-L77",
+    "quote": "model.contextLength ?? model.defaultCompletionOptions?.contextLength;"
+  },
+  "context_resolution": [
+    {
+      "case": "catalog model",
+      "file": "core/llm/index.ts",
+      "lines": "218-229",
+      "permalink": "https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/core/llm/index.ts#L218-L229",
+      "quote": "this._contextLength = options.contextLength ?? llmInfo?.contextLength;",
+      "behavior": "BaseLLM constructor takes the user's contextLength option, else the contextLength of the @continuedev/llm-info entry returned by findLlmInfo(this.model, this.underlyingProviderName) (line 219)."
+    },
+    {
+      "case": "catalog model",
+      "file": "packages/llm-info/src/index.ts",
+      "lines": "41-60",
+      "permalink": "https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/packages/llm-info/src/index.ts#L41-L60",
+      "quote": "return allLlms.find((llm) =>",
+      "behavior": "Catalog lookup matches by exact model string or regex, first inside the preferred provider id, then across every provider's list, so a custom endpoint serving a model with a catalogued name inherits that number."
+    },
+    {
+      "case": "catalog model",
+      "file": "packages/llm-info/src/providers/os.ts",
+      "lines": "3-9",
+      "permalink": "https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/packages/llm-info/src/providers/os.ts#L3-L9",
+      "quote": "model: \"starcoder2:3b\",",
+      "behavior": "The catalog shared by the ollama and vllm providers (providers/ollama.ts, providers/vllm.ts: models: OsLlms) holds one entry, starcoder2:3b with contextLength 8192."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "core/config/yaml/models.ts",
+      "lines": "76-81",
+      "permalink": "https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/core/config/yaml/models.ts#L76-L81",
+      "quote": "model.contextLength ?? model.defaultCompletionOptions?.contextLength;",
+      "behavior": "A config.yaml model (provider openai plus apiBase, or any provider) passes its own contextLength into LLMOptions; nothing else is consulted at this layer, so resolution continues in the BaseLLM constructor and the catalog."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "core/config/load.ts",
+      "lines": "598-606",
+      "permalink": "https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/core/config/load.ts#L598-L606",
+      "quote": "contextLength: llm.contextLength,",
+      "behavior": "llmToSerializedModelDescription copies the resolved llm.contextLength, fallback included, into the ModelDescription handed to the GUI; this is the direction model objects become ModelDescription, not a place a listing is read."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "core/index.d.ts",
+      "lines": "1226-1250",
+      "permalink": "https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/core/index.d.ts#L1226-L1250",
+      "quote": "contextLength?: number;",
+      "behavior": "The code's ModelDescription interface is core/index.d.ts:1226 (core/config/load.ts:30-34 imports it from \"..\"); core/config/types.ts is a string constant (types.ts:1 'const Types = `', exported at :1305)."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "core/llm/llms/OpenAI.ts",
+      "lines": "690-699",
+      "permalink": "https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/core/llm/llms/OpenAI.ts#L690-L699",
+      "quote": "return models.map((m: any) => m.id);",
+      "behavior": "For the openai provider (and subclasses without their own override) GET {apiBase}/models is used only to list model ids; no window field of the response is read."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "core/llm/llms/Vllm.ts",
+      "lines": "66-91",
+      "permalink": "https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/core/llm/llms/Vllm.ts#L66-L91",
+      "quote": "this._contextLength = Number.parseInt(data.max_model_len);",
+      "behavior": "vllm provider only: GET {apiBase}/models and set _contextLength from data[0].max_model_len unless the user set contextLength; the call is made only when options.isFromAutoDetect is true (Vllm.ts:35-37)."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "core/config/yaml/models.ts",
+      "lines": "166-179",
+      "permalink": "https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/core/config/yaml/models.ts#L166-L179",
+      "quote": "isFromAutoDetect: true,",
+      "behavior": "isFromAutoDetect is set only for models expanded from the literal model name AUTODETECT (listModels() result), so a vllm model with an explicit model name never runs the max_model_len read."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "core/llm/llms/Ollama.ts",
+      "lines": "190-217",
+      "permalink": "https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/core/llm/llms/Ollama.ts#L190-L217",
+      "quote": "this._contextLength = Number.parseInt(value);",
+      "behavior": "ollama provider: POST {apiBase}/api/show with the model name, split the response's parameters text into lines and take the num_ctx line (present only when a Modelfile sets it) unless the user set contextLength."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "core/llm/llms/HuggingFaceTGI.ts",
+      "lines": "15-28",
+      "permalink": "https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/core/llm/llms/HuggingFaceTGI.ts#L15-L28",
+      "quote": "this._contextLength = Number.parseInt(json.max_input_length);",
+      "behavior": "huggingface-tgi provider: constructor calls GET {apiBase}/info and overwrites _contextLength with max_input_length, with no check for a user-set contextLength."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "core/llm/index.ts",
+      "lines": "305-307",
+      "permalink": "https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/core/llm/index.ts#L305-L307",
+      "quote": "return this._contextLength ?? DEFAULT_CONTEXT_LENGTH;",
+      "behavior": "The contextLength getter returns DEFAULT_CONTEXT_LENGTH when nothing was set; used for raw-prompt pruning (index.ts:716-721, 849-854) and the catalog maxCompletionTokens cap (index.ts:236-243)."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "core/llm/constants.ts",
+      "lines": "2-2",
+      "permalink": "https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/core/llm/constants.ts#L2-L2",
+      "quote": "const DEFAULT_CONTEXT_LENGTH = 32_768;",
+      "behavior": "The default number for the getter fallback is 32768."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "core/llm/countTokens.ts",
+      "lines": "481-481",
+      "permalink": "https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/core/llm/countTokens.ts#L481-L481",
+      "quote": "const contextLength = knownContextLength ?? DEFAULT_PRUNING_LENGTH;",
+      "behavior": "Chat compilation (compileChatMessages) gets knownContextLength = this._contextLength (index.ts:959, 1138), so when unknown it prunes against DEFAULT_PRUNING_LENGTH, a different constant from the getter's."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "core/llm/constants.ts",
+      "lines": "4-4",
+      "permalink": "https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/core/llm/constants.ts#L4-L4",
+      "quote": "const DEFAULT_PRUNING_LENGTH = 128000;",
+      "behavior": "The default number used by chat pruning when the window is unknown is 128000."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "core/llm/llms/Ollama.ts",
+      "lines": "301-304",
+      "permalink": "https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/core/llm/llms/Ollama.ts#L301-L304",
+      "quote": "const DEFAULT_OLLAMA_CONTEXT_LENGTH = 8192;",
+      "behavior": "The ollama provider overrides the getter with its own fallback of 8192 and sends it as num_ctx (Ollama.ts:315)."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "core/tools/implementations/readFileLimit.ts",
+      "lines": "10-13",
+      "permalink": "https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/core/tools/implementations/readFileLimit.ts#L10-L13",
+      "quote": "const tokenLimit = model.contextLength / 2;",
+      "behavior": "The read-file tool rejects files above half of model.contextLength, which is 16384 tokens when the getter falls back to 32768."
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "slug": "crush",
+  "repo": "charmbracelet/crush",
+  "sha": "e833ada3a10a084c2068539a110d0f9cd72fed43",
+  "language": "Go",
+  "retrieved": "2026-12-11",
+  "asks_endpoint": {
+    "yes": true,
+    "endpoints": [
+      "GET <base_url>/models (every discovered custom provider)",
+      "POST /api/show (ollama)",
+      "GET /v1/models (llamacpp)",
+      "GET /model/info (litellm)",
+      "GET /api/v1/models (lmstudio)",
+      "GET /models/status (omlx)",
+      "declared catalog URL + jq (any provider)"
+    ],
+    "fields_read": [
+      "data[].id",
+      "meta.n_ctx",
+      "meta.n_ctx_train",
+      "model_info.<arch>.context_length",
+      "model_info.max_input_tokens",
+      "max_context_length",
+      "loaded_instances[].config.context_length",
+      "max_context_window"
+    ],
+    "permalink": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/internal/discover/discover.go#L114",
+    "quote": "resp, err := doRequest(ctx, http.MethodGet, cfg.BaseURL, \"/models\", cfg.APIKey, cfg.ExtraHeaders, resolver, nil)",
+    "not_read": [
+      "max_model_len (rg for max_model_len|vllm|vLLM in the repo: 0 hits; reachable only through a user-declared jq catalog)",
+      "context_length at listing top level (no enricher for type completions)"
+    ],
+    "per_type": [
+      {
+        "file": "internal/discover/discover.go",
+        "lines": "114",
+        "permalink": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/internal/discover/discover.go#L114",
+        "quote": "resp, err := doRequest(ctx, http.MethodGet, cfg.BaseURL, \"/models\", cfg.APIKey, cfg.ExtraHeaders, resolver, nil)",
+        "type": "any custom provider (discovery)",
+        "endpoint": "GET <base_url>/models",
+        "fields_read": [
+          "data[].id",
+          "data[].object",
+          "data[].created",
+          "data[].owned_by"
+        ]
+      },
+      {
+        "file": "internal/discover/llamacpp.go",
+        "lines": "49",
+        "permalink": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/internal/discover/llamacpp.go#L49",
+        "quote": "stripV1Suffix(cfg.BaseURL), \"/v1/models\"",
+        "type": "llamacpp",
+        "endpoint": "GET <base_url minus /v1>/v1/models",
+        "fields_read": [
+          "data[].id",
+          "data[].meta.n_ctx",
+          "data[].meta.n_ctx_train"
+        ]
+      },
+      {
+        "file": "internal/discover/ollama.go",
+        "lines": "60",
+        "permalink": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/internal/discover/ollama.go#L60",
+        "quote": "\"/api/show\"",
+        "type": "ollama",
+        "endpoint": "POST <base_url minus /v1>/api/show {model} per model",
+        "fields_read": [
+          "model_info.<arch>.context_length",
+          "capabilities"
+        ]
+      },
+      {
+        "file": "internal/discover/litellm.go",
+        "lines": "44",
+        "permalink": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/internal/discover/litellm.go#L44",
+        "quote": "\"/model/info\"",
+        "type": "litellm",
+        "endpoint": "GET <base_url minus /v1>/model/info",
+        "fields_read": [
+          "data[].model_name",
+          "data[].model_info.max_input_tokens",
+          "data[].model_info.max_output_tokens",
+          "data[].model_info.input_cost_per_token",
+          "data[].model_info.output_cost_per_token"
+        ]
+      },
+      {
+        "file": "internal/discover/lmstudio.go",
+        "lines": "55",
+        "permalink": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/internal/discover/lmstudio.go#L55",
+        "quote": "\"/api/v1/models\"",
+        "type": "lmstudio",
+        "endpoint": "GET <base_url minus /v1>/api/v1/models",
+        "fields_read": [
+          "models[].key",
+          "models[].max_context_length",
+          "models[].loaded_instances[].config.context_length",
+          "models[].capabilities.vision"
+        ]
+      },
+      {
+        "file": "internal/discover/omlx.go",
+        "lines": "38",
+        "permalink": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/internal/discover/omlx.go#L38",
+        "quote": "\"/models/status\"",
+        "type": "omlx",
+        "endpoint": "GET <base_url>/models/status",
+        "fields_read": [
+          "models[].id",
+          "models[].max_context_window",
+          "models[].max_tokens"
+        ]
+      },
+      {
+        "file": "internal/discover/catalog.go",
+        "lines": "77",
+        "permalink": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/internal/discover/catalog.go#L77",
+        "quote": "resp, err := doRequest(ctx, method, base, path, cfg.Bearer, headers, resolver, body)",
+        "type": "declared catalog (any provider)",
+        "endpoint": "GET or POST the declared catalog URL (a leading / joins base_url)",
+        "fields_read": [
+          "whatever the declared jq program selects, e.g. max_input_tokens"
+        ]
+      }
+    ]
+  },
+  "user_override": {
+    "setting": "providers.<id>.models[].context_window in crush.json; `model add <provider>/<id> --context-window N` in crushrc (crush.json is deprecated in favour of crushrc per AGENTS.md); or providers.<id>.catalog (url + jq program)",
+    "permalink_or_docs_url": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/docs/providers/02-custom.md#L56",
+    "quote": "\"context_window\": 64000,",
+    "also": [
+      {
+        "file": "docs/providers/03-local.md",
+        "lines": "82",
+        "permalink": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/docs/providers/03-local.md#L82",
+        "quote": "--context-window 256000",
+        "note": "crushrc"
+      },
+      {
+        "file": "docs/providers/03-local.md",
+        "lines": "64-66",
+        "permalink": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/docs/providers/03-local.md#L64-L66",
+        "quote": "You can still list models explicitly. User-defined models always take",
+        "note": "user-declared models win over discovered ones"
+      },
+      {
+        "file": "docs/plugins/04-provider-reference.md",
+        "lines": "310",
+        "permalink": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/docs/plugins/04-provider-reference.md#L310",
+        "quote": "Models the config declares are not replaced. A declared entry keeps every",
+        "note": "declared catalog keeps fields the config sets"
+      }
+    ]
+  },
+  "context_resolution": [
+    {
+      "case": "catalog model (Catwalk registry): fetched from",
+      "file": "internal/config/catwalk.go",
+      "lines": "25",
+      "permalink": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/internal/config/catwalk.go#L25",
+      "quote": "req, err := http.NewRequestWithContext(ctx, http.MethodGet, c.url+\"/v3/providers\", nil)",
+      "behavior": "Crush fetches the provider catalog from <catwalk url>/v3/providers, caches it on disk, and each model's context_window comes from that JSON."
+    },
+    {
+      "case": "catalog model: default registry URL",
+      "file": "internal/config/load.go",
+      "lines": "41",
+      "permalink": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/internal/config/load.go#L41",
+      "quote": "const defaultCatwalkURL = \"https://catwalk.charm.land\"",
+      "behavior": "Default registry; the CATWALK_URL environment variable overrides it (provider.go:193)."
+    },
+    {
+      "case": "catalog model: embedded copy",
+      "file": "internal/config/catwalk.go",
+      "lines": "32",
+      "permalink": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/internal/config/catwalk.go#L32",
+      "quote": "func embeddedCatwalk() []catwalk.Provider { return embedded.GetAll() }",
+      "behavior": "A copy of the registry is compiled in and used when the fetch or cache is unavailable."
+    },
+    {
+      "case": "catalog model: field name in the registry schema (catwalk v3.7.7, the version pinned by crush go.mod:8)",
+      "file": "pkg/catwalk/provider.go",
+      "lines": "184",
+      "permalink": "https://github.com/charmbracelet/catwalk/blob/6bc331981d3967213ea2a93363d4cd239822caa5/pkg/catwalk/provider.go#L184",
+      "quote": "ContextWindow    int64        `json:\"context_window\"`",
+      "behavior": "catwalk.Model.ContextWindow is a plain int64 serialised as context_window; an absent value decodes as 0."
+    },
+    {
+      "case": "catalog model: user entry replaces the catalog row (known providers)",
+      "file": "internal/config/load.go",
+      "lines": "484-510",
+      "permalink": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/internal/config/load.go#L484-L510",
+      "quote": "if len(config.Models) > 0 {",
+      "behavior": "For a catalog provider, models in the user's config come first and any catalog model with the same id is skipped, so a user entry replaces the row wholesale; fields it omits are 0, not inherited from the catalog."
+    },
+    {
+      "case": "custom endpoint: only ids are listed",
+      "file": "internal/discover/discover.go",
+      "lines": "113-127",
+      "permalink": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/internal/discover/discover.go#L113-L127",
+      "quote": "resp, err := doRequest(ctx, http.MethodGet, cfg.BaseURL, \"/models\", cfg.APIKey, cfg.ExtraHeaders, resolver, nil)",
+      "behavior": "A custom provider with no models (or discover_models true) is probed with GET <base_url>/models."
+    },
+    {
+      "case": "custom endpoint: listing struct has no window field",
+      "file": "internal/discover/discover.go",
+      "lines": "99-106",
+      "permalink": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/internal/discover/discover.go#L99-L106",
+      "quote": "type modelsResponse struct {",
+      "behavior": "The decoded listing has only id, object, created and owned_by, and each discovered model is built as catwalk.Model{ID, Name} (line 144-147) with ContextWindow 0."
+    },
+    {
+      "case": "custom endpoint: window comes only from a registered enricher for the provider type",
+      "file": "internal/config/discovery.go",
+      "lines": "113-115",
+      "permalink": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/internal/config/discovery.go#L113-L115",
+      "quote": "if enricher := discover.GetEnricher(job.providerType); enricher != nil {",
+      "behavior": "After the id listing, EnrichModels runs only if an enricher is registered for the provider's type."
+    },
+    {
+      "case": "custom endpoint: default provider type has no enricher",
+      "file": "internal/config/discovery.go",
+      "lines": "61",
+      "permalink": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/internal/config/discovery.go#L61",
+      "quote": "providerType: string(cmp.Or(pc.Type, catwalk.TypeCompletions)),",
+      "behavior": "An unset type means completions; the registered enrichers are ollama, llamacpp, litellm, lmstudio and omlx only (rg RegisterEnricher), so a generic OpenAI-compatible server such as vLLM keeps ContextWindow 0."
+    },
+    {
+      "case": "custom endpoint: Enricher contract",
+      "file": "internal/discover/enricher.go",
+      "lines": "14-19",
+      "permalink": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/internal/discover/enricher.go#L14-L19",
+      "quote": "type Enricher interface {",
+      "behavior": "Per-type hook that fills ContextWindow and other fields for discovered models; implementations must preserve existing non-zero fields."
+    },
+    {
+      "case": "custom endpoint: declared catalog runs a user jq program over the provider's own listing",
+      "file": "internal/discover/catalog.go",
+      "lines": "97",
+      "permalink": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/internal/discover/catalog.go#L97",
+      "quote": "output, err := cfg.program.Run(ctx, doc)",
+      "behavior": "A provider can declare a catalog URL and a jq program whose output is decoded into catwalk.Model, so any listing field can become context_window."
+    },
+    {
+      "case": "custom endpoint: documented jq example",
+      "file": "docs/plugins/04-provider-reference.md",
+      "lines": "294",
+      "permalink": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/docs/plugins/04-provider-reference.md#L294",
+      "quote": "context_window: (.max_input_tokens // 0),",
+      "behavior": "The docs example maps a listing's max_input_tokens to context_window; declared models keep fields they set (docs line 310)."
+    },
+    {
+      "case": "unknown fallback: zero means unknown, no default number",
+      "file": "internal/agent/agent.go",
+      "lines": "1373-1374",
+      "permalink": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/internal/agent/agent.go#L1373-L1374",
+      "quote": "// A context window of zero means unknown: custom and local",
+      "behavior": "Auto-summarization never triggers when the window is 0."
+    },
+    {
+      "case": "unknown fallback: compaction disabled",
+      "file": "internal/compaction/compaction.go",
+      "lines": "204-210",
+      "permalink": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/internal/compaction/compaction.go#L204-L210",
+      "quote": "if contextWindow <= 0 {",
+      "behavior": "ShouldCompact returns false for an unknown window."
+    },
+    {
+      "case": "unknown fallback: UI shows 0 percent",
+      "file": "internal/ui/common/elements.go",
+      "lines": "148-151",
+      "permalink": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/internal/ui/common/elements.go#L148-L151",
+      "quote": "if contextWindow > 0 {",
+      "behavior": "The sidebar percentage stays 0 when the window is unknown."
+    },
+    {
+      "case": "explicit override: crushrc",
+      "file": "internal/shellconfig/model.go",
+      "lines": "67",
+      "permalink": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/internal/shellconfig/model.go#L67",
+      "quote": "{name: \"--context-window\", jsonKey: \"context_window\", kind: flagInt, op: opSet},",
+      "behavior": "model add <provider>/<id> --context-window N writes models[].context_window."
+    },
+    {
+      "case": "explicit override: crush.json",
+      "file": "docs/providers/02-custom.md",
+      "lines": "56",
+      "permalink": "https://github.com/charmbracelet/crush/blob/e833ada3a10a084c2068539a110d0f9cd72fed43/docs/providers/02-custom.md#L56",
+      "quote": "\"context_window\": 64000,",
+      "behavior": "Custom-provider example with the window typed by hand."
+    }
+  ]
+}

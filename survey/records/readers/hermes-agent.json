@@ -1,0 +1,287 @@
+{
+  "slug": "hermes-agent",
+  "repo": "NousResearch/hermes-agent",
+  "sha": "393551552c492540eac519afbbce85ed174e4d89",
+  "language": "Python",
+  "retrieved": "2026-12-11",
+  "asks_endpoint": {
+    "yes": true,
+    "endpoints": [
+      "GET <base_url>/models (and the same with /v1 added or removed) for a custom endpoint whose host is not a known provider",
+      "POST <server>/api/show (Ollama)",
+      "GET <server>/v1/models/<id> and GET <server>/v1/models (local servers)",
+      "GET <lmstudio root>/api/v1/models (LM Studio)",
+      "GET <server>/props?model=<id>&autoload=false, /v1/props, /props and the router /models (llama.cpp)"
+    ],
+    "fields_read": [
+      "data[].id; first integer in 1,024..10,000,000 under context_length, context_window, context_size, max_context_length, max_position_embeddings, max_model_len, max_input_tokens, max_sequence_length, max_seq_len, n_ctx_train, n_ctx, ctx_size (nested walk, document order)",
+      "meta.n_ctx (runtime window, preferred on local servers); max_completion_tokens, max_output_tokens, max_tokens; pricing fields; name; owned_by (llama.cpp detection)",
+      "Ollama /api/show: parameters (num_ctx) and model_info.*context_length",
+      "llama.cpp /props: default_generation_settings.n_ctx; LM Studio: models[].loaded_instances[].config.context_length",
+      "NOT read: limit.context, inputTokenLimit, a describedby descriptor"
+    ],
+    "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/model_metadata.py#L1026-L1034",
+    "quote": "url = request_candidate.rstrip(\"/\") + \"/models\""
+  },
+  "user_override": {
+    "setting": "model.context_length in config.yaml (top priority, shown as a pin); per-model providers.<name>.models.<id>.context_length and entry-level context_length for custom providers; model_overrides.<provider>.<model>.context_window.",
+    "permalink_or_docs_url": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/cli-config.yaml.example#L138-L146",
+    "quote": "#   Set manually only when auto-detection is wrong (e.g. a local server with",
+    "code": {
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/model_metadata.py#L2162-L2164",
+      "quote": "# 0. Explicit config override — user knows best"
+    },
+    "config_read": {
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/agent_init.py#L1646-L1659",
+      "quote": "_config_context_length = _model_section.get(\"context_length\")"
+    },
+    "per_model_docs": {
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/apps/docs/content/en/integrations/providers.md#L1309-L1341",
+      "quote": "providers.<name>.models.<id>.context_length"
+    },
+    "model_overrides_docs": {
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/apps/docs/content/en/integrations/providers.md#L1483-L1483",
+      "quote": "A `model_overrides` entry that only corrects metadata (for example `context_window`) for a model the catalog does not know"
+    },
+    "custom_provider_code": {
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/hermes_cli/config_providers.py#L560-L602",
+      "quote": "ctx = _positive_int(model_cfg.get(\"context_length\"))"
+    }
+  },
+  "context_resolution": [
+    {
+      "case": "catalog model",
+      "detail": "resolution order (docstring)",
+      "file": "agent/model_metadata.py",
+      "lines": "2152-2161",
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/model_metadata.py#L2152-L2161",
+      "quote": "Resolution order: 0 config override / MoA aggregator /",
+      "behavior": "get_model_context_length documents its order: config override first, custom endpoints (/models, local probe, Ollama) at 2-3, provider-aware catalogs at 5, hardcoded defaults at 8, 256K fallback at 9."
+    },
+    {
+      "case": "catalog model",
+      "detail": "family table row",
+      "file": "agent/model_metadata.py",
+      "lines": "301-306",
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/model_metadata.py#L301-L306",
+      "quote": "\"claude-opus-5\": 1000000",
+      "behavior": "DEFAULT_CONTEXT_LENGTHS maps model-name substrings to windows, e.g. claude-opus-5 -> 1,000,000."
+    },
+    {
+      "case": "catalog model",
+      "detail": "family table lookup",
+      "file": "agent/model_metadata.py",
+      "lines": "2259-2262",
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/model_metadata.py#L2259-L2262",
+      "quote": "hit = _longest_key_match(DEFAULT_CONTEXT_LENGTHS, model.lower())",
+      "behavior": "Step 8: the longest table key that is a substring of the model id wins."
+    },
+    {
+      "case": "catalog model",
+      "detail": "provider catalogs",
+      "file": "agent/model_metadata.py",
+      "lines": "2098-2147",
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/model_metadata.py#L2098-L2147",
+      "quote": "ctx = lookup_models_dev_context(effective_provider, model)",
+      "behavior": "Step 5: for a known provider the live provider catalog, Nous, Codex OAuth, OpenRouter and models.dev answer before the family table."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "gate for the /models step",
+      "file": "agent/model_metadata.py",
+      "lines": "2226-2231",
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/model_metadata.py#L2226-L2231",
+      "quote": "if _is_custom_endpoint(base_url) and not _is_known_provider_base_url(base_url) and (provider or \"\").strip().lower() != \"openai-codex\":",
+      "behavior": "Step 2 runs only for an endpoint that is custom and whose host is not a known provider, and it returns from the custom resolver without reaching steps 4-9."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "resolver order",
+      "file": "agent/model_metadata.py",
+      "lines": "1987-2005",
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/model_metadata.py#L1987-L2005",
+      "quote": "context_length = _resolve_endpoint_context_length(model, base_url, api_key=api_key)",
+      "behavior": "Order for a custom endpoint: its /models listing, local-server probes, Ollama /api/show, the family table, then the 256,000 default."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "GET /models",
+      "file": "agent/model_metadata.py",
+      "lines": "1026-1034",
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/model_metadata.py#L1026-L1034",
+      "quote": "url = request_candidate.rstrip(\"/\") + \"/models\"",
+      "behavior": "GET <base_url>/models, and the same URL with /v1 added or removed, using the configured key; HTTP 401/403 stops probing."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "listing parse",
+      "file": "agent/model_metadata.py",
+      "lines": "987-993",
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/model_metadata.py#L987-L993",
+      "quote": "for model in payload.get(\"data\", []):",
+      "behavior": "Reads data[].id and, for each entry, the first window-key integer found anywhere in the entry (nested walk, document order)."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "window keys read",
+      "file": "agent/model_metadata.py",
+      "lines": "425-426",
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/model_metadata.py#L425-L426",
+      "quote": "\"max_model_len\", \"max_input_tokens\", \"max_sequence_length\", \"max_seq_len\", \"n_ctx_train\", \"n_ctx\", \"ctx_size\")",
+      "behavior": "Window keys read, the first five on line 425 (context_length, context_window, context_size, max_context_length, max_position_embeddings) and on this line max_model_len, max_input_tokens, max_sequence_length, max_seq_len, n_ctx_train, n_ctx, ctx_size; limit.context and inputTokenLimit are not in the list."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "value bounds",
+      "file": "agent/model_metadata.py",
+      "lines": "799-806",
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/model_metadata.py#L799-L806",
+      "quote": "def _coerce_reasonable_int(value: Any, minimum: int = 1024, maximum: int = 10_000_000) -> Optional[int]:",
+      "behavior": "Window values outside 1,024..10,000,000 are ignored."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "entry matching",
+      "file": "agent/model_metadata.py",
+      "lines": "1057-1066",
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/model_metadata.py#L1057-L1066",
+      "quote": "if not matched and len(endpoint_metadata) == 1:",
+      "behavior": "The entry is matched by exact id, else the only entry of a one-model listing whatever its id, else by substring in either direction."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "local probe: Ollama",
+      "file": "agent/model_metadata.py",
+      "lines": "1574-1578",
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/model_metadata.py#L1574-L1578",
+      "quote": "resp = client.post(f\"{server_url}/api/show\", json={\"name\": model})",
+      "behavior": "For a local server detected as Ollama: POST <server>/api/show, reading parameters num_ctx before model_info *.context_length."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "local probe: per-model detail",
+      "file": "agent/model_metadata.py",
+      "lines": "1579-1587",
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/model_metadata.py#L1579-L1587",
+      "quote": "resp = client.get(f\"{server_url}/v1/models/{model}\")",
+      "behavior": "For recognised local servers (not an unrecognised proxy): GET <server>/v1/models/<id> read with the same window keys."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "local probe: models list",
+      "file": "agent/model_metadata.py",
+      "lines": "1541-1559",
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/model_metadata.py#L1541-L1559",
+      "quote": "resp = client.get(f\"{server_url}/v1/models\")",
+      "behavior": "GET <server>/v1/models, match by id or take the sole model, preferring runtime n_ctx (also under meta) over other window keys."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "local probe: LM Studio",
+      "file": "agent/model_metadata.py",
+      "lines": "1529-1538",
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/model_metadata.py#L1529-L1538",
+      "quote": "resp = client.get(f\"{lmstudio_url}/api/v1/models\")",
+      "behavior": "LM Studio: GET /api/v1/models and read loaded_instances[].config.context_length."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "local probe: llama.cpp",
+      "file": "agent/model_metadata_llamacpp.py",
+      "lines": "24-44",
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/model_metadata_llamacpp.py#L24-L44",
+      "quote": "resp = client.get(f\"{server_url}{props_path}\")",
+      "behavior": "llama.cpp: GET /props?model=<id>&autoload=false, then /props, reading default_generation_settings.n_ctx."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "parse hazard: list/dict value under an alias key",
+      "file": "agent/model_metadata.py",
+      "lines": "885-895",
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/model_metadata.py#L885-L895",
+      "quote": "if alias in normalized and normalized[alias] not in {None, \"\"}:",
+      "behavior": "By my reading, any list- or dict-valued field under an alias key such as input or output anywhere in a /models entry (for example modalities.input) makes this membership test raise TypeError; issue #137991 reports it and the line is unchanged at this SHA (not executed)."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "a raised probe becomes an empty catalog",
+      "file": "agent/model_metadata.py",
+      "lines": "1048-1053",
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/model_metadata.py#L1048-L1053",
+      "quote": "return _remember_endpoint_models(memo_key, {})",
+      "behavior": "The exception is caught and an empty catalog is stored as the probe result, so the window the entry advertised is not used and the 256,000 default applies."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "memo lifetime of that empty result",
+      "file": "agent/model_metadata.py",
+      "lines": "80-82",
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/model_metadata.py#L80-L82",
+      "quote": "_ENDPOINT_MODEL_CACHE_TTL = 300",
+      "behavior": "The in-memory /models memo, an empty result included, lives 300 seconds."
+    },
+    {
+      "case": "unknown fallback",
+      "detail": "probe tiers",
+      "file": "agent/model_metadata.py",
+      "lines": "264-266",
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/model_metadata.py#L264-L266",
+      "quote": "CONTEXT_PROBE_TIERS = [256_000, 128_000, 64_000, 32_000, 16_000, 8_000]",
+      "behavior": "The probe-down tiers start at 256,000."
+    },
+    {
+      "case": "unknown fallback",
+      "detail": "default constant",
+      "file": "agent/model_metadata.py",
+      "lines": "264-266",
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/model_metadata.py#L264-L266",
+      "quote": "DEFAULT_FALLBACK_CONTEXT = CONTEXT_PROBE_TIERS[0]",
+      "behavior": "The default fallback is tier 0, 256,000 tokens."
+    },
+    {
+      "case": "unknown fallback",
+      "detail": "warning",
+      "file": "agent/model_metadata.py",
+      "lines": "271-279",
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/model_metadata.py#L271-L279",
+      "quote": "Could not determine context length for model %r (base_url=%s) — falling back to %s tokens.",
+      "behavior": "Logs one warning per (model, base_url) saying detection failed and naming model.context_length in config.yaml as the override."
+    },
+    {
+      "case": "unknown fallback",
+      "detail": "custom endpoint end of chain",
+      "file": "agent/model_metadata.py",
+      "lines": "2008-2020",
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/model_metadata.py#L2008-L2020",
+      "quote": "return DEFAULT_FALLBACK_CONTEXT",
+      "behavior": "After /models, local probes and /api/show fail, a custom endpoint tries the family table and otherwise returns the 256,000 default with the warning above."
+    },
+    {
+      "case": "unknown fallback",
+      "detail": "step 9 for everything else",
+      "file": "agent/model_metadata.py",
+      "lines": "2263-2265",
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/model_metadata.py#L2263-L2265",
+      "quote": "return DEFAULT_FALLBACK_CONTEXT",
+      "behavior": "Step 9 returns the same 256,000 default for any model that no earlier step resolved."
+    },
+    {
+      "case": "unknown fallback",
+      "detail": "minimum accepted window",
+      "file": "agent/model_metadata.py",
+      "lines": "282-283",
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/agent/model_metadata.py#L282-L283",
+      "quote": "MINIMUM_CONTEXT_LENGTH = 64_000",
+      "behavior": "Per the comment on line 282, sessions, model switches and cron jobs reject models below 64,000."
+    },
+    {
+      "case": "unknown fallback",
+      "detail": "docs claim a different default",
+      "file": "apps/docs/content/en/integrations/providers.md",
+      "lines": "1317-1317",
+      "permalink": "https://github.com/NousResearch/hermes-agent/blob/393551552c492540eac519afbbce85ed174e4d89/apps/docs/content/en/integrations/providers.md#L1317-L1317",
+      "quote": "broad model family patterns (128K default)",
+      "behavior": "The docs page lists the last fallback as a 128K default; the code constant on lines 265-266 is 256,000."
+    }
+  ]
+}

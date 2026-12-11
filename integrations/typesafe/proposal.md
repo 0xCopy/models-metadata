@@ -17,3 +17,5 @@
 - Issue: https://github.com/typesafe-ai/typesafe-sdk-python/issues/29
 - Example branch (draft PR creation permission-blocked for this token):
   https://github.com/jnorthrup/typesafe-sdk-python/tree/models-metadata
+
+- Fixture status: illustrative. Nothing in `server/facts.json` was read from the vendor: context and output are a shape example, marked `basis: assumed`. The capability, reasoning, modality and knowledge-cutoff sections that had been copied from the worked example were removed.

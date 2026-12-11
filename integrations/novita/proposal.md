@@ -15,3 +15,5 @@
 
 - Issue: https://github.com/novitalabs/novita-mcp-server/issues/9
 - Draft PR: https://github.com/novitalabs/novita-mcp-server/pull/8
+
+- Fixture status: illustrative. Nothing in `server/facts.json` was read from the vendor: context and output are a shape example, marked `basis: assumed`. The capability, reasoning, modality and knowledge-cutoff sections that had been copied from the worked example were removed.

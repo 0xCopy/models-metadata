@@ -14,3 +14,5 @@
   with digest and size verified.
 
 - Issue: https://github.com/deepseek-ai/awesome-deepseek-integration/issues/842
+
+- Fixture status: illustrative. Nothing in `server/facts.json` was read from the vendor: context and output are a shape example, marked `basis: assumed`. The capability, reasoning, modality and knowledge-cutoff sections that had been copied from the worked example were removed.

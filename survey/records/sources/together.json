@@ -1,0 +1,49 @@
+{
+  "slug": "together",
+  "name": "Together AI",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET https://api.together.xyz/v1/models (bare JSON array)",
+    "auth": "api-key",
+    "url": "https://together-ai-preview.mintlify.app/api-reference/models/list-all-models.md",
+    "quote": "Lists all of Together's open-source models"
+  },
+  "context": {
+    "endpoint": "GET https://api.together.xyz/v1/models",
+    "path": "[].context_length",
+    "meaning": "unknown",
+    "url": "https://together-ai-preview.mintlify.app/api-reference/models/list-all-models.md",
+    "quote": "context_length: type: integer example: 2048"
+  },
+  "max_output": {
+    "absent_in": "https://together-ai-preview.mintlify.app/api-reference/models/list-all-models.md",
+    "quote": "display_name: type: string example: Chronos Hermes (13B) organization: type: string example: Austism link: type: string license: type: string example: other context_length: type: integer example: 2048 pricing: $ref: '#/components/schemas/Pricing'"
+  },
+  "input_modalities": {
+    "endpoint": "GET https://api.together.ai/v2/supported-models",
+    "path": "data[].inputModalities",
+    "meaning": "input",
+    "url": "https://docs.together.ai/reference/dmi/supported-models-list.md",
+    "quote": "Input modalities supported by the model."
+  },
+  "capabilities": {
+    "endpoint": "GET https://api.together.ai/v2/supported-models",
+    "path": "data[].features (FEATURE_TOOL_CALLING, FEATURE_STRUCTURED_OUTPUT, FEATURE_REASONING); data[].capabilities (CAPABILITY_CHAT, CAPABILITY_EMBEDDING, ...)",
+    "meaning": "unknown",
+    "url": "https://docs.together.ai/reference/dmi/supported-models-list.md",
+    "quote": "Advanced features exposed by the model."
+  },
+  "price": {
+    "endpoint": "GET https://api.together.ai/v2/supported-models",
+    "path": "data[].pricing.input, data[].pricing.output, data[].pricing.cachedInput",
+    "meaning": "unknown",
+    "url": "https://docs.together.ai/reference/dmi/supported-models-list.md",
+    "quote": "Serverless pricing in USD per one million tokens, if available."
+  },
+  "sample": {
+    "url": "https://github.com/maximhq/bifrost/issues/2651",
+    "excerpt": "[\n  {\n    \"id\": \"zai-org/GLM-5.1\",\n    \"uuid\": \"endpoint-b3089874-2df3-45d7-9d76-6a12456411eb\",\n    \"object\": \"model\",\n    \"created\": 0,\n    \"type\": \"chat\",\n    \"running\": false,\n    \"display_name\": \"GLM 5.1 FP4\",\n    \"organization\": \"Zai Org\",\n    \"context_length\": 202752,\n    ...\n    \"pricing\": {\n      \"hourly\": 0,\n      \"input\": 1.4,\n      \"output\": 4.4,\n      \"base\": 0,\n      \"finetune\": 0\n    }\n  }\n]"
+  },
+  "gaps": "Both Together lists need an API key (live GET /v1/models and GET /v2/supported-models returned HTTP 401 here), so no field below was checked against a response I fetched: paths come from vendor docs and the sample is the response a user pasted in public issue maximhq/bifrost#2651 (2026-08-06, config block replaced by ...); v1 context_length has no description in the docs (example 2048) whereas v2 contextLength is a string described as 'Maximum context length from the underlying weights metadata.' (trained-style) and v1 pricing has no unit text (sample input 1.4, output 4.4) whereas v2 pricing is 'USD per one million tokens'; no max-output field in v1 or v2; v1 type enum is chat|language|code|image|embedding|moderation (no vision value), the docs catalog table has Function calling and Structured outputs columns with no v1 field; docs.together.ai (llms.txt, openapi.yaml) no longer carries the v1 reference, the page used is on together-ai-preview.mintlify.app; docs catalog says deepseek-ai/DeepSeek-V4.1-Flash context 1000000 while the live HF router lists provider together at context_length 1048576 for it (disagree)"
+}

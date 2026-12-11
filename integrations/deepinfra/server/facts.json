@@ -1,57 +1,24 @@
 {
   "$schema": "https://0xcopy.github.io/models-metadata/schemas/facts.v0.json",
   "layer": "model",
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-11",
   "scope": {
     "provider": "deepinfra",
     "model": "meta-llama/Llama-3.3-70B-Instruct"
   },
-  "identity": {
-    "knowledge_cutoff": "2026-04-30",
-    "source": "https://deepinfra.ai/docs/inference",
-    "basis": "assumed",
-    "note": "illustrative fixture; values are a shape example, not a vendor-published facts document"
-  },
   "limit": {
     "context": 131072,
-    "output": 8192,
-    "source": "https://deepinfra.ai/docs/inference",
-    "basis": "assumed",
-    "note": "illustrative fixture; values are a shape example, not a vendor-published facts document"
+    "source": "https://api.deepinfra.com/openrouter/models",
+    "basis": "published"
   },
   "modalities": {
     "input": [
-      "text",
-      "image"
+      "text"
     ],
     "output": [
       "text"
     ],
-    "source": "https://deepinfra.ai/docs/inference",
-    "basis": "assumed"
-  },
-  "capabilities": [
-    "streaming",
-    "structured_outputs",
-    "function_calling",
-    "file_search",
-    "image_input",
-    "web_search",
-    "prompt_caching"
-  ],
-  "reasoning": {
-    "param": "/reasoning/effort",
-    "levels": [
-      "low",
-      "medium",
-      "high",
-      "xhigh",
-      "max"
-    ],
-    "default": "medium",
-    "source": "https://deepinfra.ai/docs/inference",
-    "basis": "assumed",
-    "can_disable": false,
-    "note": "The documented levels do not include none."
+    "source": "https://api.deepinfra.com/openrouter/models",
+    "basis": "published"
   }
 }

@@ -1,0 +1,10 @@
+slug	url	fetched_at	http	bytes	sha256	items	with_field	field	first_id	first_value
+openrouter	https://openrouter.ai/api/v1/models	2026-12-11T03:08:02Z	200	941266	b9d754ece3c3024e76531089c523bd2eee4a0a8d27da9252ff135b1b44daea33	474	474	data[].context_length	google/gemini-nano-banana-3	131072
+chutes	https://llm.chutes.ai/v1/models	2026-12-11T03:08:02Z	200	23437	e3e1fd42f79d1ac326beb123b028ff8bb0d9f26e2e13cf99649f0cff0ef04d66	27	27	data[].context_length	google/gemma-4-26B-A4B-it-TEE	262144
+cerebras	https://api.cerebras.ai/public/v1/models	2026-12-11T03:08:03Z	200	2310	212f0f8c5a2ec790216a9327d1b1c44ec9a3f8b5f8fbc26418f71cde1fce3395	2	2	data[].limits.max_context_length	gpt-oss-120b	131072
+novita	https://api.novita.ai/openai/v1/models	2026-12-11T03:08:03Z	200	63345	aebe6ba02203fefba454b8a3062005a5b0ed277f907f88b00224822170d9b164	46	46	data[].context_size	deepseek/deepseek-v4.1-flash-1017	1048576
+sambanova	https://api.sambanova.ai/v1/models	2026-12-11T03:08:04Z	200	988	88422b1aae232c0c60b479bd4d4390f0756b0968d42c3e75d7214e17ce900f69	4	4	data[].context_length	GLM-5.3	1048576
+nvidia-nim	https://integrate.api.nvidia.com/v1/models	2026-12-11T03:08:04Z	200	3439	1ce2f4e89acf3d6b59c546c6a5938951466df396393285ff9d858d38ef2ace11	33	1	data[].context_window	moonshotai/kimi-k3.1-pro	1048576
+huggingface-router	https://router.huggingface.co/v1/models	2026-12-11T03:08:05Z	200	293835	2d6b94782b6aa43844dc0fb00ba5509c98b2014eb9cb2c74b94c4834cda8afd7	104	104	data[].providers[].context_length	Qwen/Qwen4-35B-A3B	1048576
+ibm-watsonx	https://us-south.ml.cloud.ibm.com/ml/v1/foundation_model_specs?version=2024-05-01&limit=200	2026-12-11T03:08:05Z	200	34187	0eb42ff244f5e2186896650303bf95a20339c852070a51778969ca06b90095ec	18	11	resources[].model_limits.max_sequence_length	ibm/granite-4-h-small	131072
+deepinfra	https://api.deepinfra.com/openrouter/models	2026-12-11T03:08:05Z	200	773843	3e4e4c592f362a45727647226d2abaabb574af3dd80557640cf63a84f6657414	450	341	data[].input_modalities[type=text].supported_inputs.max_context_length.value	Qwen/QwQ-32B	131072

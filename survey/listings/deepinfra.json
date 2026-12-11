@@ -1,0 +1,341 @@
+[
+  {
+    "schema_version": "2.4",
+    "id": "Qwen/QwQ-32B",
+    "name": "QwQ-32B",
+    "hugging_face_id": "Qwen/QwQ-32B",
+    "quantization": "bf16",
+    "description": "QwQ is the reasoning model of the Qwen series. Compared with conventional instruction-tuned models, QwQ, which is capable of thinking and reasoning, can achieve significantly enhanced performance in downstream tasks, especially hard problems. QwQ-32B is the medium-sized reasoning model, which is capable of achieving competitive performance against state-of-the-art reasoning models, e.g., DeepSeek-R1, o1-mini.",
+    "input_modalities": [
+      {
+        "type": "text",
+        "supported_inputs": {
+          "max_context_length": {
+            "value": 131072,
+            "unit": "token"
+          }
+        },
+        "pricing": [
+          {
+            "type": "prompt",
+            "unit": "token",
+            "cost_usd": "0.0000001500"
+          }
+        ]
+      }
+    ],
+    "output_modalities": [
+      {
+        "type": "text",
+        "supported_parameters": {
+          "temperature": {
+            "type": "range",
+            "min": 0,
+            "max": 2
+          },
+          "top_p": {
+            "type": "range",
+            "min": 0,
+            "max": 1
+          },
+          "top_k": {
+            "type": "integer",
+            "min": 0
+          },
+          "min_p": {
+            "type": "range",
+            "min": 0,
+            "max": 1
+          },
+          "frequency_penalty": {
+            "type": "range",
+            "min": -2,
+            "max": 2
+          },
+          "presence_penalty": {
+            "type": "range",
+            "min": -2,
+            "max": 2
+          },
+          "repetition_penalty": {
+            "type": "range",
+            "min": 0,
+            "max": 2
+          },
+          "stop": {
+            "type": "array",
+            "items": {
+              "type": "unknown"
+            }
+          },
+          "seed": {
+            "type": "integer"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "min": 1,
+            "unit": "token"
+          },
+          "response_format": {
+            "type": "unknown"
+          },
+          "structured_outputs": {
+            "type": "boolean"
+          },
+          "logit_bias": {
+            "type": "unknown"
+          },
+          "logprobs": {
+            "type": "boolean"
+          },
+          "top_logprobs": {
+            "type": "integer",
+            "min": 0,
+            "max": 20
+          }
+        },
+        "streaming": true,
+        "pricing": [
+          {
+            "type": "completion",
+            "unit": "token",
+            "cost_usd": "0.0000004000"
+          }
+        ]
+      }
+    ],
+    "deprecation_date": "2025-11-05",
+    "openrouter": {
+      "slug": "qwen/qwq-32b"
+    },
+    "datacenters": [
+      {
+        "country_code": "US"
+      }
+    ],
+    "deployment_region": "US",
+    "compliance": {
+      "zdr": true,
+      "hipaa": true
+    }
+  },
+  {
+    "schema_version": "2.4",
+    "id": "thinkingmachines/Inkling-2-Mini",
+    "name": "Inkling-2-Mini",
+    "hugging_face_id": "thinkingmachines/Inkling-2-Mini",
+    "quantization": "fp4",
+    "description": "Inkling 2 Mini is a general-purpose multimodal model that accepts text and image inputs and generates text outputs. It is intended for use in English and other languages, and across multiple coding languages. ",
+    "input_modalities": [
+      {
+        "type": "text",
+        "supported_inputs": {
+          "max_context_length": {
+            "value": 1048576,
+            "unit": "token"
+          }
+        },
+        "pricing": [
+          {
+            "type": "prompt",
+            "unit": "token",
+            "cost_usd": "0.0000000750"
+          },
+          {
+            "type": "cached_prompt",
+            "unit": "token",
+            "cost_usd": "0.0000000150",
+            "implicit": true
+          }
+        ]
+      },
+      {
+        "type": "image",
+        "supported_inputs": {
+          "sources": {
+            "type": "enum",
+            "values": [
+              "url",
+              "base64"
+            ]
+          },
+          "formats": {
+            "type": "enum",
+            "values": [
+              "image/png",
+              "image/jpeg",
+              "image/webp",
+              "image/gif"
+            ]
+          },
+          "max_content_size_bytes": {
+            "value": 20971520,
+            "unit": "byte"
+          }
+        },
+        "pricing": [
+          {
+            "type": "prompt",
+            "unit": "token",
+            "cost_usd": "0.0000000750"
+          },
+          {
+            "type": "cached_prompt",
+            "unit": "token",
+            "cost_usd": "0.0000000150",
+            "implicit": true
+          }
+        ]
+      }
+    ],
+    "output_modalities": [
+      {
+        "type": "text",
+        "supported_parameters": {
+          "temperature": {
+            "type": "range",
+            "min": 0,
+            "max": 2
+          },
+          "top_p": {
+            "type": "range",
+            "min": 0,
+            "max": 1
+          },
+          "top_k": {
+            "type": "integer",
+            "min": 0
+          },
+          "min_p": {
+            "type": "range",
+            "min": 0,
+            "max": 1
+          },
+          "frequency_penalty": {
+            "type": "range",
+            "min": -2,
+            "max": 2
+          },
+          "presence_penalty": {
+            "type": "range",
+            "min": -2,
+            "max": 2
+          },
+          "repetition_penalty": {
+            "type": "range",
+            "min": 0,
+            "max": 2
+          },
+          "stop": {
+            "type": "array",
+            "items": {
+              "type": "unknown"
+            }
+          },
+          "seed": {
+            "type": "integer"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "min": 1,
+            "unit": "token"
+          },
+          "tools": {
+            "type": "boolean"
+          },
+          "tool_choice": {
+            "type": "unknown"
+          },
+          "response_format": {
+            "type": "unknown"
+          },
+          "structured_outputs": {
+            "type": "boolean"
+          },
+          "reasoning": {
+            "type": "boolean"
+          },
+          "include_reasoning": {
+            "type": "boolean"
+          },
+          "logit_bias": {
+            "type": "unknown"
+          },
+          "logprobs": {
+            "type": "boolean"
+          },
+          "top_logprobs": {
+            "type": "integer",
+            "min": 0,
+            "max": 20
+          }
+        },
+        "streaming": true,
+        "pricing": [
+          {
+            "type": "completion",
+            "unit": "token",
+            "cost_usd": "0.0000003000"
+          }
+        ]
+      }
+    ],
+    "openrouter": {
+      "slug": "thinkingmachines/inkling-2-mini"
+    },
+    "datacenters": [
+      {
+        "country_code": "US"
+      }
+    ],
+    "deployment_region": "US",
+    "compliance": {
+      "zdr": true,
+      "hipaa": true
+    }
+  },
+  {
+    "schema_version": "2.4",
+    "id": "Qwen/Qwen3-Reranker-0.6B",
+    "name": "Qwen3-Reranker-0.6B",
+    "hugging_face_id": "Qwen/Qwen3-Reranker-0.6B",
+    "description": "The Qwen3 Embedding model series is the latest proprietary model of the Qwen family, specifically designed for text embedding and ranking tasks. Building upon the dense foundational models of the Qwen3 series, it provides a comprehensive range of text embeddings and reranking models in various sizes (0.6B, 4B, and 8B)",
+    "input_modalities": [
+      {
+        "type": "text",
+        "supported_inputs": {},
+        "pricing": [
+          {
+            "type": "prompt",
+            "unit": "token",
+            "cost_usd": "0.0000000100"
+          }
+        ]
+      }
+    ],
+    "output_modalities": [
+      {
+        "type": "rerank",
+        "supported_parameters": {
+          "instruction": {
+            "type": "unknown"
+          }
+        },
+        "pricing": []
+      }
+    ],
+    "openrouter": {
+      "slug": "qwen/qwen3-reranker-0.6b"
+    },
+    "datacenters": [
+      {
+        "country_code": "US"
+      }
+    ],
+    "deployment_region": "US",
+    "compliance": {
+      "zdr": true,
+      "hipaa": true
+    }
+  }
+]

@@ -1,0 +1,363 @@
+[
+  {
+    "model_id": "ibm/granite-4-h-small",
+    "label": "granite-4-h-small",
+    "provider": "IBM",
+    "source": "IBM",
+    "indemnity": "IBM_COVERED",
+    "functions": [
+      {
+        "id": "autoai_rag"
+      },
+      {
+        "id": "text_chat"
+      },
+      {
+        "id": "text_generation"
+      }
+    ],
+    "short_description": "Granite-4.0-H-Small is a 30B parameter long-context instruct model finetuned from Granite-4.0-H-Small-Base using a combination of open source instruction datasets with permissive license and internally collected synthetic datasets.",
+    "long_description": "Granite-4.0-H-Small is a 30B parameter long-context instruct model finetuned from Granite-4.0-H-Small-Base using a combination of open source instruction datasets with permissive license and internally collected synthetic datasets. This model is developed using a diverse set of techniques with a structured chat format, including supervised finetuning, model alignment using reinforcement learning, and model merging. Granite 4.0 instruct models feature improved instruction following (IF) and tool-calling capabilities, making them more effective in enterprise applications.",
+    "terms_url": "https://www.ibm.com/support/customer/csol/terms/?id=i126-6883&lc=en",
+    "input_tier": "class_18",
+    "output_tier": "class_5",
+    "number_params": "32b",
+    "min_shot_size": 1,
+    "task_ids": [
+      "question_answering",
+      "summarization",
+      "retrieval_augmented_generation",
+      "classification",
+      "generation",
+      "code",
+      "extraction",
+      "translation",
+      "function_calling",
+      "code-generation",
+      "code-explanation",
+      "code-fixing"
+    ],
+    "tasks": [
+      {
+        "id": "question_answering"
+      },
+      {
+        "id": "summarization"
+      },
+      {
+        "id": "retrieval_augmented_generation"
+      },
+      {
+        "id": "classification"
+      },
+      {
+        "id": "generation"
+      },
+      {
+        "id": "code"
+      },
+      {
+        "id": "extraction"
+      },
+      {
+        "id": "translation"
+      },
+      {
+        "id": "function_calling"
+      }
+    ],
+    "model_limits": {
+      "max_sequence_length": 131072
+    },
+    "limits": {
+      "19e27818-79cf-4137-ae58-da279f9e9d16": {
+        "call_time": "10m0s"
+      },
+      "3f6acf43-ede8-413a-ac69-f8af3bb0cbfe": {
+        "call_time": "5m0s"
+      },
+      "a3d2f92f-06f9-48d0-b2e6-a7ba2b4e0577": {
+        "call_time": "10m0s"
+      },
+      "d18d88b9-be7a-46ec-be1e-aff14904f1e9": {
+        "call_time": "10m0s"
+      }
+    },
+    "lifecycle": [
+      {
+        "id": "available",
+        "start_date": "2025-10-02"
+      }
+    ],
+    "versions": [
+      {
+        "version": "4.0.0",
+        "available_date": "2025-10-02"
+      }
+    ],
+    "router_info": {
+      "version": "1.1.92",
+      "build": "1.1.92",
+      "build_date": "20261105190054",
+      "max_concurrent_requests": 8,
+      "balance_mode": 2
+    }
+  },
+  {
+    "model_id": "ibm/granite-embedding-278m-multilingual",
+    "label": "granite-embedding-278m-multilingual",
+    "provider": "IBM",
+    "source": "IBM",
+    "indemnity": "IBM_COVERED",
+    "functions": [
+      {
+        "id": "autoai_rag"
+      },
+      {
+        "id": "embedding"
+      }
+    ],
+    "embedding_dimension": 768,
+    "short_description": "Granite-Embedding-278M-Multilingual is a 278M parameter model from the Granite Embeddings suite that can be used to generate high quality text embeddings.",
+    "long_description": "Granite-Embedding-278M-Multilingual is a 278M parameter model from the Granite Embeddings suite that can be used to generate high quality text embeddings. This model produces embedding vectors of size 768 and is trained using a combination of open source relevance-pair datasets with permissive, enterprise-friendly license, and IBM collected and generated datasets. It supports 12 languages:  English, German, Spanish, French, Japanese, Portuguese, Arabic, Czech, Italian, Korean, Dutch, and Chinese.",
+    "input_tier": "class_c1",
+    "output_tier": "class_c1",
+    "number_params": "278m",
+    "model_limits": {
+      "max_sequence_length": 512
+    },
+    "limits": {
+      "19e27818-79cf-4137-ae58-da279f9e9d16": {
+        "call_time": "10m0s"
+      },
+      "3f6acf43-ede8-413a-ac69-f8af3bb0cbfe": {
+        "call_time": "5m0s"
+      },
+      "a3d2f92f-06f9-48d0-b2e6-a7ba2b4e0577": {
+        "call_time": "10m0s"
+      },
+      "d18d88b9-be7a-46ec-be1e-aff14904f1e9": {
+        "call_time": "10m0s"
+      }
+    },
+    "lifecycle": [
+      {
+        "id": "available",
+        "start_date": "2025-01-15"
+      }
+    ],
+    "router_info": {
+      "version": "1.1.92",
+      "build": "1.1.92",
+      "build_date": "20261105190054",
+      "max_concurrent_requests": 16,
+      "balance_mode": 2
+    }
+  },
+  {
+    "model_id": "ibm/granite-3-1-8b-base",
+    "label": "granite-3-1-8b-base",
+    "provider": "IBM",
+    "source": "IBM",
+    "indemnity": "IBM_COVERED",
+    "functions": [
+      {
+        "id": "base_foundation_model_deployable"
+      },
+      {
+        "id": "lora_fine_tune_trainable"
+      }
+    ],
+    "short_description": "Granite 3.1 8b base is a pre-trained autoregressive foundation model with a context length of 128k intended for tuning.",
+    "long_description": "Granite models are designed to be used for a wide range of generative and non-generative tasks with appropriate prompt engineering. They employ a GPT-style decoder-only architecture, with additional innovations from IBM Research and the open community.",
+    "terms_url": "https://www.ibm.com/support/customer/csol/terms/?id=i126-6883&lc=en",
+    "input_tier": "",
+    "output_tier": "",
+    "number_params": "8b",
+    "min_shot_size": 1,
+    "task_ids": [
+      "question_answering",
+      "summarization",
+      "retrieval_augmented_generation",
+      "classification",
+      "generation",
+      "code",
+      "extraction",
+      "translation",
+      "function_calling",
+      "code-generation",
+      "code-explanation",
+      "code-fixing"
+    ],
+    "tasks": [
+      {
+        "id": "question_answering"
+      },
+      {
+        "id": "summarization"
+      },
+      {
+        "id": "retrieval_augmented_generation"
+      },
+      {
+        "id": "classification"
+      },
+      {
+        "id": "generation"
+      },
+      {
+        "id": "code"
+      },
+      {
+        "id": "extraction"
+      },
+      {
+        "id": "translation"
+      },
+      {
+        "id": "function_calling"
+      },
+      {
+        "id": "code-generation"
+      },
+      {
+        "id": "code-explanation"
+      },
+      {
+        "id": "code-fixing"
+      }
+    ],
+    "limits": {
+      "19e27818-79cf-4137-ae58-da279f9e9d16": {
+        "call_time": "10m0s"
+      },
+      "3f6acf43-ede8-413a-ac69-f8af3bb0cbfe": {
+        "call_time": "5m0s"
+      },
+      "a3d2f92f-06f9-48d0-b2e6-a7ba2b4e0577": {
+        "call_time": "10m0s"
+      },
+      "d18d88b9-be7a-46ec-be1e-aff14904f1e9": {
+        "call_time": "10m0s"
+      }
+    },
+    "lifecycle": [
+      {
+        "id": "available",
+        "start_date": "2025-04-16"
+      }
+    ],
+    "versions": [
+      {
+        "version": "3.1.0",
+        "available_date": "2024-12-06"
+      }
+    ],
+    "lora_fine_tuning_parameters": {
+      "num_epochs": {
+        "default": 10,
+        "min": 1,
+        "max": 50
+      },
+      "verbalizer": {
+        "default": "### Input: {{input}} \n\n### Response: {{output}}"
+      },
+      "batch_size": {
+        "default": 5,
+        "min": 1,
+        "max": 16
+      },
+      "accumulate_steps": {
+        "default": 1,
+        "min": 1,
+        "max": 128
+      },
+      "learning_rate": {
+        "default": 0.00001,
+        "min": 0.00001,
+        "max": 0.5
+      },
+      "max_seq_length": {
+        "default": 4096,
+        "min": 1,
+        "max": 8192
+      },
+      "tokenizer": {
+        "default": "ibm/granite-3-1-8b-base"
+      },
+      "response_template": {
+        "default": "\n### Response:"
+      },
+      "num_gpus": {
+        "default": 1
+      },
+      "peft_parameters": {
+        "type": {
+          "supported": [
+            "lora"
+          ],
+          "default": "lora"
+        },
+        "rank": {
+          "supported": [
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ],
+          "default": 32
+        },
+        "target_modules": {
+          "supported": [
+            "all-linear",
+            "o_proj",
+            "v_proj",
+            "k_proj",
+            "q_proj",
+            "up_proj",
+            "down_proj",
+            "gate_proj"
+          ],
+          "default": [
+            "all-linear"
+          ]
+        },
+        "lora_alpha": {
+          "default": 32,
+          "min": 0,
+          "max": 999999
+        },
+        "lora_dropout": {
+          "default": 0.05,
+          "min": 0,
+          "max": 1
+        }
+      },
+      "gradient_checkpointing": {
+        "default": true
+      }
+    },
+    "architecture_type": "granite",
+    "curated_model_info": {
+      "base_model_id": "ibm/granite-3-1-8b-base",
+      "lora_hardware_spec": "WXaaS-S-Lora",
+      "additional_params": "VLLM_USE_V1=1,HOME=/home/vllm,OMP_NUM_THREADS=2,MAX_SEQUENCE_LENGTH=131072,MAX_LORAS=8,MAX_CPU_LORAS=10,MAX_LORA_RANK=256,DTYPE=bfloat16",
+      "gpu_requirements": {
+        "min_count": {
+          "a100": 1,
+          "h100": 1
+        }
+      }
+    },
+    "deployment_parameters": [
+      {
+        "name": "enable_lora",
+        "display_name": "Enable Lora",
+        "default": false,
+        "type": "boolean"
+      }
+    ]
+  }
+]

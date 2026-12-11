@@ -16,3 +16,5 @@
 
 - Issue: https://github.com/databricks-academy/llm-foundation-models/issues/8
 - Draft PR: https://github.com/databricks-academy/llm-foundation-models/pull/7
+
+- Fixture status: illustrative. Nothing in `server/facts.json` was read from the vendor: context and output are a shape example, marked `basis: assumed`. The capability, reasoning, modality and knowledge-cutoff sections that had been copied from the worked example were removed.

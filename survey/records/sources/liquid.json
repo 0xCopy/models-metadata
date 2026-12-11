@@ -1,0 +1,49 @@
+{
+  "slug": "liquid",
+  "name": "Liquid AI",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET /openai/v1/models (base https://api.liquid.ai); decision models: GET /decisions/v1/models",
+    "auth": "api-key",
+    "url": "https://docs.liquid.ai/api/reference/models/list-models.md",
+    "quote": "List the models your organization can access."
+  },
+  "context": {
+    "endpoint": "none (docs table only; the list response has no context field)",
+    "path": "Released context window (column of the Generation models table)",
+    "meaning": "total",
+    "url": "https://docs.liquid.ai/api/models.md",
+    "quote": "Input and output share the context window.",
+    "also": {
+      "url": "https://docs.liquid.ai/api/models.md",
+      "quote": "| `lfm3-1.7b` | Text | Text | [262,144](https://huggingface.co/LiquidAI/LFM3-1.7B#model-details) | Fast agents, tool use, and everyday chat. |"
+    }
+  },
+  "max_output": {
+    "absent_in": "https://docs.liquid.ai/api/reference/models/list-models.md",
+    "quote": "                object: list\n                data:\n                  - id: $MODEL_ID\n                    object: model\n                    created: 1730419200\n                    owned_by: liquid"
+  },
+  "input_modalities": {
+    "endpoint": "GET /decisions/v1/models (decision models d1.* only; the generation-model list has no such field)",
+    "path": "models[].input_modalities",
+    "meaning": "list of accepted inputs: text, image, audio",
+    "url": "https://docs.liquid.ai/api/openapi.json",
+    "quote": "`input_modalities` lists `text`, `image` when the model accepts `images`, and `audio` when it accepts audio clips."
+  },
+  "capabilities": {
+    "absent_in": "https://docs.liquid.ai/api/reference/models/list-models.md",
+    "quote": "                object: list\n                data:\n                  - id: $MODEL_ID\n                    object: model\n                    created: 1730419200\n                    owned_by: liquid"
+  },
+  "price": {
+    "absent_in": "https://docs.liquid.ai/api/models.md",
+    "quote": "Find availability, rate limits, and prices in [Liquid Console](https://console.liquid.ai/dashboard/models), or list [generation models]"
+  },
+  "sample": {
+    "url": "https://docs.liquid.ai/api/reference/models/list-models.md",
+    "kind": "docs_example",
+    "excerpt": "              example:\n                object: list\n                data:\n                  - id: $MODEL_ID\n                    object: model\n                    created: 1730419200\n                    owned_by: liquid",
+    "note": "Docs example with a placeholder id, not a live response. Keyless GET https://api.liquid.ai/openai/v1/models returns HTTP 401 {\"error\":{\"message\":\"Invalid API key provided.\",\"type\":\"authentication_error\",\"param\":null,\"code\":\"invalid_api_key\"}}."
+  },
+  "gaps": "List response is OpenAI shape only (id, object, created, owned_by); context and input types for generation models are docs-table only (https://docs.liquid.ai/api/models.md, column 'Released context window', hosted limit not stated), prices only in Liquid Console (login); only the decision-model list returns input_modalities; no live response without a key."
+}

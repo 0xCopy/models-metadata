@@ -1,0 +1,127 @@
+{
+  "slug": "lmstudio",
+  "name": "LM Studio",
+  "kind": "runner",
+  "retrieved": "2026-12-11",
+  "revision": "lmstudio-ai/docs main @ 8c7159be3ffe364af10aa8ae6f5a7570e9402089 (committed 2026-10-20T21:12:42Z); raw.githubusercontent.com urls are pinned to that commit. lmstudio.ai/docs/<page>.md serves the same pages but url-encodes the response-field tables, so the repo source is quoted instead. No LM Studio instance is installed or running here, so there is no live local response.",
+  "listing": {
+    "endpoint": "GET /api/v1/models",
+    "auth": "none",
+    "url": "https://raw.githubusercontent.com/lmstudio-ai/docs/8c7159be3ffe364af10aa8ae6f5a7570e9402089/1_developer/2_rest/list.md",
+    "quote": "description: List of available models (LLMs, embedding models, and decision models).",
+    "note": "Native v1 REST API (LM Studio 0.4.0+); response key is `models`. The legacy v0 listing GET /api/v0/models (response key `data`) still exists and its page says v1 is recommended. OpenAI-compatible GET /v1/models has no field table in the docs. Authentication is off by default; when switched on the examples send an Authorization: Bearer token.",
+    "auth_evidence": [
+      {
+        "url": "https://raw.githubusercontent.com/lmstudio-ai/docs/8c7159be3ffe364af10aa8ae6f5a7570e9402089/1_developer/0_core/authentication.mdx",
+        "quote": "By default, LM Studio does not require authentication for API requests."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/lmstudio-ai/docs/8c7159be3ffe364af10aa8ae6f5a7570e9402089/1_developer/2_rest/list.md",
+        "quote": "Authorization: Bearer $LM_API_TOKEN"
+      }
+    ]
+  },
+  "context": {
+    "endpoint": "GET /api/v1/models",
+    "path": "models[].max_context_length",
+    "meaning": "trained",
+    "meaning_note": "Vendor wording is 'supported by the model': a model-level maximum that does not change with how the model is loaded (the loaded value is a separate field). The page does not use the word trained; null is possible for decision models.",
+    "url": "https://raw.githubusercontent.com/lmstudio-ai/docs/8c7159be3ffe364af10aa8ae6f5a7570e9402089/1_developer/2_rest/list.md",
+    "quote": "description: Maximum context length supported by the model in number of tokens. May be null for decision models when unavailable.",
+    "also": [
+      {
+        "endpoint": "GET /api/v1/models",
+        "path": "models[].loaded_instances[].config.context_length",
+        "meaning": "served",
+        "scope": "per loaded instance; empty loaded_instances array when the model is not loaded",
+        "url": "https://raw.githubusercontent.com/lmstudio-ai/docs/8c7159be3ffe364af10aa8ae6f5a7570e9402089/1_developer/2_rest/list.md",
+        "quote": "description: The maximum context length for the model in number of tokens.",
+        "note": "Docs example: max_context_length 262144 next to a loaded context_length of 4096 and parallel 4."
+      },
+      {
+        "endpoint": "GET /api/v0/models",
+        "path": "data[].max_context_length",
+        "meaning": "trained",
+        "url": "https://raw.githubusercontent.com/lmstudio-ai/docs/8c7159be3ffe364af10aa8ae6f5a7570e9402089/1_developer/2_rest/endpoints.mdx",
+        "quote": "\"max_context_length\": 131072",
+        "note": "Legacy v0 listing; the docs example shows it only for models with state not-loaded."
+      },
+      {
+        "endpoint": "GET /api/v0/models and GET /api/v0/models/{id}",
+        "path": "data[].loaded_context_length",
+        "meaning": "served",
+        "url": "https://api.github.com/repos/lmstudio-ai/lmstudio-bug-tracker/issues/1666",
+        "quote": "returns useful metadata (state, quantization, loaded_context_length, etc.)",
+        "note": "NOT in the v0 docs: a code search of the lmstudio-ai/docs repo for loaded_context_length returns nothing. Seen in the vendor bug tracker (issue #726, LM Studio 0.3.17, app log 'Returning {...}') as max_context_length 131072 next to loaded_context_length 12918 for a loaded model. A user report in the same tracker (issue #2318) says MLX loads can ignore the requested context length and the value then shows what the engine picked."
+      }
+    ],
+    "parallel_slots": {
+      "n_ctx_is_split": "not stated",
+      "explanation": "The v1 listing publishes `parallel` (Maximum number of parallel predictions the instance can handle) in the same config object as context_length, but no page read says whether context_length is shared by or multiplied across those predictions.",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/lmstudio-ai/docs/8c7159be3ffe364af10aa8ae6f5a7570e9402089/1_developer/2_rest/list.md",
+          "quote": "description: Maximum number of parallel predictions the instance can handle. Absent for embedding models."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/lmstudio-ai/docs/8c7159be3ffe364af10aa8ae6f5a7570e9402089/0_app/5_advanced/parallel-requests.md",
+          "quote": "By default, Max Concurrent Predictions is set to 4."
+        }
+      ]
+    }
+  },
+  "max_output": {
+    "absent_in": "https://raw.githubusercontent.com/lmstudio-ai/docs/8c7159be3ffe364af10aa8ae6f5a7570e9402089/1_developer/2_rest/list.md",
+    "quote": "description: The currently selected variant name. Present when `variants` is present.",
+    "note": "That is the last field of the model item. Listed fields: type, publisher, key, display_name, architecture, quantization, size_bytes, params_string, loaded_instances, max_context_length, format, capabilities, decision_type, has_vision_adapter, description, variants, selected_variant. max_output_tokens exists only as a request parameter of POST /api/v1/chat."
+  },
+  "input_modalities": {
+    "absent_in": "https://raw.githubusercontent.com/lmstudio-ai/docs/8c7159be3ffe364af10aa8ae6f5a7570e9402089/1_developer/2_rest/list.md",
+    "quote": "description: Whether the model supports vision/image inputs.",
+    "note": "No modality list. Only the boolean models[].capabilities.vision (image input) exists on v1; the v0 listing has `type` (llm, vlm, embeddings) instead."
+  },
+  "capabilities": {
+    "endpoint": "GET /api/v1/models",
+    "path": "models[].capabilities",
+    "meaning": "unknown",
+    "url": "https://raw.githubusercontent.com/lmstudio-ai/docs/8c7159be3ffe364af10aa8ae6f5a7570e9402089/1_developer/2_rest/list.md",
+    "quote": "description: Model capabilities. Absent for embedding and decision models.",
+    "flags": [
+      {
+        "path": "models[].capabilities.vision",
+        "url": "https://raw.githubusercontent.com/lmstudio-ai/docs/8c7159be3ffe364af10aa8ae6f5a7570e9402089/1_developer/2_rest/list.md",
+        "quote": "description: Whether the model supports vision/image inputs."
+      },
+      {
+        "path": "models[].capabilities.trained_for_tool_use",
+        "url": "https://raw.githubusercontent.com/lmstudio-ai/docs/8c7159be3ffe364af10aa8ae6f5a7570e9402089/1_developer/2_rest/list.md",
+        "quote": "description: Whether the model was trained for tool/function calling."
+      },
+      {
+        "path": "models[].capabilities.reasoning.allowed_options / .default",
+        "url": "https://raw.githubusercontent.com/lmstudio-ai/docs/8c7159be3ffe364af10aa8ae6f5a7570e9402089/1_developer/2_rest/list.md",
+        "quote": "description: Public reasoning configuration for the model. Absent when no reasoning config is exposed."
+      }
+    ],
+    "also": [
+      {
+        "endpoint": "GET /api/v0/models",
+        "path": "data[].capabilities (array of strings, e.g. tool_use)",
+        "meaning": "unknown",
+        "url": "https://raw.githubusercontent.com/lmstudio-ai/docs/8c7159be3ffe364af10aa8ae6f5a7570e9402089/1_developer/api-changelog.md",
+        "quote": "Each model lists its supported capabilities (e.g. `\"tool_use\"`)",
+        "note": "From the 0.3.16 changelog; the v0 endpoints page example does not show it."
+      }
+    ]
+  },
+  "price": {
+    "absent_in": "https://raw.githubusercontent.com/lmstudio-ai/docs/8c7159be3ffe364af10aa8ae6f5a7570e9402089/1_developer/2_rest/list.md",
+    "quote": "description: The currently selected variant name. Present when `variants` is present.",
+    "note": "Local app; no price field in the model item."
+  },
+  "sample": {
+    "url": "https://raw.githubusercontent.com/lmstudio-ai/docs/8c7159be3ffe364af10aa8ae6f5a7570e9402089/1_developer/2_rest/list.md",
+    "excerpt": "      {\n        \"type\": \"llm\",\n        \"publisher\": \"deepseek\",\n        \"key\": \"deepseek-r1\",\n        \"display_name\": \"DeepSeek R1\",\n        \"architecture\": \"deepseek\",\n        \"quantization\": {\n          \"name\": \"Q4_K_M\",\n          \"bits_per_weight\": 4\n        },\n        \"size_bytes\": 40492610355,\n        \"params_string\": \"671B\",\n        \"loaded_instances\": [],\n        \"max_context_length\": 131072,\n        \"format\": \"gguf\",\n        \"capabilities\": {\n          \"vision\": false,\n          \"trained_for_tool_use\": true,\n          \"reasoning\": {\n            \"allowed_options\": [\"on\"],\n            \"default\": \"on\"\n          }\n        },\n        \"description\": null\n      },"
+  },
+  "gaps": "max_context_length is described only as 'supported by the model' (no 'trained'); loaded_context_length (v0) is undocumented and context_length vs parallel is not explained; v1 and v0 listings coexist with different shapes; no max output, modality list or price; no local instance was available for a live response."
+}

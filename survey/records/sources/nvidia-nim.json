@@ -1,0 +1,102 @@
+{
+  "slug": "nvidia-nim",
+  "name": "NVIDIA NIM (hosted API catalog and self-hosted NIM containers)",
+  "kind": "vendor",
+  "kind_note": "integrate.api.nvidia.com is the hosted vendor API; the NIM container is a runner",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET /v1/models on https://integrate.api.nvidia.com (hosted catalog); GET /v1/models/{id} returns the same item",
+    "auth": "none",
+    "auth_note": "Live curl with no Authorization header returned HTTP 200 and 33 items. The response has Vary: Authorization, so a keyed call may list more; not tested (no credentials used).",
+    "url": "https://integrate.api.nvidia.com/v1/models",
+    "quote": "{\"object\":\"list\",\"data\":[{\"id\":\"bigcode/starcoder2-15b\",\"object\":\"model\",\"created\":735790403,\"owned_by\":\"bigcode\"}"
+  },
+  "listing_also": {
+    "endpoint": "GET /v1/models on a self-hosted NIM container (http://localhost:8000)",
+    "auth": "none shown in the docs example",
+    "auth_url": "https://docs.nvidia.com/nim/large-language-models/2.1.7/reference/api-reference.md",
+    "auth_quote": "curl -s http://localhost:8000/v1/models",
+    "url": "https://docs.nvidia.com/nim/large-language-models/2.1.7/reference/api-reference.md",
+    "quote": "List models currently loaded and available for inference.",
+    "engine_url": "https://docs.nvidia.com/nim/large-language-models/2.1.7/reference/api-reference.md",
+    "engine_quote": "The inference engine in the container image, vLLM or SGLang, serves these"
+  },
+  "context": {
+    "endpoint": "GET https://integrate.api.nvidia.com/v1/models (hosted)",
+    "path": "data[].context_window",
+    "meaning": "unknown",
+    "url": "https://integrate.api.nvidia.com/v1/models",
+    "quote": "\"context_window\":1048576,\"model_type\":\"vlm\",\"supports_structured_output\":true,\"supports_thinking\":true,\"supports_tools\":true",
+    "present_on": "1 of 33 items in the keyless list (moonshotai/kimi-k3.1-pro); GET /v1/models/moonshotai/kimi-k3.1-pro returns the same item",
+    "note": "No vendor page found that defines context_window (web search for the field names returned nothing; the docs.api.nvidia.com page is JS-rendered).",
+    "also": [
+      {
+        "endpoint": "GET /v1/models on a self-hosted NIM container",
+        "path": "data[].max_model_len",
+        "meaning": "unknown",
+        "scope": "NVIDIA NIM for Llama 3.1 NemoGuard 8B ContentSafety API reference: field exists in ModelCard",
+        "url": "https://docs.nvidia.com/nim/llama-3-1-nemoguard-8b-contentsafety/api-reference/show-available-models-v-1-models-get.md",
+        "quote": "- `max_model_len` (integer, optional, nullable)"
+      },
+      {
+        "endpoint": "GET /v1/models/{model_id} on the Alpamayo NIM",
+        "path": "max_model_len",
+        "meaning": "total",
+        "scope": "NVIDIA's own sentence, for the Alpamayo NIM only",
+        "url": "https://docs.nvidia.com/nim/alpamayo/api-reference/retrieve-model-v-1-models-model-id-get.md",
+        "quote": "- `max_model_len` (integer, optional) — VLM context limit in tokens (NIM_ALPAMAYO_MAX_MODEL_LEN), covering image tokens, prompt, and generated text."
+      },
+      {
+        "endpoint": "GET /v1/models on the vLLM engine inside NIM LLM",
+        "path": "data[].max_model_len",
+        "meaning": "total",
+        "scope": "engine docstring; the NIM LLM 2.1.7 page defers to vLLM or SGLang for the /v1/models schema",
+        "url": "https://raw.githubusercontent.com/vllm-project/vllm/f24e97640356ba19c74d9f6ffb838268d61c1333/vllm/config/model.py",
+        "quote": "Model context length (prompt and output). If unspecified, will be",
+        "card_url": "https://raw.githubusercontent.com/vllm-project/vllm/f24e97640356ba19c74d9f6ffb838268d61c1333/vllm/entrypoints/serve/engine/protocol.py",
+        "card_quote": "max_model_len: int | None = None"
+      },
+      {
+        "endpoint": "NIM LLM environment variable NIM_MAX_MODEL_LEN (configuration, not a response field)",
+        "path": "NIM_MAX_MODEL_LEN",
+        "meaning": "served",
+        "scope": "NVIDIA NIM LLM 2.1.7 docs: the configured context window, default taken from the model config",
+        "url": "https://docs.nvidia.com/nim/large-language-models/2.1.7/reference/environment-variables.md",
+        "quote": "Overrides the maximum sequence length (context window) for the model."
+      }
+    ]
+  },
+  "max_output": {
+    "path": null,
+    "absent_in": "https://integrate.api.nvidia.com/v1/models",
+    "quote": "{\"id\":\"moonshotai/kimi-k3.1-pro\",\"object\":\"model\",\"created\":735790403,\"owned_by\":\"moonshotai\",\"context_window\":1048576,\"model_type\":\"vlm\",\"supports_structured_output\":true,\"supports_thinking\":true,\"supports_tools\":true}",
+    "note": "The item above is the fullest one in the 33-item hosted list. The self-hosted ModelCard fields are id, object, created, owned_by, root, parent, max_model_len, permission (my reading of the NemoGuard API reference); no output limit.",
+    "also_absent_in": "https://docs.nvidia.com/nim/llama-3-1-nemoguard-8b-contentsafety/api-reference/show-available-models-v-1-models-get.md",
+    "also_quote": "- `max_model_len` (integer, optional, nullable)"
+  },
+  "input_modalities": {
+    "path": null,
+    "absent_in": "https://integrate.api.nvidia.com/v1/models",
+    "quote": "{\"id\":\"moonshotai/kimi-k3.1-pro\",\"object\":\"model\",\"created\":735790403,\"owned_by\":\"moonshotai\",\"context_window\":1048576,\"model_type\":\"vlm\",\"supports_structured_output\":true,\"supports_thinking\":true,\"supports_tools\":true}",
+    "note": "No modality list. model_type vlm on one item is the only hint."
+  },
+  "capabilities": {
+    "endpoint": "GET https://integrate.api.nvidia.com/v1/models (hosted)",
+    "path": "data[].supports_tools, data[].supports_thinking, data[].supports_structured_output, data[].model_type",
+    "meaning": "boolean flags for tools, thinking (reasoning) and structured output, plus a model type tag; present on 1 of 33 items. One other item has supported_endpoints.",
+    "url": "https://integrate.api.nvidia.com/v1/models",
+    "quote": "\"model_type\":\"vlm\",\"supports_structured_output\":true,\"supports_thinking\":true,\"supports_tools\":true",
+    "also_quote": "{\"supported_endpoints\":[\"/v1/decisions\",\"/v1/systemone\"],\"id\":\"perplexity-ai/pplx-decider-v1.3\",\"object\":\"model\",\"created\":735790403,\"owned_by\":\"perplexity-ai\"}"
+  },
+  "price": {
+    "path": null,
+    "absent_in": "https://integrate.api.nvidia.com/v1/models",
+    "quote": "{\"id\":\"moonshotai/kimi-k3.1-pro\",\"object\":\"model\",\"created\":735790403,\"owned_by\":\"moonshotai\",\"context_window\":1048576,\"model_type\":\"vlm\",\"supports_structured_output\":true,\"supports_thinking\":true,\"supports_tools\":true}"
+  },
+  "sample": {
+    "url": "https://integrate.api.nvidia.com/v1/models",
+    "kind": "live response, raw substrings (HTTP 200, no key, 2026-12-11)",
+    "excerpt": "{\"object\":\"list\",\"data\":[{\"id\":\"bigcode/starcoder2-15b\",\"object\":\"model\",\"created\":735790403,\"owned_by\":\"bigcode\"}\n{\"id\":\"moonshotai/kimi-k3.1-pro\",\"object\":\"model\",\"created\":735790403,\"owned_by\":\"moonshotai\",\"context_window\":1048576,\"model_type\":\"vlm\",\"supports_structured_output\":true,\"supports_thinking\":true,\"supports_tools\":true}\n{\"supported_endpoints\":[\"/v1/decisions\",\"/v1/systemone\"],\"id\":\"perplexity-ai/pplx-decider-v1.3\",\"object\":\"model\",\"created\":735790403,\"owned_by\":\"perplexity-ai\"}"
+  },
+  "gaps": "Hosted list is keyless and may be a subset (Vary: Authorization): 33 items, only 1 with context_window, model_type and supports_*, and no vendor doc found for those fields. Self-hosted NIM publishes max_model_len per NVIDIA's docs for the NemoGuard and Alpamayo NIMs; the NIM LLM 2.1.7 page defers the schema to vLLM or SGLang and to /docs on the container, and I ran no container. No max output, modality list or price in either surface."
+}

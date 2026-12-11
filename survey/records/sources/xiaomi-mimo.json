@@ -1,0 +1,39 @@
+{
+  "slug": "xiaomi-mimo",
+  "name": "Xiaomi MiMo API Open Platform",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET https://api.xiaomimimo.com/v1/models",
+    "auth": "api-key",
+    "url": "https://mimo.mi.com/docs/en-US/api/model/list-models-get.md",
+    "quote": "An array of model objects.",
+    "note": "Page accepts either header: 'api-key: $MIMO_API_KEY' or 'Authorization: Bearer $MIMO_API_KEY'. Unauthenticated live GET returned HTTP 401 invalid_key on 2026-12-11. Documented model object children: id, object, owned_by."
+  },
+  "context": {
+    "absent_in": "https://mimo.mi.com/docs/en-US/api/model/list-models-get.md",
+    "quote": "The organization that owns the model."
+  },
+  "max_output": {
+    "absent_in": "https://mimo.mi.com/docs/en-US/api/model/list-models-get.md",
+    "quote": "The organization that owns the model."
+  },
+  "input_modalities": {
+    "absent_in": "https://mimo.mi.com/docs/en-US/api/model/list-models-get.md",
+    "quote": "The organization that owns the model."
+  },
+  "capabilities": {
+    "absent_in": "https://mimo.mi.com/docs/en-US/api/model/list-models-get.md",
+    "quote": "The organization that owns the model."
+  },
+  "price": {
+    "absent_in": "https://mimo.mi.com/docs/en-US/api/model/list-models-get.md",
+    "quote": "The organization that owns the model."
+  },
+  "sample": {
+    "url": "https://api.xiaomimimo.com/v1/models",
+    "excerpt": "{\n    \"error\": {\n        \"message\": \"Invalid API Key\",\n        \"param\": \"Please provide valid API Key\",\n        \"code\": \"401\",\n        \"type\": \"invalid_key\"\n    }\n}",
+    "note": "Unauthenticated live request (HTTP 401), not a listing. The docs page has a field schema but no example listing response."
+  },
+  "gaps": "GET /v1/models documents only id, object, owned_by (no live listing seen, key required). Limits are only in docs prose tables: https://mimo.mi.com/docs/en-US/quick-start/summary/model.md says 'Context Window: 1M' and 'Maximum Output: 128K' for mimo-v2.6-pro, mimo-v2.6-flash and mimo-v2.6-pro-ultraspeed, with capability bullets (Full-modal Understanding, Deep Thinking, Function Call, Structured Output, Web Search), and prices are in https://mimo.mi.com/docs/en-US/price/pay-as-you-go.md; those pages do not say whether 1M is input-only or total."
+}

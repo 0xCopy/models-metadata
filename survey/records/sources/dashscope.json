@@ -1,0 +1,62 @@
+{
+  "slug": "dashscope",
+  "name": "Alibaba Cloud Model Studio (DashScope)",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1/models",
+    "auth": "api-key",
+    "url": "https://www.alibabacloud.com/help/en/model-studio/list-models.md",
+    "quote": "Query the models available on Model Studio, filter them by conditions such as model provider, modal type, model capabilities, and deployment mode, and obtain information such as model pricing and context length."
+  },
+  "listing_compat": {
+    "endpoint": "GET /compatible-mode/v1/models",
+    "unverified": true,
+    "tried": [
+      "https://www.alibabacloud.com/help/en/model-studio/compatibility-of-openai-with-dashscope.md",
+      "https://help.aliyun.com/zh/model-studio/compatibility-of-openai-with-dashscope.md",
+      "https://docs.modelstudio.console.alibabacloud.com/llms.txt",
+      "https://dashscope-intl.aliyuncs.com/compatible-mode/v1/models"
+    ]
+  },
+  "context": {
+    "endpoint": "GET .../api/v1/models",
+    "path": "output.models[].model_info.context_window",
+    "meaning": "total",
+    "url": "https://www.alibabacloud.com/help/en/model-studio/list-models.md",
+    "quote": "`context_window` (Integer): The total context window length"
+  },
+  "max_output": {
+    "endpoint": "GET .../api/v1/models",
+    "path": "output.models[].model_info.max_output_tokens",
+    "meaning": "unknown",
+    "url": "https://www.alibabacloud.com/help/en/model-studio/list-models.md",
+    "quote": "`max_output_tokens` (Integer): The maximum number of output tokens"
+  },
+  "input_modalities": {
+    "endpoint": "GET .../api/v1/models",
+    "path": "output.models[].inference_metadata.request_modality",
+    "meaning": "unknown",
+    "url": "https://www.alibabacloud.com/help/en/model-studio/list-models.md",
+    "quote": "The input modality. Valid values are `Text`, `Image`, `Audio`, and `Video`."
+  },
+  "capabilities": {
+    "endpoint": "GET .../api/v1/models",
+    "path": "output.models[].features; output.models[].capabilities",
+    "meaning": "unknown",
+    "url": "https://www.alibabacloud.com/help/en/model-studio/list-models.md",
+    "quote": "The list of capabilities supported by the model. The values are the same as those of the request parameter `features`."
+  },
+  "price": {
+    "endpoint": "GET .../api/v1/models",
+    "path": "output.models[].prices[].prices[] (type, price, price_unit, price_name)",
+    "meaning": "unknown",
+    "url": "https://www.alibabacloud.com/help/en/model-studio/list-models.md",
+    "quote": "`price_unit`: Unit, such as per million tokens."
+  },
+  "sample": {
+    "url": "https://www.alibabacloud.com/help/en/model-studio/list-models.md",
+    "excerpt": "            {\n                \"type\": \"output_token\",\n                \"price\": \"8\",\n                \"price_unit\": \"per million tokens\",\n                \"price_name\": \"Output\"\n            }\n        ],\n        \"range_name\": \"Default\"\n    }\n],\n\"published_time\": \"2025-11-11 12:00:00\",\n\"inference_metadata\": {\n    \"response_modality\": [\n        \"Text\"\n    ],\n    \"request_modality\": [\n        \"Text\"\n    ]\n},\n\"model_info\": {\n    \"context_window\": 131072,\n    \"max_input_tokens\": 130048,\n    \"max_output_tokens\": 16384,\n    \"max_reasoning_tokens\": null\n}"
+  },
+  "gaps": "OpenAI-compatible GET /compatible-mode/v1/models has no vendor doc I could find and returns 401 without a key, so its fields are unverified (see listing_compat); the native list is a per-region workspace host and needs a key, so the sample is the docs example, not a live reply; in that example context_window 131072, max_input_tokens 130048 and max_output_tokens 16384 are separate fields (input + output > context); price has no currency field; function-calling is listed in features[] while Reasoning, VU and TG are listed in capabilities[]."
+}

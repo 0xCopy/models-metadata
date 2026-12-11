@@ -21,3 +21,5 @@
 - Issue: https://github.com/anthropics/claude-code/issues/115181
 - Example branch (draft PR creation permission-blocked for this token):
   https://github.com/jnorthrup/claude-code/tree/models-metadata
+
+- Fixture status: facts.json had been committed empty; restored to the last good bytes (ac53262).

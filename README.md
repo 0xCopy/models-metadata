@@ -1,11 +1,14 @@
 # models-metadata
 
-The OpenAI-compatible `GET /v1/models` endpoint tells clients which models exist, but not reliably how to use them. This spec lets hosts publish the context they actually serve, which temperature settings they accept, what requests cost, and how many can run in parallel.
+The OpenAI-compatible `GET /v1/models` endpoint tells clients which models exist. Most of the 48 model-list APIs and runners we read already publish a context size in a listing, a model-info call or a registry file: 38 of them, under 15 different spellings ([survey](survey/hosts.md), read 2026-12-11). For 20 of those 38 the reference page we read does not say what the number counts. The other 18 say prompt plus output, prompt only, the window being served, the trained maximum, or the model's maximum.
+
+This spec is an optional layer for what a flat field cannot carry: the context a route actually serves, which temperature settings it accepts, what requests cost, and how many can run in parallel. A host that already publishes a plain field keeps it: the descriptor is added beside the host's own members and never replaces them ([contract](integrations/CONTRACT.md)).
 
 ![Before: GET /v1/models finds a model but leaves usage questions unanswered. With the spec: the same listing tells clients how much context fits, whether temperature is accepted, what tokens cost, and how many requests can run at once.](docs/listing.gif)
 
 Hosts and clients get one shared format and code generators for both sides, so clients can budget tokens, choose supported settings, estimate cost, and schedule requests without guessing at provider-specific fields. See the [host and client contract](integrations/CONTRACT.md) and the [Arazzo 1.1](https://spec.openapis.org/arazzo/v1.1.0.html) workflows over the OpenAPI descriptions providers already publish.
 
+- Survey: [what 48 model-list APIs publish about context size](survey/hosts.md) and [how 18 repositories read it](survey/readers.md)
 - Specification: [spec/profile.md](spec/profile.md)
 - Cost model: [spec/cost-model.md](spec/cost-model.md)
 - Schemas: [facts](schemas/facts.v0.json), [benchmarks](schemas/benchmarks.v0.json), [listing extension](schemas/listing.v0.json)

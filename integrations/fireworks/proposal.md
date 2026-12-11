@@ -15,3 +15,5 @@
 
 - Issue: https://github.com/fw-ai-external/cookbook/issues/763
 - Draft PR: https://github.com/fw-ai-external/cookbook/pull/762
+
+- Fixture status: illustrative. Nothing in `server/facts.json` was read from the vendor: context and output are a shape example, marked `basis: assumed`. The capability, reasoning, modality and knowledge-cutoff sections that had been copied from the worked example were removed.

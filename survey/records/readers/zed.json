@@ -1,0 +1,293 @@
+{
+  "slug": "zed",
+  "repo": "zed-industries/zed",
+  "sha": "9d8742092a526bc4ed23267ffca6d72cbbd701bf",
+  "language": "Rust",
+  "retrieved": "2026-12-11",
+  "asks_endpoint": {
+    "yes": true,
+    "scope": "yes for the dedicated local-runtime providers (llama.cpp, Ollama, LM Studio) and some hosted gateways; NO for the generic openai_compatible provider, which only reads settings",
+    "endpoints": [
+      "GET /v1/models + GET /props (llama.cpp)",
+      "GET /api/tags + POST /api/show (Ollama)",
+      "GET /models (LM Studio, default base /api/v0)",
+      "GET /models?include_mappings=true (Vercel AI Gateway)"
+    ],
+    "fields_read": [
+      "meta.n_ctx",
+      "meta.n_ctx_train",
+      "default_generation_settings.n_ctx",
+      "num_ctx (parameters)",
+      "model_info.<arch>.context_length",
+      "max_context_length",
+      "loaded_context_length",
+      "context_window",
+      "max_tokens"
+    ],
+    "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/crates/llama_cpp/src/llama_cpp.rs#L495-L502",
+    "quote": "let uri = format!(\"{api_url}/v1/models\");",
+    "not_read": [
+      "max_model_len",
+      "context_length at listing top level",
+      "context_window for openai_compatible"
+    ],
+    "openai_compatible_asks": false,
+    "per_provider": [
+      {
+        "file": "crates/llama_cpp/src/llama_cpp.rs",
+        "lines": "495-502",
+        "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/crates/llama_cpp/src/llama_cpp.rs#L495-L502",
+        "quote": "let uri = format!(\"{api_url}/v1/models\");",
+        "provider": "llama.cpp",
+        "endpoint": "GET {api_url}/v1/models",
+        "fields_read": [
+          "data[].id",
+          "data[].meta.n_ctx",
+          "data[].meta.n_ctx_train"
+        ]
+      },
+      {
+        "file": "crates/llama_cpp/src/llama_cpp.rs",
+        "lines": "543-548",
+        "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/crates/llama_cpp/src/llama_cpp.rs#L543-L548",
+        "quote": "None => format!(\"{api_url}/props\"),",
+        "provider": "llama.cpp",
+        "endpoint": "GET {api_url}/props[?model=<id>] (loaded models only in router mode)",
+        "fields_read": [
+          "default_generation_settings.n_ctx (must be > 0)"
+        ]
+      },
+      {
+        "file": "crates/ollama/src/ollama.rs",
+        "lines": "353-359",
+        "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/crates/ollama/src/ollama.rs#L353-L359",
+        "quote": "let uri = format!(\"{api_url}/api/tags\");",
+        "provider": "ollama",
+        "endpoint": "GET {api_url}/api/tags (model names)",
+        "fields_read": [
+          "models[].name"
+        ]
+      },
+      {
+        "file": "crates/ollama/src/ollama.rs",
+        "lines": "387-394",
+        "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/crates/ollama/src/ollama.rs#L387-L394",
+        "quote": "let uri = format!(\"{api_url}/api/show\");",
+        "provider": "ollama",
+        "endpoint": "POST {api_url}/api/show per model",
+        "fields_read": [
+          "parameters (num_ctx line)",
+          "model_info[general.architecture]",
+          "model_info[<arch>.context_length]"
+        ]
+      },
+      {
+        "file": "crates/lmstudio/src/lmstudio.rs",
+        "lines": "318-325",
+        "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/crates/lmstudio/src/lmstudio.rs#L318-L325",
+        "quote": "let uri = format!(\"{api_url}/models\");",
+        "provider": "lmstudio",
+        "endpoint": "GET {api_url}/models, default api_url http://localhost:1234/api/v0 (lmstudio.rs:14)",
+        "fields_read": [
+          "data[].max_context_length",
+          "data[].loaded_context_length"
+        ]
+      },
+      {
+        "file": "crates/language_models/src/provider/vercel_ai_gateway.rs",
+        "lines": "498-504",
+        "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/crates/language_models/src/provider/vercel_ai_gateway.rs#L498-L504",
+        "quote": "let uri = format!(\"{api_url}/models?include_mappings=true\");",
+        "provider": "vercel_ai_gateway",
+        "endpoint": "GET {api_url}/models?include_mappings=true",
+        "fields_read": [
+          "data[].context_window",
+          "data[].max_tokens"
+        ]
+      },
+      {
+        "file": "crates/language_models/src/provider/open_ai_compatible.rs",
+        "lines": "84-87",
+        "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/crates/language_models/src/provider/open_ai_compatible.rs#L84-L87",
+        "quote": "&self.state.read(cx).settings.available_models",
+        "provider": "openai_compatible",
+        "endpoint": "none",
+        "fields_read": []
+      }
+    ]
+  },
+  "user_override": {
+    "setting": "language_models.openai_compatible.<provider-id>.available_models[].max_tokens (required, settings.json or the Add Provider form); language_models.llama.cpp.context_window and language_models.ollama.context_window (all models), or per-model max_tokens in available_models",
+    "permalink_or_docs_url": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/docs/src/ai/use-api-access.md#L473",
+    "quote": "Look for `Add Provider` in the LLM Providers section and fill in the provider name, API URL, model ID, and context window.",
+    "also": [
+      {
+        "file": "docs/src/ai/use-api-access.md",
+        "lines": "477-494",
+        "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/docs/src/ai/use-api-access.md#L477-L494",
+        "quote": "\"max_tokens\": 128000",
+        "note": "settings.json shape for openai_compatible"
+      },
+      {
+        "file": "docs/src/ai/use-a-local-model.md",
+        "lines": "61",
+        "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/docs/src/ai/use-a-local-model.md#L61",
+        "quote": "Zed uses the context length the server reports (`/props`). Override it for all models with `context_window`, or per model with `max_tokens` in `available_models`:",
+        "note": "llama.cpp override"
+      },
+      {
+        "file": "docs/src/ai/use-a-local-model.md",
+        "lines": "119",
+        "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/docs/src/ai/use-a-local-model.md#L119",
+        "quote": "Zed requests to Ollama include context length as the `num_ctx` parameter. By default, Zed uses `4096` tokens.",
+        "note": "Ollama override and default"
+      }
+    ]
+  },
+  "context_resolution": [
+    {
+      "case": "custom endpoint (openai_compatible): user must type the window",
+      "file": "crates/settings_content/src/language_model.rs",
+      "lines": "457-466",
+      "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/crates/settings_content/src/language_model.rs#L457-L466",
+      "quote": "pub max_tokens: u64,",
+      "behavior": "OpenAiCompatibleAvailableModel.max_tokens is a plain u64: not Option, no serde default, so a model entry without it does not deserialize (inferred from the type; not executed)."
+    },
+    {
+      "case": "custom endpoint (openai_compatible): value goes straight to the model",
+      "file": "crates/language_models/src/provider/open_ai_compatible.rs",
+      "lines": "89-118",
+      "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/crates/language_models/src/provider/open_ai_compatible.rs#L89-L118",
+      "quote": "model.max_tokens,",
+      "behavior": "language_model() passes the typed setting into LanguageModel::new as max_token_count; nothing is probed or adjusted."
+    },
+    {
+      "case": "custom endpoint (openai_compatible): model list comes from settings only",
+      "file": "crates/language_models/src/provider/open_ai_compatible.rs",
+      "lines": "84-87",
+      "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/crates/language_models/src/provider/open_ai_compatible.rs#L84-L87",
+      "quote": "&self.state.read(cx).settings.available_models",
+      "behavior": "The provider's models are exactly settings.available_models; open_ai_compatible.rs and api_compatible.rs contain no fetch_models/list_models/get_models call (rg over both files, 0 hits)."
+    },
+    {
+      "case": "custom endpoint: documented as required",
+      "file": "docs/src/ai/use-api-access.md",
+      "lines": "473",
+      "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/docs/src/ai/use-api-access.md#L473",
+      "quote": "Look for `Add Provider` in the LLM Providers section and fill in the provider name, API URL, model ID, and context window.",
+      "behavior": "The docs tell the user to supply the context window when adding an OpenAI-compatible provider."
+    },
+    {
+      "case": "custom endpoint: Add Provider form prefill",
+      "file": "crates/settings_ui/src/pages/llm_providers_page.rs",
+      "lines": "594",
+      "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/crates/settings_ui/src/pages/llm_providers_page.rs#L594",
+      "quote": "max_tokens: new_input(\"Max Tokens\", Some(\"200000\"), false, window, cx),",
+      "behavior": "The form pre-fills Max Tokens with 200000; it is a UI default the user can edit, not a runtime fallback."
+    },
+    {
+      "case": "custom endpoint: Add Provider form validation",
+      "file": "crates/settings_ui/src/pages/llm_providers_page.rs",
+      "lines": "1283",
+      "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/crates/settings_ui/src/pages/llm_providers_page.rs#L1283",
+      "quote": "max_tokens: parse_u64_field(&model.max_tokens, \"Max Tokens\")?,",
+      "behavior": "The form refuses to save unless Max Tokens parses as a number."
+    },
+    {
+      "case": "catalog model (built-in OpenAI)",
+      "file": "crates/open_ai/src/open_ai.rs",
+      "lines": "233-260",
+      "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/crates/open_ai/src/open_ai.rs#L233-L260",
+      "quote": "Self::SixPointOneSol => 1_050_000,",
+      "behavior": "Built-in OpenAI models carry hard-coded windows in Model::max_token_count; no endpoint is asked."
+    },
+    {
+      "case": "catalog model: user entries under the built-in provider",
+      "file": "crates/open_ai/src/open_ai.rs",
+      "lines": "258",
+      "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/crates/open_ai/src/open_ai.rs#L258",
+      "quote": "Self::Custom { max_tokens, .. } => *max_tokens,",
+      "behavior": "A settings entry under the built-in openai provider becomes Model::Custom and returns its typed max_tokens."
+    },
+    {
+      "case": "local runtime: llama.cpp precedence",
+      "file": "crates/language_models/src/provider/llama_cpp.rs",
+      "lines": "448-453",
+      "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/crates/language_models/src/provider/llama_cpp.rs#L448-L453",
+      "quote": ".or_else(|| entry.meta.as_ref().and_then(|meta| meta.n_ctx))",
+      "behavior": "max_tokens = /props default_generation_settings.n_ctx if present, else /v1/models meta.n_ctx, else meta.n_ctx_train, else ASSUMED_UNLOADED_CONTEXT."
+    },
+    {
+      "case": "unknown fallback: llama.cpp unloaded router model",
+      "file": "crates/language_models/src/provider/llama_cpp.rs",
+      "lines": "50",
+      "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/crates/language_models/src/provider/llama_cpp.rs#L50",
+      "quote": "const ASSUMED_UNLOADED_CONTEXT: u64 = 131_072;",
+      "behavior": "Value used when neither /props nor the listing reports a window."
+    },
+    {
+      "case": "unknown fallback: llama.cpp Model::new",
+      "file": "crates/llama_cpp/src/llama_cpp.rs",
+      "lines": "17",
+      "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/crates/llama_cpp/src/llama_cpp.rs#L17",
+      "quote": "const DEFAULT_CONTEXT_LENGTH: u64 = 4096;",
+      "behavior": "llama_cpp::Model::new uses 4096 when called with max_tokens None (line 44)."
+    },
+    {
+      "case": "local runtime: Ollama window",
+      "file": "crates/ollama/src/ollama.rs",
+      "lines": "284",
+      "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/crates/ollama/src/ollama.rs#L284",
+      "quote": "let context_length = num_ctx.or(context_length);",
+      "behavior": "From POST /api/show: a num_ctx line in the parameters field wins over model_info.<arch>.context_length."
+    },
+    {
+      "case": "unknown fallback: Ollama",
+      "file": "crates/ollama/src/ollama.rs",
+      "lines": "28-31",
+      "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/crates/ollama/src/ollama.rs#L28-L31",
+      "quote": "const DEFAULT_TOKENS: u64 = 4096;",
+      "behavior": "get_max_tokens ignores the name and returns 4096 when /api/show gave no window."
+    },
+    {
+      "case": "local runtime: Ollama sends the window as num_ctx",
+      "file": "crates/language_models/src/provider/ollama.rs",
+      "lines": "410-411",
+      "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/crates/language_models/src/provider/ollama.rs#L410-L411",
+      "quote": "num_ctx: Some(config.max_tokens),",
+      "behavior": "The resolved max_tokens is also what Zed asks Ollama to allocate."
+    },
+    {
+      "case": "local runtime: LM Studio window",
+      "file": "crates/language_models/src/provider/lmstudio.rs",
+      "lines": "104-114",
+      "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/crates/language_models/src/provider/lmstudio.rs#L104-L114",
+      "quote": ".loaded_context_length",
+      "behavior": "max_tokens = loaded_context_length, else max_context_length, from LM Studio's model listing."
+    },
+    {
+      "case": "unknown fallback: LM Studio",
+      "file": "crates/lmstudio/src/lmstudio.rs",
+      "lines": "37",
+      "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/crates/lmstudio/src/lmstudio.rs#L37",
+      "quote": "max_tokens: max_tokens.unwrap_or(2048),",
+      "behavior": "LM Studio models default to 2048 when the listing has neither field."
+    },
+    {
+      "case": "hosted gateway: Vercel AI Gateway listing",
+      "file": "crates/language_models/src/provider/vercel_ai_gateway.rs",
+      "lines": "587",
+      "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/crates/language_models/src/provider/vercel_ai_gateway.rs#L587",
+      "quote": "max_tokens: model.context_window.or(model.max_tokens).unwrap_or(128_000),",
+      "behavior": "Here a hosted gateway's listing is read with 128000 as the fallback; the other 128000 literals under crates/language_models/src/provider are output limits or test and fixture values."
+    },
+    {
+      "case": "window feeds compaction",
+      "file": "docs/src/ai/agent-settings.md",
+      "lines": "60",
+      "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/docs/src/ai/agent-settings.md#L60",
+      "quote": "Automatic compaction is enabled by default and runs when the thread reaches `90%` of the model's context window.",
+      "behavior": "The window is the denominator for the default 90 percent compaction trigger."
+    }
+  ]
+}

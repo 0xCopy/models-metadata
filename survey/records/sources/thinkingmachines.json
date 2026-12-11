@@ -1,0 +1,55 @@
+{
+  "slug": "thinkingmachines",
+  "name": "Thinking Machines Lab Tinker",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET https://tinker-docs.thinkingmachines.ai/tinker/models.json",
+    "auth": "none",
+    "url": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/index.md",
+    "quote": "The data behind them is published as JSON alongside this page, and those files are the stable interface for scripts (the tables' HTML is presentational and may change):",
+    "note": "Docs-site static JSON, no key (live 200, 41 objects on 2026-12-11), one object per model-and-context variant, key tinker_id. serverless.json in the same folder lists the Tinker Serving table. Service API: GET https://tinker.thinkingmachines.dev/services/tinker-prod/api/v1/get_server_capabilities needs an X-Api-Key (unauthenticated live GET returned 401 with detail 'X-Api-Key token is empty') and returns supported_models[] {model_name, max_context_length, trainable, sampleable} per the SDK type https://tinker-docs.thinkingmachines.ai/tinker/api-reference/types/supportedmodel/ . The OpenAI-compatible GET /models lists only up to 20 of the caller's own models that have a sampler checkpoint."
+  },
+  "context": {
+    "endpoint": "GET https://tinker-docs.thinkingmachines.ai/tinker/models.json",
+    "path": "[].context",
+    "meaning": "unknown",
+    "url": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/index.md",
+    "quote": "Maximum sequence length.",
+    "note": "String label ('32K', '64K', '128K', '256K'), not an integer. The doc says models with a :peft: suffix support extended context and that a name like '64K train / 1M sample' gives the training limit first and the sampling limit second (Inkling 2 Mini/Small rows show context 64K or 256K while sampling goes to 1M). Authenticated alternative: get_server_capabilities supported_models[].max_context_length, integer tokens, 'The maximum context length (in tokens) supported by this model.' (not fetched live)."
+  },
+  "max_output": {
+    "absent_in": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/index.md",
+    "quote": "One object per model with `name`, `tinker_id`, `context`, `size`, `params`, `arch`, `type`, `url`, and per-million-token prices `prefill`, `cached_prefill`, `sample`, `train`"
+  },
+  "input_modalities": {
+    "endpoint": "GET https://tinker-docs.thinkingmachines.ai/tinker/models.json",
+    "path": "[].type",
+    "meaning": "unknown",
+    "url": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/index.md",
+    "quote": "Vision-language models that accept images alongside text.",
+    "note": "Free-text label, not a modality list: Base | Reasoning | Hybrid, optionally with '+ Audio' and/or '+ Vision' suffixes (live values include 'Hybrid + Vision', 'Hybrid + Audio + Vision'). Doc adds: all vision models accept images through the Tinker SDK; only Inkling models accept images via the inference APIs."
+  },
+  "capabilities": {
+    "endpoint": "GET https://tinker-docs.thinkingmachines.ai/tinker/models.json",
+    "path": "[].type",
+    "meaning": "unknown",
+    "url": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/index.md",
+    "quote": "Always produce chain-of-thought before their answer.",
+    "note": "Same free-text type label: Reasoning (always thinks) | Hybrid (thinking and non-thinking modes) | Base (no chat tuning). No tools or function-calling flag anywhere in models.json."
+  },
+  "price": {
+    "endpoint": "GET https://tinker-docs.thinkingmachines.ai/tinker/models.json",
+    "path": "[].prefill",
+    "meaning": "per million tokens, $-prefixed strings",
+    "url": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/index.md",
+    "quote": "All prices are per million tokens.",
+    "note": "Also [].cached_prefill, [].sample (output), [].train, strings like '$0.374'; discounted rows add original_* fields and a note. serverless.json uses input, cached_input, output."
+  },
+  "sample": {
+    "url": "https://tinker-docs.thinkingmachines.ai/tinker/models.json",
+    "excerpt": "[\n  {\n    \"name\": \"Inkling 2 Mini (free)\",\n    \"url\": \"https://huggingface.co/thinkingmachines/Inkling-2-Mini\",\n    \"tinker_id\": \"thinkingmachines/Inkling-2-Mini:peft:65536:free\",\n    \"type\": \"Hybrid + Vision\",\n    \"arch\": \"MoE\",\n    \"size\": \"Medium\",\n    \"params\": 26400000000,\n    \"active_params\": 5400000000,\n    \"context\": \"64K\",\n    \"prefill\": \"$0.00\",\n    \"cached_prefill\": \"$0.00\",\n    \"sample\": \"$0.00\",\n    \"train\": \"$0.00\",\n    \"note\": \"1\",\n    \"note_link\": \"#free-tier-note\"\n  },",
+    "note": "Lines 1-18 of the live file, fetched 2026-12-11 with no key."
+  },
+  "gaps": "No max-output field; context is a string label, and for Inkling 2 the table figure is the training limit while sampling goes to 1M ('64K train / 1M sample'); modalities and capabilities exist only as suffixes inside the free-text type; the same model appears once per training-context variant (separate tinker_id values); the authenticated get_server_capabilities (integer max_context_length, trainable, sampleable) was not fetched live (needs key)."
+}

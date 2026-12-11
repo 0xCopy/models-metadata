@@ -1,0 +1,65 @@
+{
+  "slug": "baseten",
+  "name": "Baseten Model APIs",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET https://inference.baseten.co/v1/models",
+    "auth": "api-key",
+    "url": "https://docs.baseten.co/inference/model-apis/overview.md",
+    "quote": "List the current model catalog and metadata, including pricing, context windows, and supported features, with"
+  },
+  "context": {
+    "endpoint": "GET https://api.baseten.co/v1/model_apis",
+    "path": "items[].context_length",
+    "meaning": "unknown",
+    "url": "https://docs.baseten.co/reference/management-api/model-apis/gets-all-model-apis.md",
+    "quote": "description: The model's context window length, in tokens."
+  },
+  "max_output": {
+    "unverified": true,
+    "tried": [
+      "https://docs.baseten.co/inference/model-apis/overview.md",
+      "https://docs.baseten.co/reference/management-api/model-apis/gets-all-model-apis.md",
+      "https://docs.baseten.co/reference/inference-api/llm-openapi-spec.json",
+      "https://docs.baseten.co/_llms/documentation.txt",
+      "https://docs.baseten.co/reference/cli/baseten/model-api.md",
+      "https://inference.baseten.co/v1/models"
+    ],
+    "note": "no published response schema for inference.baseten.co/v1/models; ModelAPIV1 on the management API has no max-output field; the overview docs table has a human-readable 'Max output' column only"
+  },
+  "input_modalities": {
+    "unverified": true,
+    "tried": [
+      "https://docs.baseten.co/inference/model-apis/overview.md",
+      "https://docs.baseten.co/reference/management-api/model-apis/gets-all-model-apis.md",
+      "https://docs.baseten.co/reference/inference-api/llm-openapi-spec.json",
+      "https://docs.baseten.co/_llms/documentation.txt",
+      "https://inference.baseten.co/v1/models"
+    ],
+    "note": "no modality field in ModelAPIV1; overview docs has a human-readable Vision column and says Muse Spark Open supports audio input"
+  },
+  "capabilities": {
+    "unverified": true,
+    "tried": [
+      "https://docs.baseten.co/inference/model-apis/overview.md",
+      "https://docs.baseten.co/reference/management-api/model-apis/gets-all-model-apis.md",
+      "https://docs.baseten.co/reference/inference-api/llm-openapi-spec.json",
+      "https://docs.baseten.co/_llms/documentation.txt",
+      "https://inference.baseten.co/v1/models"
+    ],
+    "note": "overview.md says the /v1/models response includes 'supported features' but publishes no field name or path"
+  },
+  "price": {
+    "endpoint": "GET https://api.baseten.co/v1/model_apis",
+    "path": "items[].team_details[].cost_per_million_input_tokens, items[].team_details[].cost_per_million_output_tokens (deprecated top-level: items[].cost_per_million_input_tokens, items[].cost_per_million_output_tokens; items[].cost_per_million_cached_input_tokens)",
+    "meaning": "USD per million tokens ('in dollars'); number or numeric string",
+    "url": "https://docs.baseten.co/reference/management-api/model-apis/gets-all-model-apis.md",
+    "quote": "Effective cost per million input tokens, in dollars."
+  },
+  "sample": {
+    "url": "https://inference.baseten.co/v1/models",
+    "excerpt": "No Authorization header provided"
+  },
+  "gaps": "Live GET https://inference.baseten.co/v1/models returned HTTP 401 with the body shown in sample (no key), so no model payload was seen. Baseten's published inference OpenAPI (docs.baseten.co/reference/inference-api/llm-openapi-spec.json) has only /v1/chat/completions; the /v1/models response schema is not published (overview.md only says it lists 'pricing, context windows, and supported features'). The only published per-model fields are on the key-gated management API GET https://api.baseten.co/v1/model_apis: context_length and cost_per_million_* (no max-output, modality or feature field). The human docs table (inference/model-apis/overview.md) has Context / Max output columns (e.g. '1048k | 131k'; Nemotron 3.5 Super VL '1048k | 1048k'; OpenAI GPT 120B '131k | 131k') and Reasoning / Vision columns, and says 'Baseten's context and output limits for a model may differ from the limits listed on its Hugging Face model card.' Third-party client code (https://raw.githubusercontent.com/cline/cline/8a6441fd/src/core/controller/models/refreshBasetenModels.ts, lines 62-97) reads max_completion_tokens, context_length, supported_features and pricing.prompt from data[] of the live response; that is a lead only, not vendor-verified."
+}

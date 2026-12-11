@@ -1,0 +1,60 @@
+{
+  "slug": "moonshot",
+  "name": "Moonshot AI (Kimi)",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET /v1/models",
+    "auth": "api-key",
+    "url": "https://platform.kimi.ai/docs/api/list-models.md",
+    "quote": "List all currently available models, including model ID, context length, and capability flags."
+  },
+  "context": {
+    "endpoint": "GET /v1/models",
+    "path": "data[].context_length",
+    "meaning": "unknown",
+    "url": "https://platform.kimi.ai/docs/api/list-models.md",
+    "quote": "| `context_length` | integer | Maximum context length supported by the model (tokens) |"
+  },
+  "max_output": {
+    "absent_in": "https://platform.kimi.ai/docs/api/list-models.md",
+    "quote": "| `supports_reasoning` | boolean | Whether the model supports deep thinking |"
+  },
+  "input_modalities": {
+    "endpoint": "GET /v1/models",
+    "path": "data[].supports_image_in, data[].supports_video_in",
+    "meaning": "unknown",
+    "url": "https://platform.kimi.ai/docs/api/list-models.md",
+    "quote": "| `supports_image_in` | boolean | Whether the model supports image input |"
+  },
+  "capabilities": {
+    "endpoint": "GET /v1/models",
+    "path": "data[].supports_reasoning",
+    "meaning": "unknown",
+    "url": "https://platform.kimi.ai/docs/api/list-models.md",
+    "quote": "| `supports_reasoning` | boolean | Whether the model supports deep thinking |"
+  },
+  "price": {
+    "absent_in": "https://platform.kimi.ai/docs/api/list-models.md",
+    "quote": "| `supports_reasoning` | boolean | Whether the model supports deep thinking |"
+  },
+  "docs_only": {
+    "max_output": {
+      "url": "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart.md",
+      "path": "max_completion_tokens (request parameter, kimi-k3.1-pro guide only)",
+      "meaning": "served",
+      "quote": "`max_completion_tokens` defaults to 131072 and can be set up to 1048576."
+    },
+    "price": {
+      "url": "https://platform.kimi.ai/docs/pricing/chat",
+      "path": "pricing table columns Model | Input | Output | Cached Input | 5m writes | 1h writes (client-rendered; empty in the .md version)",
+      "meaning": "unknown",
+      "quote": "`kimi-k3.1-pro`}),`$2.00 / MTok`,`$10.00 / MTok`,`$0.20 / MTok`,`$2.00 / MTok`,`$4.00 / MTok`]"
+    }
+  },
+  "sample": {
+    "url": "https://platform.kimi.ai/docs/api/list-models.md",
+    "excerpt": "id:\n  type: string\n  description: Model ID\n  example: kimi-k3.1-pro\nobject:\n  type: string\n  example: model\ncreated:\n  type: integer\n  description: Creation timestamp\nowned_by:\n  type: string\n  example: moonshot\ncontext_length:\n  type: integer\n  description: Maximum context length (tokens)\nsupports_image_in:\n  type: boolean\n  description: Whether the model supports image input\nsupports_video_in:\n  type: boolean\n  description: Whether the model supports video input\nsupports_reasoning:\n  type: boolean\n  description: Whether the model supports deep thinking"
+  },
+  "gaps": "context_length is only described as 'Maximum context length supported by the model (tokens)' (total vs input not stated); no max-output, price or tools flag in GET /v1/models (docs_only: max_completion_tokens in the kimi-k3.1-pro guide, price table in the pricing page HTML); needs a key (docs warn keys from platform.kimi.ai and platform.kimi.com are not interchangeable), so the sample is the docs OpenAPI schema fragment, not a live reply."
+}

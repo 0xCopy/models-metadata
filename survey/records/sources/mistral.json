@@ -1,0 +1,129 @@
+{
+  "slug": "mistral",
+  "name": "Mistral AI",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET /v1/models",
+    "base": "https://api.mistral.ai/v1/models",
+    "auth": "api-key",
+    "url": "https://docs.mistral.ai/openapi.yaml",
+    "quote": "description: List all models available to the user.",
+    "note": "Rendered docs page: https://docs.mistral.ai/api/endpoint/models. Unauthenticated GET https://api.mistral.ai/v1/models returned HTTP 401, 'Missing or unsupported credentials'. Item schema is oneOf BaseModelCard | FTModelCard (discriminator: type)."
+  },
+  "context": {
+    "endpoint": "GET /v1/models",
+    "path": "data[].max_context_length",
+    "meaning": "unknown",
+    "meaning_note": "OpenAPI schema and rendered docs page give type integer, title 'Max Context Length', default 32768, and no description",
+    "type": "integer",
+    "url": "https://docs.mistral.ai/openapi.yaml",
+    "quote": "max_context_length: 32768",
+    "also_on": "GET /v1/models/{model_id}; FTModelCard has the same field"
+  },
+  "max_output": {
+    "path": null,
+    "absent_in": "https://docs.mistral.ai/openapi.yaml",
+    "quote": "title: BaseModelCard",
+    "fields_listed": [
+      "id",
+      "object",
+      "created",
+      "owned_by",
+      "capabilities",
+      "name",
+      "description",
+      "max_context_length",
+      "aliases",
+      "deprecation",
+      "deprecation_replacement_model",
+      "default_model_temperature",
+      "internal",
+      "billing_model_name",
+      "type",
+      "audio_transcription_capabilities",
+      "audio_speech_capabilities"
+    ]
+  },
+  "input_modalities": {
+    "path": null,
+    "absent_in": "https://docs.mistral.ai/openapi.yaml",
+    "quote": "title: BaseModelCard",
+    "fields_listed": [
+      "id",
+      "object",
+      "created",
+      "owned_by",
+      "capabilities",
+      "name",
+      "description",
+      "max_context_length",
+      "aliases",
+      "deprecation",
+      "deprecation_replacement_model",
+      "default_model_temperature",
+      "internal",
+      "billing_model_name",
+      "type",
+      "audio_transcription_capabilities",
+      "audio_speech_capabilities"
+    ],
+    "closest": "capabilities.vision, capabilities.ocr, capabilities.audio, capabilities.audio_transcription are booleans, not a modalities list"
+  },
+  "capabilities": {
+    "endpoint": "GET /v1/models",
+    "path": "data[].capabilities",
+    "meaning": "object of booleans, all default false",
+    "keys": [
+      "completion_chat",
+      "function_calling",
+      "reasoning",
+      "completion_fim",
+      "fine_tuning",
+      "vision",
+      "ocr",
+      "classification",
+      "moderation",
+      "embedding",
+      "audio",
+      "audio_transcription",
+      "audio_transcription_realtime",
+      "audio_speech",
+      "unified_resources"
+    ],
+    "url": "https://docs.mistral.ai/openapi.yaml",
+    "quote": "title: ModelCapabilities",
+    "example_quote": "completion_chat: true"
+  },
+  "price": {
+    "path": null,
+    "absent_in": "https://docs.mistral.ai/openapi.yaml",
+    "quote": "title: Billing Model Name",
+    "fields_listed": [
+      "id",
+      "object",
+      "created",
+      "owned_by",
+      "capabilities",
+      "name",
+      "description",
+      "max_context_length",
+      "aliases",
+      "deprecation",
+      "deprecation_replacement_model",
+      "default_model_temperature",
+      "internal",
+      "billing_model_name",
+      "type",
+      "audio_transcription_capabilities",
+      "audio_speech_capabilities"
+    ],
+    "closest": "billing_model_name is a string or null, not a price"
+  },
+  "sample": {
+    "url": "https://docs.mistral.ai/openapi.yaml",
+    "kind": "docs-example, lines 861-877 of the OpenAPI file (userExample for list_models_v1_models_get); a fine-tuned model card with placeholder ids; a live response needs an API key, none was used",
+    "excerpt": "                    - id: <model_id>\n                      capabilities:\n                        completion_chat: true\n                        completion_fim: false\n                        function_calling: false\n                        fine_tuning: false\n                        vision: false\n                        classification: false\n                      job: <job_id>\n                      root: open-mistral-7b\n                      object: model\n                      created: 1756746619\n                      owned_by: <owner_id>\n                      max_context_length: 32768\n                      aliases: []\n                      TYPE: fine-tuned\n                      archived: false"
+  },
+  "gaps": "max_context_length has no description so its meaning is unknown; docs example is a bare JSON array but the ModelList schema says {object, data[]}; example key is uppercase TYPE while the schema property is type; no max-output, modality or price field; no live response (key needed)."
+}

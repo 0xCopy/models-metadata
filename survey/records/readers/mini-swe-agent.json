@@ -1,0 +1,101 @@
+{
+  "slug": "mini-swe-agent",
+  "repo": "SWE-agent/mini-swe-agent",
+  "sha": "04d809ceab9df28f9adaed044884180159172930",
+  "language": "Python",
+  "retrieved": "2026-12-11",
+  "asks_endpoint": {
+    "yes": false,
+    "endpoints": [],
+    "fields_read": [],
+    "permalink": null,
+    "quote": null
+  },
+  "user_override": {
+    "setting": "litellm_model_registry in the model config (or env LITELLM_MODEL_REGISTRY_PATH): a JSON file registered into litellm; it is for cost/metadata and mini-swe-agent never reads a window from it",
+    "permalink_or_docs_url": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/models/litellm_model.py#L32-L33",
+    "quote": "litellm_model_registry: Path | str | None = os.getenv(\"LITELLM_MODEL_REGISTRY_PATH\")",
+    "docs_url": "https://mini-swe-agent.com/latest/models/local_models/",
+    "evidence": [
+      {
+        "claim": "litellm_model_registry config field, default from env LITELLM_MODEL_REGISTRY_PATH",
+        "file": "src/minisweagent/models/litellm_model.py",
+        "lines": "32-33",
+        "permalink": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/models/litellm_model.py#L32-L33",
+        "quote": "litellm_model_registry: Path | str | None = os.getenv(\"LITELLM_MODEL_REGISTRY_PATH\")"
+      },
+      {
+        "claim": "file is registered with litellm.utils.register_model",
+        "file": "src/minisweagent/models/litellm_model.py",
+        "lines": "61-62",
+        "permalink": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/models/litellm_model.py#L61-L62",
+        "quote": "litellm.utils.register_model(json.loads(Path(self.config.litellm_model_registry).read_text()))"
+      },
+      {
+        "claim": "documented ways to set it",
+        "file": "docs/models/local_models.md",
+        "lines": "136-139",
+        "permalink": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/docs/models/local_models.md#L136-L139",
+        "quote": "1. Set `LITELLM_MODEL_REGISTRY_PATH` (e.g., `mini-extra config set LITELLM_MODEL_REGISTRY_PATH /path/to/model_registry.json`)"
+      }
+    ]
+  },
+  "context_resolution": [
+    {
+      "case": "catalog model",
+      "file": "src/minisweagent/models/litellm_model.py",
+      "lines": "59-62",
+      "permalink": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/models/litellm_model.py#L59-L62",
+      "quote": "litellm.utils.register_model(json.loads(Path(self.config.litellm_model_registry).read_text()))",
+      "behavior": "No window resolution at all: the only metadata hook is registering litellm_model_registry JSON into litellm (for cost); nothing under src/minisweagent reads max_input_tokens or get_model_info."
+    },
+    {
+      "case": "catalog model",
+      "file": "docs/models/local_models.md",
+      "lines": "104-104",
+      "permalink": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/docs/models/local_models.md#L104-L104",
+      "quote": "You can override or add data from this file if it's outdated or missing your desired model by including a custom registry file.",
+      "behavior": "Docs: metadata comes from litellm model_prices_and_context_window.json; a custom registry file can add or override entries."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "docs/models/local_models.md",
+      "lines": "46-56",
+      "permalink": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/docs/models/local_models.md#L46-L56",
+      "quote": "api_base: \"https://...\"",
+      "behavior": "Custom endpoint = model_kwargs with custom_llm_provider and api_base, passed straight to litellm.completion."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "src/minisweagent/models/litellm_model.py",
+      "lines": "64-71",
+      "permalink": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/models/litellm_model.py#L64-L71",
+      "quote": "**(self.config.model_kwargs | kwargs),",
+      "behavior": "model_kwargs (including api_base) is merged into the litellm.completion call; no window or capability lookup happens."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "docs/models/local_models.md",
+      "lines": "108-125",
+      "permalink": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/docs/models/local_models.md#L108-L125",
+      "quote": "\"max_tokens\": 4096,",
+      "behavior": "Documented registry example lists max_tokens, costs, litellm_provider, mode; no max_input_tokens, and nothing in mini-swe-agent consumes one."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "src/minisweagent/models/litellm_model.py",
+      "lines": "49-57",
+      "permalink": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/models/litellm_model.py#L49-L57",
+      "quote": "litellm.exceptions.ContextWindowExceededError,",
+      "behavior": "A ContextWindowExceededError from litellm is an abort exception: no retry, no truncation, no default window."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "src/minisweagent/models/litellm_model.py",
+      "lines": "108-126",
+      "permalink": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/models/litellm_model.py#L108-L126",
+      "quote": "f\"Error calculating cost for model {self.config.model_name}: {e}, perhaps it's not registered? \"",
+      "behavior": "The only 'unknown model' behavior is about cost: an unregistered model raises RuntimeError unless cost_tracking is ignore_errors; there is no context-window warning."
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "slug": "tgi",
+  "name": "Text Generation Inference (TGI)",
+  "kind": "runner",
+  "retrieved": "2026-12-11",
+  "revision": "huggingface/text-generation-inference main @ b4adbf2f6e2e721280bd0ea5f91d70f7d033f5ed (committed 2026-03-21T11:34:22Z; openapi.json info.version 3.3.6-dev0); raw.githubusercontent.com urls are pinned to that commit. The launcher text is quoted from the vendor docs site (huggingface.co/docs/text-generation-inference/reference/launcher.md). No TGI server is installed here and no public TGI server answers without a token, so there is no live response from this lane.",
+  "listing": {
+    "endpoint": "GET /v1/models",
+    "auth": "none",
+    "url": "https://raw.githubusercontent.com/huggingface/text-generation-inference/b4adbf2f6e2e721280bd0ea5f91d70f7d033f5ed/docs/openapi.json",
+    "quote": "\"operationId\": \"openai_get_model_info\",",
+    "note": "One TGI process serves one model, so /v1/models returns a single {id, object, created, owned_by}; the limits live on GET /info. The launcher has an optional --api-key flag (no description in the docs); the OpenAPI file declares no security scheme.",
+    "shape_in_code": {
+      "url": "https://raw.githubusercontent.com/huggingface/text-generation-inference/b4adbf2f6e2e721280bd0ea5f91d70f7d033f5ed/router/src/server.rs",
+      "quote": "created: 0, // TODO: determine how to get this"
+    },
+    "auth_flag": {
+      "url": "https://raw.githubusercontent.com/huggingface/text-generation-inference/b4adbf2f6e2e721280bd0ea5f91d70f7d033f5ed/docs/source/reference/launcher.md",
+      "quote": "--api-key <API_KEY>"
+    }
+  },
+  "context": {
+    "endpoint": "GET /info",
+    "path": "max_total_tokens",
+    "meaning": "total",
+    "meaning_note": "Prompt plus generated tokens per request, as configured at launch (served). Default is derived from the model: min(max_allocatable, max_position_embeddings). Not the trained length.",
+    "url": "https://raw.githubusercontent.com/huggingface/text-generation-inference/b4adbf2f6e2e721280bd0ea5f91d70f7d033f5ed/docs/openapi.json",
+    "quote": "\"max_total_tokens\": {",
+    "meaning_source": [
+      {
+        "url": "https://huggingface.co/docs/text-generation-inference/reference/launcher.md",
+        "quote": "This is the most important value to set as it defines the \"memory budget\" of running clients requests."
+      },
+      {
+        "url": "https://huggingface.co/docs/text-generation-inference/reference/launcher.md",
+        "quote": "Default to min(max_allocatable, max_position_embeddings)"
+      }
+    ],
+    "code": {
+      "url": "https://raw.githubusercontent.com/huggingface/text-generation-inference/b4adbf2f6e2e721280bd0ea5f91d70f7d033f5ed/router/src/lib.rs",
+      "quote": "pub max_total_tokens: usize,"
+    },
+    "also": [
+      {
+        "endpoint": "GET /info",
+        "path": "max_input_tokens",
+        "meaning": "input",
+        "scope": "prompt only, per request",
+        "url": "https://raw.githubusercontent.com/huggingface/text-generation-inference/b4adbf2f6e2e721280bd0ea5f91d70f7d033f5ed/docs/openapi.json",
+        "quote": "\"max_input_tokens\": {",
+        "meaning_source": [
+          {
+            "url": "https://huggingface.co/docs/text-generation-inference/reference/launcher.md",
+            "quote": "This is the maximum allowed input length (expressed in number of tokens) for users."
+          },
+          {
+            "url": "https://huggingface.co/docs/text-generation-inference/reference/launcher.md",
+            "quote": "Default to min(max_allocatable, max_position_embeddings) - 1"
+          }
+        ],
+        "code": {
+          "url": "https://raw.githubusercontent.com/huggingface/text-generation-inference/b4adbf2f6e2e721280bd0ea5f91d70f7d033f5ed/router/src/lib.rs",
+          "quote": "pub max_input_tokens: usize,"
+        }
+      }
+    ],
+    "trained_length": {
+      "note": "Not published: max_position_embeddings appears only inside the launcher default formulas, and /info has no field for it.",
+      "url": "https://huggingface.co/docs/text-generation-inference/reference/launcher.md",
+      "quote": "Please note that some models have a finite range of sequence they can handle."
+    },
+    "parallel_slots": {
+      "n_ctx_is_split": false,
+      "explanation": "Both numbers are per-request budgets; the launcher says the budget is memory per request and that a larger value makes batching less effective. No slot concept is documented.",
+      "evidence": [
+        {
+          "url": "https://huggingface.co/docs/text-generation-inference/reference/launcher.md",
+          "quote": "The larger this value, the larger amount each request will be in your RAM and the less effective batching can be."
+        }
+      ]
+    }
+  },
+  "max_output": {
+    "absent_in": "https://raw.githubusercontent.com/huggingface/text-generation-inference/b4adbf2f6e2e721280bd0ea5f91d70f7d033f5ed/router/src/lib.rs",
+    "quote": "pub docker_label: Option<&'static str>,",
+    "note": "That is the last field of the Info struct returned by GET /info; there is no output cap field. The output budget is whatever remains of max_total_tokens after the prompt (max_new_tokens is a request parameter).",
+    "derivation": {
+      "url": "https://huggingface.co/docs/text-generation-inference/reference/launcher.md",
+      "quote": "with a value of `1512` users can send either a prompt of `1000` and ask for `512` new tokens, or send a prompt of `1` and ask for `1511` max_new_tokens."
+    }
+  },
+  "input_modalities": {
+    "absent_in": "https://raw.githubusercontent.com/huggingface/text-generation-inference/b4adbf2f6e2e721280bd0ea5f91d70f7d033f5ed/router/src/lib.rs",
+    "quote": "pub model_pipeline_tag: Option<String>,",
+    "note": "No modality field. model_pipeline_tag (OpenAPI example 'text-generation', nullable) is the nearest field and is a Hugging Face pipeline tag, not a modality list."
+  },
+  "capabilities": {
+    "absent_in": "https://raw.githubusercontent.com/huggingface/text-generation-inference/b4adbf2f6e2e721280bd0ea5f91d70f7d033f5ed/router/src/lib.rs",
+    "quote": "pub model_pipeline_tag: Option<String>,",
+    "note": "Info has no capabilities, tools, vision or reasoning flags."
+  },
+  "price": {
+    "absent_in": "https://raw.githubusercontent.com/huggingface/text-generation-inference/b4adbf2f6e2e721280bd0ea5f91d70f7d033f5ed/router/src/lib.rs",
+    "quote": "pub docker_label: Option<&'static str>,",
+    "note": "Self-hosted server; Info has no price field."
+  },
+  "sample": {
+    "url": "https://raw.githubusercontent.com/huggingface/text-generation-inference/b4adbf2f6e2e721280bd0ea5f91d70f7d033f5ed/docs/openapi.json",
+    "excerpt": "          \"max_concurrent_requests\": {\n            \"type\": \"integer\",\n            \"description\": \"Router Parameters\",\n            \"example\": \"128\",\n            \"minimum\": 0\n          },\n          \"max_input_tokens\": {\n            \"type\": \"integer\",\n            \"example\": \"1024\",\n            \"minimum\": 0\n          },\n          \"max_stop_sequences\": {\n            \"type\": \"integer\",\n            \"example\": \"4\",\n            \"minimum\": 0\n          },\n          \"max_total_tokens\": {\n            \"type\": \"integer\",\n            \"example\": \"2048\",\n            \"minimum\": 0\n          },",
+    "kind_of_excerpt": "OpenAPI Info schema (property examples), not a response: the docs publish no full example /info response."
+  },
+  "observed_response": {
+    "how": "Not re-fetchable as a plain quote. A user pasted a TGI 2.4.0 /info-shaped JSON under 'System Info' in a public bug report (https://github.com/huggingface/text-generation-inference/issues/2747): model_id microsoft/Phi-3.5-mini-instruct, max_input_tokens 2048, max_total_tokens 4096, version 2.4.0, model_pipeline_tag text-generation, max_concurrent_requests 128.",
+    "shows": "Values observed on one deployment: max_input_tokens 2048 and max_total_tokens 4096."
+  },
+  "gaps": "The docs publish no example /info response and describe max_input_tokens / max_total_tokens only in the launcher flags, not on /info itself; /v1/models carries no limits; trained length, max output, modalities, capabilities and price are not published; the repo's last commit is 2026-03-21."
+}

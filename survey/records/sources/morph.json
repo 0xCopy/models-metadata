@@ -1,0 +1,68 @@
+{
+  "slug": "morph",
+  "name": "Morph",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET /v1/models (base https://api.morphllm.com); ids only",
+    "auth": "api-key",
+    "url": "https://docs.morphllm.com/api-reference/endpoint/models.md",
+    "quote": "This endpoint returns ids only.",
+    "also": {
+      "endpoint": "GET https://www.morphllm.com/api/models/json?prices=list (morphllm.com redirects 307 to www)",
+      "auth": "none",
+      "url": "https://docs.morphllm.com/llms.txt",
+      "quote": "For machine-readable models, limits and these list prices, fetch https://www.morphllm.com/api/models/json?prices=list."
+    }
+  },
+  "context": {
+    "endpoint": "GET https://www.morphllm.com/api/models/json?prices=list (auth none)",
+    "path": "data[].input_modalities[].supported_inputs.max_context_length.value (unit token)",
+    "meaning": "unknown",
+    "url": "https://www.morphllm.com/api/models/json?prices=list",
+    "quote": "\"supported_inputs\":{\"max_context_length\":{\"value\":1048576,\"unit\":\"token\"}}",
+    "also": {
+      "url": "https://docs.morphllm.com/sdk/components/fast-models.md",
+      "quote": "| **GLM-5.3-Flash** <sup>multimodal</sup> | `morph-glm53flash` | 1M |"
+    }
+  },
+  "max_output": {
+    "endpoint": "GET https://www.morphllm.com/api/models/json?prices=list (auth none)",
+    "path": "data[].output_modalities[].max_length.value (unit token)",
+    "meaning": "unknown",
+    "url": "https://www.morphllm.com/api/models/json?prices=list",
+    "quote": "\"max_length\":{\"value\":1048576,\"unit\":\"token\"}"
+  },
+  "input_modalities": {
+    "endpoint": "GET https://www.morphllm.com/api/models/json?prices=list (auth none)",
+    "path": "data[].input_modalities[].type",
+    "meaning": "one entry per accepted input type (text, image, video, audio)",
+    "url": "https://www.morphllm.com/api/models/json?prices=list",
+    "quote": "{\"type\":\"image\"},{\"type\":\"video\"}],\"output_modalities\":[{\"type\":\"text\",\"max_length\""
+  },
+  "capabilities": {
+    "endpoint": "GET https://www.morphllm.com/api/models/json?prices=list (auth none)",
+    "path": "data[].output_modalities[].supported_parameters (object; keys tools, json_mode, structured_outputs, reasoning, logprobs appear per model)",
+    "meaning": "a key is present when the parameter is supported; the page defines no capability flags beyond this",
+    "url": "https://www.morphllm.com/api/models/json?prices=list",
+    "quote": "\"tools\":{\"type\":\"boolean\"},\"json_mode\":{\"type\":\"boolean\"},\"structured_outputs\":{\"type\":\"boolean\"},\"reasoning\":{\"type\":\"boolean\"}",
+    "also": {
+      "url": "https://docs.morphllm.com/sdk/components/fast-models.md",
+      "quote": "All models support `tools`, `response_format` (JSON mode + JSON schema), structured outputs, logprobs, and reasoning."
+    }
+  },
+  "price": {
+    "endpoint": "GET https://www.morphllm.com/api/models/json?prices=list (auth none)",
+    "path": "data[].input_modalities[].pricing[].cost_usd (type prompt, cached_prompt, cache_write) and data[].output_modalities[].pricing[].cost_usd (type completion); unit token",
+    "meaning": "USD per token as decimal strings; ?prices=list gives list prices, the default URL gives OpenRouter per-channel prices",
+    "url": "https://docs.morphllm.com/llms.txt",
+    "quote": "For machine-readable models, limits and these list prices, fetch https://www.morphllm.com/api/models/json?prices=list. Without `?prices=list`, the same URL serves the OpenRouter provider feed, which carries OpenRouter's per-channel prices."
+  },
+  "sample": {
+    "url": "https://www.morphllm.com/api/models/json?prices=list",
+    "kind": "live",
+    "excerpt": "\"quantization\":\"fp8\",\"description\":\"GLM-5.3-Flash (320B total / 18B active params). Natively multimodal sparse MoE for agentic coding, reasoning, and tool use. 1M context window.\",\"input_modalities\":[{\"type\":\"text\",\"supported_inputs\":{\"max_context_length\":{\"value\":1048576,\"unit\":\"token\"}},\"pricing\":[{\"type\":\"prompt\",\"unit\":\"token\",\"cost_usd\":\"0.00000018\"},{\"type\":\"cached_prompt\",\"unit\":\"token\",\"cost_usd\":\"0.000000036\",\"implicit\":true},{\"type\":\"cache_write\",\"unit\":\"token\",\"cost_usd\":\"0\",\"implicit\":true}]},{\"type\":\"image\"},{\"type\":\"video\"}],\"output_modalities\":[{\"type\":\"text\",\"max_length\":{\"value\":1048576,\"unit\":\"token\"},\"streaming\":true,\"supported_parameters\":{\"temperature\":{\"type\":\"unknown\"},\"top_p\":{\"type\":\"unknown\"},\"top_k\":{\"type\":\"unknown\"},\"min_p\":{\"type\":\"unknown\"},\"frequency_penalty\":{\"type\":\"unknown\"},\"presence_penalty\":{\"type\":\"unknown\"},\"repetition_penalty\":{\"type\":\"unknown\"},\"stop\":{\"type\":\"array\"},\"seed\":{\"type\":\"integer\"},\"max_tokens\":{\"type\":\"integer\"},\"logit_bias\":{\"type\":\"unknown\"},\"tools\":{\"type\":\"boolean\"},\"json_mode\":{\"type\":\"boolean\"},\"structured_outputs\":{\"type\":\"boolean\"},\"reasoning\":{\"type\":\"boolean\"}},\"pricing\":[{\"type\":\"completion\",\"unit\":\"token\",\"cost_usd\":\"0.0000006\"}]}],\"openrouter\":{\"slug\":\"morph/morph-glm53flash\"}",
+    "note": "Keyless live response, one data[] item (morph-glm53flash) from description to openrouter; the item's created and is_ready values change per request and are omitted."
+  },
+  "gaps": "Official OpenAI-shape list is ids only and needs a key (keyless 401); limits, prices and modalities exist only in the public feed, which comes in two variants (default = OpenRouter per-channel prices, ?prices=list = list prices: morph-glm53flash prompt cost_usd 0.000000146 vs 0.00000018) and stamps a per-request created; docs say all models support logprobs but the feed lists logprobs only for morph-kimik3, morph-kimik31, morph-kimik3-fast; no vendor sentence says whether max_context_length is total or input."
+}

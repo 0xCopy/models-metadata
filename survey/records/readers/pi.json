@@ -1,0 +1,134 @@
+{
+  "slug": "pi",
+  "repo": "earendil-works/pi",
+  "sha": "6e1bc6f77f8096a431f6e41fe9d193eb67a73ade",
+  "language": "TypeScript",
+  "retrieved": "2026-12-11",
+  "asks_endpoint": {
+    "yes": true,
+    "endpoints": [
+      "GET {server}/models and GET {server}/props (llama.cpp router provider only)",
+      "GET {baseUrl}/models/user (OpenRouter catalog refresh, with a key)",
+      "GET https://pi.dev per-provider catalog (remote catalog overlay)",
+      "none for a models.json provider (Ollama, LM Studio, vLLM, SGLang and other compatible servers)"
+    ],
+    "fields_read": [
+      "data[].meta.n_ctx, meta.n_ctx_train, context_length, status.args (--ctx-size, -c, -ctx), status.value (llama.cpp /models)",
+      "models_autoload, chat_template, chat_template_caps (llama.cpp /props; no window field)",
+      "top_provider.context_length, context_length, top_provider.max_completion_tokens (OpenRouter)"
+    ],
+    "permalink": "https://github.com/earendil-works/pi/blob/6e1bc6f77f8096a431f6e41fe9d193eb67a73ade/packages/coding-agent/src/extensions/llama/provider.ts#L94-L103",
+    "quote": "const runtimeContextWindow = model.meta?.n_ctx;"
+  },
+  "user_override": {
+    "setting": "providers.<id>.models[].contextWindow and providers.<id>.modelOverrides.<modelId>.contextWindow in <agent-dir>/models.json (docs/configuration.md:16; schema at https://pi.dev/schemas/models.schema.json)",
+    "permalink_or_docs_url": "https://github.com/earendil-works/pi/blob/6e1bc6f77f8096a431f6e41fe9d193eb67a73ade/packages/coding-agent/docs/models-configuration.md#L53-L53",
+    "quote": "| `contextWindow` | number | `128000` | Context window in tokens. |"
+  },
+  "context_resolution": [
+    {
+      "case": "catalog model",
+      "file": "packages/ai/catalog/sources/models-dev.ts",
+      "lines": "190-204",
+      "permalink": "https://github.com/earendil-works/pi/blob/6e1bc6f77f8096a431f6e41fe9d193eb67a73ade/packages/ai/catalog/sources/models-dev.ts#L190-L204",
+      "quote": "contextWindow: model.limit?.context,",
+      "behavior": "Built-in catalog entries come from models.dev: limit.context becomes contextWindow and limit.output becomes maxTokens (generated into packages/ai/src/models.generated.ts, which AGENTS.md:32 forbids editing by hand)."
+    },
+    {
+      "case": "catalog model",
+      "file": "packages/ai/src/types.ts",
+      "lines": "915-917",
+      "permalink": "https://github.com/earendil-works/pi/blob/6e1bc6f77f8096a431f6e41fe9d193eb67a73ade/packages/ai/src/types.ts#L915-L917",
+      "quote": "contextWindow: number;",
+      "behavior": "A chat Model carries a required numeric contextWindow and maxTokens; there is no 'unknown' value in the type."
+    },
+    {
+      "case": "catalog model",
+      "file": "packages/ai/src/providers/openrouter.ts",
+      "lines": "47-60",
+      "permalink": "https://github.com/earendil-works/pi/blob/6e1bc6f77f8096a431f6e41fe9d193eb67a73ade/packages/ai/src/providers/openrouter.ts#L47-L60",
+      "quote": "contextWindow: entry.top_provider?.context_length || entry.context_length || model.contextWindow,",
+      "behavior": "With an OpenRouter key, the catalog is refreshed from GET {baseUrl}/models/user and the window comes from top_provider.context_length, else context_length, else the bundled value."
+    },
+    {
+      "case": "catalog model",
+      "file": "packages/coding-agent/src/core/remote-catalog-provider.ts",
+      "lines": "14-14",
+      "permalink": "https://github.com/earendil-works/pi/blob/6e1bc6f77f8096a431f6e41fe9d193eb67a73ade/packages/coding-agent/src/core/remote-catalog-provider.ts#L14-L14",
+      "quote": "const DEFAULT_CATALOG_BASE_URL = \"https://pi.dev\";",
+      "behavior": "Pi overlays newer per-provider catalog data fetched from pi.dev on top of the bundled catalog (docs/models.md:15)."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "packages/coding-agent/docs/models.md",
+      "lines": "43-43",
+      "permalink": "https://github.com/earendil-works/pi/blob/6e1bc6f77f8096a431f6e41fe9d193eb67a73ade/packages/coding-agent/docs/models.md#L43-L43",
+      "quote": "For Ollama, LM Studio, vLLM, SGLang, and other compatible servers, [configure a compatible endpoint](#configure-a-compatible-endpoint) in `models.json`.",
+      "behavior": "Only the llama.cpp router is integrated; every other compatible server is declared by hand in models.json and pi does not ask it for a window."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "packages/coding-agent/src/core/provider-composer.ts",
+      "lines": "219-232",
+      "permalink": "https://github.com/earendil-works/pi/blob/6e1bc6f77f8096a431f6e41fe9d193eb67a73ade/packages/coding-agent/src/core/provider-composer.ts#L219-L232",
+      "quote": "contextWindow: override.contextWindow ?? model.contextWindow,",
+      "behavior": "A modelOverrides entry replaces contextWindow on an existing built-in or extension model only when the override sets it."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "packages/coding-agent/src/extensions/llama/provider.ts",
+      "lines": "83-103",
+      "permalink": "https://github.com/earendil-works/pi/blob/6e1bc6f77f8096a431f6e41fe9d193eb67a73ade/packages/coding-agent/src/extensions/llama/provider.ts#L83-L103",
+      "quote": "const runtimeContextWindow = model.meta?.n_ctx;",
+      "behavior": "llama.cpp router provider: window is meta.n_ctx, else a --ctx-size/-c/-ctx value in status.args, else the cached window, else meta.n_ctx_train or context_length, else 128000."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "packages/coding-agent/src/extensions/llama/client.ts",
+      "lines": "218-226",
+      "permalink": "https://github.com/earendil-works/pi/blob/6e1bc6f77f8096a431f6e41fe9d193eb67a73ade/packages/coding-agent/src/extensions/llama/client.ts#L218-L226",
+      "quote": "const payload = await this.request(`/models${options.reload ? \"?reload=1\" : \"\"}`, { signal: options.signal });",
+      "behavior": "The llama.cpp client lists models with GET {server}/models (router mode, default server http://127.0.0.1:9931, provider.ts:34) and rejects a server that is not in router mode (line 224)."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "packages/coding-agent/docs/extensions.md",
+      "lines": "219-248",
+      "permalink": "https://github.com/earendil-works/pi/blob/6e1bc6f77f8096a431f6e41fe9d193eb67a73ade/packages/coding-agent/docs/extensions.md#L219-L248",
+      "quote": "contextWindow: model.context_window ?? 128000,",
+      "behavior": "The documented extension pattern for dynamic discovery fetches {baseUrl}/models in an async factory and calls pi.registerProvider with models; it reads context_window and max_tokens, field names the doc invents, and defaults to 128000."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "packages/coding-agent/src/core/provider-composer.ts",
+      "lines": "259-272",
+      "permalink": "https://github.com/earendil-works/pi/blob/6e1bc6f77f8096a431f6e41fe9d193eb67a73ade/packages/coding-agent/src/core/provider-composer.ts#L259-L272",
+      "quote": "contextWindow: definition.contextWindow ?? 128000,",
+      "behavior": "A models.json or registerProvider model without contextWindow gets 128000 (and maxTokens 16384 on line 272), even when its id matches a model the provider already exposes (docs/models-configuration.md:28 says such an entry replaces it)."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "packages/coding-agent/src/core/model-config.ts",
+      "lines": "60-62",
+      "permalink": "https://github.com/earendil-works/pi/blob/6e1bc6f77f8096a431f6e41fe9d193eb67a73ade/packages/coding-agent/src/core/model-config.ts#L60-L62",
+      "quote": "Type.Number({ exclusiveMinimum: 0, default: 128000, description: ModelFieldDescriptions.contextWindow }),",
+      "behavior": "The models.json schema documents the 128000 default, rendered as the Default column in docs/models-configuration.md:53."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "packages/ai/catalog/define.ts",
+      "lines": "128-132",
+      "permalink": "https://github.com/earendil-works/pi/blob/6e1bc6f77f8096a431f6e41fe9d193eb67a73ade/packages/ai/catalog/define.ts#L128-L132",
+      "quote": "contextWindow: source.contextWindow || options.defaultContextWindow || 4096,",
+      "behavior": "A catalog source entry with no window falls back to the provider's defaultContextWindow, else 4096."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "packages/coding-agent/src/core/agent-session.ts",
+      "lines": "855-861",
+      "permalink": "https://github.com/earendil-works/pi/blob/6e1bc6f77f8096a431f6e41fe9d193eb67a73ade/packages/coding-agent/src/core/agent-session.ts#L855-L861",
+      "quote": "if (model.contextWindow <= 0) return false;",
+      "behavior": "A model whose contextWindow is 0 (the default for a virtual model, virtual-models.ts:184) never trips the compaction threshold."
+    }
+  ]
+}

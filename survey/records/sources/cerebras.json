@@ -1,0 +1,52 @@
+{
+  "slug": "cerebras",
+  "name": "Cerebras Inference",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET https://api.cerebras.ai/public/v1/models",
+    "auth": "none",
+    "url": "https://inference-docs.cerebras.ai/api-reference/models/public-models.md",
+    "quote": "This endpoint is **public** and does not require an API key."
+  },
+  "context": {
+    "endpoint": "GET https://api.cerebras.ai/public/v1/models",
+    "path": "data[].limits.max_context_length",
+    "meaning": "unknown",
+    "url": "https://inference-docs.cerebras.ai/api-reference/models/public-models.md",
+    "quote": "Maximum context window in tokens."
+  },
+  "max_output": {
+    "endpoint": "GET https://api.cerebras.ai/public/v1/models",
+    "path": "data[].limits.max_completion_tokens",
+    "meaning": "unknown",
+    "url": "https://inference-docs.cerebras.ai/api-reference/models/public-models.md",
+    "quote": "Maximum completion tokens."
+  },
+  "input_modalities": {
+    "endpoint": "GET https://api.cerebras.ai/public/v1/models?format=openrouter",
+    "path": "data[].input_modalities",
+    "meaning": "array of input types, e.g. [\"text\"] or [\"text\",\"image\"]",
+    "url": "https://inference-docs.cerebras.ai/api-reference/models/public-models.md",
+    "quote": "Supported input types (e.g., `[\"text\"]`)."
+  },
+  "capabilities": {
+    "endpoint": "GET https://api.cerebras.ai/public/v1/models",
+    "path": "data[].capabilities",
+    "meaning": "object of booleans: streaming, function_calling, structured_outputs, vision, json_mode, tools, tool_choice, parallel_tool_calls, response_format, reasoning",
+    "url": "https://inference-docs.cerebras.ai/api-reference/models/public-models.md",
+    "quote": "Boolean flags for supported features."
+  },
+  "price": {
+    "endpoint": "GET https://api.cerebras.ai/public/v1/models",
+    "path": "data[].pricing.prompt, data[].pricing.completion",
+    "meaning": "USD per token, decimal strings (docs: 'Pricing per token in USD.')",
+    "url": "https://inference-docs.cerebras.ai/api-reference/models/public-models.md",
+    "quote": "Pricing per token in USD."
+  },
+  "sample": {
+    "url": "https://api.cerebras.ai/public/v1/models",
+    "excerpt": "{\"id\":\"gpt-oss-120b\",\"object\":\"model\",\"created\":1754438400,\"owned_by\":\"OpenAI\",\"name\":\"OpenAI GPT OSS\",\"description\":\"This model excels at efficient reasoning across science, math, and coding applications. It's ideal for real-time coding assistance, processing large documents for Q&A and summarization, agentic research workflows, and regulated on-premises workloads.\",\"hugging_face_id\":\"openai/gpt-oss-120b\",\"pricing\":{\"prompt\":\"0.00000035\",\"completion\":\"0.00000075\"},\"capabilities\":{\"streaming\":true,\"function_calling\":true,\"structured_outputs\":true,\"vision\":false,\"json_mode\":true,\"tools\":true,\"tool_choice\":true,\"parallel_tool_calls\":false,\"response_format\":true,\"reasoning\":true},\"supported_parameters\":{\"temperature\":true,\"top_p\":true,\"seed\":true,\"stop\":true,\"max_completion_tokens\":true,\"logprobs\":false,\"top_logprobs\":false,\"frequency_penalty\":true,\"presence_penalty\":true,\"logit_bias\":true,\"repetition_penalty\":false},\"architecture\":{\"modality\":\"text\",\"tokenizer\":\"GPT\",\"instruct_type\":\"harmony\"},\"limits\":{\"max_context_length\":131072,\"max_completion_tokens\":40960,\"requests_per_minute\":null,\"tokens_per_minute\":null},\"datacenter_locations\":[],\"deprecated\":false,\"preview\":false,\"quantization\":\"FP16/8 (weights only)\"}"
+  },
+  "gaps": "Key-gated GET /v1/models (403 {\"detail\":\"Not authenticated\"} without a key) returns only id/object/created/owned_by (list-models.md); limits, capabilities and pricing exist only on the separate public endpoint /public/v1/models. Docs give per-tier limits (models/qwen-3.8-27b.md: 'Context window: 64K tokens (65,536) for Free Trial and 128K tokens (131,072) for paid tiers'; 'Maximum output: 32K tokens (32,768) for Free Trial and 40K tokens (40,960) for paid tiers'; models/overview.md lists gpt-oss-120b as '65k / 131k'), but the live public endpoint returns one number per model and mixes tiers: gpt-oss-120b max_context_length 131072 / max_completion_tokens 40960 (paid values) vs qwen-3.8-27b 65536 / 32768 (free-trial values). Docs define only 'Maximum context window in tokens.' (total vs input unstated). ?format=openrouter returns flat data[].context_length, max_output_length, input_modalities, supported_features, pricing.prompt/completion; ?format=huggingface says 'Pricing in USD per million tokens.' (default format is per token). Default-format architecture.modality is a string ('text'; live 'text+vision' for qwen-3.8-27b, docs example only 'text')."
+}

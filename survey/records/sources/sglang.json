@@ -1,0 +1,148 @@
+{
+  "slug": "sglang",
+  "name": "SGLang",
+  "kind": "runner",
+  "retrieved": "2026-12-11",
+  "revision": "sgl-project/sglang main @ 9fa8c2b64d9ff9742bc8b9eb82b070f80a6eff8a (committed 2026-12-11T02:16:50Z); every raw.githubusercontent.com url is pinned to that commit. The docs site is built from docs/docs/*.mdx in the same repo, so the .mdx source is quoted. SGLang is not installed here, so there is no live response.",
+  "listing": {
+    "endpoint": "GET /v1/models",
+    "auth": "none",
+    "url": "https://raw.githubusercontent.com/sgl-project/sglang/9fa8c2b64d9ff9742bc8b9eb82b070f80a6eff8a/python/sglang/srt/entrypoints/http_server.py",
+    "quote": "Show available models. OpenAI-compatible endpoint.",
+    "note": "Returns the served model plus loaded LoRA adapters as ModelCard items {id, object, created, owned_by 'sglang', root, parent, max_model_len}. Also GET /v1/models/{model}. Authentication is off unless --api-key is set; the docs warn that without it anyone who can reach the port can send requests.",
+    "auth_evidence": [
+      {
+        "url": "https://raw.githubusercontent.com/sgl-project/sglang/9fa8c2b64d9ff9742bc8b9eb82b070f80a6eff8a/docs/docs/advanced_features/server_arguments.mdx",
+        "quote": "without it, anyone who can reach the port can send requests."
+      }
+    ],
+    "native_aliases": {
+      "note": "The older names /get_model_info and /get_server_info still answer but are deprecated aliases of /model_info and /server_info.",
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/9fa8c2b64d9ff9742bc8b9eb82b070f80a6eff8a/docs/docs/basic_usage/native_api.mdx",
+      "quote": "- Note: `/get_model_info` and `/get_server_info` are deprecated aliases of `/model_info` and `/server_info`."
+    }
+  },
+  "context": {
+    "endpoint": "GET /v1/models",
+    "path": "data[].max_model_len",
+    "meaning": "total",
+    "meaning_note": "Also the length the server runs with (served): the --context-length value if given (rejected above the derived value unless SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1), otherwise derived from the model's HF config. The vendor's own docstring calls the request cap 'prompt + output'. LoRA adapter cards in the same list carry max_model_len null.",
+    "url": "https://raw.githubusercontent.com/sgl-project/sglang/9fa8c2b64d9ff9742bc8b9eb82b070f80a6eff8a/python/sglang/srt/entrypoints/openai/protocol.py",
+    "quote": "max_model_len: Optional[int] = None",
+    "filled_from": {
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/9fa8c2b64d9ff9742bc8b9eb82b070f80a6eff8a/python/sglang/srt/entrypoints/http_server.py",
+      "quote": "max_model_len=_global_state.tokenizer_manager.model_config.context_len,"
+    },
+    "meaning_source": [
+      {
+        "url": "https://raw.githubusercontent.com/sgl-project/sglang/9fa8c2b64d9ff9742bc8b9eb82b070f80a6eff8a/docs/docs/advanced_features/server_arguments.mdx",
+        "quote": "The model's maximum context length. Defaults to None (will use the value from the model's config.json instead)."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/sgl-project/sglang/9fa8c2b64d9ff9742bc8b9eb82b070f80a6eff8a/python/sglang/srt/configs/model_config.py",
+        "quote": "derived_context_len = get_context_length(self.hf_text_config)"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/sgl-project/sglang/9fa8c2b64d9ff9742bc8b9eb82b070f80a6eff8a/python/sglang/srt/configs/model_config.py",
+        "quote": "To allow overriding this maximum, set the env var SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/sgl-project/sglang/9fa8c2b64d9ff9742bc8b9eb82b070f80a6eff8a/python/sglang/srt/managers/utils.py",
+        "quote": "(max_req_len, max_req_input_len): prompt + output cap, and the longest prompt (inclusive)."
+      }
+    ],
+    "also": [
+      {
+        "endpoint": "GET /server_info",
+        "path": "max_req_len",
+        "meaning": "total",
+        "scope": "effective per-request cap: min(context_len, KV-cache capacity), so it can be lower than max_model_len",
+        "url": "https://raw.githubusercontent.com/sgl-project/sglang/9fa8c2b64d9ff9742bc8b9eb82b070f80a6eff8a/python/sglang/srt/managers/utils.py",
+        "quote": "max_req_len = min(context_len, kv_capacity)",
+        "note": "The docs describe /server_info only as 'Gets the server information including CLI arguments, token limits, and memory pool sizes.' (quote under docs_server_info); the code merges scheduler_info, which holds max_req_len and max_req_input_len, into that response.",
+        "docs_server_info": {
+          "url": "https://raw.githubusercontent.com/sgl-project/sglang/9fa8c2b64d9ff9742bc8b9eb82b070f80a6eff8a/docs/docs/basic_usage/native_api.mdx",
+          "quote": "Gets the server information including CLI arguments, token limits, and memory pool sizes."
+        },
+        "code": {
+          "url": "https://raw.githubusercontent.com/sgl-project/sglang/9fa8c2b64d9ff9742bc8b9eb82b070f80a6eff8a/python/sglang/srt/entrypoints/server_utils.py",
+          "quote": "result.update(scheduler_info)"
+        }
+      },
+      {
+        "endpoint": "GET /server_info",
+        "path": "max_req_input_len",
+        "meaning": "input",
+        "scope": "longest prompt (inclusive) after reserving room for the first output token and reserved tokens",
+        "url": "https://raw.githubusercontent.com/sgl-project/sglang/9fa8c2b64d9ff9742bc8b9eb82b070f80a6eff8a/python/sglang/srt/managers/utils.py",
+        "quote": "max_req_input_len = max_req_len - 1 - 5 - dllm_block_size - num_reserved_tokens"
+      }
+    ],
+    "trained_length": {
+      "note": "Not published as such: /v1/models shows the served value, which equals the derived (HF-config) value only when --context-length is not given. /model_info has no context field.",
+      "url": "https://raw.githubusercontent.com/sgl-project/sglang/9fa8c2b64d9ff9742bc8b9eb82b070f80a6eff8a/python/sglang/srt/configs/model_config.py",
+      "quote": "self.context_len = derived_context_len"
+    },
+    "parallel_slots": {
+      "n_ctx_is_split": false,
+      "explanation": "max_model_len and max_req_len are per-request caps; the KV cache is a shared pool whose capacity enters only through min(context_len, kv_capacity). No slot concept in the pages read."
+    }
+  },
+  "max_output": {
+    "absent_in": "https://raw.githubusercontent.com/sgl-project/sglang/9fa8c2b64d9ff9742bc8b9eb82b070f80a6eff8a/python/sglang/srt/entrypoints/openai/protocol.py",
+    "quote": "max_model_len: Optional[int] = None",
+    "note": "ModelCard is id, object, created, owned_by, root, parent, max_model_len (max_model_len is its last field). /model_info has no output cap either; preferred_sampling_params is an operator-supplied JSON blob (None by default), not a model limit."
+  },
+  "input_modalities": {
+    "endpoint": "GET /model_info",
+    "path": "has_image_understanding, has_audio_understanding",
+    "meaning": "served",
+    "url": "https://raw.githubusercontent.com/sgl-project/sglang/9fa8c2b64d9ff9742bc8b9eb82b070f80a6eff8a/docs/docs/basic_usage/native_api.mdx",
+    "quote": "- `has_image_understanding`: Whether the model has image-understanding capability.",
+    "also": [
+      {
+        "endpoint": "GET /model_info",
+        "path": "has_audio_understanding",
+        "meaning": "served",
+        "url": "https://raw.githubusercontent.com/sgl-project/sglang/9fa8c2b64d9ff9742bc8b9eb82b070f80a6eff8a/docs/docs/basic_usage/native_api.mdx",
+        "quote": "- `has_audio_understanding`: Whether the model has audio-understanding capability."
+      }
+    ],
+    "note": "Two booleans, not a list; no video or output modalities. /model_info is a native endpoint (deprecated alias /get_model_info), not part of /v1/models."
+  },
+  "capabilities": {
+    "endpoint": "GET /model_info",
+    "path": "reasoning_parser, tool_call_parser, is_generation (plus has_image_understanding, has_audio_understanding)",
+    "meaning": "served",
+    "url": "https://raw.githubusercontent.com/sgl-project/sglang/9fa8c2b64d9ff9742bc8b9eb82b070f80a6eff8a/docs/docs/basic_usage/native_api.mdx",
+    "quote": "- `tool_call_parser`: The configured `--tool-call-parser`, or `None`.",
+    "also": [
+      {
+        "endpoint": "GET /model_info",
+        "path": "reasoning_parser",
+        "meaning": "served",
+        "url": "https://raw.githubusercontent.com/sgl-project/sglang/9fa8c2b64d9ff9742bc8b9eb82b070f80a6eff8a/docs/docs/basic_usage/native_api.mdx",
+        "quote": "- `reasoning_parser`: The configured `--reasoning-parser`, or `None`."
+      },
+      {
+        "endpoint": "GET /model_info",
+        "path": "is_generation",
+        "meaning": "served",
+        "url": "https://raw.githubusercontent.com/sgl-project/sglang/9fa8c2b64d9ff9742bc8b9eb82b070f80a6eff8a/docs/docs/basic_usage/native_api.mdx",
+        "quote": "- `is_generation`: Whether the model is used as generation model or embedding model."
+      }
+    ],
+    "note": "These are launch-time parser settings (a parser name or None), not a statement that the model supports tools or reasoning."
+  },
+  "price": {
+    "absent_in": "https://raw.githubusercontent.com/sgl-project/sglang/9fa8c2b64d9ff9742bc8b9eb82b070f80a6eff8a/python/sglang/srt/entrypoints/openai/protocol.py",
+    "quote": "owned_by: str = \"sglang\"",
+    "note": "Self-hosted server; ModelCard and /model_info have no price field."
+  },
+  "sample": {
+    "url": "https://raw.githubusercontent.com/sgl-project/sglang/9fa8c2b64d9ff9742bc8b9eb82b070f80a6eff8a/docs/docs/basic_usage/native_api.mdx",
+    "excerpt": "assert response_json.keys() == {\n    \"model_path\",\n    \"served_model_name\",\n    \"is_generation\",\n    \"tokenizer_path\",\n    \"preferred_sampling_params\",\n    \"weight_version\",\n    \"load_format\",\n    \"reasoning_parser\",\n    \"tool_call_parser\",\n    \"disaggregation_mode\",\n    \"has_image_understanding\",\n    \"has_audio_understanding\",\n    \"model_type\",\n    \"architectures\",\n    \"embedding\",\n}",
+    "kind_of_excerpt": "docs test asserting the key set of GET /model_info (values are not shown); the docs publish no example /v1/models or /server_info response."
+  },
+  "gaps": "/v1/models max_model_len is documented only in code, not in the docs; the docs describe /server_info only as 'token limits' without naming max_req_len / max_req_input_len; the trained length is not separate from the served value; max output and price are not published; /model_info gives modality booleans and parser names, not tool/reasoning support; no live response."
+}

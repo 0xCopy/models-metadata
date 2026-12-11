@@ -15,3 +15,5 @@
 
 - Example branch (upstream client repo is archived/read-only, nothing fileable):
   https://github.com/jnorthrup/aleph-alpha-client/tree/models-metadata
+
+- Fixture status: illustrative. Nothing in `server/facts.json` was read from the vendor: context and output are a shape example, marked `basis: assumed`. The capability, reasoning, modality and knowledge-cutoff sections that had been copied from the worked example were removed.

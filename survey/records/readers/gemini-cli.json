@@ -1,0 +1,138 @@
+{
+  "slug": "gemini-cli",
+  "repo": "google-gemini/gemini-cli",
+  "sha": "3b93d2adadb078e516eb71c51b97d5150ff05c15",
+  "language": "TypeScript",
+  "retrieved": "2026-12-11",
+  "asks_endpoint": {
+    "yes": false,
+    "endpoints": [],
+    "fields_read": [],
+    "permalink": null,
+    "quote": null,
+    "note": "No GET /models, models.get or inputTokenLimit read in non-test source (grep at this SHA); the one endpoint call near token budgets is countTokens, see the context_resolution entry on tokenCalculation.ts."
+  },
+  "user_override": {
+    "setting": "No setting for the window itself. Nearest is model.compressionThreshold, a fraction applied to tokenLimit(model) (local setting, else a remote experiment flag, else 0.5); issue #30333 states modelConfigs has no input-window override.",
+    "permalink_or_docs_url": "https://github.com/google-gemini/gemini-cli/blob/3b93d2adadb078e516eb71c51b97d5150ff05c15/packages/cli/src/config/settingsSchema.ts#L1129-L1139",
+    "quote": "The fraction of context usage at which to trigger context compression (e.g. 0.2, 0.3).",
+    "threshold_default": {
+      "permalink": "https://github.com/google-gemini/gemini-cli/blob/3b93d2adadb078e516eb71c51b97d5150ff05c15/packages/core/src/context/chatCompressionService.ts#L45-L45",
+      "quote": "export const DEFAULT_COMPRESSION_TOKEN_THRESHOLD = 0.5;"
+    },
+    "threshold_remote_flag": {
+      "permalink": "https://github.com/google-gemini/gemini-cli/blob/3b93d2adadb078e516eb71c51b97d5150ff05c15/packages/core/src/config/config.ts#L3469-L3483",
+      "quote": "ExperimentFlags.CONTEXT_COMPRESSION_THRESHOLD"
+    }
+  },
+  "context_resolution": [
+    {
+      "case": "catalog model",
+      "detail": "Gemini ids",
+      "file": "packages/core/src/core/tokenLimits.ts",
+      "lines": "37-53",
+      "permalink": "https://github.com/google-gemini/gemini-cli/blob/3b93d2adadb078e516eb71c51b97d5150ff05c15/packages/core/src/core/tokenLimits.ts#L37-L53",
+      "quote": "return 1_048_576;",
+      "behavior": "tokenLimit(model) is a hard-coded switch on the model name; the listed Gemini ids (preview, default, flash, flash-lite) return 1,048,576, the same number the default arm returns."
+    },
+    {
+      "case": "catalog model",
+      "detail": "Gemma 4 ids",
+      "file": "packages/core/src/core/tokenLimits.ts",
+      "lines": "33-35",
+      "permalink": "https://github.com/google-gemini/gemini-cli/blob/3b93d2adadb078e516eb71c51b97d5150ff05c15/packages/core/src/core/tokenLimits.ts#L33-L35",
+      "quote": "export const GEMMA_4_TOKEN_LIMIT = 256_000;",
+      "behavior": "The two Gemma 4 ids (lines 41-43) are the only arms whose value differs from the default: 256,000."
+    },
+    {
+      "case": "unknown fallback",
+      "detail": "default arm",
+      "file": "packages/core/src/core/tokenLimits.ts",
+      "lines": "50-51",
+      "permalink": "https://github.com/google-gemini/gemini-cli/blob/3b93d2adadb078e516eb71c51b97d5150ff05c15/packages/core/src/core/tokenLimits.ts#L50-L51",
+      "quote": "return DEFAULT_TOKEN_LIMIT;",
+      "behavior": "Any model string not matched above, including a non-Gemini id served through a gateway, returns DEFAULT_TOKEN_LIMIT; the function takes only the model name, so no gateway or setting value can reach it."
+    },
+    {
+      "case": "unknown fallback",
+      "detail": "the number",
+      "file": "packages/core/src/core/tokenLimits.ts",
+      "lines": "33-33",
+      "permalink": "https://github.com/google-gemini/gemini-cli/blob/3b93d2adadb078e516eb71c51b97d5150ff05c15/packages/core/src/core/tokenLimits.ts#L33-L33",
+      "quote": "export const DEFAULT_TOKEN_LIMIT = 1_048_576;",
+      "behavior": "The fallback window is 1,048,576 tokens."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "base-URL override only",
+      "file": "packages/core/src/core/contentGenerator.ts",
+      "lines": "347-355",
+      "permalink": "https://github.com/google-gemini/gemini-cli/blob/3b93d2adadb078e516eb71c51b97d5150ff05c15/packages/core/src/core/contentGenerator.ts#L347-L355",
+      "quote": ": process.env['GOOGLE_GEMINI_BASE_URL'];",
+      "behavior": "A custom endpoint is a base-URL override for Gemini-API-shaped requests (GOOGLE_GEMINI_BASE_URL, or GOOGLE_VERTEX_BASE_URL on Vertex); it changes where requests go, not how the window is chosen."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "documented setting",
+      "file": "docs/reference/configuration.md",
+      "lines": "2742-2748",
+      "permalink": "https://github.com/google-gemini/gemini-cli/blob/3b93d2adadb078e516eb71c51b97d5150ff05c15/docs/reference/configuration.md#L2742-L2748",
+      "quote": "Overrides the default base URL for Gemini API requests (when using",
+      "behavior": "The only documented custom-endpoint setting is a Gemini-API base URL; this doc has no OpenAI-compatible provider setting."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "caller 1: overflow check",
+      "file": "packages/core/src/core/client.ts",
+      "lines": "740-741",
+      "permalink": "https://github.com/google-gemini/gemini-cli/blob/3b93d2adadb078e516eb71c51b97d5150ff05c15/packages/core/src/core/client.ts#L740-L741",
+      "quote": "tokenLimit(modelForLimitCheck) - this.getChat().getLastPromptTokenCount();",
+      "behavior": "The ContextWindowWillOverflow check subtracts the last prompt token count from tokenLimit(model), whichever endpoint served the model."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "caller 2: auto-compression",
+      "file": "packages/core/src/context/chatCompressionService.ts",
+      "lines": "655-663",
+      "permalink": "https://github.com/google-gemini/gemini-cli/blob/3b93d2adadb078e516eb71c51b97d5150ff05c15/packages/core/src/context/chatCompressionService.ts#L655-L663",
+      "quote": "originalTokenCount >= threshold * tokenLimit(model);",
+      "behavior": "Auto-compression fires when prompt tokens reach threshold x tokenLimit(model); the threshold is the model.compressionThreshold setting if set, else a remote experiment flag, else 0.5 (user_override entries)."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "caller 3: footer percentage",
+      "file": "packages/cli/src/ui/utils/contextUsage.ts",
+      "lines": "9-21",
+      "permalink": "https://github.com/google-gemini/gemini-cli/blob/3b93d2adadb078e516eb71c51b97d5150ff05c15/packages/cli/src/ui/utils/contextUsage.ts#L9-L21",
+      "quote": "const limit = tokenLimit(model);",
+      "behavior": "The footer's context percentage uses the same tokenLimit(model)."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "non-Gemini ids exist as a class",
+      "file": "packages/core/src/config/models.ts",
+      "lines": "618-637",
+      "permalink": "https://github.com/google-gemini/gemini-cli/blob/3b93d2adadb078e516eb71c51b97d5150ff05c15/packages/core/src/config/models.ts#L618-L637",
+      "quote": "return !resolved.startsWith('gemini-');",
+      "behavior": "The model layer classes any id that does not start with 'gemini-' as a custom model (feature gating only); tokenLimit has no arm for such ids, so they take the default arm."
+    },
+    {
+      "case": "catalog model",
+      "detail": "integration-point check: modelConfigService",
+      "file": "packages/core/src/services/modelConfigService.ts",
+      "lines": "45-48",
+      "permalink": "https://github.com/google-gemini/gemini-cli/blob/3b93d2adadb078e516eb71c51b97d5150ff05c15/packages/core/src/services/modelConfigService.ts#L45-L48",
+      "quote": "generateContentConfig?: GenerateContentConfig;",
+      "behavior": "ModelConfig is {model, generateContentConfig} and ModelDefinition (lines 64-83) is displayName/tier/family/isPreview/isVisible/dialogDescription/features; neither has an input context-window field, so modelConfigService does not resolve the window and tokenLimit() does."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "asks endpoint? countTokens sizes the request, not the window",
+      "file": "packages/core/src/utils/tokenCalculation.ts",
+      "lines": "149-153",
+      "permalink": "https://github.com/google-gemini/gemini-cli/blob/3b93d2adadb078e516eb71c51b97d5150ff05c15/packages/core/src/utils/tokenCalculation.ts#L149-L153",
+      "quote": "If the request contains media (images, files), it uses the countTokens API.",
+      "behavior": "The only model-endpoint call next to token budgeting is countTokens on media-bearing requests; it sizes the request and does not read a window from the endpoint."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "slug": "huggingface-router",
+  "name": "Hugging Face Inference Providers router",
+  "kind": "gateway",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET https://router.huggingface.co/v1/models",
+    "auth": "none",
+    "url": "https://huggingface.co/docs/inference-providers/hub-api.md",
+    "quote": "The router exposes an OpenAI-compatible endpoint to list chat-completion models served by Inference Providers, together with provider metadata used for routing and comparison:"
+  },
+  "context": {
+    "endpoint": "GET https://router.huggingface.co/v1/models",
+    "path": "data[].providers[].context_length",
+    "meaning": "served",
+    "url": "https://huggingface.co/docs/inference-providers/hub-api.md",
+    "quote": "Maximum context length supported by this provider for the model, when available"
+  },
+  "max_output": {
+    "endpoint": "GET https://router.huggingface.co/v1/models",
+    "path": "data[].providers[].max_completion_tokens",
+    "meaning": "served",
+    "url": "https://huggingface.co/docs/inference-providers/hub-api.md",
+    "quote": "Maximum number of output tokens on this provider, when available. Output is also limited by the context left after the input"
+  },
+  "input_modalities": {
+    "endpoint": "GET https://router.huggingface.co/v1/models",
+    "path": "data[].architecture.input_modalities",
+    "meaning": "input",
+    "url": "https://huggingface.co/docs/inference-providers/hub-api.md",
+    "quote": "\"input_modalities\": [\"text\"],"
+  },
+  "capabilities": {
+    "endpoint": "GET https://router.huggingface.co/v1/models",
+    "path": "data[].providers[].supports_tools; data[].providers[].supports_structured_output; data[].providers[].supported_parameters; data[].reasoning",
+    "meaning": "unknown",
+    "url": "https://huggingface.co/docs/inference-providers/hub-api.md",
+    "quote": "Whether the provider supports tool calling, when available"
+  },
+  "price": {
+    "endpoint": "GET https://router.huggingface.co/v1/models",
+    "path": "data[].providers[].pricing.input and data[].providers[].pricing.output",
+    "meaning": "unknown",
+    "url": "https://huggingface.co/docs/inference-providers/hub-api.md",
+    "quote": "prices in USD per million tokens, when available."
+  },
+  "sample": {
+    "url": "https://router.huggingface.co/v1/models",
+    "excerpt": "{\n  \"id\": \"openai/gpt-oss-120b\",\n  \"architecture\": {\n    \"input_modalities\": [\n      \"text\"\n    ]\n  },\n  \"reasoning\": {\n    \"mandatory\": true,\n    \"default_effort\": \"medium\"\n  },\n  \"providers\": [\n    {\n      \"provider\": \"amazon-bedrock\",\n      \"context_length\": 131072,\n      \"max_completion_tokens\": 117964,\n      \"pricing\": {\n        \"input\": 0.15,\n        \"output\": 0.6\n      },\n      \"supports_tools\": true,\n      \"supports_structured_output\": false\n    }\n  ]\n}"
+  },
+  "gaps": "Context, max output, prices and tool flags are per provider (data[].providers[]), no model-level value: providers disagree on context_length for 31 of 104 models (e.g. openai/gpt-oss-120b 131072 vs 128072 vs 128000); 237 of 427 provider entries have max_completion_tokens exactly floor(0.9*context_length), which looks derived; input_modalities exists only on the list endpoint (GET /v1/models/{id} live returned no architecture key); no vision flag, image input is only architecture.input_modalities; docs fields are 'when available', live all 427 provider entries carried context_length and max_completion_tokens; sample is selected keys of one live model, jq pretty-printed"
+}

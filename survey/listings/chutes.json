@@ -1,0 +1,118 @@
+[
+  {
+    "id": "google/gemma-4-26B-A4B-it-TEE",
+    "root": "nvidia/Gemma-4-26B-A4B-NVFP4",
+    "price": {
+      "input": {
+        "tao": 0.00030063410884898796,
+        "usd": 0.0433
+      },
+      "output": {
+        "tao": 0.0011039451110159142,
+        "usd": 0.159
+      },
+      "input_cache_read": {
+        "tao": 0.00008117120938922675,
+        "usd": 0.011691
+      }
+    },
+    "object": "model",
+    "parent": null,
+    "created": 1796957553,
+    "pricing": {
+      "prompt": 0.0433,
+      "completion": 0.159,
+      "input_cache_read": 0.011691
+    },
+    "chute_id": "b7b1b4f3-284f-52f6-99c1-65097fab1ad5",
+    "owned_by": "sglang",
+    "openrouter": {
+      "slug": "google/gemma-4-26b-a4b-it"
+    },
+    "quantization": "fp4",
+    "max_model_len": 262144,
+    "context_length": 262144,
+    "hugging_face_id": "google/gemma-4-26B-A4B-it",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "max_output_length": 65536,
+    "output_modalities": [
+      "text"
+    ],
+    "supported_features": [
+      "json_mode",
+      "tools",
+      "structured_outputs",
+      "reasoning"
+    ],
+    "confidential_compute": true,
+    "supported_sampling_parameters": [
+      "temperature",
+      "top_p",
+      "top_k",
+      "repetition_penalty",
+      "frequency_penalty",
+      "presence_penalty",
+      "stop"
+    ]
+  },
+  {
+    "id": "google/gemma-4-31B-turbo-TEE",
+    "root": "nvidia/Gemma-4-31B-IT-NVFP4",
+    "price": {
+      "input": {
+        "tao": 0.0008331661215214447,
+        "usd": 0.12
+      },
+      "output": {
+        "tao": 0.002568928874691121,
+        "usd": 0.37
+      },
+      "input_cache_read": {
+        "tao": 0.0004915680116976523,
+        "usd": 0.0708
+      }
+    },
+    "object": "model",
+    "parent": null,
+    "created": 1796957555,
+    "pricing": {
+      "prompt": 0.12,
+      "completion": 0.37,
+      "input_cache_read": 0.0708
+    },
+    "chute_id": "42ee92ba-a537-5a73-8741-876067750db7",
+    "owned_by": "sglang",
+    "quantization": "fp4",
+    "max_model_len": 262144,
+    "context_length": 131072,
+    "discount_to_user": 0.2,
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "max_output_length": 65536,
+    "output_modalities": [
+      "text"
+    ],
+    "supported_features": [
+      "json_mode",
+      "tools",
+      "structured_outputs",
+      "reasoning"
+    ],
+    "confidential_compute": true,
+    "supported_sampling_parameters": [
+      "temperature",
+      "top_p",
+      "top_k",
+      "repetition_penalty",
+      "frequency_penalty",
+      "presence_penalty",
+      "stop",
+      "seed"
+    ]
+  }
+]

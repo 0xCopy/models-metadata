@@ -1,0 +1,97 @@
+{
+  "slug": "arcee",
+  "name": "Arcee AI",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET /api/v1/models (base https://api.arcee.ai)",
+    "auth": "api-key",
+    "url": "https://api.arcee.ai/openapi.json",
+    "quote": "Get the models the caller's access profile permits, per OpenRouter provider spec."
+  },
+  "context": {
+    "endpoint": "GET /api/v1/models",
+    "path": "data[].context_length",
+    "meaning": "unknown",
+    "url": "https://api.arcee.ai/openapi.json",
+    "quote": "\"context_length\":{\"anyOf\":[{\"type\":\"integer\"},{\"type\":\"null\"}],\"title\":\"Context Length\"}",
+    "also": {
+      "url": "https://docs.arcee.ai/api-reference/models.md",
+      "quote": "\"context_length\":{\"type\":\"integer\",\"title\":\"Context Length\"}"
+    }
+  },
+  "max_output": {
+    "unverified": true,
+    "tried": [
+      "https://docs.arcee.ai/api-reference/models.md",
+      "https://api.arcee.ai/openapi.json",
+      "https://api.arcee.ai/api/v1/models"
+    ],
+    "docs_page_says": {
+      "path": "data[].max_output_length",
+      "url": "https://docs.arcee.ai/api-reference/models.md",
+      "quote": "\"max_output_length\":{\"type\":\"integer\",\"title\":\"Max Output Length\"}"
+    }
+  },
+  "input_modalities": {
+    "unverified": true,
+    "tried": [
+      "https://docs.arcee.ai/api-reference/models.md",
+      "https://api.arcee.ai/openapi.json",
+      "https://api.arcee.ai/api/v1/models"
+    ],
+    "docs_page_says": {
+      "path": "data[].input_modalities",
+      "url": "https://docs.arcee.ai/api-reference/models.md",
+      "quote": "\"input_modalities\":{\"items\":{\"type\":\"string\"},\"type\":\"array\",\"title\":\"Input Modalities\"}"
+    },
+    "live_spec_has_instead": {
+      "path": "data[].architecture (free-form object, contents not specified)",
+      "url": "https://api.arcee.ai/openapi.json",
+      "quote": "\"architecture\":{\"additionalProperties\":true,\"type\":\"object\",\"title\":\"Architecture\"}"
+    }
+  },
+  "capabilities": {
+    "endpoint": "GET /api/v1/models",
+    "path": "data[].supported_parameters",
+    "meaning": "list of strings named supported_parameters (request parameters per the OpenRouter provider spec); the page does not say it carries tools/vision/reasoning flags",
+    "url": "https://api.arcee.ai/openapi.json",
+    "quote": "\"supported_parameters\":{\"items\":{\"type\":\"string\"},\"type\":\"array\",\"title\":\"Supported Parameters\"}",
+    "docs_page_says": {
+      "path": "data[].supported_features",
+      "url": "https://docs.arcee.ai/api-reference/models.md",
+      "quote": "\"supported_features\":{\"items\":{\"type\":\"string\"},\"type\":\"array\",\"title\":\"Supported Features\"}"
+    }
+  },
+  "price": {
+    "endpoint": "GET /api/v1/models",
+    "path": "data[].pricing",
+    "meaning": "object; keys and units are not stated in the live spec",
+    "url": "https://api.arcee.ai/openapi.json",
+    "quote": "\"pricing\":{\"additionalProperties\":true,\"type\":\"object\",\"title\":\"Pricing\"}",
+    "docs_page_says": {
+      "path": "data[].pricing.{prompt,completion,image,request,input_cache_reads,input_cache_writes} (strings)",
+      "url": "https://docs.arcee.ai/api-reference/models.md",
+      "quote": "\"input_cache_reads\":{\"type\":\"string\",\"title\":\"Input Cache Reads\"},\"input_cache_writes\":{\"type\":\"string\",\"title\":\"Input Cache Writes\"}"
+    }
+  },
+  "sample": {
+    "url": "https://api.arcee.ai/api/v1/models",
+    "kind": "live",
+    "excerpt": "{\"detail\":\"Missing or invalid Authorization header. Expected: Bearer <api_key>\"}",
+    "note": "Keyless live response; no model listing can be fetched without a key."
+  },
+  "conflicts": [
+    {
+      "url": "https://api.arcee.ai/openapi.json",
+      "quote": "\"additionalProperties\":false,\"type\":\"object\",\"required\":[\"id\",\"canonical_slug\",\"name\",\"created\"],\"title\":\"APIModelResponse\"",
+      "claim": "live item schema is closed and has id, canonical_slug, hugging_face_id, name, created, description, context_length, architecture, pricing, per_request_limits, supported_parameters, default_parameters, reasoning; no max_output_length, input_modalities or supported_features"
+    },
+    {
+      "url": "https://docs.arcee.ai/api-reference/models.md",
+      "quote": "\"required\":[\"id\",\"hugging_face_id\",\"name\",\"created\",\"input_modalities\",\"output_modalities\",\"quantization\",\"context_length\",\"max_output_length\",\"pricing\",\"supported_sampling_parameters\",\"supported_features\"]",
+      "claim": "docs page lists a different item schema with input_modalities, output_modalities, quantization, max_output_length, supported_sampling_parameters, supported_features"
+    }
+  ],
+  "gaps": "Docs page and the live openapi.json disagree on the item schema (see conflicts) and no listing response is fetchable without a key (keyless 401), so max_output and input_modalities stay unverified; neither page states the meaning of context_length or the units of pricing (per-1M-token prices appear only in the docs table https://docs.arcee.ai/get-started/pricing.md)."
+}

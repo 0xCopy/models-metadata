@@ -1,0 +1,66 @@
+{
+  "slug": "reka",
+  "name": "Reka",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET /v1/models (base https://api.reka.ai)",
+    "auth": "api-key",
+    "url": "https://docs.reka.ai/chat/api-reference/list-models.md",
+    "quote": "List the models available to your API key, with their capabilities and per-token prices."
+  },
+  "context": {
+    "endpoint": "GET /v1/models",
+    "path": "data[].context_length",
+    "meaning": "total",
+    "url": "https://docs.reka.ai/chat/api-reference/list-models.md",
+    "quote": "- `context_length` (integer, optional) — Maximum tokens of input plus output."
+  },
+  "max_output": {
+    "endpoint": "GET /v1/models",
+    "path": "data[].max_output_length",
+    "meaning": "unknown",
+    "url": "https://docs.reka.ai/chat/api-reference/list-models.md",
+    "quote": "- `max_output_length` (integer, optional) — Maximum tokens the model generates."
+  },
+  "input_modalities": {
+    "endpoint": "GET /v1/models",
+    "path": "data[].input_modalities",
+    "meaning": "list of accepted content types: text, image, video",
+    "url": "https://docs.reka.ai/chat/api-reference/list-models.md",
+    "quote": "- `input_modalities` (list of string, optional) — Content the model accepts, such as `text`, `image` and `video`."
+  },
+  "capabilities": {
+    "endpoint": "GET /v1/models",
+    "path": "data[].supported_features",
+    "meaning": "list of capability strings: tools, structured_outputs, reasoning, logprobs, streaming",
+    "url": "https://docs.reka.ai/chat/api-reference/list-models.md",
+    "quote": "- `supported_features` (list of string, optional) — Capabilities such as `tools`, `structured_outputs`, `reasoning`, `logprobs` and `streaming`."
+  },
+  "price": {
+    "endpoint": "GET /v1/models",
+    "path": "data[].pricing (object: prompt, completion, image, request, input_cache_read)",
+    "meaning": "US dollars per token, as decimal strings",
+    "url": "https://docs.reka.ai/chat/api-reference/list-models.md",
+    "quote": "- `pricing` (ModelPricing, optional) — US dollars per token, as decimal strings."
+  },
+  "sample": {
+    "url": "https://docs.reka.ai/chat/models.md",
+    "kind": "docs_example",
+    "excerpt": "      \"id\": \"reka-edge-2603\",\n      \"object\": \"model\",\n      \"created\": 1773154800,\n      \"owned_by\": \"reka\",\n      \"name\": \"Reka Edge 2603\",\n      \"input_modalities\": [\"text\", \"image\", \"video\"],\n      \"output_modalities\": [\"text\"],\n      \"context_length\": 16384,\n      \"max_output_length\": 16384,\n      \"pricing\": {\n        \"prompt\": \"0.0000001\",\n        \"completion\": \"0.0000001\",\n        \"image\": \"0\",\n        \"request\": \"0\",\n        \"input_cache_read\": \"0\"\n      },\n      \"supported_sampling_parameters\": [\"temperature\", \"top_p\", \"top_k\", \"max_tokens\", \"stop\", \"seed\", \"frequency_penalty\", \"presence_penalty\"],\n      \"supported_features\": [\"tools\", \"structured_outputs\", \"streaming\"],\n      \"hugging_face_id\": \"RekaAI/reka-edge-2603\",\n      \"is_ready\": true",
+    "note": "Docs example of one data[] item, not a live response. Keyless GET https://api.reka.ai/v1/models returns HTTP 401 {\"error\":{\"message\":\"Unauthorized\",\"type\":\"authentication_error\",\"code\":\"missing_api_key\",\"param\":null}}."
+  },
+  "conflicts": [
+    {
+      "url": "https://docs.reka.ai/chat/models.md",
+      "quote": "| `glm5.3-flash`    | 262k    | Text, image        | Yes   | Yes                | Yes       |",
+      "claim": "docs model table: glm5.3-flash has 262k context"
+    },
+    {
+      "url": "https://developer.reka.ai/models",
+      "quote": "GLM 5.3 Flash is an open-weight 321B-parameter (18B active) reasoning model with a 1M context window, hosted by Reka.",
+      "claim": "model catalog linked from the docs: same model, 1M context window"
+    }
+  ],
+  "gaps": "No live listing obtainable (API key required, keyless GET is 401), so the sample is the docs example; the docs model table (glm5.3, glm5.3-flash, deepseek4-flash at 262k) disagrees with the developer.reka.ai/models catalog (1M context, id deepseek41-flash), unresolved without a key; context_length is input plus output, not an input limit."
+}

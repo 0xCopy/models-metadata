@@ -6,52 +6,11 @@
     "provider": "deepseek",
     "model": "deepseek-v4-pro"
   },
-  "identity": {
-    "knowledge_cutoff": "2026-04-30",
-    "source": "https://api-docs.deepseek.com/api/list-models",
-    "basis": "assumed",
-    "note": "illustrative fixture; values are a shape example, not a vendor-published facts document"
-  },
   "limit": {
     "context": 131072,
     "output": 8192,
     "source": "https://api-docs.deepseek.com/api/list-models",
     "basis": "assumed",
     "note": "illustrative fixture; values are a shape example, not a vendor-published facts document"
-  },
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ],
-    "source": "https://api-docs.deepseek.com/api/list-models",
-    "basis": "assumed"
-  },
-  "capabilities": [
-    "streaming",
-    "structured_outputs",
-    "function_calling",
-    "file_search",
-    "image_input",
-    "web_search",
-    "prompt_caching"
-  ],
-  "reasoning": {
-    "param": "/reasoning/effort",
-    "levels": [
-      "low",
-      "medium",
-      "high",
-      "xhigh",
-      "max"
-    ],
-    "default": "medium",
-    "source": "https://api-docs.deepseek.com/api/list-models",
-    "basis": "assumed",
-    "can_disable": false,
-    "note": "The documented levels do not include none."
   }
 }

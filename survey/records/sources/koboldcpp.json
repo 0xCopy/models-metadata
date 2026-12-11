@@ -1,0 +1,137 @@
+{
+  "slug": "koboldcpp",
+  "name": "KoboldCpp",
+  "kind": "runner",
+  "retrieved": "2026-12-11",
+  "revision": "LostRuins/koboldcpp branch concedo @ bc74893ef2ea394273bdc0a43bb4368a85d13151 (committed 2026-12-06T15:24:43Z); raw.githubusercontent.com urls are pinned to that commit. embd_res/kcpp_docs.embd is the swagger page the server itself serves at /api and /docs. The wiki page is not pinned (wiki raw urls have no commit). KoboldCpp is not installed here, so there is no live local response.",
+  "listing": {
+    "endpoint": "GET /v1/models",
+    "auth": "none",
+    "url": "https://raw.githubusercontent.com/LostRuins/koboldcpp/bc74893ef2ea394273bdc0a43bb4368a85d13151/embd_res/kcpp_docs.embd",
+    "quote": "List and describe the various models available in the API. Please refer to OpenAI documentation",
+    "note": "OpenAI-compatibility endpoint (alias /models). The code returns one item {id, object, created, owned_by, status.value, permission, root}; no limits. Routes are served without a password check in do_GET; --password is optional.",
+    "shape_in_code": {
+      "url": "https://raw.githubusercontent.com/LostRuins/koboldcpp/bc74893ef2ea394273bdc0a43bb4368a85d13151/koboldcpp.py",
+      "quote": "mlist = [{\"id\":modelNameToReturn,\"object\":\"model\",\"created\":int(time.time()),\"owned_by\":\"koboldcpp\",\"status\":{\"value\":\"loaded\"},\"permission\":[],\"root\":\"koboldcpp\"}]"
+    }
+  },
+  "context": {
+    "endpoint": "GET /api/extra/true_max_context_length",
+    "path": "value",
+    "meaning": "served",
+    "meaning_note": "The length the server was started with (--contextsize / -c), not the model's trained length. Not per slot.",
+    "url": "https://raw.githubusercontent.com/LostRuins/koboldcpp/bc74893ef2ea394273bdc0a43bb4368a85d13151/embd_res/kcpp_docs.embd",
+    "quote": "Retrieve the actual max context length setting value set from the launcher",
+    "meaning_source": [
+      {
+        "url": "https://raw.githubusercontent.com/LostRuins/koboldcpp/bc74893ef2ea394273bdc0a43bb4368a85d13151/koboldcpp.py",
+        "quote": "Controls the memory allocated for maximum context size, only change if you need more RAM for big contexts."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/LostRuins/koboldcpp/bc74893ef2ea394273bdc0a43bb4368a85d13151/koboldcpp.py",
+        "quote": "maxctx = args.contextsize"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/LostRuins/koboldcpp/bc74893ef2ea394273bdc0a43bb4368a85d13151/koboldcpp.py",
+        "quote": "response_body = (json.dumps({\"value\": maxctx}).encode())"
+      }
+    ],
+    "also": [
+      {
+        "endpoint": "GET /api/v1/config/max_context_length",
+        "path": "value",
+        "meaning": "served",
+        "scope": "what public (AI Horde) backends see: the same number, capped by --hordemaxctx when that is non-zero",
+        "url": "https://raw.githubusercontent.com/LostRuins/koboldcpp/bc74893ef2ea394273bdc0a43bb4368a85d13151/embd_res/kcpp_docs.embd",
+        "quote": "Retrieve the current max context length setting value that public backends see",
+        "code": {
+          "url": "https://raw.githubusercontent.com/LostRuins/koboldcpp/bc74893ef2ea394273bdc0a43bb4368a85d13151/koboldcpp.py",
+          "quote": "response_body = (json.dumps({\"value\": min(maxctx,(maxctx if maxhordectx==0 else maxhordectx))}).encode())"
+        }
+      },
+      {
+        "endpoint": "GET /props",
+        "path": "default_generation_settings.n_ctx (also top-level n_ctx in the code)",
+        "meaning": "served",
+        "url": "https://raw.githubusercontent.com/LostRuins/koboldcpp/bc74893ef2ea394273bdc0a43bb4368a85d13151/koboldcpp.py",
+        "quote": "\"n_ctx\": maxctx,",
+        "note": "llama.cpp-style /props. The swagger summary is only 'Returns the Jinja template stored in the GGUF model, if found.' and its example shows total_slots 1 and n_ctx 2048."
+      }
+    ],
+    "trained_length": {
+      "note": "No endpoint read publishes the model's trained context. The wiki mentions an internal 'trained context' that --overridenativecontext can change.",
+      "url": "https://raw.githubusercontent.com/wiki/LostRuins/koboldcpp/Home.md",
+      "quote": "You can also use `--overridenativecontext` to adjust the default \"trained context\" of a model"
+    },
+    "parallel_slots": {
+      "n_ctx_is_split": false,
+      "explanation": "The reported number is --contextsize, which the code treats as the per-request ceiling (requests above it are reduced to it). With --parallelrequests the pool shared by the requests is a separate setting, --paralleltotalcontext, defaulting to --contextsize. GET /props still hard-codes total_slots to 1.",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/LostRuins/koboldcpp/bc74893ef2ea394273bdc0a43bb4368a85d13151/koboldcpp.py",
+          "quote": "Allows multiple text and multimodal generation requests to be processed in parallel (Experimental)."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LostRuins/koboldcpp/bc74893ef2ea394273bdc0a43bb4368a85d13151/koboldcpp.py",
+          "quote": "Sets the total shared KV cache size in tokens for parallel requests. Defaults to --contextsize when unset; lower values are raised to --contextsize."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LostRuins/koboldcpp/bc74893ef2ea394273bdc0a43bb4368a85d13151/koboldcpp.py",
+          "quote": "\"total_slots\": 1,"
+        }
+      ]
+    },
+    "wiki": {
+      "url": "https://raw.githubusercontent.com/wiki/LostRuins/koboldcpp/Home.md",
+      "quote": "Set `--contextsize` to the desired max context size you want to use"
+    }
+  },
+  "max_output": {
+    "endpoint": "GET /api/v1/config/max_length",
+    "path": "value",
+    "meaning": "unknown",
+    "url": "https://raw.githubusercontent.com/LostRuins/koboldcpp/bc74893ef2ea394273bdc0a43bb4368a85d13151/embd_res/kcpp_docs.embd",
+    "quote": "Retrieve the current max length (amount to generate) setting value",
+    "note": "Server-wide generation-length setting exposed for public (AI Horde) backends, not a per-model fact. The swagger example shows 80; the code default is default_genlen = 2048."
+  },
+  "input_modalities": {
+    "endpoint": "GET /props",
+    "path": "modalities",
+    "meaning": "served",
+    "url": "https://raw.githubusercontent.com/LostRuins/koboldcpp/bc74893ef2ea394273bdc0a43bb4368a85d13151/koboldcpp.py",
+    "quote": "\"vision\": mmprojOverride or has_vision_support,",
+    "note": "Booleans vision and audio (llama.cpp-style). In the code only; the swagger example for /props does not list modalities. No text/video list.",
+    "also": [
+      {
+        "endpoint": "GET /api/extra/version",
+        "path": "vision, audio",
+        "meaning": "served",
+        "url": "https://raw.githubusercontent.com/LostRuins/koboldcpp/bc74893ef2ea394273bdc0a43bb4368a85d13151/koboldcpp.py",
+        "quote": "visionSupport = (has_vision_support) or (autoswapmode and mmprojName is not None) #todo: not always correct",
+        "note": "Server-wide feature flags, and the code comment says they are not always correct."
+      }
+    ]
+  },
+  "capabilities": {
+    "endpoint": "GET /api/extra/version",
+    "path": "llm, txt2img, vision, audio, transcribe, multiplayer, websearch, tts, embeddings, music, musicllm, musicfamily, protected",
+    "meaning": "served",
+    "url": "https://raw.githubusercontent.com/LostRuins/koboldcpp/bc74893ef2ea394273bdc0a43bb4368a85d13151/koboldcpp.py",
+    "quote": "return {\"result\":\"KoboldCpp\", \"version\":KcppVersion, \"protected\":has_password, \"llm\":has_llm, \"txt2img\":has_txt2img,\"vision\":visionSupport,\"audio\":audioSupport,\"transcribe\":has_whisper,\"multiplayer\":has_multiplayer,\"websearch\":has_search,\"tts\":has_tts",
+    "note": "Server-wide feature flags (what this KoboldCpp instance has loaded), not per-model; nothing for tools or reasoning. The swagger page lists the same keys in its example for this endpoint.",
+    "docs": {
+      "url": "https://raw.githubusercontent.com/LostRuins/koboldcpp/bc74893ef2ea394273bdc0a43bb4368a85d13151/embd_res/kcpp_docs.embd",
+      "quote": "Retrieve the KoboldCpp backend version"
+    }
+  },
+  "price": {
+    "absent_in": "https://raw.githubusercontent.com/LostRuins/koboldcpp/bc74893ef2ea394273bdc0a43bb4368a85d13151/koboldcpp.py",
+    "quote": "mlist = [{\"id\":modelNameToReturn,\"object\":\"model\",\"created\":int(time.time()),\"owned_by\":\"koboldcpp\",\"status\":{\"value\":\"loaded\"},\"permission\":[],\"root\":\"koboldcpp\"}]",
+    "note": "Local runner; the model list item has no price field and no other endpoint read has one."
+  },
+  "sample": {
+    "url": "https://raw.githubusercontent.com/LostRuins/koboldcpp/bc74893ef2ea394273bdc0a43bb4368a85d13151/embd_res/kcpp_docs.embd",
+    "excerpt": "                \"/api/extra/true_max_context_length\": {\n                   \"get\": {\n                      \"responses\": {\n                         \"200\": {\n                            \"content\": {\n                               \"application/json\": {\n                                  \"example\": {\n                                     \"value\": 2048\n                                  },\n                                  \"schema\": {\n                                     \"$ref\": \"#/components/schemas/MaxContextLengthSetting\"\n                                  }\n                               }\n                            },\n                            \"description\": \"Successful request\"\n                         }\n                      },\n                      \"summary\": \"Retrieve the actual max context length setting value set from the launcher\",\n                      \"description\": \"Retrieve the actual max context length setting value set from the launcher\",\n                      \"tags\": [\n                         \"api/extra\"\n                      ]\n                   }\n                },"
+  },
+  "gaps": "Context is only the launch-time --contextsize (also per-request when --parallelrequests is on); the model's trained length, max output per model, price and tool/reasoning flags are not published; /props modalities and total_slots exist only in code (total_slots is hard-coded 1); docs example for max_length (80) differs from the code default (2048); no live local response."
+}

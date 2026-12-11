@@ -1,0 +1,202 @@
+{
+  "slug": "aider",
+  "repo": "Aider-AI/aider",
+  "sha": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+  "language": "Python",
+  "retrieved": "2026-12-11",
+  "asks_endpoint": {
+    "yes": false,
+    "endpoints": [],
+    "fields_read": [],
+    "permalink": null,
+    "quote": null
+  },
+  "user_override": {
+    "setting": ".aider.model.metadata.json (CLI --model-metadata-file, env AIDER_MODEL_METADATA_FILE), JSON keyed by model name with max_input_tokens/max_tokens/max_output_tokens/costs",
+    "permalink_or_docs_url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/config/adv-model-settings.md#L21-L31",
+    "quote": "to aider. Create a `.aider.model.metadata.json` file in one of these locations:",
+    "docs_url": "https://aider.chat/docs/config/adv-model-settings.html#context-window-size-and-token-costs",
+    "evidence": [
+      {
+        "claim": "CLI flag --model-metadata-file defaults to .aider.model.metadata.json",
+        "file": "aider/args.py",
+        "lines": "127-130",
+        "permalink": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/args.py#L127-L130",
+        "quote": "default=\".aider.model.metadata.json\","
+      },
+      {
+        "claim": "search order: home dir, git root, cwd, then --model-metadata-file; later files win",
+        "file": "aider/main.py",
+        "lines": "305-312",
+        "permalink": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/main.py#L305-L312",
+        "quote": "files.append(Path.home() / default_file)  # homedir"
+      },
+      {
+        "claim": "packaged aider/resources/model-metadata.json is loaded before the user files",
+        "file": "aider/main.py",
+        "lines": "390-398",
+        "permalink": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/main.py#L390-L398",
+        "quote": "resource_metadata = importlib_resources.files(\"aider.resources\").joinpath(\"model-metadata.json\")"
+      },
+      {
+        "claim": "user JSON is merged into model_info_manager.local_model_metadata keyed by model name",
+        "file": "aider/models.py",
+        "lines": "1112-1127",
+        "permalink": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/models.py#L1112-L1127",
+        "quote": "model_info_manager.local_model_metadata.update(model_def)"
+      },
+      {
+        "claim": "local_model_metadata is read first in the cached lookup",
+        "file": "aider/models.py",
+        "lines": "223-226",
+        "permalink": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/models.py#L223-L226",
+        "quote": "data = self.local_model_metadata.get(model)"
+      },
+      {
+        "claim": "env var AIDER_MODEL_METADATA_FILE (commented default in the sample .env)",
+        "file": "aider/website/docs/config/dotenv.md",
+        "lines": "107-107",
+        "permalink": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/config/dotenv.md#L107-L107",
+        "quote": "#AIDER_MODEL_METADATA_FILE=.aider.model.metadata.json"
+      }
+    ]
+  },
+  "context_resolution": [
+    {
+      "case": "catalog model",
+      "file": "aider/models.py",
+      "lines": "161-170",
+      "permalink": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/models.py#L161-L170",
+      "quote": "\"https://raw.githubusercontent.com/BerriAI/litellm/main/\"",
+      "behavior": "ModelInfoManager downloads litellm's model_prices_and_context_window.json from raw.githubusercontent.com (BerriAI/litellm main) and caches it at ~/.aider/caches/ (24h TTL, 5s request timeout, '{}' written on failure)."
+    },
+    {
+      "case": "catalog model",
+      "file": "aider/models.py",
+      "lines": "223-247",
+      "permalink": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/models.py#L223-L247",
+      "quote": "info = self.content.get(model, dict())",
+      "behavior": "get_model_from_cached_json_db: local_model_metadata (user/packaged metadata files) is checked first, then the downloaded litellm JSON by exact model name, then 'provider/name' split matched on litellm_provider; returns {} if nothing."
+    },
+    {
+      "case": "catalog model",
+      "file": "aider/models.py",
+      "lines": "249-274",
+      "permalink": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/models.py#L249-L274",
+      "quote": "litellm_info = litellm.get_model_info(model)",
+      "behavior": "get_model_info also calls litellm.get_model_info(model) with the model string only (no api_base, no custom_llm_provider) when litellm is already loaded or the cache had nothing; a litellm hit is returned ahead of the cached entry; exceptions are caught and their message is printed unless it mentions model_prices_and_context_window.json (litellm's not-mapped message does)."
+    },
+    {
+      "case": "catalog model",
+      "file": "aider/models.py",
+      "lines": "348-358",
+      "permalink": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/models.py#L348-L358",
+      "quote": "max_input_tokens = self.info.get(\"max_input_tokens\") or 0",
+      "behavior": "Model.__init__ stores the result as self.info and derives max_chat_history_tokens = clamp(max_input_tokens/16, 1024, 8192) from info['max_input_tokens']."
+    },
+    {
+      "case": "catalog model",
+      "file": "aider/openrouter.py",
+      "lines": "28-30",
+      "permalink": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/openrouter.py#L28-L30",
+      "quote": "MODELS_URL = \"https://openrouter.ai/api/v1/models\"",
+      "behavior": "For model names starting with openrouter/ aider also downloads OpenRouter's public model list from the hard-coded URL (not the user's api_base), cached 24h in ~/.aider/caches/openrouter_models.json."
+    },
+    {
+      "case": "catalog model",
+      "file": "aider/openrouter.py",
+      "lines": "68-72",
+      "permalink": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/openrouter.py#L68-L72",
+      "quote": "record.get(\"top_provider\", {}).get(\"context_length\")",
+      "behavior": "OpenRouter record: window = top_provider.context_length, else context_length; copied into max_input_tokens, max_tokens and max_output_tokens."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "aider/website/docs/llms/openai-compat.md",
+      "lines": "33-34",
+      "permalink": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/llms/openai-compat.md#L33-L34",
+      "quote": "aider --model openai/<model-name>",
+      "behavior": "Documented path for a custom OpenAI-compatible server: export OPENAI_API_BASE, then run aider --model openai/<model-name>."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "aider/main.py",
+      "lines": "620-621",
+      "permalink": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/main.py#L620-L621",
+      "quote": "os.environ[\"OPENAI_API_BASE\"] = args.openai_api_base",
+      "behavior": "--openai-api-base is only exported as OPENAI_API_BASE for completion calls; it is not passed to the metadata lookup (models.py:255), so an unknown openai/<name> resolves like any unknown model name."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "aider/models.py",
+      "lines": "1012-1014",
+      "permalink": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/models.py#L1012-L1014",
+      "quote": "num_ctx = int(self.token_count(messages) * 1.25) + 8192",
+      "behavior": "Ollama special case: aider does not read the server's window; it sets num_ctx per request to 1.25 x estimated prompt tokens + 8192 unless num_ctx is already in kwargs/extra_params."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "aider/website/docs/llms/ollama.md",
+      "lines": "55-62",
+      "permalink": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/llms/ollama.md#L55-L62",
+      "quote": "[Ollama uses a 2k context window by default](https://github.com/ollama/ollama/blob/main/docs/faq.md#how-can-i-specify-the-context-window-size),",
+      "behavior": "Docs: Ollama's server default is a 2k window; by default aider raises num_ctx per request to prompt size plus 8k."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "aider/models.py",
+      "lines": "1188-1192",
+      "permalink": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/models.py#L1188-L1192",
+      "quote": "f\"Warning for {model}: Unknown context window size and costs, using sane defaults.\"",
+      "behavior": "If info is empty aider prints this warning (sanity_check_model); no window number is substituted: info stays {} and max_input_tokens reads as 0."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "aider/models.py",
+      "lines": "339-339",
+      "permalink": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/models.py#L339-L339",
+      "quote": "self.max_chat_history_tokens = 1024",
+      "behavior": "Initial default for the chat-history budget before the lookup runs: 1024 tokens."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "aider/models.py",
+      "lines": "355-358",
+      "permalink": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/models.py#L355-L358",
+      "quote": "self.max_chat_history_tokens = min(max(max_input_tokens / 16, 1024), 8192)",
+      "behavior": "max_input_tokens = info.get(...) or 0, so for an unknown model max_chat_history_tokens = min(max(0/16, 1024), 8192) = 1024."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "aider/models.py",
+      "lines": "782-789",
+      "permalink": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/models.py#L782-L789",
+      "quote": "map_tokens = 1024",
+      "behavior": "get_repo_map_tokens: repo-map budget defaults to 1024 tokens when max_input_tokens is missing; otherwise max_input_tokens/8 clamped to 1024..4096."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "aider/history.py",
+      "lines": "66-74",
+      "permalink": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/history.py#L66-L74",
+      "quote": "model_max_input_tokens = self.models[0].info.get(\"max_input_tokens\") or 4096",
+      "behavior": "Chat summarizer: when max_input_tokens is missing it assumes 4096 (then subtracts a 512 buffer)."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "aider/coders/base_coder.py",
+      "lines": "1397-1404",
+      "permalink": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/coders/base_coder.py#L1397-L1404",
+      "quote": "if max_input_tokens and input_tokens >= max_input_tokens:",
+      "behavior": "check_tokens only complains when max_input_tokens is truthy, so an unknown (0) window is never enforced locally; the provider's own error is what the user sees."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "aider/website/docs/config/adv-model-settings.md",
+      "lines": "11-16",
+      "permalink": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/docs/config/adv-model-settings.md#L11-L16",
+      "quote": "Aider never *enforces* token limits, it only *reports* token limit errors",
+      "behavior": "Docs say aider never enforces token limits, it only reports errors from the provider, and the unknown-window warning can usually be ignored."
+    }
+  ]
+}
