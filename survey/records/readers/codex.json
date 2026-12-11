@@ -232,5 +232,10 @@
       "quote": "context_window.min(max_context_window)",
       "behavior": "model_context_window from config.toml is clamped to the entry's max_context_window; on the synthetic fallback that cap is 272,000, so a larger user value is reduced to 272,000 (by reading, not executed; issue #58052 reports 258,400 effective)."
     }
-  ]
+  ],
+  "policy": {
+    "what": "external pull requests",
+    "permalink": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/docs/contributing.md#L5-L5",
+    "quote": "**We do not accept external code contributions or pull requests.**"
+  }
 }

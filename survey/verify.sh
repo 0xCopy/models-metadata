@@ -132,6 +132,10 @@ else
       case "$uu" in https://github.com/*/blob/*) s=$(check_permalink "$uu" "$uq");; *) s=$(check_page "$uu" "$uq");; esac
       row "$slug" user_override "$s" "$(printf %s "$uo" | jq -r '.setting // ""')" "$uu"
     fi
+    pp=$(jq -r '.policy.permalink // ""' "$f"); pq=$(jq -r '.policy.quote // ""' "$f")
+    if [ -n "$pp" ]; then
+      row "$slug" policy "$(check_permalink "$pp" "$pq")" "$(jq -r '.policy.what // ""' "$f")" "$pp"
+    fi
   done
 fi
 

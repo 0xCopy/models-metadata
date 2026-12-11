@@ -289,5 +289,10 @@
       "quote": "Automatic compaction is enabled by default and runs when the thread reaches `90%` of the model's context window.",
       "behavior": "The window is the denominator for the default 90 percent compaction trigger."
     }
-  ]
+  ],
+  "policy": {
+    "what": "agent-contribution policy",
+    "permalink": "https://github.com/zed-industries/zed/blob/9d8742092a526bc4ed23267ffca6d72cbbd701bf/CONTRIBUTING.md#L46",
+    "quote": "For that reason, we **don't accept contributions from autonomous agents**. Pull requests that appear to violate this may be closed without notice."
+  }
 }
