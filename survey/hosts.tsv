@@ -174,7 +174,7 @@ openai	OpenAI	vendor	api-key	max_output	-	(none)	-	-	ABSENT:OK	https://developer
 openai	OpenAI	vendor	api-key	input_modalities	-	(none)	-	-	ABSENT:OK	https://developers.openai.com/api/reference/resources/models/methods/list.md
 openai	OpenAI	vendor	api-key	capabilities	-	(none)	-	-	ABSENT:OK	https://developers.openai.com/api/reference/resources/models/methods/list.md
 openai	OpenAI	vendor	api-key	price	-	(none)	-	-	ABSENT:OK	https://developers.openai.com/api/reference/resources/models/methods/list.md
-openrouter	OpenRouter	gateway	none	context	GET /api/v1/models	data[].context_length	total	vendor text	OK	https://openrouter.ai/docs/guides/overview/models.md
+openrouter	OpenRouter	gateway	none	context	GET /api/v1/models	data[].context_length	the model's maximum (the sentence does not say whether output is counted)	checked: records/sources/openrouter.json quote: "Maximum context window size in tokens"; no sentence on the page says prompt plus output, so the earlier label total is withdrawn	OK	https://openrouter.ai/docs/guides/overview/models.md
 openrouter	OpenRouter	gateway	none	max_output	GET /api/v1/models	data[].top_provider.max_completion_tokens	served	vendor text	OK	https://openrouter.ai/docs/api-reference/models/get-models.md
 openrouter	OpenRouter	gateway	none	input_modalities	GET /api/v1/models	data[].architecture.input_modalities	input	vendor text	OK	https://openrouter.ai/docs/guides/overview/models.md
 openrouter	OpenRouter	gateway	none	capabilities	GET /api/v1/models	data[].supported_parameters	unknown	vendor text	OK	https://openrouter.ai/docs/guides/overview/models.md

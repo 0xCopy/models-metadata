@@ -34,5 +34,11 @@
       "meaning": "trained (n_ctx_train); the served per-slot value is meta.n_ctx",
       "where": "the field name n_ctx_train; tools/server/README.md shows it and does not list meta.n_ctx, which the code emits"
     }
+  },
+  "openrouter": {
+    "context": {
+      "meaning": "the model's maximum (the sentence does not say whether output is counted)",
+      "where": "records/sources/openrouter.json quote: \"Maximum context window size in tokens\"; no sentence on the page says prompt plus output, so the earlier label total is withdrawn"
+    }
   }
 }

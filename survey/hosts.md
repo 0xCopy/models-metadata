@@ -38,7 +38,7 @@ The JSON behind each row is in `records/sources/`.
 | Novita AI | vendor | `GET https://api.novita.ai/openai/v1/models` | `data[].context_size` | not stated | [page](https://docs.novita.ai/api-reference/model-apis-llm-list-models.md) |
 | NVIDIA NIM (hosted API catalog and self-hosted NIM containers) | vendor | `GET https://integrate.api.nvidia.com/v1/models (hosted)` | `data[].context_window` | not stated | [page](https://integrate.api.nvidia.com/v1/models) |
 | Ollama | runner | `POST /api/show` | `model_info["<architecture>.context_length"]` | trained (the GGUF context_length key); the served value is num_ctx, a different field | [page](https://raw.githubusercontent.com/ollama/ollama/41f5fe100f885aee7cf57b4b88292525d1e1739a/docs/api.md) |
-| OpenRouter | gateway | `GET /api/v1/models` | `data[].context_length` | total | [page](https://openrouter.ai/docs/guides/overview/models.md) |
+| OpenRouter | gateway | `GET /api/v1/models` | `data[].context_length` | the model's maximum (the sentence does not say whether output is counted) | [page](https://openrouter.ai/docs/guides/overview/models.md) |
 | Reka | vendor | `GET /v1/models` | `data[].context_length` | total | [page](https://docs.reka.ai/chat/api-reference/list-models.md) |
 | SambaNova Cloud (SambaCloud) | vendor | `GET https://api.sambanova.ai/v1/models` | `data[].context_length` | not stated | [page](https://docs.sambanova.ai/docs/api-reference/models/get-environments-available-model-list-metadata.md) |
 | SGLang | runner | `GET /v1/models` | `data[].max_model_len` | not stated | [page](https://raw.githubusercontent.com/sgl-project/sglang/9fa8c2b64d9ff9742bc8b9eb82b070f80a6eff8a/python/sglang/srt/entrypoints/openai/protocol.py) |
@@ -59,6 +59,7 @@ The vendor page does not say what these numbers count, so the code or the projec
 - ollama: GGUF spec defines the architecture's context_length as the length the model was trained on; ollama's docs/api.md shows the key but does not define it
 - lmstudio: lmstudio-ai/docs 1_developer/2_rest/list.md: "Maximum context length supported by the model"
 - llamacpp: the field name n_ctx_train; tools/server/README.md shows it and does not list meta.n_ctx, which the code emits
+- openrouter: records/sources/openrouter.json quote: "Maximum context window size in tokens"; no sentence on the page says prompt plus output, so the earlier label total is withdrawn
 
 ## Documented in prose only (no field in any response)
 
@@ -90,11 +91,11 @@ The vendor page does not say what these numbers count, so the code or the projec
 What the number counts, among the sources with a numeric field:
 
 -  20  not stated
--   9  prompt plus output (total)
+-   8  prompt plus output (total)
 -   3  the window being served
 -   3  prompt only (input)
 -   2  the trained maximum, not what is served
--   1  the model maximum (not stated as trained or loaded)
+-   2  the model maximum (not stated as trained or loaded)
 
 Names of the numeric field, by number of sources:
 
