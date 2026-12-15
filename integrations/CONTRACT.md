@@ -62,13 +62,10 @@ and the bytes `data` decodes to:
   A proxy is a host to its callers: it publishes what its own configuration says about a
   deployment (for example the limits and prices configured for it). It MAY read its upstream's
   facts as a client.
-- **H4.** The descriptor MUST have `mediaType` `application/json`, `digest` `sha256:` followed by the
-  64 lowercase hex digits of the SHA-256 of the exact bytes, `size` the byte length, and `data` the
-  same bytes in base64 (RFC 4648 section 4, padded). It MAY add `urls` where the same bytes are
-  served. The facts travel inline: a client needs no second request and no second origin.
+- **H4.** The descriptor MUST have `mediaType` `application/json`, `digest` `sha256:` followed by the 64 lowercase hex digits of the SHA-256 of the exact bytes, and `size` the byte length. It MUST carry the same bytes either inline as `data` (base64, RFC 4648 section 4, padded) or at one or more `urls`, and MAY carry both. Inline is the convenient form - the document travels with the listing - but it is not required: a host serving many models may publish `urls` only, and a client reads either (C2).
 - **H5.** Publishing the facts MUST NOT fail the listing. An error while building them drops
   `describedby` from that item, the host logs a warning, and the item is served as before.
-- **H6.** A host integration is tested: decode `data`, check `digest` and `size`, and check each
+- **H6.** A host integration is tested: read the bytes from `data` or `urls`, check `digest` and `size`, and check each
   value equals the running configuration. `mock-llm/probe.py` checks H1-H4 against a running host.
 
 ## Client rules

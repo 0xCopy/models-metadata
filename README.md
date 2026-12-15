@@ -1,10 +1,12 @@
 # models-metadata
 
-The OpenAI-compatible `GET /v1/models` endpoint tells clients which models exist, but not reliably how to use them. This spec lets hosts publish the context they actually serve, which temperature settings they accept, what requests cost, and how many can run in parallel.
+Model metadata is what a client needs to know about a model route before it sends a request: how much context it accepts, how much output it can return, which request controls it honors, what a request costs, and how many can run at once. Vendors disagree on where those facts live and every client hard-codes them again, so this project is one schema for them, a `describedby` descriptor that carries a facts document in the `/models` listing a client already calls, and Arazzo 1.1 workflows that read what a host's own OpenAPI serves and fall back to a static facts document for the rest.
 
 ![Before: GET /v1/models finds a model but leaves usage questions unanswered. With the spec: the same listing tells clients how much context fits, whether temperature is accepted, what tokens cost, and how many requests can run at once.](docs/listing.gif)
 
-Hosts and clients get one shared format and code generators for both sides, so clients can budget tokens, choose supported settings, estimate cost, and schedule requests without guessing at provider-specific fields. See the [host and client contract](integrations/CONTRACT.md) and the [Arazzo 1.1](https://spec.openapis.org/arazzo/v1.1.0.html) workflows over the OpenAPI descriptions providers already publish.
+Status: version 0, a proposal. Three routes run end to end as workflows (`arazzo/ollama`, `arazzo/openai`, `arazzo/claude-sonnet-5.5`). The rest is inventory: 73 integrations that publish or check a static facts document, and coverage mappings for 14 client and registry configurations - the variations sampled so a consumer can understand the models it meets ([spec/coverage.md](spec/coverage.md)). The facts schema is therefore wider than any workflow fills today - limits, controls, caching, prices and concurrency are the runnable core, and the rest stays until a provider serves it.
+
+OpenAPI describes the route and Arazzo the workflow over it. `openapi/facts-host.v0.json` is the one central description, of reading a facts document; a workflow names a vendor's own OpenAPI only where that vendor's API diverges. The project is not a registry and holds no model data: the schema defines the shape, and each host publishes its own route's facts. The facts document may travel inline as base64 or by url (size and digest are checked either way), and may be trimmed to the members a client needs. The goal is convergence, not authority: the providers' own pages and APIs are the source, and the schema changes when a vendor disagrees.
 
 - Specification: [spec/profile.md](spec/profile.md)
 - Cost model: [spec/cost-model.md](spec/cost-model.md)
@@ -12,8 +14,7 @@ Hosts and clients get one shared format and code generators for both sides, so c
 - Workflows: [examples in the spec](spec/profile.md#examples)
 - Benchmarks: [needle-in-a-haystack curve and RULER results](examples/benchmarks/)
 - Wire examples: [model listing](examples/listing.json), [route facts](examples/facts/openai.gpt-6.1-sol.api.json)
-
-Status: version 0, not deployed by any provider. Facts in the examples were read from the cited pages on 2026-12-02.
+- Integration contract: [integrations/CONTRACT.md](integrations/CONTRACT.md)
 
 ## Checks
 
@@ -21,7 +22,7 @@ Status: version 0, not deployed by any provider. Facts in the examples were read
     python -m pytest tests
     node scripts/benchmark-plot.mjs --check
 
-The tests validate the schemas, every example, and every workflow against the published Arazzo 1.1 schema, and check that each step names an operation in its source description and each output names a facts path. `scripts/describe.py` refreshes the descriptor digests in `examples/listing.json` after a workflow changes. `scripts/resolve.py` resolves every workflow statically (facts documents only, no network) into `examples/effective/`, the input a client adapter reads first; `spec/recipe.md` is the recipe for such an adapter. `spec/coverage.md` maps the model configuration of models.dev, LiteLLM, Pi, Codex CLI, Claude Code, Gemini CLI, Aider, opencode, Cline, Roo Code, Kilo Code, Continue, Goose and Zed onto the facts schema.
+The tests validate the schemas, every example, and every workflow against the published Arazzo 1.1 schema, and check that each step names an operation in its source description and each output names a facts path. `scripts/describe.py` refreshes the descriptor digests in `examples/listing.json` after a workflow changes. `scripts/resolve.py` resolves every workflow statically (facts documents only, no network) into `examples/effective/`, the input a client adapter reads first; `spec/recipe.md` is the recipe for such an adapter.
 
 ## Packages
 
@@ -41,7 +42,7 @@ Both run every workflow in `arazzo/` over a loopback copy of this repo and must 
 
 ## Contributing
 
-Version 0 is a proposal and review is the work right now. Spec writers, researchers, and model or platform teams: bring a case this spec gets wrong, a client's or provider's customization, or a facts document for a route you serve.
+Version 0 is a proposal and review is the work right now. Facts in the examples were read from the cited pages on 2026-12-02. Spec writers, researchers, and model or platform teams: bring a case this spec gets wrong, a client's or provider's customization, or a facts document for a route you serve.
 
 - Email: northrup.james@gmail.com
 - GitHub: [jnorthrup](https://github.com/jnorthrup) on [0xcopy/models-metadata](https://github.com/0xcopy/models-metadata) - issues and pull requests welcome.
