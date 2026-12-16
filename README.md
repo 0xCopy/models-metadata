@@ -1,5 +1,7 @@
 # models-metadata
 
+Two readers are the audience: the author of a model client who does not want to hard-code what every provider serves, and the model provider who wants the widest client adoption and can lend the advice and assistance its own roadblocks have already taught it.
+
 Model metadata is what a client needs to know about a model route before it sends a request: how much context it accepts, how much output it can return, which request controls it honors, what a request costs, and how many can run at once. Vendors disagree on where those facts live and every client hard-codes them again, so this project is one schema for them, a `describedby` descriptor that carries a facts document in the `/models` listing a client already calls, and Arazzo 1.1 workflows that read what a host's own OpenAPI serves and fall back to a static facts document for the rest.
 
 ![Before: GET /v1/models finds a model but leaves usage questions unanswered. With the spec: the same listing tells clients how much context fits, whether temperature is accepted, what tokens cost, and how many requests can run at once.](docs/listing.gif)
@@ -22,7 +24,9 @@ OpenAPI describes the route and Arazzo the workflow over it. `openapi/facts-host
     python -m pytest tests
     node scripts/benchmark-plot.mjs --check
 
-The tests validate the schemas, every example, and every workflow against the published Arazzo 1.1 schema, and check that each step names an operation in its source description and each output names a facts path. `scripts/describe.py` refreshes the descriptor digests in `examples/listing.json` after a workflow changes. `scripts/resolve.py` resolves every workflow statically (facts documents only, no network) into `examples/effective/`, the input a client adapter reads first; `spec/recipe.md` is the recipe for such an adapter.
+The first two commands install what the tests need and run them; the third checks that the benchmark chart matches its data. The tests check the documents: every schema is valid JSON Schema 2020-12, every example validates against its schema, every Arazzo workflow validates against Arazzo 1.1, and every descriptor in `examples/listing.json` matches the bytes it names. The workflows are checked too: each step names an operation that exists in its source description, each output names a path that exists in the facts schema, and `examples/effective/` must be what merging the layers produces. The kit is checked the same way: the mock host follows the host rules of the contract, and the probe tells its failure modes apart.
+
+Two scripts maintain generated files. `scripts/describe.py` rewrites the descriptors in `examples/listing.json` after a document changes. `scripts/resolve.py` resolves every workflow without network into `examples/effective/`, the input a client adapter reads first, with live-only outputs listed separately (`--check` fails when the result is stale); `spec/recipe.md` is the recipe for writing such an adapter.
 
 ## Packages
 
@@ -42,7 +46,7 @@ Both run every workflow in `arazzo/` over a loopback copy of this repo and must 
 
 ## Contributing
 
-Version 0 is a proposal and review is the work right now. Facts in the examples were read from the cited pages on 2026-12-02. Spec writers, researchers, and model or platform teams: bring a case this spec gets wrong, a client's or provider's customization, or a facts document for a route you serve.
+Version 0 is a proposal and review is the work right now. Facts in the examples were read from the cited pages on 2026-12-02. Two readers are wanted most: the author of a client who does not want to hard-code, and the provider who wants maximum client adoption. Spec writers and researchers are welcome too - bring a case this spec gets wrong, a client's or provider's customization, a facts document for a route you serve, or the roadblocks you hit implementing one and the advice you would give the next team.
 
 - Email: northrup.james@gmail.com
 - GitHub: [jnorthrup](https://github.com/jnorthrup) on [0xcopy/models-metadata](https://github.com/0xcopy/models-metadata) - issues and pull requests welcome.
