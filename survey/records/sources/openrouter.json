@@ -1,0 +1,52 @@
+{
+  "slug": "openrouter",
+  "name": "OpenRouter",
+  "kind": "gateway",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET /api/v1/models",
+    "auth": "none",
+    "url": "https://openrouter.ai/docs/api-reference/list-available-models.md",
+    "quote": "| `GET` | `/api/v1/models` | Optional | Public catalog with server-side filtering, sorting, and pagination. |"
+  },
+  "context": {
+    "endpoint": "GET /api/v1/models",
+    "path": "data[].context_length",
+    "meaning": "total",
+    "url": "https://openrouter.ai/docs/guides/overview/models.md",
+    "quote": "| `context_length` | `number` | Maximum context window size in tokens |"
+  },
+  "max_output": {
+    "endpoint": "GET /api/v1/models",
+    "path": "data[].top_provider.max_completion_tokens",
+    "meaning": "served",
+    "url": "https://openrouter.ai/docs/api-reference/models/get-models.md",
+    "quote": "Maximum completion tokens from the top provider. Input and output tokens share the context window, so the effective maximum output for a request is further limited by the context remaining after input tokens."
+  },
+  "input_modalities": {
+    "endpoint": "GET /api/v1/models",
+    "path": "data[].architecture.input_modalities",
+    "meaning": "input",
+    "url": "https://openrouter.ai/docs/guides/overview/models.md",
+    "quote": "\"input_modalities\": string[], // Supported input types: [\"file\", \"image\", \"text\"]"
+  },
+  "capabilities": {
+    "endpoint": "GET /api/v1/models",
+    "path": "data[].supported_parameters",
+    "meaning": "unknown",
+    "url": "https://openrouter.ai/docs/guides/overview/models.md",
+    "quote": "The `supported_parameters` array indicates which OpenAI-compatible parameters work with each model:"
+  },
+  "price": {
+    "endpoint": "GET /api/v1/models",
+    "path": "data[].pricing.prompt and data[].pricing.completion",
+    "meaning": "unknown",
+    "url": "https://openrouter.ai/docs/guides/overview/models.md",
+    "quote": "All pricing values are in USD per token/request/unit."
+  },
+  "sample": {
+    "url": "https://openrouter.ai/api/v1/models",
+    "excerpt": "{\n  \"id\": \"openai/gpt-4o\",\n  \"context_length\": 128000,\n  \"architecture\": {\n    \"input_modalities\": [\n      \"text\",\n      \"image\",\n      \"file\"\n    ]\n  },\n  \"pricing\": {\n    \"prompt\": \"0.0000025\",\n    \"completion\": \"0.00001\"\n  },\n  \"top_provider\": {\n    \"context_length\": 128000,\n    \"max_completion_tokens\": 16384,\n    \"is_moderated\": true\n  },\n  \"supported_parameters\": [\n    \"structured_outputs\",\n    \"tool_choice\",\n    \"tools\"\n  ]\n}"
+  },
+  "gaps": "meaning 'total' rests on the vendor sentence 'Input and output tokens share the model's context window' (guide, Top Provider section) and the max_output quote; top_provider.max_completion_tokens is null for 7 of 474 live models; top-level context_length is larger than top_provider.context_length for 29 of 474 (never smaller); no vision/tools boolean flags: image input appears only in architecture.input_modalities and tools only inside the supported_parameters list; per-endpoint GET /api/v1/models/{author}/{slug}/endpoints live also carries max_prompt_tokens (null in the one I fetched) but I found no doc page for it; sample is selected keys of one live model object, jq pretty-printed; docs and live response agree on field names"
+}

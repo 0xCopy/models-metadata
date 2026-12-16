@@ -1,0 +1,230 @@
+{
+  "slug": "openhands-sdk",
+  "repo": "OpenHands/software-agent-sdk",
+  "sha": "943ad3798485fcea4b45de93c39a170717a0f4b5",
+  "language": "Python",
+  "retrieved": "2026-12-11",
+  "asks_endpoint": {
+    "yes": true,
+    "endpoints": [
+      "GET {base_url}/v1/model/info  (only when the model name starts with litellm_proxy/ and a base_url is set; openhands/<name> is rewritten to litellm_proxy/<name> with default base https://llm-proxy.app.all-hands.dev)",
+      "GET https://openrouter.ai/api/v1/models/{model_id}/endpoints  (only when model starts with openrouter/ or base_url contains openrouter.ai)"
+    ],
+    "fields_read": [
+      "proxy: data[].model_name",
+      "proxy: data[].litellm_params.model",
+      "proxy: data[].model_info (whole dict; max_input_tokens, max_output_tokens, litellm_provider, pricing fields)",
+      "proxy: data[].litellm_params.allowed_openai_params",
+      "openrouter: data.endpoints[].context_length",
+      "openrouter: data.endpoints[].provider_name"
+    ],
+    "permalink": "https://github.com/OpenHands/software-agent-sdk/blob/943ad3798485fcea4b45de93c39a170717a0f4b5/openhands-sdk/openhands/sdk/llm/utils/model_info.py#L117-L118",
+    "quote": "response = httpx.get(f\"{base_url}/v1/model/info\", headers=headers)",
+    "evidence": [
+      {
+        "claim": "proxy call: GET {base_url}/v1/model/info with Authorization: Bearer <key> when a key exists",
+        "file": "openhands-sdk/openhands/sdk/llm/utils/model_info.py",
+        "lines": "117-118",
+        "permalink": "https://github.com/OpenHands/software-agent-sdk/blob/943ad3798485fcea4b45de93c39a170717a0f4b5/openhands-sdk/openhands/sdk/llm/utils/model_info.py#L117-L118",
+        "quote": "response = httpx.get(f\"{base_url}/v1/model/info\", headers=headers)"
+      },
+      {
+        "claim": "OpenRouter call: GET https://openrouter.ai/api/v1/models/{model_id}/endpoints (no key sent)",
+        "file": "openhands-sdk/openhands/sdk/llm/utils/providers/openrouter.py",
+        "lines": "205-216",
+        "permalink": "https://github.com/OpenHands/software-agent-sdk/blob/943ad3798485fcea4b45de93c39a170717a0f4b5/openhands-sdk/openhands/sdk/llm/utils/providers/openrouter.py#L205-L216",
+        "quote": "f\"{OPENROUTER_ENDPOINTS_BASE}/{model_id}/endpoints\", http_client"
+      }
+    ]
+  },
+  "user_override": {
+    "setting": "LLM.max_input_tokens (positive int) on the LLM config / profile; condenser max_tokens separately; ALLOW_SHORT_CONTEXT_WINDOWS env lifts the 16384 floor",
+    "permalink_or_docs_url": "https://github.com/OpenHands/software-agent-sdk/blob/943ad3798485fcea4b45de93c39a170717a0f4b5/openhands-sdk/openhands/sdk/llm/llm.py#L3086-L3102",
+    "quote": "``max_input_tokens`` remains the user-configured value and always wins.",
+    "evidence": [
+      {
+        "claim": "LLM.max_input_tokens field (positive int, default None); its description says currently unused (contradicted by effective_max_input_tokens)",
+        "file": "openhands-sdk/openhands/sdk/llm/llm.py",
+        "lines": "460-467",
+        "permalink": "https://github.com/OpenHands/software-agent-sdk/blob/943ad3798485fcea4b45de93c39a170717a0f4b5/openhands-sdk/openhands/sdk/llm/llm.py#L460-L467",
+        "quote": "description=\"The maximum number of input tokens. \""
+      },
+      {
+        "claim": "effective_max_input_tokens: user-configured max_input_tokens always wins",
+        "file": "openhands-sdk/openhands/sdk/llm/llm.py",
+        "lines": "3086-3102",
+        "permalink": "https://github.com/OpenHands/software-agent-sdk/blob/943ad3798485fcea4b45de93c39a170717a0f4b5/openhands-sdk/openhands/sdk/llm/llm.py#L3086-L3102",
+        "quote": "``max_input_tokens`` remains the user-configured value and always wins."
+      },
+      {
+        "claim": "returns self.max_input_tokens when set",
+        "file": "openhands-sdk/openhands/sdk/llm/llm.py",
+        "lines": "3086-3102",
+        "permalink": "https://github.com/OpenHands/software-agent-sdk/blob/943ad3798485fcea4b45de93c39a170717a0f4b5/openhands-sdk/openhands/sdk/llm/llm.py#L3086-L3102",
+        "quote": "return self.max_input_tokens"
+      }
+    ]
+  },
+  "context_resolution": [
+    {
+      "case": "catalog model",
+      "file": "openhands-sdk/openhands/sdk/llm/utils/model_info.py",
+      "lines": "207-219",
+      "permalink": "https://github.com/OpenHands/software-agent-sdk/blob/943ad3798485fcea4b45de93c39a170717a0f4b5/openhands-sdk/openhands/sdk/llm/utils/model_info.py#L207-L219",
+      "quote": "model_info = get_model_info(model.split(\":\")[0])",
+      "behavior": "Catalog lookup is litellm.utils.get_model_info(name) with the model string only (no custom_llm_provider, no api_base): first the name before ':', then the last '/' segment; hits are merged with litellm's raw model_cost entry."
+    },
+    {
+      "case": "catalog model",
+      "file": "openhands-sdk/openhands/sdk/llm/llm.py",
+      "lines": "3009-3022",
+      "permalink": "https://github.com/OpenHands/software-agent-sdk/blob/943ad3798485fcea4b45de93c39a170717a0f4b5/openhands-sdk/openhands/sdk/llm/llm.py#L3009-L3022",
+      "quote": "self._effective_max_input_tokens = self._model_info.get(\"max_input_tokens\")",
+      "behavior": "LLM._init_model_info_and_caps: if the user set no max_input_tokens, an int model_info['max_input_tokens'] becomes the effective window."
+    },
+    {
+      "case": "catalog model",
+      "file": "openhands-sdk/openhands/sdk/llm/utils/model_info.py",
+      "lines": "185-192",
+      "permalink": "https://github.com/OpenHands/software-agent-sdk/blob/943ad3798485fcea4b45de93c39a170717a0f4b5/openhands-sdk/openhands/sdk/llm/utils/model_info.py#L185-L192",
+      "quote": "if model.startswith(\"openrouter\"):",
+      "behavior": "openrouter* models are first looked up with litellm get_model_info(model)."
+    },
+    {
+      "case": "catalog model",
+      "file": "openhands-sdk/openhands/sdk/llm/utils/runtime_metadata.py",
+      "lines": "140-144",
+      "permalink": "https://github.com/OpenHands/software-agent-sdk/blob/943ad3798485fcea4b45de93c39a170717a0f4b5/openhands-sdk/openhands/sdk/llm/utils/runtime_metadata.py#L140-L144",
+      "quote": "if model.startswith(\"openrouter/\") or \"openrouter.ai\" in base_url:",
+      "behavior": "Runtime (per-request) route-aware metadata exists only for OpenRouter: model openrouter/ or base_url containing openrouter.ai; any other provider returns None and keeps catalog metadata."
+    },
+    {
+      "case": "catalog model",
+      "file": "openhands-sdk/openhands/sdk/llm/utils/providers/openrouter.py",
+      "lines": "28-28",
+      "permalink": "https://github.com/OpenHands/software-agent-sdk/blob/943ad3798485fcea4b45de93c39a170717a0f4b5/openhands-sdk/openhands/sdk/llm/utils/providers/openrouter.py#L28-L28",
+      "quote": "OPENROUTER_ENDPOINTS_BASE = \"https://openrouter.ai/api/v1/models\"",
+      "behavior": "OpenRouter probe base URL, called as {base}/{model_id}/endpoints."
+    },
+    {
+      "case": "catalog model",
+      "file": "openhands-sdk/openhands/sdk/llm/utils/providers/openrouter.py",
+      "lines": "128-136",
+      "permalink": "https://github.com/OpenHands/software-agent-sdk/blob/943ad3798485fcea4b45de93c39a170717a0f4b5/openhands-sdk/openhands/sdk/llm/utils/providers/openrouter.py#L128-L136",
+      "quote": "if isinstance(e, dict) and isinstance(e.get(\"context_length\"), int)",
+      "behavior": "OpenRouter endpoints response: reads data.endpoints[].context_length (int) and provider_name; with several eligible routes uses the minimum."
+    },
+    {
+      "case": "catalog model",
+      "file": "openhands-sdk/openhands/sdk/llm/llm.py",
+      "lines": "1951-1956",
+      "permalink": "https://github.com/OpenHands/software-agent-sdk/blob/943ad3798485fcea4b45de93c39a170717a0f4b5/openhands-sdk/openhands/sdk/llm/llm.py#L1951-L1956",
+      "quote": "self.resolve_runtime_metadata()",
+      "behavior": "resolve_runtime_metadata() runs before each completion (1h TTL, 5min negative cache, 10s timeout) and is a no-op for non-OpenRouter providers."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "openhands-sdk/openhands/sdk/llm/utils/openhands_provider.py",
+      "lines": "70-85",
+      "permalink": "https://github.com/OpenHands/software-agent-sdk/blob/943ad3798485fcea4b45de93c39a170717a0f4b5/openhands-sdk/openhands/sdk/llm/utils/openhands_provider.py#L70-L85",
+      "quote": "return {\"model\": model, \"api_base\": base_url}",
+      "behavior": "For a plain custom endpoint (e.g. openai/<name> + base_url) litellm_call_kwargs returns the model and base_url unchanged."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "openhands-sdk/openhands/sdk/llm/utils/model_info.py",
+      "lines": "194-205",
+      "permalink": "https://github.com/OpenHands/software-agent-sdk/blob/943ad3798485fcea4b45de93c39a170717a0f4b5/openhands-sdk/openhands/sdk/llm/utils/model_info.py#L194-L205",
+      "quote": "if model.startswith(\"litellm_proxy/\") and base_url:",
+      "behavior": "Only models prefixed litellm_proxy/ with a base_url trigger an endpoint call (hourly cache key); openai/<name> + api_base never does."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "openhands-sdk/openhands/sdk/llm/utils/model_info.py",
+      "lines": "207-221",
+      "permalink": "https://github.com/OpenHands/software-agent-sdk/blob/943ad3798485fcea4b45de93c39a170717a0f4b5/openhands-sdk/openhands/sdk/llm/utils/model_info.py#L207-L221",
+      "quote": "model_info = get_model_info(model.split(\"/\")[-1])",
+      "behavior": "For openai/<name> on a custom api_base the only lookups are litellm catalog name variants; if neither is in the catalog get_litellm_model_info returns None."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "openhands-sdk/openhands/sdk/llm/utils/openhands_provider.py",
+      "lines": "27-28",
+      "permalink": "https://github.com/OpenHands/software-agent-sdk/blob/943ad3798485fcea4b45de93c39a170717a0f4b5/openhands-sdk/openhands/sdk/llm/utils/openhands_provider.py#L27-L28",
+      "quote": "OPENHANDS_PROVIDER_PREFIX: (LITELLM_PROXY_PREFIX, OPENHANDS_LLM_PROXY_BASE_URL),",
+      "behavior": "openhands/<name> is rewritten to litellm_proxy/<name> with a default api_base, so it takes the proxy /v1/model/info path."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "openhands-sdk/openhands/sdk/llm/utils/openhands_provider.py",
+      "lines": "11-11",
+      "permalink": "https://github.com/OpenHands/software-agent-sdk/blob/943ad3798485fcea4b45de93c39a170717a0f4b5/openhands-sdk/openhands/sdk/llm/utils/openhands_provider.py#L11-L11",
+      "quote": "OPENHANDS_LLM_PROXY_BASE_URL: Final[str] = \"https://llm-proxy.app.all-hands.dev\"",
+      "behavior": "Default api_base for openhands/<name> models."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "openhands-sdk/openhands/sdk/llm/utils/model_info.py",
+      "lines": "126-132",
+      "permalink": "https://github.com/OpenHands/software-agent-sdk/blob/943ad3798485fcea4b45de93c39a170717a0f4b5/openhands-sdk/openhands/sdk/llm/utils/model_info.py#L126-L132",
+      "quote": "if info.get(\"model_name\") == stripped",
+      "behavior": "Proxy rows are matched on model_name or litellm_params.model against the model name without litellm_proxy/."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "openhands-sdk/openhands/sdk/llm/utils/model_info.py",
+      "lines": "133-137",
+      "permalink": "https://github.com/OpenHands/software-agent-sdk/blob/943ad3798485fcea4b45de93c39a170717a0f4b5/openhands-sdk/openhands/sdk/llm/utils/model_info.py#L133-L137",
+      "quote": "raw_model_info = current.get(\"model_info\")",
+      "behavior": "The whole model_info dict of the matching row is taken as the model info (its max_input_tokens then feeds the window)."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "openhands-sdk/openhands/sdk/llm/llm.py",
+      "lines": "3050-3052",
+      "permalink": "https://github.com/OpenHands/software-agent-sdk/blob/943ad3798485fcea4b45de93c39a170717a0f4b5/openhands-sdk/openhands/sdk/llm/llm.py#L3050-L3052",
+      "quote": "# Unknown context window - cannot validate",
+      "behavior": "If neither the user nor metadata gave a window, effective_max_input_tokens stays None and validation is skipped."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "openhands-sdk/openhands/sdk/llm/llm.py",
+      "lines": "1622-1625",
+      "permalink": "https://github.com/OpenHands/software-agent-sdk/blob/943ad3798485fcea4b45de93c39a170717a0f4b5/openhands-sdk/openhands/sdk/llm/llm.py#L1622-L1625",
+      "quote": "\"context_window\": self.effective_max_input_tokens or 0,",
+      "behavior": "Token-usage metrics report context_window = effective_max_input_tokens or 0, so an unknown window is reported as 0 (the UI hides its meter on 0)."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "openhands-sdk/openhands/sdk/context/condenser/llm_summarizing_condenser.py",
+      "lines": "119-138",
+      "permalink": "https://github.com/OpenHands/software-agent-sdk/blob/943ad3798485fcea4b45de93c39a170717a0f4b5/openhands-sdk/openhands/sdk/context/condenser/llm_summarizing_condenser.py#L119-L138",
+      "quote": "Returns ``None`` when no limit is configured.",
+      "behavior": "Condenser token cap is None when no limit is configured; condensation then triggers only on event count (max_size, default 240)."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "openhands-sdk/openhands/sdk/context/condenser/llm_summarizing_condenser.py",
+      "lines": "64-65",
+      "permalink": "https://github.com/OpenHands/software-agent-sdk/blob/943ad3798485fcea4b45de93c39a170717a0f4b5/openhands-sdk/openhands/sdk/context/condenser/llm_summarizing_condenser.py#L64-L65",
+      "quote": "max_size: int = Field(default=240, gt=0)",
+      "behavior": "Event-count trigger default 240 events; max_tokens defaults to None."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "openhands-sdk/openhands/sdk/settings/model.py",
+      "lines": "320-325",
+      "permalink": "https://github.com/OpenHands/software-agent-sdk/blob/943ad3798485fcea4b45de93c39a170717a0f4b5/openhands-sdk/openhands/sdk/settings/model.py#L320-L325",
+      "quote": "effective_max_input_tokens = llm.effective_max_input_tokens",
+      "behavior": "build_condenser inherits the LLM's effective_max_input_tokens as the condenser max_tokens only when it is not None."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "openhands-sdk/openhands/sdk/llm/llm.py",
+      "lines": "206-209",
+      "permalink": "https://github.com/OpenHands/software-agent-sdk/blob/943ad3798485fcea4b45de93c39a170717a0f4b5/openhands-sdk/openhands/sdk/llm/llm.py#L206-L209",
+      "quote": "MIN_CONTEXT_WINDOW_TOKENS: Final[int] = 16384",
+      "behavior": "A known window below 16384 tokens is rejected with LLMContextWindowTooSmallError unless env ALLOW_SHORT_CONTEXT_WINDOWS is true/1/yes."
+    }
+  ]
+}

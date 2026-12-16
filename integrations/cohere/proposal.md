@@ -13,3 +13,5 @@
 
 - Issue: https://github.com/cohere-ai/cohere-python/issues/846
 - Draft PR: https://github.com/cohere-ai/cohere-python/pull/845
+
+- Fixture status: illustrative. Nothing in `server/facts.json` was read from the vendor: context and output are a shape example, marked `basis: assumed`. The capability, reasoning, modality and knowledge-cutoff sections that had been copied from the worked example were removed.

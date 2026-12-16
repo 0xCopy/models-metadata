@@ -12,3 +12,5 @@
 - Verification: `bun client/check.ts server/listing.json deepseek-v4.1-flash`
   prints `{"model":"deepseek-v4.1-flash","layer":"model","context":1000000,"output":8192}`
   with digest and size verified.
+
+- Fixture status: illustrative. Nothing in `server/facts.json` was read from the vendor: context and output are a shape example, marked `basis: assumed`. The capability, reasoning, modality and knowledge-cutoff sections that had been copied from the worked example were removed.

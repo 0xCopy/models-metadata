@@ -1,0 +1,180 @@
+{
+  "slug": "aichat",
+  "repo": "sigoden/aichat",
+  "sha": "82976d349ad97ac9aae0655ad631dace5e2a6385",
+  "language": "Rust",
+  "retrieved": "2026-12-11",
+  "asks_endpoint": {
+    "yes": false,
+    "endpoints": [],
+    "fields_read": [],
+    "permalink": null,
+    "quote": null,
+    "note": "Never asks an endpoint for a context window. The one network call to a model endpoint is the first-run config wizard listing model ids.",
+    "model_id_listing": {
+      "endpoint": "GET {api_base}/models (only while creating config.yaml for an openai-compatible client)",
+      "fields_read": [
+        "data[].id"
+      ],
+      "list_call": {
+        "file": "src/utils/request.rs",
+        "lines": "169-193",
+        "permalink": "https://github.com/sigoden/aichat/blob/82976d349ad97ac9aae0655ad631dace5e2a6385/src/utils/request.rs#L169-L193",
+        "quote": "let mut builder = client.get(format!(\"{}/models\", api_base.trim_end_matches('/')));"
+      },
+      "id_extraction": {
+        "file": "src/utils/request.rs",
+        "lines": "179-187",
+        "permalink": "https://github.com/sigoden/aichat/blob/82976d349ad97ac9aae0655ad631dace5e2a6385/src/utils/request.rs#L179-L187",
+        "quote": ".filter_map(|v| v.get(\"id\").and_then(|v| v.as_str().map(|v| v.to_string())))"
+      },
+      "called_from": {
+        "file": "src/client/common.rs",
+        "lines": "566-570",
+        "permalink": "https://github.com/sigoden/aichat/blob/82976d349ad97ac9aae0655ad631dace5e2a6385/src/client/common.rs#L566-L570",
+        "quote": "fetch_models(api_base, api_key.as_deref()),"
+      },
+      "writes_models_without_max_input_tokens": {
+        "file": "src/client/common.rs",
+        "lines": "640",
+        "permalink": "https://github.com/sigoden/aichat/blob/82976d349ad97ac9aae0655ad631dace5e2a6385/src/client/common.rs#L640",
+        "quote": "client_config[\"models\"] = models.into();"
+      }
+    }
+  },
+  "user_override": {
+    "setting": "clients[].models[].max_input_tokens in config.yaml (the only per-model override); catalog-wide: models-override.yaml or sync_models_url. There is no environment variable, CLI flag or .set command for it.",
+    "permalink_or_docs_url": "https://github.com/sigoden/aichat/blob/82976d349ad97ac9aae0655ad631dace5e2a6385/config.example.yaml#L93-L96",
+    "quote": "#       max_input_tokens: 100000",
+    "also": [
+      {
+        "file": "config.example.yaml",
+        "lines": "85-86",
+        "permalink": "https://github.com/sigoden/aichat/blob/82976d349ad97ac9aae0655ad631dace5e2a6385/config.example.yaml#L85-L86",
+        "quote": "sync_models_url: https://raw.githubusercontent.com/sigoden/aichat/refs/heads/main/models.yaml",
+        "note": "catalog refresh source"
+      },
+      {
+        "file": "src/config/mod.rs",
+        "lines": "429-431",
+        "permalink": "https://github.com/sigoden/aichat/blob/82976d349ad97ac9aae0655ad631dace5e2a6385/src/config/mod.rs#L429-L431",
+        "quote": "Self::local_path(\"models-override.yaml\")",
+        "note": "override file name"
+      }
+    ]
+  },
+  "context_resolution": [
+    {
+      "case": "catalog model: models.yaml is compiled into the binary",
+      "file": "src/client/common.rs",
+      "lines": "23",
+      "permalink": "https://github.com/sigoden/aichat/blob/82976d349ad97ac9aae0655ad631dace5e2a6385/src/client/common.rs#L23",
+      "quote": "const MODELS_YAML: &str = include_str!(\"../../models.yaml\");",
+      "behavior": "The shipped catalog is one YAML file (provider -> models, each with max_input_tokens, max_output_tokens, prices, vision and function-calling flags)."
+    },
+    {
+      "case": "catalog model: a local override file replaces the compiled copy",
+      "file": "src/client/common.rs",
+      "lines": "25-29",
+      "permalink": "https://github.com/sigoden/aichat/blob/82976d349ad97ac9aae0655ad631dace5e2a6385/src/client/common.rs#L25-L29",
+      "quote": "Config::loal_models_override()",
+      "behavior": "If models-override.yaml loads, it is used instead of the compiled models.yaml (whole list, not merged); any load error falls back to MODELS_YAML."
+    },
+    {
+      "case": "catalog model: an override from another aichat version is ignored",
+      "file": "src/config/mod.rs",
+      "lines": "1891-1905",
+      "permalink": "https://github.com/sigoden/aichat/blob/82976d349ad97ac9aae0655ad631dace5e2a6385/src/config/mod.rs#L1891-L1905",
+      "quote": "if models_override.version != env!(\"CARGO_PKG_VERSION\") {",
+      "behavior": "loal_models_override bails with 'Incompatible version' unless the override was written by the same release, so after an upgrade the compiled catalog silently applies again until --sync-models is re-run."
+    },
+    {
+      "case": "catalog model: override file name",
+      "file": "src/config/mod.rs",
+      "lines": "429-431",
+      "permalink": "https://github.com/sigoden/aichat/blob/82976d349ad97ac9aae0655ad631dace5e2a6385/src/config/mod.rs#L429-L431",
+      "quote": "Self::local_path(\"models-override.yaml\")",
+      "behavior": "The override sits next to config.yaml."
+    },
+    {
+      "case": "catalog model: refreshed only by --sync-models",
+      "file": "src/config/mod.rs",
+      "lines": "1869-1888",
+      "permalink": "https://github.com/sigoden/aichat/blob/82976d349ad97ac9aae0655ad631dace5e2a6385/src/config/mod.rs#L1869-L1888",
+      "quote": "pub async fn sync_models(url: &str, abort_signal: AbortSignal) -> Result<()> {",
+      "behavior": "aichat --sync-models downloads sync_models_url (default: the project's raw GitHub models.yaml, line 68-69) and writes models-override.yaml."
+    },
+    {
+      "case": "catalog model: which catalog rows a client gets",
+      "file": "src/client/macros.rs",
+      "lines": "52-66",
+      "permalink": "https://github.com/sigoden/aichat/blob/82976d349ad97ac9aae0655ad631dace5e2a6385/src/client/macros.rs#L52-L66",
+      "quote": "if local_config.models.is_empty() {",
+      "behavior": "A client with no models: list gets the models.yaml entry whose provider equals the client type or, for openai-compatible clients, is a prefix of the client's name."
+    },
+    {
+      "case": "catalog model: example row",
+      "file": "models.yaml",
+      "lines": "6-7",
+      "permalink": "https://github.com/sigoden/aichat/blob/82976d349ad97ac9aae0655ad631dace5e2a6385/models.yaml#L6-L7",
+      "quote": "max_input_tokens: 400000",
+      "behavior": "Windows in the catalog are hand-maintained numbers."
+    },
+    {
+      "case": "custom endpoint: the user's models: list replaces the catalog list",
+      "file": "src/client/macros.rs",
+      "lines": "63-65",
+      "permalink": "https://github.com/sigoden/aichat/blob/82976d349ad97ac9aae0655ad631dace5e2a6385/src/client/macros.rs#L63-L65",
+      "quote": "Model::from_config(client_name, &local_config.models)",
+      "behavior": "As soon as a client declares any models:, those entries are the client's only models; each carries whatever max_input_tokens the user typed, or none."
+    },
+    {
+      "case": "custom endpoint: the user types max_input_tokens per model",
+      "file": "config.example.yaml",
+      "lines": "127-135",
+      "permalink": "https://github.com/sigoden/aichat/blob/82976d349ad97ac9aae0655ad631dace5e2a6385/config.example.yaml#L127-L135",
+      "quote": "max_input_tokens: 131072",
+      "behavior": "The example openai-compatible client (ollama) declares windows by hand."
+    },
+    {
+      "case": "custom endpoint: model field is optional",
+      "file": "src/client/model.rs",
+      "lines": "303",
+      "permalink": "https://github.com/sigoden/aichat/blob/82976d349ad97ac9aae0655ad631dace5e2a6385/src/client/model.rs#L303",
+      "quote": "pub max_input_tokens: Option<usize>,",
+      "behavior": "ModelData.max_input_tokens is an Option read straight from YAML."
+    },
+    {
+      "case": "custom endpoint: model named on the command line but not listed",
+      "file": "src/client/model.rs",
+      "lines": "69-77",
+      "permalink": "https://github.com/sigoden/aichat/blob/82976d349ad97ac9aae0655ad631dace5e2a6385/src/client/model.rs#L69-L77",
+      "quote": "let mut new_model = Self::new(client_name, model_name);",
+      "behavior": "A chat model name that is not in the list is created from the name alone; ModelData::new leaves max_input_tokens at None (model.rs:337-343)."
+    },
+    {
+      "case": "unknown fallback: no number, no check",
+      "file": "src/client/model.rs",
+      "lines": "284-292",
+      "permalink": "https://github.com/sigoden/aichat/blob/82976d349ad97ac9aae0655ad631dace5e2a6385/src/client/model.rs#L284-L292",
+      "quote": "if let Some(max_input_tokens) = self.data.max_input_tokens {",
+      "behavior": "The only use of the window as a limit is this guard; with None nothing is checked and no default number exists."
+    },
+    {
+      "case": "unknown fallback: usage percent is 0",
+      "file": "src/config/session.rs",
+      "lines": "258-264",
+      "permalink": "https://github.com/sigoden/aichat/blob/82976d349ad97ac9aae0655ad631dace5e2a6385/src/config/session.rs#L258-L264",
+      "quote": "let max_input_tokens = self.model().max_input_tokens().unwrap_or_default();",
+      "behavior": "An unknown window is treated as 0 and the consumed percentage is reported as 0."
+    },
+    {
+      "case": "where the guard runs",
+      "file": "src/config/input.rs",
+      "lines": "240",
+      "permalink": "https://github.com/sigoden/aichat/blob/82976d349ad97ac9aae0655ad631dace5e2a6385/src/config/input.rs#L240",
+      "quote": "model.guard_max_input_tokens(&messages)?;",
+      "behavior": "Before each completion the estimated prompt size is compared with max_input_tokens, erroring with 'Exceed max_input_tokens limit'."
+    }
+  ]
+}

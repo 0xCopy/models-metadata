@@ -1,0 +1,385 @@
+{
+  "slug": "litellm",
+  "repo": "BerriAI/litellm",
+  "sha": "58fe0963df0c8f2c391fdb71d5fcc6c7b165399a",
+  "language": "Python (with a Rust core under litellm/rust)",
+  "retrieved": "2026-12-11",
+  "asks_endpoint": {
+    "yes": true,
+    "endpoints": [
+      "GET {api_base}/v1/models  (PROXY only: deployments with provider hosted_vllm, openai, text-completion-openai or openai_like and an api_base, no wildcard model; refresh every 300 s, 5 s timeout, 2 MB cap, failure cached 60 s; litellm.get_model_info itself never does this)",
+      "POST {api_base}/api/show  (litellm.get_model_info for ollama and ollama_chat)",
+      "GET {api_base}/models/{model}  (litellm.get_model_info for lemonade; default api_base http://localhost:8000/api/v1)"
+    ],
+    "fields_read": [
+      "data[].id",
+      "data[].max_model_len",
+      "data[].context_length",
+      "data[].max_input_tokens",
+      "data[].max_output_tokens",
+      "ollama /api/show: model_info.<first key containing context_length>",
+      "lemonade: recipe_options.ctx_size, max_input_tokens, context_window, max_context_window, max_output_tokens, max_tokens"
+    ],
+    "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/llms/openai_like/model_info.py#L145-L160",
+    "quote": "url=add_path_to_api_base(api_base, \"/v1/models\"),",
+    "evidence": [
+      {
+        "claim": "GET {api_base}/v1/models (proxy)",
+        "file": "litellm/llms/openai_like/model_info.py",
+        "lines": "145-160",
+        "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/llms/openai_like/model_info.py#L145-L160",
+        "quote": "url=add_path_to_api_base(api_base, \"/v1/models\"),"
+      },
+      {
+        "claim": "POST {api_base}/api/show (ollama, ollama_chat)",
+        "file": "litellm/llms/ollama/common_utils.py",
+        "lines": "261-280",
+        "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/llms/ollama/common_utils.py#L261-L280",
+        "quote": "url=join_api_base(api_base, \"api/show\"),"
+      },
+      {
+        "claim": "GET {api_base}/models/{model} (lemonade)",
+        "file": "litellm/llms/lemonade/chat/transformation.py",
+        "lines": "194-211",
+        "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/llms/lemonade/chat/transformation.py#L194-L211",
+        "quote": "url=join_api_base(server_api_base, f\"models/{encoded_model}\"),"
+      }
+    ]
+  },
+  "user_override": {
+    "setting": "model_list[].model_info.max_input_tokens / max_output_tokens in the proxy config.yaml (or API /model/new, /model/{id}/update); in the SDK litellm.register_model({name: {...}}); LITELLM_LOCAL_MODEL_COST_MAP=true and LITELLM_MODEL_COST_MAP_URL for the catalog source",
+    "permalink_or_docs_url": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/proxy/proxy_server.py#L17967-L17967",
+    "quote": "# provided model_info in config.yaml",
+    "docs_url": "https://docs.litellm.ai/docs/proxy/model_management",
+    "docs_retrieved": "2026-12-11",
+    "docs_quote": "You can attach arbitrary model_info fields when you create or update a model, and they pass straight through to GET /model/info alongside the mapped cost and context data. That is the mechanism for annotating models with your own metadata, such as an owning team, a description, or a version, and reading it back programmatically.",
+    "docs_quote_2": "GET /model/info Returns the full model list with API keys masked",
+    "evidence": [
+      {
+        "claim": "config.yaml model_info is the first source in the enrichment",
+        "file": "litellm/proxy/proxy_server.py",
+        "lines": "17967-17967",
+        "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/proxy/proxy_server.py#L17967-L17967",
+        "quote": "# provided model_info in config.yaml"
+      },
+      {
+        "claim": "explicit model_info values win over catalog and discovered ones",
+        "file": "litellm/proxy/proxy_server.py",
+        "lines": "18029-18036",
+        "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/proxy/proxy_server.py#L18029-L18036",
+        "quote": "if k not in stamped_model_info or (stamped_model_info[k] is None and k in discovered_model_info)"
+      },
+      {
+        "claim": "SDK: litellm.register_model(...) registers or overrides model rows (limits and prices)",
+        "file": "litellm/utils.py",
+        "lines": "5092-5101",
+        "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/utils.py#L5092-L5101",
+        "quote": "Register new / Override existing models (and their pricing) to specific providers."
+      },
+      {
+        "claim": "env LITELLM_LOCAL_MODEL_COST_MAP",
+        "file": "litellm/litellm_core_utils/get_model_cost_map.py",
+        "lines": "83-91",
+        "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/litellm_core_utils/get_model_cost_map.py#L83-L91",
+        "quote": "local_only=os.getenv(\"LITELLM_LOCAL_MODEL_COST_MAP\", \"\").lower() == \"true\","
+      },
+      {
+        "claim": "env LITELLM_MODEL_COST_MAP_URL",
+        "file": "litellm/__init__.py",
+        "lines": "428-431",
+        "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/__init__.py#L428-L431",
+        "quote": "\"LITELLM_MODEL_COST_MAP_URL\","
+      }
+    ]
+  },
+  "context_resolution": [
+    {
+      "case": "catalog model",
+      "file": "litellm/__init__.py",
+      "lines": "428-431",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/__init__.py#L428-L431",
+      "quote": "\"https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json\",",
+      "behavior": "The catalog is litellm.model_cost, loaded at import from model_prices_and_context_window.json on GitHub main unless LITELLM_LOCAL_MODEL_COST_MAP=true (then the bundled backup) or LITELLM_MODEL_COST_MAP_URL points elsewhere."
+    },
+    {
+      "case": "catalog model",
+      "file": "litellm/litellm_core_utils/get_model_cost_map.py",
+      "lines": "83-91",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/litellm_core_utils/get_model_cost_map.py#L83-L91",
+      "quote": "local_only=os.getenv(\"LITELLM_LOCAL_MODEL_COST_MAP\", \"\").lower() == \"true\",",
+      "behavior": "Env switch that turns the remote cost map off."
+    },
+    {
+      "case": "catalog model",
+      "file": "litellm/utils.py",
+      "lines": "8085-8098",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/utils.py#L8085-L8098",
+      "quote": "1. 'custom_llm_provider/model' in litellm.model_cost. Checks \"groq/llama3-8b-8192\" if model=\"llama3-8b-8192\" and custom_llm_provider=\"groq\"",
+      "behavior": "get_model_info looks the name up in litellm.model_cost in a fixed order of candidate keys (provider/model, model, split name, stripped names...)."
+    },
+    {
+      "case": "catalog model",
+      "file": "litellm/utils.py",
+      "lines": "8146-8150",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/utils.py#L8146-L8150",
+      "quote": "max_input_tokens=_model_info.get(\"max_input_tokens\", None),",
+      "behavior": "A hit yields max_input_tokens (and max_tokens, max_output_tokens) copied from the catalog row."
+    },
+    {
+      "case": "catalog model",
+      "file": "litellm/router_rust/surface/registry.py",
+      "lines": "1143-1183",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/router_rust/surface/registry.py#L1143-L1183",
+      "quote": "catalog: Final = await aget_openrouter_catalog_limits(",
+      "behavior": "Proxy deployments on openrouter get limits from OpenRouter's catalog instead of the cost map."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "litellm/utils.py",
+      "lines": "8578-8583",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/utils.py#L8578-L8583",
+      "quote": "api_base: str | None = None,",
+      "behavior": "Public litellm.get_model_info(model, custom_llm_provider, api_base, api_key) accepts api_base."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "litellm/utils.py",
+      "lines": "8659-8662",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/utils.py#L8659-L8662",
+      "quote": "return get_model_info_for_call(model, custom_llm_provider, api_base, None)",
+      "behavior": "Without an api_key the call is routed to get_model_info_for_call."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "litellm/utils.py",
+      "lines": "8665-8670",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/utils.py#L8665-L8670",
+      "quote": "return _cached_get_model_info(model, custom_llm_provider)",
+      "behavior": "For a provider without runtime lookups (including openai/<name>) api_base is dropped: the cached lookup receives only model and custom_llm_provider."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "litellm/utils.py",
+      "lines": "8535-8537",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/utils.py#L8535-L8537",
+      "quote": "return provider in PROVIDERS_WITH_RUNTIME_MODEL_INFO_LOOKUPS",
+      "behavior": "Only providers in PROVIDERS_WITH_RUNTIME_MODEL_INFO_LOOKUPS keep api_base."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "litellm/constants.py",
+      "lines": "1038-1038",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/constants.py#L1038-L1038",
+      "quote": "PROVIDERS_WITH_RUNTIME_MODEL_INFO_LOOKUPS: Final = frozenset({\"ollama\", \"ollama_chat\", \"lemonade\"})",
+      "behavior": "That set is exactly ollama, ollama_chat and lemonade."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "litellm/utils.py",
+      "lines": "11771-11772",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/utils.py#L11771-L11772",
+      "quote": "return litellm.OpenAIGPTConfig()",
+      "behavior": "ProviderConfigManager.get_provider_model_info maps provider openai to OpenAIGPTConfig."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "litellm/utils.py",
+      "lines": "8033-8050",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/utils.py#L8033-L8050",
+      "quote": "provider_get_model_info: Final = getattr(provider_config, \"look_up_model_info\", None) or getattr(",
+      "behavior": "The openai provider's config is OpenAIGPTConfig; the lookup uses its look_up_model_info/get_model_info if it has one."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "litellm/llms/openai/chat/gpt_transformation.py",
+      "lines": "1056-1056",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/llms/openai/chat/gpt_transformation.py#L1056-L1056",
+      "quote": "def get_models(self, api_key: str | None = None, api_base: str | None = None) -> list[str]:",
+      "behavior": "OpenAIGPTConfig only lists model ids (get_models); no def get_model_info or look_up_model_info exists in gpt_transformation.py, openai/common_utils.py, base_llm/base_utils.py or base_llm/chat/transformation.py (grep), so the provider branch is skipped and only the static catalog is consulted."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "litellm/llms/ollama/common_utils.py",
+      "lines": "261-280",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/llms/ollama/common_utils.py#L261-L280",
+      "quote": "url=join_api_base(api_base, \"api/show\"),",
+      "behavior": "ollama and ollama_chat deployments: POST {api_base}/api/show with {name: model}."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "litellm/llms/ollama/common_utils.py",
+      "lines": "244-250",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/llms/ollama/common_utils.py#L244-L250",
+      "quote": "if \"context_length\" in key:",
+      "behavior": "The window is the value of the first model_info key containing 'context_length' in the /api/show response; it is copied to max_tokens, max_input_tokens and max_output_tokens."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "litellm/llms/lemonade/chat/transformation.py",
+      "lines": "156-170",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/llms/lemonade/chat/transformation.py#L156-L170",
+      "quote": "recipe_options.get(\"ctx_size\"),",
+      "behavior": "lemonade: GET {api_base}/models/{model}; window from recipe_options.ctx_size, then max_input_tokens, context_window, max_context_window."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "litellm/llms/openai_like/model_info.py",
+      "lines": "17-21",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/llms/openai_like/model_info.py#L17-L21",
+      "quote": "MODEL_INFO_DISCOVERY_PROVIDERS: Final = frozenset({\"hosted_vllm\", \"openai\", \"text-completion-openai\", \"openai_like\"})",
+      "behavior": "Proxy-side discovery: for deployments whose provider is hosted_vllm, openai, text-completion-openai or openai_like, with 5 s timeout and 300 s refresh."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "litellm/llms/openai_like/model_info.py",
+      "lines": "34-57",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/llms/openai_like/model_info.py#L34-L57",
+      "quote": "context: Final = self.max_model_len or self.context_length",
+      "behavior": "The upstream model card fields read: id, max_model_len, context_length, max_input_tokens, max_output_tokens; window = max_model_len or context_length."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "litellm/llms/openai_like/model_info.py",
+      "lines": "145-160",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/llms/openai_like/model_info.py#L145-L160",
+      "quote": "url=add_path_to_api_base(api_base, \"/v1/models\"),",
+      "behavior": "The discovery request is GET {api_base}/v1/models, then the card whose id equals the model name is used."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "litellm/router_rust/surface/registry.py",
+      "lines": "1109-1141",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/router_rust/surface/registry.py#L1109-L1141",
+      "quote": "if provider not in MODEL_INFO_DISCOVERY_PROVIDERS or api_base is None or \"*\" in model:",
+      "behavior": "Skipped when there is no api_base or the model name contains a wildcard; otherwise limits are fetched per deployment."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "litellm/proxy/proxy_server.py",
+      "lines": "2243-2256",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/proxy/proxy_server.py#L2243-L2256",
+      "quote": "seconds=MODEL_INFO_REFRESH_SECONDS,",
+      "behavior": "A scheduler job calls refresh_model_info every MODEL_INFO_REFRESH_SECONDS (300)."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "tests/unit/proxy/proxy_server/test_routes_model_info.py",
+      "lines": "123-166",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/tests/unit/proxy/proxy_server/test_routes_model_info.py#L123-L166",
+      "quote": "assert (info[\"max_input_tokens\"], info[\"max_output_tokens\"]) == (4096, 512)",
+      "behavior": "Test asserting that an upstream /v1/models card with max_model_len 4096 shows as max_input_tokens 4096 on /v1/model/info and /model/info for a hosted_vllm deployment, keeping a configured max_output_tokens of 512."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "litellm/utils.py",
+      "lines": "8123-8125",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/utils.py#L8123-L8125",
+      "quote": "raise ModelNotMappedError(_model_not_mapped_message(model, custom_llm_provider))",
+      "behavior": "For openai/<name> missing from the catalog get_model_info raises ModelNotMappedError (message: This model isn't mapped yet. model=..., custom_llm_provider=openai. Add it here - ...json); it never contacts api_base."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "litellm/utils.py",
+      "lines": "8495-8499",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/utils.py#L8495-L8499",
+      "quote": "raise Exception(_model_not_mapped_message(model, custom_llm_provider))",
+      "behavior": "Any other failure in the lookup is re-raised as a generic Exception with the same message."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "litellm/utils.py",
+      "lines": "7970-7974",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/utils.py#L7970-L7974",
+      "quote": "f\"This model isn't mapped yet. model={model}, custom_llm_provider={custom_llm_provider}. \"",
+      "behavior": "The not-mapped message text."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "litellm/utils.py",
+      "lines": "8645-8646",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/utils.py#L8645-L8646",
+      "quote": "Exception: If the model is not mapped yet.",
+      "behavior": "Documented contract: raises when the model is not mapped."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "litellm/proxy/proxy_server.py",
+      "lines": "11268-11280",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/proxy/proxy_server.py#L11268-L11280",
+      "quote": "# if litellm does not have info on the model it should return {}",
+      "behavior": "Proxy enrichment of a deployment swallows that exception and uses {} (no default number)."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "litellm/proxy/utils.py",
+      "lines": "11599-11602",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/proxy/utils.py#L11599-L11602",
+      "quote": "base[\"max_input_tokens\"] = max_input_tokens",
+      "behavior": "/v1/models rows get max_input_tokens/max_output_tokens only when known, otherwise the keys are absent."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "litellm/proxy/proxy_server.py",
+      "lines": "19676-19686",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/proxy/proxy_server.py#L19676-L19686",
+      "quote": "\"/model/info\",",
+      "behavior": "Proxy route GET /model/info (and /v1/model/info) is model_info_v1."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "litellm/proxy/proxy_server.py",
+      "lines": "19699-19700",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/proxy/proxy_server.py#L19699-L19700",
+      "quote": "Provides more info about each model in /models, including config.yaml descriptions (except api key and api base)",
+      "behavior": "Docstring of the route."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "litellm/proxy/proxy_server.py",
+      "lines": "19669-19673",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/proxy/proxy_server.py#L19669-L19673",
+      "quote": "content=meteorjson.dumps({\"data\": data}, default=jsonable_encoder, option=meteorjson.OPT_NON_STR_KEYS),",
+      "behavior": "Response shape: {data: [...]}, one entry per deployment with model_name, litellm_params, model_info."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "litellm/proxy/proxy_server.py",
+      "lines": "17948-18013",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/proxy/proxy_server.py#L17948-L18013",
+      "quote": "llm_router.registry().discovered_model_info(_discovered_info_lookup_id(model_info_reader), routed_model)",
+      "behavior": "Each entry's model_info is enriched: config.yaml model_info, litellm catalog row, and upstream-discovered limits."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "litellm/proxy/proxy_server.py",
+      "lines": "18029-18036",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/proxy/proxy_server.py#L18029-L18036",
+      "quote": "if k not in stamped_model_info or (stamped_model_info[k] is None and k in discovered_model_info)",
+      "behavior": "Merge rule: a config.yaml model_info value stays unless it is None and a discovered value exists; keys the config lacks take the discovered value over the catalog value."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "litellm/types/proxy/model_listing.py",
+      "lines": "12-25",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/types/proxy/model_listing.py#L12-L25",
+      "quote": "max_input_tokens: NotRequired[int]",
+      "behavior": "The /v1/models and /models rows are OpenAI-shaped and may carry max_input_tokens and max_output_tokens when known."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "litellm/proxy/proxy_server.py",
+      "lines": "13058-13063",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/proxy/proxy_server.py#L13058-L13063",
+      "quote": "@router.get(\"/v1/models\", dependencies=[Depends(user_api_key_auth)], tags=[\"model management\"])",
+      "behavior": "Proxy route GET /v1/models (and /models) is model_list."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "litellm/proxy/proxy_server.py",
+      "lines": "13076-13080",
+      "permalink": "https://github.com/BerriAI/litellm/blob/58fe0963df0c8f2c391fdb71d5fcc6c7b165399a/litellm/proxy/proxy_server.py#L13076-L13080",
+      "quote": "This is just for compatibility with openai projects like aider.",
+      "behavior": "Its docstring points to /model/info for detailed information."
+    }
+  ]
+}

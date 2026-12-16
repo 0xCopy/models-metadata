@@ -17,3 +17,5 @@
 
 - Issue: https://github.com/aws-samples/amazon-bedrock-samples/issues/744
 - Draft PR: https://github.com/aws-samples/amazon-bedrock-samples/pull/743
+
+- Fixture status: illustrative. Nothing in `server/facts.json` was read from the vendor: context and output are a shape example, marked `basis: assumed`. The capability, reasoning, modality and knowledge-cutoff sections that had been copied from the worked example were removed.

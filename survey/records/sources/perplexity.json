@@ -1,0 +1,43 @@
+{
+  "slug": "perplexity",
+  "name": "Perplexity API (Agent API + Orchestrator API)",
+  "kind": "gateway",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET https://api.perplexity.ai/v1/models",
+    "auth": "api-key",
+    "url": "https://docs.perplexity.ai/api-reference/models-get.md",
+    "quote": "List the models available for the Agent API. Returns model identifiers that can be used with the `POST /v1/agent` endpoint.",
+    "note": "Docs and live disagree on auth: the OpenAPI block has 'security: []' and https://docs.perplexity.ai/docs/agent-api/openai-compatibility.md says 'No authentication is required.', but an unauthenticated live GET returned HTTP 401 invalid_api_key on 2026-12-11. Model object = id, object, created, owned_by. A second catalog, GET https://api.perplexity.ai/orchestrator/v1/models (Bearer key), adds pricing."
+  },
+  "context": {
+    "absent_in": "https://docs.perplexity.ai/docs/orchestrator/models.md",
+    "quote": "It omits context windows, max output, and `perplexity/auto`."
+  },
+  "max_output": {
+    "absent_in": "https://docs.perplexity.ai/docs/orchestrator/models.md",
+    "quote": "It omits context windows, max output, and `perplexity/auto`."
+  },
+  "input_modalities": {
+    "absent_in": "https://docs.perplexity.ai/api-reference/models-get.md",
+    "quote": "Represents a model available through the Agent API."
+  },
+  "capabilities": {
+    "absent_in": "https://docs.perplexity.ai/api-reference/models-get.md",
+    "quote": "Represents a model available through the Agent API."
+  },
+  "price": {
+    "endpoint": "GET https://api.perplexity.ai/orchestrator/v1/models",
+    "path": "data[].pricing",
+    "meaning": "USD per 1M tokens (pricing.unit enum usd_per_1m_tokens)",
+    "url": "https://docs.perplexity.ai/api-reference/gateway-models-get.md",
+    "quote": "Each model includes its base token prices in `pricing` (USD per 1M tokens).",
+    "note": "Different endpoint from the listing above; HTTPBearer API key. pricing object: input, output, cache_write, cache_read, unit. The Agent API GET /v1/models has no price field."
+  },
+  "sample": {
+    "url": "https://docs.perplexity.ai/docs/orchestrator/models.md",
+    "excerpt": "{\n  \"object\": \"list\",\n  \"data\": [\n    {\n      \"id\": \"perplexity/glm-5.3\",\n      \"object\": \"model\",\n      \"created\": 0,\n      \"owned_by\": \"perplexity\",\n      \"pricing\": {\n        \"input\": 1.4,\n        \"output\": 4.4,\n        \"cache_read\": 0.26,\n        \"unit\": \"usd_per_1m_tokens\"\n      }\n    }\n  ]\n}",
+    "note": "Docs example response of GET /orchestrator/v1/models (needs a key), with the '> ' accordion prefix stripped. Not live. The Agent GET /v1/models example (id, object, created, owned_by only, created: 0) is in https://docs.perplexity.ai/api-reference/models-get.md."
+  },
+  "gaps": "Neither list reports context window, max output, input modalities or capability flags (Orchestrator page: 'It omits context windows, max output'); those exist only in docs tables: 'Context window' and 'Max output' columns at https://docs.perplexity.ai/docs/orchestrator/models.md, where 'the context window covers input and output together'; the Agent API models page https://docs.perplexity.ai/docs/agent-api/models.md has prices but no context column. Docs say /v1/models needs no auth, live returned 401. No live listing seen (key required)."
+}

@@ -1,0 +1,104 @@
+{
+  "slug": "azure-openai",
+  "name": "Azure OpenAI (Microsoft Foundry Models)",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET {endpoint}/openai/models?api-version=2024-10-21 (data plane, Models - List)",
+    "auth": "api-key",
+    "auth_url": "https://learn.microsoft.com/en-us/rest/api/azureopenai/models/list?view=rest-azureopenai-2024-10-21",
+    "auth_quote": "Provide your Cognitive Services Azure OpenAI account key here.",
+    "url": "https://learn.microsoft.com/en-us/rest/api/azureopenai/models/list?view=rest-azureopenai-2024-10-21",
+    "quote": "GET https://aoairesource.openai.azure.com/openai/models?api-version=2024-10-21"
+  },
+  "listing_also": {
+    "endpoint": "GET https://management.azure.com/subscriptions/{subscriptionId}/providers/Microsoft.CognitiveServices/locations/{location}/models?api-version=2024-10-01 (control plane, Models - List)",
+    "auth": "not stated on the reference page (Azure Resource Manager call, run through az login in the CLI recording)",
+    "url": "https://learn.microsoft.com/en-us/rest/api/aiservices/accountmanagement/models/list?view=rest-aiservices-accountmanagement-2024-10-01",
+    "quote": "GET https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.CognitiveServices/locations/WestUS/models?api-version=2024-10-01",
+    "recording_url": "https://raw.githubusercontent.com/Azure/azure-cli/2fac01bae297d3d1ec467b09edd6c675e74494b3/src/azure-cli/azure/cli/command_modules/cognitiveservices/tests/latest/recordings/test_cognitiveservices_model.yaml",
+    "recording_quote": "uri: https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/clitest.rg000001/providers/Microsoft.CognitiveServices/accounts/cs_cli_test_000002/models?api-version=2026-09-15-preview",
+    "recording_note": "Account-scoped variant (.../accounts/{accountName}/models) seen in the Azure CLI recordings; same capabilities keys."
+  },
+  "context": {
+    "endpoint": "GET https://management.azure.com/subscriptions/{subscriptionId}/providers/Microsoft.CognitiveServices/locations/{location}/models (control plane)",
+    "path": "value[].model.capabilities.maxContextToken (string value inside an open key/value map)",
+    "meaning": "unknown",
+    "url": "https://raw.githubusercontent.com/Azure/azure-cli/2fac01bae297d3d1ec467b09edd6c675e74494b3/src/azure-cli/azure/cli/command_modules/cognitiveservices/tests/latest/recordings/test_cognitiveservices_list_models.yaml",
+    "quote": "\"capabilities\":{\"area\":\"EUR\",\"chatCompletion\":\"true\",\"completion\":\"true\",\"jsonObjectResponse\":\"true\",\"maxContextToken\":\"128000\",\"maxOutputToken\":\"4096\",\"assistants\":\"true\"",
+    "note": "Recorded response of az cognitiveservices model list -l westeurope (Azure CLI test recording, api-version 2026-09-15-preview). The reference page types capabilities only as an open map; no sentence defines maxContextToken.",
+    "also": [
+      {
+        "path": "value[].model.capabilities.maxTotalToken",
+        "meaning": "unknown",
+        "url": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/4cc015901d05fa33f72a4c24f0fcd6b1ba441e64/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/stable/2026-11-01/examples/ListLocationModels.json",
+        "quote": "\"maxTotalToken\": \"4096\","
+      },
+      {
+        "path": "value[].model.capabilities (open map, no per-key docs)",
+        "meaning": "unknown",
+        "url": "https://learn.microsoft.com/en-us/rest/api/aiservices/accountmanagement/models/list?view=rest-aiservices-accountmanagement-2024-10-01",
+        "quote": "The capabilities."
+      }
+    ]
+  },
+  "max_output": {
+    "endpoint": "GET https://management.azure.com/subscriptions/{subscriptionId}/providers/Microsoft.CognitiveServices/locations/{location}/models (control plane)",
+    "path": "value[].model.capabilities.maxOutputToken (string value inside an open key/value map)",
+    "meaning": "unknown",
+    "url": "https://raw.githubusercontent.com/Azure/azure-cli/2fac01bae297d3d1ec467b09edd6c675e74494b3/src/azure-cli/azure/cli/command_modules/cognitiveservices/tests/latest/recordings/test_cognitiveservices_list_models.yaml",
+    "quote": "\"capabilities\":{\"area\":\"EUR\",\"chatCompletion\":\"true\",\"completion\":\"true\",\"globalFineTune\":\"true\",\"devTierFineTune\":\"true\",\"assistants\":\"true\",\"jsonSchemaResponse\":\"true\",\"maxContextToken\":\"128000\",\"maxOutputToken\":\"16384\"",
+    "also": [
+      {
+        "note": "Learn deployment example (Deployments API, not Models - List) shows 16834 for gpt-4o-mini where the recording above shows 16384 for gpt-4o-mini 2024-07-18",
+        "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/working-with-models",
+        "quote": "\"maxOutputToken\": \"16834\","
+      }
+    ]
+  },
+  "input_modalities": {
+    "path": null,
+    "absent_in": "https://raw.githubusercontent.com/Azure/azure-cli/2fac01bae297d3d1ec467b09edd6c675e74494b3/src/azure-cli/azure/cli/command_modules/cognitiveservices/tests/latest/recordings/test_cognitiveservices_list_models.yaml",
+    "quote": "\"capabilities\":{\"area\":\"EUR\",\"chatCompletion\":\"true\",\"completion\":\"true\",\"jsonObjectResponse\":\"true\",\"maxContextToken\":\"128000\",\"maxOutputToken\":\"4096\",\"assistants\":\"true\"",
+    "note": "This capabilities object belongs to gpt-4o 2024-05-13 entries in the recording. No capabilities object in the recording has an image-input or modality key (key union under capabilities.also[0].keys_seen_in_recording). Data-plane Model has no modality field either."
+  },
+  "capabilities": {
+    "endpoint": "GET {endpoint}/openai/models?api-version=2024-10-21 (data plane)",
+    "path": "data[].capabilities.chat_completion, .completion, .embeddings, .fine_tune, .inference (booleans)",
+    "meaning": "five boolean flags only; no tools, vision or reasoning flag",
+    "url": "https://learn.microsoft.com/en-us/rest/api/azureopenai/models/list?view=rest-azureopenai-2024-10-21",
+    "quote": "A value indicating whether a model supports chat completion.",
+    "also": [
+      {
+        "endpoint": "GET https://management.azure.com/subscriptions/{subscriptionId}/providers/Microsoft.CognitiveServices/locations/{location}/models (control plane)",
+        "path": "value[].model.capabilities (string-valued map; keys differ per model)",
+        "meaning": "feature flags as strings (\"true\"/\"false\") plus limits; keys vary per model; no key named vision or tools in the recording",
+        "url": "https://raw.githubusercontent.com/Azure/azure-cli/2fac01bae297d3d1ec467b09edd6c675e74494b3/src/azure-cli/azure/cli/command_modules/cognitiveservices/tests/latest/recordings/test_cognitiveservices_list_models.yaml",
+        "quote": "\"capabilities\":{\"area\":\"EUR\",\"chatCompletion\":\"true\",\"completion\":\"true\",\"globalFineTune\":\"true\",\"devTierFineTune\":\"true\",\"assistants\":\"true\",\"jsonSchemaResponse\":\"true\",\"maxContextToken\":\"128000\",\"maxOutputToken\":\"16384\"",
+        "keys_seen_in_recording": ["chatCompletion", "area", "agentsV2", "responses", "assistants", "completion", "FineTuneTokensMaxValue", "finetunedLoraDeployment", "finetunedFullWeightDeployment", "speculativeDecoding", "imageGenerations", "FineTuneTokensMaxValuePerExample", "realtime", "imageEdits", "maxOutputToken", "maxContextToken", "fineTune", "audio", "priorityTierSkus", "globalFineTune", "allowProvisionedManagedCommitment", "devTierFineTune", "jsonSchemaResponse", "jsonObjectResponse", "inference", "flexTierSkus", "embeddings", "audioTranscriptions", "reasoningSummary", "embeddingsMaxInputs", "scaleType", "convo2im", "audioSpeech", "_H_serverless-base-model-id", "videoGenerations", "realtimeTranslation", "realtimeTranscription", "decision", "datazoneFineTune", "audioTranslations"]
+      },
+      {
+        "note": "Vendor blog dated 2025-04-26 on the same call: unsupported capabilities are said to be omitted",
+        "url": "https://techcommunity.microsoft.com/blog/azureinfrastructureblog/check-azure-ai-service-models-and-features-by-region-in-excel-format/4407851",
+        "quote": "While the model.capabilities property allows us to see which features each model supports, it doesn't include properties for unsupported features."
+      }
+    ]
+  },
+  "price": {
+    "path": null,
+    "absent_in": "https://learn.microsoft.com/en-us/rest/api/aiservices/accountmanagement/models/list?view=rest-aiservices-accountmanagement-2024-10-01",
+    "quote": "The list of billing meter info.",
+    "note": "model.skus[] carries billing-meter identifiers (the docs call the array cost, the recording shows costs: name, meterId, unit, offeringId), no amount. The data-plane Model object has no price field.",
+    "recording_url": "https://raw.githubusercontent.com/Azure/azure-cli/2fac01bae297d3d1ec467b09edd6c675e74494b3/src/azure-cli/azure/cli/command_modules/cognitiveservices/tests/latest/recordings/test_cognitiveservices_list_models.yaml",
+    "recording_quote": "\"costs\":[{\"name\":\"Hosting\",\"meterId\":\"\""
+  },
+  "sample": {
+    "url": "https://raw.githubusercontent.com/Azure/azure-cli/2fac01bae297d3d1ec467b09edd6c675e74494b3/src/azure-cli/azure/cli/command_modules/cognitiveservices/tests/latest/recordings/test_cognitiveservices_list_models.yaml",
+    "kind": "recorded control-plane response (Azure CLI test recording), not a call I made",
+    "excerpt": "uri: https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.CognitiveServices/locations/westeurope/models?api-version=2026-09-15-preview\n{\"value\":[{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.CognitiveServices/locations/WestEurope/models/OpenAI.whisper.001\",\"type\":\"Microsoft.CognitiveServices/locations/models\",\"name\":\"OpenAI.whisper.001\",\"location\":\"WestEurope\",\"kind\":\"OpenAI\",\"skuName\":\"S0\",\"model\":{\"format\":\"OpenAI\",\"name\":\"whisper\",\"version\":\"001\",\"isDefaultVersion\":true,\"skus\":[{\n\"capabilities\":{\"area\":\"EUR\",\"chatCompletion\":\"true\",\"completion\":\"true\",\"jsonObjectResponse\":\"true\",\"maxContextToken\":\"128000\",\"maxOutputToken\":\"4096\",\"assistants\":\"true\"",
+    "also_url": "https://learn.microsoft.com/en-us/rest/api/azureopenai/models/list?view=rest-azureopenai-2024-10-21",
+    "also_kind": "data-plane docs example",
+    "also_excerpt": "\"capabilities\": {\n\"fine_tune\": true,\n\"inference\": true,\n\"completion\": true,\n\"chat_completion\": false,\n\"lifecycle_status\": \"generally-available\",\n\"id\": \"curie\","
+  },
+  "gaps": "Both lists need credentials (api-key header; ARM token), so I made no live call; control-plane evidence is a recorded az CLI response (api-version 2026-09-15-preview) plus docs examples. capabilities is an untyped string map: maxContextToken and maxOutputToken appear on 13 of 196 distinct model name|version entries in the recorded westeurope list (my regex count); maxTotalToken only in the 2025-09-01+ spec example (gpt-35-turbo); no vendor sentence defines any of them. The 2025-04-26 blog says unsupported capabilities are omitted, but the recording has explicit chatCompletion false values. Data-plane list has five booleans and no limits."
+}

@@ -1,0 +1,107 @@
+{
+  "slug": "xai",
+  "name": "xAI (Grok API)",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET /v1/models",
+    "base": "https://api.x.ai/v1/models",
+    "auth": "api-key",
+    "url": "https://docs.grok.com/developers/rest-api-reference/inference/models.md",
+    "quote": "List all models available to the authenticating API key, including model names (ID), creation times, and pricing.",
+    "note": "docs.x.ai/docs/api-reference now redirects to docs.grok.com. Richer listings on the same page: GET /v1/language-models (adds modalities, fingerprint, aliases), GET /v1/image-generation-models, GET /v1/video-generation-models. Unauthenticated GET /v1/models and /v1/language-models returned HTTP 401, 'No credentials presented.'"
+  },
+  "context": {
+    "endpoint": "GET /v1/models",
+    "path": "data[].context_length",
+    "meaning": "unknown",
+    "meaning_note": "vendor says 'maximum context length supported by the model'; not stated as input-only or total; GET /v1/language-models lists no context field",
+    "type": "integer or null",
+    "url": "https://docs.grok.com/developers/rest-api-reference/inference/models.md",
+    "quote": "The maximum context length supported by the model, in tokens.",
+    "also": [
+      {
+        "endpoint": "GET /v1/image-generation-models",
+        "path": "models[].max_prompt_length",
+        "meaning": "unknown",
+        "meaning_note": "field is listed as '(integer, required)' with no description",
+        "url": "https://docs.grok.com/developers/rest-api-reference/inference/models.md",
+        "quote": "\"max_prompt_length\": 1024,"
+      },
+      {
+        "note": "the GET /v1/models docs example gives the object with id grok-imagine-image (an image model) a context_length of 1024; see sample.excerpt_image_model",
+        "url": "https://docs.grok.com/developers/rest-api-reference/inference/models.md",
+        "quote": "\"context_length\": 1024,"
+      }
+    ]
+  },
+  "max_output": {
+    "path": null,
+    "absent_in": "https://docs.grok.com/developers/rest-api-reference/inference/models.md",
+    "quote": "List all chat and image understanding models available to the authenticating API key with full information. Additional information compared to /v1/models includes modalities, fingerprint and alias(es).",
+    "fields_listed": [
+      "aliases",
+      "cached_prompt_text_token_price",
+      "cached_prompt_text_token_price_long_context",
+      "capabilities.default_reasoning_effort",
+      "capabilities.reasoning_effort",
+      "completion_text_token_price",
+      "completion_text_token_price_long_context",
+      "context_length (GET /v1/models only)",
+      "created",
+      "fingerprint (language-models only)",
+      "id",
+      "image_price (GET /v1/models only)",
+      "input_modalities (language-models only)",
+      "long_context_threshold",
+      "object",
+      "output_modalities (language-models only)",
+      "owned_by",
+      "pricing (GET /v1/models only)",
+      "prompt_image_token_price",
+      "prompt_text_token_price",
+      "prompt_text_token_price_long_context",
+      "search_price (language-models only)",
+      "version (language-models only)"
+    ]
+  },
+  "input_modalities": {
+    "endpoint": "GET /v1/language-models",
+    "path": "models[].input_modalities",
+    "meaning": "array of strings, e.g. text, image; output_modalities is the sibling field; GET /v1/models has neither",
+    "type": "array<string>, required",
+    "url": "https://docs.grok.com/developers/rest-api-reference/inference/models.md",
+    "quote": "The input modalities supported by the model, e.g.",
+    "example_quote": "\"input_modalities\": ["
+  },
+  "capabilities": {
+    "endpoint": "GET /v1/models and GET /v1/language-models",
+    "path": "data[].capabilities.reasoning_effort",
+    "meaning": "array of accepted reasoning-effort values; sibling capabilities.default_reasoning_effort (string or null); no tools or vision flag",
+    "url": "https://docs.grok.com/developers/rest-api-reference/inference/models.md",
+    "quote": "Model-wide default when effort is omitted; aliases may have their own defaults.",
+    "example_quote": "\"default_reasoning_effort\": \"high\""
+  },
+  "price": {
+    "endpoint": "GET /v1/models and GET /v1/language-models",
+    "path": "data[].prompt_text_token_price",
+    "meaning": "integer, USD cents per 100 million tokens; siblings: cached_prompt_text_token_price, completion_text_token_price, prompt_image_token_price, *_long_context variants with long_context_threshold, search_price (language-models), image_price and pricing[] (image models)",
+    "type": "integer or null on /v1/models, integer on /v1/language-models",
+    "url": "https://docs.grok.com/developers/rest-api-reference/inference/models.md",
+    "quote": "Price of the prompt text token in USD cents per 100 million tokens.",
+    "also": [
+      {
+        "path": "models[].completion_text_token_price",
+        "url": "https://docs.grok.com/developers/rest-api-reference/inference/models.md",
+        "quote": "Price of the completion text token in USD cents per 100 million token."
+      }
+    ]
+  },
+  "sample": {
+    "url": "https://docs.grok.com/developers/rest-api-reference/inference/models.md",
+    "kind": "docs-example, lines 105-118 of the page (first object of the GET /v1/models Response example); a live response needs an API key, none was used",
+    "excerpt": "{\n  \"data\": [\n    {\n      \"id\": \"latest\",\n      \"aliases\": [],\n      \"context_length\": 131072,\n      \"created\": 1776556800,\n      \"object\": \"model\",\n      \"owned_by\": \"xai\",\n      \"prompt_text_token_price\": 12500,\n      \"cached_prompt_text_token_price\": 2000,\n      \"prompt_image_token_price\": 12500,\n      \"completion_text_token_price\": 25000\n    },",
+    "excerpt_image_model": "    {\n      \"id\": \"grok-imagine-image\",\n      \"aliases\": [],\n      \"context_length\": 1024,\n      \"created\": 1769472000,\n      \"object\": \"model\",\n      \"owned_by\": \"xai\",\n      \"image_price\": 200000000\n    }"
+  },
+  "gaps": "No max-output field on any model listing; context_length is only on GET /v1/models and its meaning is unstated; input/output modalities are only on /v1/language-models and the media listings; image_price says 'USD cents' but its example is 200000000 and pricing[].price_per_image says '1/100,000,000ths of a USD cent'; max_prompt_length has no description; no live response (key needed)."
+}

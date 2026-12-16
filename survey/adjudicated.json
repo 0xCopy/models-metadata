@@ -1,0 +1,44 @@
+{
+  "vllm": {
+    "context": {
+      "meaning": "total (prompt and output); the value the server was started with",
+      "where": "vllm/config/model.py:283-284 at f24e9764: \"Model context length (prompt and output). If unspecified, will be automatically derived from the model config.\""
+    }
+  },
+  "tgi": {
+    "context": {
+      "meaning": "total (prompt plus new tokens); a launch setting",
+      "where": "launcher/src/main.rs:685-693 at b4adbf2f: a prompt of 1000 plus 512 new tokens, or a prompt of 1 plus 1511, for a value of 1512"
+    }
+  },
+  "sglang": {
+    "context": {
+      "meaning": "unstated (the code assigns model_config.context_len)",
+      "where": "python/sglang/srt/entrypoints/http_server.py:2135 at 9fa8c2b6; no sentence says what it counts"
+    }
+  },
+  "ollama": {
+    "context": {
+      "meaning": "trained (the GGUF context_length key); the served value is num_ctx, a different field",
+      "where": "GGUF spec defines the architecture's context_length as the length the model was trained on; ollama's docs/api.md shows the key but does not define it"
+    }
+  },
+  "lmstudio": {
+    "context": {
+      "meaning": "the model's maximum (not stated as trained or loaded)",
+      "where": "lmstudio-ai/docs 1_developer/2_rest/list.md: \"Maximum context length supported by the model\""
+    }
+  },
+  "llamacpp": {
+    "context": {
+      "meaning": "trained (n_ctx_train); the served per-slot value is meta.n_ctx",
+      "where": "the field name n_ctx_train; tools/server/README.md shows it and does not list meta.n_ctx, which the code emits"
+    }
+  },
+  "openrouter": {
+    "context": {
+      "meaning": "the model's maximum (the sentence does not say whether output is counted)",
+      "where": "records/sources/openrouter.json quote: \"Maximum context window size in tokens\"; no sentence on the page says prompt plus output, so the earlier label total is withdrawn"
+    }
+  }
+}

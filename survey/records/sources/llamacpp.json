@@ -1,0 +1,229 @@
+{
+  "slug": "llamacpp",
+  "name": "llama.cpp server (llama-server)",
+  "kind": "runner",
+  "retrieved": "2026-12-11",
+  "revision": "ggml-org/llama.cpp master @ d3178706c44cca43ac5f4c37b60715f9aa254938 (committed 2026-12-11T00:51:42Z); every url below is pinned to that commit. Live checks used the locally installed llama-server 1.0.0 (build 12359, commit b1b770d90).",
+  "listing": {
+    "endpoint": "GET /v1/models",
+    "auth": "none",
+    "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/d3178706c44cca43ac5f4c37b60715f9aa254938/tools/server/README.md",
+    "quote": "The returned list always has one single element. The `meta` field can be `null` (for example, while the model is still loading).",
+    "note": "Alias GET /models. Default is no authentication; --api-key / --api-key-file turn it on and then /v1/models needs the key (only /health, /v1/health and the UI assets are public). In router mode GET /models lists every known model.",
+    "auth_evidence": [
+      {
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/d3178706c44cca43ac5f4c37b60715f9aa254938/tools/server/README.md",
+        "quote": "API key to use for authentication, multiple keys can be provided as a comma-separated list (default: none)"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/d3178706c44cca43ac5f4c37b60715f9aa254938/tools/server/server-http.cpp",
+        "quote": "// Public endpoints - API routes plus all embedded UI assets"
+      }
+    ]
+  },
+  "context": {
+    "endpoint": "GET /v1/models",
+    "path": "data[].meta.n_ctx_train",
+    "meaning": "trained",
+    "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/d3178706c44cca43ac5f4c37b60715f9aa254938/tools/server/README.md",
+    "quote": "\"n_ctx_train\": 131072,",
+    "meaning_source": [
+      {
+        "url": "https://raw.githubusercontent.com/ggml-org/ggml/4b326040f9303c302abf1ab9703261be2286b167/docs/gguf.md",
+        "quote": "length of the context (in tokens) that the model was trained on. For most architectures, this is the hard limit on the length of the input."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/d3178706c44cca43ac5f4c37b60715f9aa254938/tools/server/server-context.cpp",
+        "quote": "{\"n_ctx_train\", meta.model_n_ctx_train},"
+      }
+    ],
+    "also": [
+      {
+        "endpoint": "GET /v1/models",
+        "path": "data[].meta.n_ctx",
+        "meaning": "served",
+        "scope": "per-slot",
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/d3178706c44cca43ac5f4c37b60715f9aa254938/tools/server/server-context.cpp",
+        "quote": "{\"n_ctx\",       meta.slot_n_ctx},",
+        "meaning_source": {
+          "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/d3178706c44cca43ac5f4c37b60715f9aa254938/tools/server/server-context.cpp",
+          "quote": "// context size of a single slot, capped by --kv-unified-per-slot and by the training context of the model"
+        },
+        "note": "Emitted by the code and by a live server (see live_local); the README example for this endpoint does not list it."
+      },
+      {
+        "endpoint": "GET /props",
+        "path": "default_generation_settings.n_ctx",
+        "meaning": "served",
+        "scope": "per-slot",
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/d3178706c44cca43ac5f4c37b60715f9aa254938/tools/server/README.md",
+        "quote": "\"n_ctx\": 1024,",
+        "meaning_source": {
+          "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/d3178706c44cca43ac5f4c37b60715f9aa254938/tools/server/server-context.cpp",
+          "quote": "{ \"n_ctx\",  meta.slot_n_ctx },"
+        },
+        "note": "README shows the number but does not say what it counts; the code fills it with the same slot_n_ctx as meta.n_ctx."
+      },
+      {
+        "endpoint": "GET /models (router mode)",
+        "path": "data[].memory.effective.n_ctx",
+        "meaning": "served",
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/d3178706c44cca43ac5f4c37b60715f9aa254938/tools/server/README.md",
+        "quote": "\"effective\": { \"n_ctx\": 131072, \"devices\": [ /* ... */ ] } // null unless the model is loaded",
+        "note": "Router mode only. memory.min.n_ctx / memory.max.n_ctx are --fit measurements (max is a snapshot of free device memory), not model facts."
+      }
+    ],
+    "default_when_unset": {
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/d3178706c44cca43ac5f4c37b60715f9aa254938/tools/server/README.md",
+      "quote": "size of the prompt context (default: 0, 0 = loaded from model)"
+    },
+    "parallel_slots": {
+      "n_ctx_is_split": "depends",
+      "explanation": "n_ctx in /props and meta.n_ctx is the per-sequence context of ONE slot. With a unified KV buffer (default when --parallel is auto) it equals the whole -c pool and all slots share that pool. Without it (e.g. an explicit -np N and no -kvu) it is -c divided by N, rounded to a multiple of 256. In both cases it is then capped by n_ctx_train.",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/d3178706c44cca43ac5f4c37b60715f9aa254938/tools/server/README.md",
+          "quote": "use single unified KV buffer shared across all sequences (default: enabled if number of slots is auto)"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/d3178706c44cca43ac5f4c37b60715f9aa254938/src/llama-context.cpp",
+          "quote": "cparams.n_ctx_seq = cparams.n_ctx;"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/d3178706c44cca43ac5f4c37b60715f9aa254938/src/llama-context.cpp",
+          "quote": "cparams.n_ctx_seq = cparams.n_ctx / cparams.n_seq_max;"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/d3178706c44cca43ac5f4c37b60715f9aa254938/tools/server/README.md",
+          "quote": "number of server slots (default: -1, -1 = auto)"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/d3178706c44cca43ac5f4c37b60715f9aa254938/tools/server/README.md",
+          "quote": "context limit per parallel slot (default: unset, behavior unchanged)."
+        }
+      ],
+      "total_slots": {
+        "endpoint": "GET /props",
+        "path": "total_slots",
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/d3178706c44cca43ac5f4c37b60715f9aa254938/tools/server/README.md",
+        "quote": "- `total_slots` - the total number of slots for process requests (defined by `--parallel` option)"
+      }
+    }
+  },
+  "max_output": {
+    "absent_in": "https://raw.githubusercontent.com/ggml-org/llama.cpp/d3178706c44cca43ac5f4c37b60715f9aa254938/tools/server/README.md",
+    "quote": "number of tokens to predict (default: -1, -1 = infinity)",
+    "note": "Only a server-wide request default is published: -n/--predict, and GET /props default_generation_settings.params.n_predict / .max_tokens (both -1 in a live server). It is not a model limit."
+  },
+  "input_modalities": {
+    "endpoint": "GET /v1/models",
+    "path": "data[].architecture.input_modalities",
+    "meaning": "served",
+    "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/d3178706c44cca43ac5f4c37b60715f9aa254938/tools/server/README.md",
+    "quote": "- `input_modalities` lists what the model can read. It always has `text`, plus each media type that the model supports.",
+    "also": [
+      {
+        "endpoint": "GET /props",
+        "path": "modalities",
+        "meaning": "served",
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/d3178706c44cca43ac5f4c37b60715f9aa254938/tools/server/README.md",
+        "quote": "- `modalities` - the list of supported modalities",
+        "note": "README example shows only {\"vision\": false}; the code (get_res_props) emits booleans vision, video, audio."
+      }
+    ]
+  },
+  "capabilities": {
+    "endpoint": "GET /props",
+    "path": "chat_template_caps",
+    "meaning": "served",
+    "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/d3178706c44cca43ac5f4c37b60715f9aa254938/tools/server/README.md",
+    "quote": "- `chat_template_caps` - capabilities of the chat template (see `common/jinja/caps.h` for more info)",
+    "note": "Flags seen in a live server: supports_tools, supports_tool_calls, supports_parallel_tool_calls, supports_reasoning_effort, supports_preserve_reasoning, supports_object_arguments, supports_string_content, supports_system_role, supports_typed_content, reasoning_effort_levels[]. They describe the chat template, not the model.",
+    "also": [
+      {
+        "endpoint": "GET /v1/models",
+        "path": "models[].capabilities",
+        "meaning": "served",
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/d3178706c44cca43ac5f4c37b60715f9aa254938/tools/server/server-context.cpp",
+        "quote": "{\"capabilities\", meta.has_mtmd ? json::array({\"completion\",\"multimodal\"}) : json::array({\"completion\"})},",
+        "note": "A second, Ollama-shaped list (key models, next to data) in the same /v1/models response; seen live as [\"completion\"]; not in the README example."
+      }
+    ]
+  },
+  "price": {
+    "absent_in": "https://raw.githubusercontent.com/ggml-org/llama.cpp/d3178706c44cca43ac5f4c37b60715f9aa254938/tools/server/README.md",
+    "quote": "\"owned_by\": \"llamacpp\",",
+    "note": "Local runner: the /v1/models example (id, object, architecture, created, owned_by, meta) has no price field."
+  },
+  "sample": {
+    "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/d3178706c44cca43ac5f4c37b60715f9aa254938/tools/server/README.md",
+    "excerpt": "{\n    \"object\": \"list\",\n    \"data\": [\n        {\n            \"id\": \"../models/Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf\",\n            \"object\": \"model\",\n            \"architecture\": {\n                \"input_modalities\": [\"text\"],\n                \"output_modalities\": [\"text\"]\n            },\n            \"created\": 1735142223,\n            \"owned_by\": \"llamacpp\",\n            \"meta\": {\n                \"vocab_type\": 2,\n                \"n_vocab\": 128256,\n                \"n_ctx_train\": 131072,\n                \"n_embd\": 4096,\n                \"n_params\": 8030261312,\n                \"size\": 4912898304\n            }\n        }\n    ]\n}"
+  },
+  "live_local": {
+    "how": "Not re-fetchable. llama-server 1.0.0 (build 12359, commit b1b770d90) on 127.0.0.1 with the qwen2.5-1.5b Q4_K_M GGUF from the local Ollama store; model file opened read-only, nothing sent anywhere.",
+    "runs": [
+      {
+        "flags": "-c 4096 -np 2",
+        "log_line": "srv    load_model: initializing, n_slots = 2, n_ctx_slot = 2048, kv_unified = 'false'",
+        "get_v1_models_data0_meta": {
+          "vocab_type": 2,
+          "n_vocab": 151936,
+          "n_ctx": 2048,
+          "n_ctx_train": 32768,
+          "n_embd": 1536,
+          "n_params": 1543714304,
+          "size": 980097536,
+          "ftype": "Q4_K - Medium"
+        },
+        "get_props": {
+          "default_generation_settings.n_ctx": 2048,
+          "total_slots": 2
+        },
+        "get_v1_models_models0_capabilities": [
+          "completion"
+        ]
+      },
+      {
+        "flags": "-c 4096",
+        "log_line": "srv    load_model: initializing, n_slots = 4, n_ctx_slot = 4096, kv_unified = 'true'",
+        "get_v1_models_data0_meta": {
+          "vocab_type": 2,
+          "n_vocab": 151936,
+          "n_ctx": 4096,
+          "n_ctx_train": 32768,
+          "n_embd": 1536,
+          "n_params": 1543714304,
+          "size": 980097536,
+          "ftype": "Q4_K - Medium"
+        },
+        "get_props": {
+          "default_generation_settings.n_ctx": 4096,
+          "total_slots": 4
+        }
+      }
+    ],
+    "top_level_keys_of_get_v1_models": [
+      "data",
+      "models",
+      "object"
+    ],
+    "get_props_modalities": {
+      "vision": false,
+      "video": false,
+      "audio": false
+    },
+    "get_props_chat_template_caps": {
+      "supports_object_arguments": true,
+      "supports_parallel_tool_calls": true,
+      "supports_preserve_reasoning": false,
+      "supports_reasoning_effort": false,
+      "supports_string_content": true,
+      "supports_system_role": true,
+      "supports_tool_calls": true,
+      "supports_tools": true,
+      "supports_typed_content": false,
+      "reasoning_effort_levels": []
+    }
+  },
+  "gaps": "n_ctx is a per-slot number (equals -c under unified KV, -c/N otherwise) and meta.n_ctx plus models[].capabilities are emitted by the code and a live server but missing from the README example; max output and price are not published; modalities are booleans in /props."
+}

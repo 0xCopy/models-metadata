@@ -1,0 +1,90 @@
+{
+  "slug": "anthropic",
+  "name": "Anthropic",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET /v1/models",
+    "base": "https://api.anthropic.com/v1/models",
+    "auth": "api-key",
+    "url": "https://platform.claude.com/docs/en/api/models/list.md",
+    "quote": "The Models API response can be used to determine which models are available for use in the API. More recently released models are listed first.",
+    "note": "Docs curl example sends -H 'anthropic-version: 2026-10-21' and an Authorization: Bearer header; unauthenticated GET https://api.anthropic.com/v1/models returned HTTP 401, 'x-api-key header is required'."
+  },
+  "context": {
+    "endpoint": "GET /v1/models",
+    "path": "data[].max_input_tokens",
+    "meaning": "input",
+    "type": "number or null",
+    "url": "https://platform.claude.com/docs/en/api/models/list.md",
+    "quote": "Maximum input context window size in tokens for this model.",
+    "also_on": "GET /v1/models/{model_id}, same field text on https://platform.claude.com/docs/en/api/models.md"
+  },
+  "max_output": {
+    "endpoint": "GET /v1/models",
+    "path": "data[].max_tokens",
+    "meaning": "served",
+    "meaning_note": "vendor sentence defines it as the cap on the max_tokens request parameter",
+    "type": "number or null",
+    "url": "https://platform.claude.com/docs/en/api/models/list.md",
+    "quote": "Maximum value for the `max_tokens` parameter when using this model."
+  },
+  "input_modalities": {
+    "endpoint": "GET /v1/models",
+    "path": "data[].capabilities.image_input.supported",
+    "meaning": "boolean flag per input kind; no modalities array; text input has no flag",
+    "url": "https://platform.claude.com/docs/en/api/models/list.md",
+    "quote": "Whether the model accepts image content blocks.",
+    "also": [
+      {
+        "path": "data[].capabilities.pdf_input.supported",
+        "url": "https://platform.claude.com/docs/en/api/models/list.md",
+        "quote": "Whether the model accepts PDF content blocks."
+      }
+    ]
+  },
+  "capabilities": {
+    "endpoint": "GET /v1/models",
+    "path": "data[].capabilities",
+    "meaning": "object of per-capability {supported: boolean} entries; the object itself may be null",
+    "keys": [
+      "async_tools",
+      "batch",
+      "citations",
+      "code_execution",
+      "context_management",
+      "effort",
+      "image_input",
+      "pdf_input",
+      "server_tools",
+      "structured_outputs",
+      "thinking"
+    ],
+    "url": "https://platform.claude.com/docs/en/api/models/list.md",
+    "quote": "Object mapping capability names to their support details. Keys are always present for all known capabilities."
+  },
+  "price": {
+    "path": null,
+    "absent_in": "https://platform.claude.com/docs/en/api/models/list.md",
+    "quote": "A human-readable name for the model.",
+    "fields_listed": [
+      "id",
+      "type",
+      "display_name",
+      "created_at",
+      "deprecated_at",
+      "retires_at",
+      "lifecycle",
+      "line",
+      "max_input_tokens",
+      "max_tokens",
+      "capabilities"
+    ]
+  },
+  "sample": {
+    "url": "https://platform.claude.com/docs/en/api/models/list.md",
+    "kind": "docs-example, lines 382-396 of the page's 200 response example; values are placeholders (max_input_tokens 0, max_tokens 0); a live response needs an API key, none was used",
+    "excerpt": "      \"created_at\": \"2026-09-21T00:00:00Z\",\n      \"deprecated_at\": \"2019-12-27T18:11:19.117Z\",\n      \"display_name\": \"Claude Opus 5.5\",\n      \"lifecycle\": \"active\",\n      \"line\": \"opus\",\n      \"max_input_tokens\": 0,\n      \"max_tokens\": 0,\n      \"retires_at\": \"2019-12-27T18:11:19.117Z\",\n      \"type\": \"model\"\n    }\n  ],\n  \"first_id\": \"first_id\",\n  \"has_more\": true,\n  \"last_id\": \"last_id\"\n}"
+  },
+  "gaps": "Docs example values are placeholders (max_input_tokens 0, max_tokens 0, deprecated_at 2019-12-27) and both limits are typed 'number or null'; docs curl uses Authorization: Bearer while the live 401 asks for x-api-key; no price field in the model object (a prose table with base token prices is at https://platform.claude.com/docs/en/models/overview.md); no live response (key needed)."
+}

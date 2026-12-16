@@ -1,0 +1,56 @@
+{
+  "slug": "ai21",
+  "name": "AI21 Labs",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "unverified": true,
+    "tried": [
+      "https://docs.ai21.com/llms.txt",
+      "https://docs.ai21.com/llms-full.txt",
+      "https://github.com/AI21Labs/ai21-python",
+      "https://api.ai21.com/studio/v1/models"
+    ],
+    "observed": "No list-models page in the docs index and no 'v1/models' hit in llms-full.txt; the SDK's studio resources are agents, batch, beta, chat, maestro and library; GET https://api.ai21.com/studio/v1/models with no key returned HTTP 200 {\"data\":[]} and is not referenced anywhere in the docs."
+  },
+  "context": {
+    "endpoint": "none (docs prose only; no API field)",
+    "path": "context window (prose) / Max Tokens (column of the Model Details table)",
+    "meaning": "unknown",
+    "url": "https://docs.ai21.com/docs/jamba-foundation-models.md",
+    "quote": "They deliver unmatched speed and quality and feature the longest context window (256K tokens) among open models.",
+    "also": {
+      "url": "https://docs.ai21.com/docs/jamba-foundation-models.md",
+      "quote": "| Jamba Large | 398B parameters (94B active) | 256K | 1.7 | 2025-07 | `jamba-large` |"
+    }
+  },
+  "max_output": {
+    "endpoint": "none (request parameter of POST /studio/v1/chat/completions, not a listing field)",
+    "path": "max_tokens (request body)",
+    "meaning": "served",
+    "url": "https://docs.ai21.com/reference/jamba-1-6-api-ref.md",
+    "quote": "For Jamba models, the maximum allowed value is 4096 tokens."
+  },
+  "input_modalities": {
+    "endpoint": "none (docs bullet only; no API field)",
+    "path": "Input Modality (bullet under Model Details)",
+    "meaning": "text only",
+    "url": "https://docs.ai21.com/docs/jamba-foundation-models.md",
+    "quote": "* **Input Modality:** Text"
+  },
+  "capabilities": {
+    "absent_in": "https://docs.ai21.com/docs/jamba-foundation-models.md",
+    "quote": "| Model | Model Size | Max Tokens | Version | Snapshot | API Endpoint |"
+  },
+  "price": {
+    "absent_in": "https://docs.ai21.com/docs/usage-cost.md",
+    "quote": "Usage costs for the AI21 Platform (REST endpoints, the SDK, or the AI21 playground) are [given here](https://www.ai21.com/pricing)."
+  },
+  "sample": {
+    "url": "https://api.ai21.com/studio/v1/models",
+    "kind": "live",
+    "excerpt": "{\"data\":[]}",
+    "note": "Keyless live response of an undocumented endpoint; it is not a model listing with limits."
+  },
+  "gaps": "No documented models endpoint; limits exist only as docs prose: the 'Max Tokens' column is the 256K context window while chat max_tokens is capped at 4096 (different things); Jamba 3B has API Endpoint N/A; prices only on https://www.ai21.com/pricing (marketing page: Jamba Mini $0.2 / 1M input tokens, $0.4 / 1M output tokens; Jamba Large $2 / 1M input tokens, $8 / 1M output tokens)."
+}

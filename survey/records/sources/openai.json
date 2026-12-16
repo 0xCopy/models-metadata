@@ -1,0 +1,80 @@
+{
+  "slug": "openai",
+  "name": "OpenAI",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET /v1/models",
+    "base": "https://api.openai.com/v1/models",
+    "auth": "api-key",
+    "url": "https://developers.openai.com/api/reference/resources/models/methods/list.md",
+    "quote": "Lists the currently available models, and provides basic information about each one such as the owner and availability.",
+    "note": "platform.openai.com/docs/api-reference/models/list redirects to developers.openai.com/api/reference/resources/models/methods/list. Unauthenticated GET https://api.openai.com/v1/models returned HTTP 401, 'Missing bearer authentication in header'."
+  },
+  "context": {
+    "path": null,
+    "absent_in": "https://developers.openai.com/api/reference/resources/models/methods/list.md",
+    "quote": "The date when the model will shut down, or null if not announced.",
+    "fields_listed": [
+      "id",
+      "created",
+      "object",
+      "owned_by",
+      "shutdown_date"
+    ]
+  },
+  "max_output": {
+    "path": null,
+    "absent_in": "https://developers.openai.com/api/reference/resources/models/methods/list.md",
+    "quote": "The date when the model will shut down, or null if not announced.",
+    "fields_listed": [
+      "id",
+      "created",
+      "object",
+      "owned_by",
+      "shutdown_date"
+    ]
+  },
+  "input_modalities": {
+    "path": null,
+    "absent_in": "https://developers.openai.com/api/reference/resources/models/methods/list.md",
+    "quote": "The date when the model will shut down, or null if not announced.",
+    "fields_listed": [
+      "id",
+      "created",
+      "object",
+      "owned_by",
+      "shutdown_date"
+    ]
+  },
+  "capabilities": {
+    "path": null,
+    "absent_in": "https://developers.openai.com/api/reference/resources/models/methods/list.md",
+    "quote": "The date when the model will shut down, or null if not announced.",
+    "fields_listed": [
+      "id",
+      "created",
+      "object",
+      "owned_by",
+      "shutdown_date"
+    ]
+  },
+  "price": {
+    "path": null,
+    "absent_in": "https://developers.openai.com/api/reference/resources/models/methods/list.md",
+    "quote": "The date when the model will shut down, or null if not announced.",
+    "fields_listed": [
+      "id",
+      "created",
+      "object",
+      "owned_by",
+      "shutdown_date"
+    ]
+  },
+  "sample": {
+    "url": "https://developers.openai.com/api/reference/resources/models/methods/list.md",
+    "kind": "docs-example (placeholder ids such as model-id-0); a live response needs an API key, none was used",
+    "excerpt": "{\n  \"object\": \"list\",\n  \"data\": [\n    {\n      \"id\": \"model-id-0\",\n      \"object\": \"model\",\n      \"created\": 1686935002,\n      \"owned_by\": \"organization-owner\",\n      \"shutdown_date\": null\n    },"
+  },
+  "gaps": "Model object is only id, created, object, owned_by, shutdown_date: no context, output, modality, capability or price field; the Model schema in github.com/openai/openai-openapi (master openapi.yaml) lists the same five properties; no live response (key needed)."
+}

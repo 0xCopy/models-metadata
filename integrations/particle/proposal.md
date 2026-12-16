@@ -12,3 +12,5 @@
 - Verification: `bun client/check.ts server/listing.json particle-ai/particle-1`
   prints `{"model":"particle-ai/particle-1","layer":"model","context":1048576,"output":131072}`
   with digest and size verified.
+
+- Fixture status: illustrative. Nothing in `server/facts.json` was read from the vendor: context and output are a shape example, marked `basis: assumed`. The capability, reasoning, modality and knowledge-cutoff sections that had been copied from the worked example were removed.

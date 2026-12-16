@@ -1,0 +1,99 @@
+{
+  "slug": "openhands-v0",
+  "repo": "OpenHands/OpenHands",
+  "sha": "fc4c62a73db32b1f0a2dbbc7c107f7a0bebf145c",
+  "language": "Python",
+  "retrieved": "2026-12-11",
+  "asks_endpoint": {
+    "yes": true,
+    "endpoints": [
+      "GET {base_url}/v1/model/info (litellm_proxy/ models only)"
+    ],
+    "fields_read": [
+      "data",
+      "data[].model_name",
+      "data[].model_info"
+    ],
+    "permalink": "https://github.com/OpenHands/OpenHands/blob/fc4c62a73db32b1f0a2dbbc7c107f7a0bebf145c/openhands/llm/llm.py#L460-L462",
+    "quote": "f'{base_url}/v1/model/info',"
+  },
+  "user_override": {
+    "setting": "[llm] max_input_tokens in config.toml (LLMConfig.max_input_tokens); docstring says currently unused",
+    "permalink_or_docs_url": "https://github.com/OpenHands/OpenHands/blob/fc4c62a73db32b1f0a2dbbc7c107f7a0bebf145c/config.template.toml#L134-L135",
+    "quote": "#max_input_tokens = 0",
+    "evidence": [
+      {
+        "claim": "config.toml [llm] max_input_tokens (commented default 0)",
+        "file": "config.template.toml",
+        "lines": "134-135",
+        "permalink": "https://github.com/OpenHands/OpenHands/blob/fc4c62a73db32b1f0a2dbbc7c107f7a0bebf145c/config.template.toml#L134-L135",
+        "quote": "#max_input_tokens = 0"
+      },
+      {
+        "claim": "LLMConfig docstring: max_input_tokens currently unused",
+        "file": "openhands/core/config/llm_config.py",
+        "lines": "40-40",
+        "permalink": "https://github.com/OpenHands/OpenHands/blob/fc4c62a73db32b1f0a2dbbc7c107f7a0bebf145c/openhands/core/config/llm_config.py#L40-L40",
+        "quote": "max_input_tokens: The maximum number of input tokens. Note that this is currently unused, and the value at runtime is actually the total tokens in OpenAI (e.g. 128,000 tokens for GPT-4)."
+      }
+    ]
+  },
+  "context_resolution": [
+    {
+      "case": "catalog model",
+      "file": "openhands/llm/llm.py",
+      "lines": "490-506",
+      "permalink": "https://github.com/OpenHands/OpenHands/blob/fc4c62a73db32b1f0a2dbbc7c107f7a0bebf145c/openhands/llm/llm.py#L490-L506",
+      "quote": "self.model_info = litellm.get_model_info(",
+      "behavior": "V0 init_model_info last resort: litellm.get_model_info(name before ':'), then the last '/' segment; exceptions are swallowed."
+    },
+    {
+      "case": "catalog model",
+      "file": "openhands/llm/llm.py",
+      "lines": "443-451",
+      "permalink": "https://github.com/OpenHands/OpenHands/blob/fc4c62a73db32b1f0a2dbbc7c107f7a0bebf145c/openhands/llm/llm.py#L443-L451",
+      "quote": "if self.config.model.startswith('openrouter'):",
+      "behavior": "openrouter* models: litellm.get_model_info(model) first."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "openhands/llm/llm.py",
+      "lines": "453-465",
+      "permalink": "https://github.com/OpenHands/OpenHands/blob/fc4c62a73db32b1f0a2dbbc7c107f7a0bebf145c/openhands/llm/llm.py#L453-L465",
+      "quote": "f'{base_url}/v1/model/info',",
+      "behavior": "litellm_proxy/ models: GET {base_url}/v1/model/info with Authorization: Bearer <api_key or the string None>."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "openhands/llm/llm.py",
+      "lines": "473-488",
+      "permalink": "https://github.com/OpenHands/OpenHands/blob/fc4c62a73db32b1f0a2dbbc7c107f7a0bebf145c/openhands/llm/llm.py#L473-L488",
+      "quote": "self.model_info = current_model_info['model_info']",
+      "behavior": "Takes data[] row whose model_name equals the name without litellm_proxy/, and uses its model_info dict."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "openhands/llm/llm.py",
+      "lines": "136-142",
+      "permalink": "https://github.com/OpenHands/OpenHands/blob/fc4c62a73db32b1f0a2dbbc7c107f7a0bebf145c/openhands/llm/llm.py#L136-L142",
+      "quote": "self.config.model = f'litellm_proxy/{model_name}'",
+      "behavior": "openhands/<name> is rewritten to litellm_proxy/<name> with the OpenHands LLM base URL."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "openhands/llm/llm.py",
+      "lines": "519-526",
+      "permalink": "https://github.com/OpenHands/OpenHands/blob/fc4c62a73db32b1f0a2dbbc7c107f7a0bebf145c/openhands/llm/llm.py#L519-L526",
+      "quote": "self.config.max_input_tokens is None",
+      "behavior": "config.max_input_tokens is filled from model_info['max_input_tokens'] only if unset and an int; otherwise it stays None (no numeric default)."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "openhands/llm/llm.py",
+      "lines": "674-679",
+      "permalink": "https://github.com/OpenHands/OpenHands/blob/fc4c62a73db32b1f0a2dbbc7c107f7a0bebf145c/openhands/llm/llm.py#L674-L679",
+      "quote": "if self.model_info and 'max_input_tokens' in self.model_info:",
+      "behavior": "Per-call metrics record context_window 0 when model_info has no max_input_tokens."
+    }
+  ]
+}

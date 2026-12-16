@@ -10,5 +10,7 @@
   per item from the route's own facts (H1-H5), so clients learn the window the
   deployment actually serves; client precedence is C4.
 - Verification: `bun client/check.ts server/listing.json meta-llama/Llama-3.3-70B-Instruct`
-  prints `{"model":"meta-llama/Llama-3.3-70B-Instruct","layer":"model","context":131072,"output":8192}`
+  prints `{"model":"meta-llama/Llama-3.3-70B-Instruct","layer":"model","context":131072}`
   with digest and size verified.
+
+- Fixture status: rebuilt on 2026-12-11 from the host's public listing at https://api.deepinfra.com/openrouter/models, no key: every value in facts.json is what that response says for this model. Re-fetch to check.

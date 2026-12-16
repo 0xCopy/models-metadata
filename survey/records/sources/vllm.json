@@ -1,0 +1,84 @@
+{
+  "slug": "vllm",
+  "name": "vLLM",
+  "kind": "runner",
+  "retrieved": "2026-12-11",
+  "revision": "vllm-project/vllm main @ f24e97640356ba19c74d9f6ffb838268d61c1333 (committed 2026-12-11T01:32:11Z); every raw.githubusercontent.com url below is pinned to that commit. The OpenAI-compatible server docs page does not describe GET /v1/models, so field evidence is the server source (pydantic ModelCard, route, handler) plus the engine-args docstring.",
+  "listing": {
+    "endpoint": "GET /v1/models",
+    "auth": "none",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/f24e97640356ba19c74d9f6ffb838268d61c1333/vllm/entrypoints/openai/models/api_router.py",
+    "quote": "@router.get(\"/v1/models\")",
+    "note": "Default is no authentication. With --api-key / VLLM_API_KEY the key is required for paths under /v1 (so for /v1/models). A second, Rust frontend in the same repo serves the same path (rust/src/server/src/routes.rs).",
+    "auth_evidence": [
+      {
+        "url": "https://raw.githubusercontent.com/vllm-project/vllm/f24e97640356ba19c74d9f6ffb838268d61c1333/docs/serving/online_serving/openai_compatible_server.md",
+        "quote": "The `--api-key` option (or `VLLM_API_KEY` environment variable) only"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/vllm-project/vllm/f24e97640356ba19c74d9f6ffb838268d61c1333/docs/serving/online_serving/openai_compatible_server.md",
+        "quote": "authenticates requests to endpoints under the `/v1`, `/v2`, `/inference`, and"
+      }
+    ]
+  },
+  "context": {
+    "endpoint": "GET /v1/models",
+    "path": "data[].max_model_len",
+    "meaning": "total",
+    "meaning_note": "Vendor wording is 'prompt and output' (total). It is also the length the server runs with (served): the --max-model-len value if given, otherwise derived from the model config, so by default it equals the model config maximum rather than a separately published training length.",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/f24e97640356ba19c74d9f6ffb838268d61c1333/vllm/entrypoints/serve/engine/protocol.py",
+    "quote": "max_model_len: int | None = None",
+    "meaning_source": [
+      {
+        "url": "https://raw.githubusercontent.com/vllm-project/vllm/f24e97640356ba19c74d9f6ffb838268d61c1333/vllm/config/model.py",
+        "quote": "Model context length (prompt and output). If unspecified, will be"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/vllm-project/vllm/f24e97640356ba19c74d9f6ffb838268d61c1333/vllm/config/model.py",
+        "quote": "automatically derived from the model config."
+      },
+      {
+        "url": "https://docs.vllm.ai/en/latest/configuration/engine_args/",
+        "quote": "Model context length (prompt and output). If unspecified, will be"
+      }
+    ],
+    "filled_from": {
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/f24e97640356ba19c74d9f6ffb838268d61c1333/vllm/entrypoints/openai/models/serving.py",
+      "quote": "max_model_len = self.model_config.max_model_len"
+    },
+    "adapters": {
+      "note": "Only base-model cards carry max_model_len; LoRA adapter cards in the same list have max_model_len null (they carry root and parent instead).",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/f24e97640356ba19c74d9f6ffb838268d61c1333/rust/src/server/src/routes/openai/models.rs",
+      "quote": "/// Base cards carry `max_model_len` and `root` = model path; LoRA cards carry"
+    },
+    "parallel_slots": {
+      "n_ctx_is_split": "not stated",
+      "explanation": "The docstring describes one length per served model for prompt plus output; nothing read says it is divided among concurrent requests."
+    }
+  },
+  "max_output": {
+    "absent_in": "https://raw.githubusercontent.com/vllm-project/vllm/f24e97640356ba19c74d9f6ffb838268d61c1333/vllm/entrypoints/serve/engine/protocol.py",
+    "quote": "permission: list[ModelPermission] = Field(default_factory=list)",
+    "note": "ModelCard fields are id, object, created, owned_by, root, parent, max_model_len, permission (last line quoted). max_tokens / max_completion_tokens are request parameters only."
+  },
+  "input_modalities": {
+    "absent_in": "https://raw.githubusercontent.com/vllm-project/vllm/f24e97640356ba19c74d9f6ffb838268d61c1333/vllm/entrypoints/serve/engine/protocol.py",
+    "quote": "class ModelCard(OpenAIBaseModel):",
+    "note": "No modality field on ModelCard; a repo-wide code search for input_modalities found only a test file."
+  },
+  "capabilities": {
+    "absent_in": "https://raw.githubusercontent.com/vllm-project/vllm/f24e97640356ba19c74d9f6ffb838268d61c1333/vllm/entrypoints/serve/engine/protocol.py",
+    "quote": "class ModelCard(OpenAIBaseModel):",
+    "note": "No capabilities / tools / vision / reasoning flag on ModelCard."
+  },
+  "price": {
+    "absent_in": "https://raw.githubusercontent.com/vllm-project/vllm/f24e97640356ba19c74d9f6ffb838268d61c1333/vllm/entrypoints/serve/engine/protocol.py",
+    "quote": "owned_by: str = \"vllm\"",
+    "note": "Self-hosted server; ModelCard has no price field."
+  },
+  "sample": {
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/f24e97640356ba19c74d9f6ffb838268d61c1333/docs/features/lora.md",
+    "excerpt": "    {\n        \"object\": \"list\",\n        \"data\": [\n            {\n            \"id\": \"meta-llama/Llama-3.2-3B-Instruct\",\n            \"object\": \"model\",\n            \"created\": 1715644056,\n            \"owned_by\": \"vllm\",\n            \"root\": \"meta-llama/Llama-3.2-3B-Instruct\",\n            \"parent\": null,\n            \"permission\": [\n                {\n                .....\n                }\n            ]\n            },"
+  },
+  "gaps": "The OpenAI-compatible server page never documents GET /v1/models or max_model_len, and the only doc examples of the response (docs/features/lora.md, production-stack.md) omit max_model_len though ModelCard defines it; no max output, modalities, capabilities or price."
+}

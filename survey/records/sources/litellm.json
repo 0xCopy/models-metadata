@@ -1,0 +1,52 @@
+{
+  "slug": "litellm",
+  "name": "LiteLLM (proxy /model/info and model_prices_and_context_window.json)",
+  "kind": "gateway",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET /v1/model/info (also GET /model/info) on a LiteLLM proxy",
+    "auth": "api-key",
+    "url": "https://docs.litellm.ai/docs/proxy/model_management.md",
+    "quote": "they pass straight through to `GET /model/info` alongside the mapped cost and context data."
+  },
+  "context": {
+    "endpoint": "GET /v1/model/info (proxy); same keys in the public file model_prices_and_context_window.json",
+    "path": "data[].model_info.max_input_tokens (proxy); <model_key>.max_input_tokens (file)",
+    "meaning": "input",
+    "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
+    "quote": "\"max_input_tokens\": \"max input tokens, if the provider specifies it\""
+  },
+  "max_output": {
+    "endpoint": "GET /v1/model/info (proxy); same keys in the public file model_prices_and_context_window.json",
+    "path": "data[].model_info.max_output_tokens (proxy); <model_key>.max_output_tokens (file)",
+    "meaning": "unknown",
+    "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
+    "quote": "\"max_output_tokens\": \"max output tokens, if the provider specifies it\""
+  },
+  "input_modalities": {
+    "endpoint": "GET /v1/model/info (proxy); same keys in the public file model_prices_and_context_window.json",
+    "path": "data[].model_info.supported_modalities (proxy); <model_key>.supported_modalities (file); booleans supports_vision, supports_audio_input, supports_pdf_input",
+    "meaning": "unknown",
+    "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/types/utils.py",
+    "quote": "supported_modalities: ReadOnly[Sequence[str] | None]"
+  },
+  "capabilities": {
+    "endpoint": "GET /v1/model/info (proxy); same keys in the public file model_prices_and_context_window.json",
+    "path": "data[].model_info.supports_function_calling, supports_vision, supports_reasoning, supports_response_schema, supports_tool_choice (booleans)",
+    "meaning": "unknown",
+    "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
+    "quote": "\"supports_function_calling\": true,"
+  },
+  "price": {
+    "endpoint": "GET /v1/model/info (proxy); same keys in the public file model_prices_and_context_window.json",
+    "path": "data[].model_info.input_cost_per_token and data[].model_info.output_cost_per_token (proxy); same keys per <model_key> (file)",
+    "meaning": "unknown",
+    "url": "https://docs.litellm.ai/docs/proxy/model_cost_map.md",
+    "quote": "| `input_cost_per_token`, `output_cost_per_token` | USD per token |"
+  },
+  "sample": {
+    "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
+    "excerpt": "    \"gemini-2.5-pro\": {\n        \"input_cost_per_token\": 1.25e-06,\n        \"litellm_provider\": \"vertex_ai-language-models\",\n        \"max_input_tokens\": 1048576,\n        \"max_output_tokens\": 65536,\n        \"mode\": \"chat\",\n        \"output_cost_per_token\": 1e-05,\n        ...\n        \"supported_modalities\": [\n            \"text\",\n            \"image\",\n            \"audio\",\n            \"video\"\n        ],\n        \"supported_output_modalities\": [\n            \"text\"\n        ],\n        \"supports_audio_input\": true,\n        \"supports_function_calling\": true,\n        \"supports_pdf_input\": true,\n        \"supports_reasoning\": true,\n        \"supports_vision\": true,\n        ...\n    },"
+  },
+  "gaps": "Proxy responses not fetched live (GET /v1/model/info needs a proxy and a key): its OpenAPI example shows only model_info.id and db_model, while the vendor test tests/unit/proxy/proxy_server/test_routes_model_info.py asserts info['max_input_tokens'] and info['max_output_tokens'] on /v1/model/info and /model/info; max_tokens key is absent from all 7492 live file entries and from sample_spec although ModelInfoBase in litellm/types/utils.py still declares it; no total-context key: max_input_tokens is 272000 for gpt-5 (max_output_tokens 128000) and 128000 for gpt-4o (max_output_tokens 16384) and nothing in the file says whether it is prompt-only or the whole window; 41 of 4701 chat entries have max_output_tokens > max_input_tokens (e.g. databricks/databricks-kimi-k3 1000000 vs 1048576); max_input_tokens absent for 216 chat entries; supported_modalities is on only 477 of 4701 chat entries, vision is the boolean supports_vision (2803); sample is raw lines of one live file entry, ... marks omitted lines"
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "meta-llama-api",
+  "name": "Meta Model API (llama.developer.meta.com now redirects to dev.meta.ai)",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET https://api.meta.ai/v1/models",
+    "auth": "api-key",
+    "url": "https://dev.meta.ai/docs/models.md",
+    "quote": "Query the catalog programmatically when you need to check what's enabled for your team. This returns the API-hosted models; self-hosted Muse Glimmer isn't included.",
+    "note": "Documented model object: id, object, created, owned_by, and optional metadata ('Client-specific metadata, present only when the request supplies a recognized `client` query parameter. Keyed by client type.' at https://dev.meta.ai/docs/api-reference/models/schemas.md; contents undocumented). Also GET /v1/models/{model}. Unauthenticated live GET returned HTTP 401 invalid_api_key on 2026-12-11."
+  },
+  "context": {
+    "absent_in": "https://dev.meta.ai/docs/api-reference/models/list-models.md",
+    "quote": "For a catalog of available models, capabilities, and context windows, see the"
+  },
+  "max_output": {
+    "absent_in": "https://dev.meta.ai/docs/api-reference/models/schemas.md",
+    "quote": "Describes a model available for use with the API."
+  },
+  "input_modalities": {
+    "absent_in": "https://dev.meta.ai/docs/api-reference/models/schemas.md",
+    "quote": "Describes a model available for use with the API."
+  },
+  "capabilities": {
+    "absent_in": "https://dev.meta.ai/docs/api-reference/models/list-models.md",
+    "quote": "For a catalog of available models, capabilities, and context windows, see the"
+  },
+  "price": {
+    "absent_in": "https://dev.meta.ai/docs/api-reference/models/schemas.md",
+    "quote": "Describes a model available for use with the API."
+  },
+  "sample": {
+    "url": "https://api.meta.ai/v1/models",
+    "excerpt": "{\"error\":{\"code\":\"invalid_api_key\",\"message\":\"Unauthorized\",\"param\":null,\"type\":\"authentication_error\"}}",
+    "note": "Unauthenticated live request (HTTP 401), not a listing. The docs pages show no example listing response."
+  },
+  "gaps": "GET /v1/models returns only id, object, created, owned_by (+ undocumented optional metadata behind a `client` query param; no key, so not seen). Limits are prose-only on https://dev.meta.ai/docs/models.md (muse-wonder-1.0 and muse-spark-1.1/1.2/1.3: Context window 1,048,576 tokens; input Text, image, video, audio, PDF), https://dev.meta.ai/docs/muse-ember.md (Max output 524,288 tokens; no max-output row for Spark or Wonder) and https://dev.meta.ai/docs/pricing-rate-limits.md (prices). Old page llama.developer.meta.com/docs/api/models now 404s after redirect to dev.meta.ai; the old Stainless SDK type LlamaModel (meta-llama/llama-api-python) also has only id, created, object, owned_by; api.llama.com/v1/models still answers 401."
+}

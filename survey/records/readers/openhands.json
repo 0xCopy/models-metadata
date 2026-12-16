@@ -1,0 +1,93 @@
+{
+  "slug": "openhands",
+  "repo": "OpenHands/OpenHands",
+  "sha": "76501571f31daa6869cb81b71fd162f07dc9e809",
+  "language": "TypeScript (this repo); the Python LLM code is in OpenHands/software-agent-sdk",
+  "retrieved": "2026-12-11",
+  "asks_endpoint": {
+    "yes": false,
+    "endpoints": [],
+    "fields_read": [],
+    "permalink": null,
+    "quote": null
+  },
+  "user_override": {
+    "setting": "Agent Canvas LLM profile editor, All tab: llm.max_input_tokens (a field of the SDK LLM model; stored by the Agent Server)",
+    "permalink_or_docs_url": "https://github.com/OpenHands/OpenHands/blob/76501571f31daa6869cb81b71fd162f07dc9e809/.agents/skills/verify-openhands/references/feature-map/F10-llm-profiles.md#L174-L174",
+    "quote": "control-openhands browser fill 'testid=sdk-settings-llm.max_input_tokens' 16000",
+    "evidence": [
+      {
+        "claim": "LLM profile editor All tab exposes the SDK field llm.max_input_tokens (test id sdk-settings-llm.max_input_tokens)",
+        "file": ".agents/skills/verify-openhands/references/feature-map/F10-llm-profiles.md",
+        "lines": "174-174",
+        "permalink": "https://github.com/OpenHands/OpenHands/blob/76501571f31daa6869cb81b71fd162f07dc9e809/.agents/skills/verify-openhands/references/feature-map/F10-llm-profiles.md#L174-L174",
+        "quote": "control-openhands browser fill 'testid=sdk-settings-llm.max_input_tokens' 16000"
+      },
+      {
+        "claim": "Advanced tab takes a free-text model and Base URL",
+        "file": ".agents/skills/verify-openhands/references/feature-map/F10-llm-profiles.md",
+        "lines": "28-28",
+        "permalink": "https://github.com/OpenHands/OpenHands/blob/76501571f31daa6869cb81b71fd162f07dc9e809/.agents/skills/verify-openhands/references/feature-map/F10-llm-profiles.md#L28-L28",
+        "quote": "- `F10.custom-model`: the Advanced tab takes a free-text model and Base URL; an empty model is refused with `Model is required`."
+      }
+    ]
+  },
+  "context_resolution": [
+    {
+      "case": "catalog model",
+      "file": "AGENTS.md",
+      "lines": "26-37",
+      "permalink": "https://github.com/OpenHands/OpenHands/blob/76501571f31daa6869cb81b71fd162f07dc9e809/AGENTS.md#L26-L37",
+      "quote": "The normal dependency direction is Agent Server contract → TypeScript client → Agent Canvas. Do not reimplement Agent Server endpoints or contracts in Canvas.",
+      "behavior": "This repo (Agent Canvas, TypeScript) holds no model catalog and resolves no window; AGENTS.md assigns backend behavior to OpenHands/software-agent-sdk and says not to reimplement Agent Server contracts in Canvas. openhands/llm/llm.py does not exist at this SHA (removed in commit aea611602f1a2983d0d42ff3af47e89b0d87a068, parent fc4c62a73db32b1f0a2dbbc7c107f7a0bebf145c; see openhands-v0.json); current Python logic is in openhands-sdk.json."
+    },
+    {
+      "case": "catalog model",
+      "file": "README.md",
+      "lines": "225-230",
+      "permalink": "https://github.com/OpenHands/OpenHands/blob/76501571f31daa6869cb81b71fd162f07dc9e809/README.md#L225-L230",
+      "quote": "Agent Canvas is part of a multi-repository OpenHands system. Changes should go to the repository that owns the behavior:",
+      "behavior": "README table lists software-agent-sdk as the repo that owns the Python SDK/Agent Server (where the window is resolved)."
+    },
+    {
+      "case": "catalog model",
+      "file": "src/types/agent-server/core/events/conversation-state-event.ts",
+      "lines": "10-20",
+      "permalink": "https://github.com/OpenHands/OpenHands/blob/76501571f31daa6869cb81b71fd162f07dc9e809/src/types/agent-server/core/events/conversation-state-event.ts#L10-L20",
+      "quote": "context_window: number;",
+      "behavior": "The UI receives context_window as a number inside the agent server's token-usage metrics; it never computes it."
+    },
+    {
+      "case": "catalog model",
+      "file": "src/hooks/use-context-window-usage.ts",
+      "lines": "12-23",
+      "permalink": "https://github.com/OpenHands/OpenHands/blob/76501571f31daa6869cb81b71fd162f07dc9e809/src/hooks/use-context-window-usage.ts#L12-L23",
+      "quote": "const contextWindow = usage?.context_window ?? 0;",
+      "behavior": "The context-window meter reads context_window from accumulated token usage supplied by the agent server, defaulting to 0."
+    },
+    {
+      "case": "custom endpoint",
+      "file": ".agents/skills/verify-openhands/references/feature-map/F10-llm-profiles.md",
+      "lines": "28-28",
+      "permalink": "https://github.com/OpenHands/OpenHands/blob/76501571f31daa6869cb81b71fd162f07dc9e809/.agents/skills/verify-openhands/references/feature-map/F10-llm-profiles.md#L28-L28",
+      "quote": "- `F10.custom-model`: the Advanced tab takes a free-text model and Base URL; an empty model is refused with `Model is required`.",
+      "behavior": "A custom endpoint is entered as free-text model + Base URL in the LLM profile editor (Advanced tab); no window is asked for or looked up in this repo."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "src/components/features/settings/llm-profiles/llm-profile-form.ts",
+      "lines": "45-45",
+      "permalink": "https://github.com/OpenHands/OpenHands/blob/76501571f31daa6869cb81b71fd162f07dc9e809/src/components/features/settings/llm-profiles/llm-profile-form.ts#L45-L45",
+      "quote": "values[\"llm.base_url\"] = (config.base_url as string) ?? \"\";",
+      "behavior": "The profile form maps the stored base_url into the editor field llm.base_url and sends it to the server unchanged."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "src/hooks/use-context-window-usage.ts",
+      "lines": "20-23",
+      "permalink": "https://github.com/OpenHands/OpenHands/blob/76501571f31daa6869cb81b71fd162f07dc9e809/src/hooks/use-context-window-usage.ts#L20-L23",
+      "quote": "if (contextWindow <= 0) {",
+      "behavior": "When context_window is missing or 0 the hook returns null, so the meter is not shown; this repo substitutes no default window number."
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "slug": "codex",
+  "repo": "openai/codex",
+  "sha": "5b90b8b9636947629dad3674a35f9d1db6b9b27a",
+  "language": "Rust",
+  "retrieved": "2026-12-11",
+  "asks_endpoint": {
+    "yes": true,
+    "endpoints": [
+      "GET <provider base_url>/models?client_version=<ver> for a non-OpenAI [model_providers.<id>] whose base_url is https with no query",
+      "GET <model_catalog_url>?client_version=<ver> when [model_providers.<id>].model_catalog_url is set (same origin as base_url)",
+      "built-in OpenAI API-key auth with no base_url override uses the Codex backend catalog instead of /v1/models (see the built-in OpenAI entry), not a custom endpoint"
+    ],
+    "fields_read": [
+      "models[] (top-level key); each item deserialized as ModelInfo: slug, display_name, context_window, max_context_window, auto_compact_token_limit, effective_context_window_percent, input_modalities and the other ModelInfo fields",
+      "ETag response header",
+      "NOT read: data[].id, max_model_len, context_length, n_ctx, inputTokenLimit"
+    ],
+    "permalink": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/codex-rs/codex-api/src/endpoint/models.rs#L79-L88",
+    "quote": "serde_json::from_slice::<ModelsResponse>(&body).map_err(|e| {"
+  },
+  "user_override": {
+    "setting": "model_context_window (top-level key in config.toml; clamped to the model max_context_window, see the user-override-is-clamped entry). Related: model_auto_compact_token_limit; model_catalog_json = path to a full Codex-format catalog, startup only; [model_providers.<id>].model_catalog_url.",
+    "permalink_or_docs_url": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/codex-rs/core/config.schema.json#L9483-L9487",
+    "quote": "Size of the context window for the model, in tokens.",
+    "model_catalog_json": {
+      "permalink": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/codex-rs/core/config.schema.json#L9475-L9482",
+      "quote": "Optional path to a JSON model catalog (applied on startup only)."
+    },
+    "docs_pointer": {
+      "url": "https://developers.openai.com/codex/config-reference",
+      "permalink": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/docs/config.md#L7-L7",
+      "quote": "For a full configuration reference, see [this documentation](https://developers.openai.com/codex/config-reference)."
+    }
+  },
+  "context_resolution": [
+    {
+      "case": "catalog model",
+      "detail": "bundled models.json entry",
+      "file": "codex-rs/models-manager/models.json",
+      "lines": "4-37",
+      "permalink": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/codex-rs/models-manager/models.json#L4-L37",
+      "quote": "\"context_window\": 500000,",
+      "behavior": "The bundled catalog entry for slug gpt-6.2-sol (line 4) ships context_window 500000 and max_context_window 872000 (line 37)."
+    },
+    {
+      "case": "catalog model",
+      "detail": "slug lookup",
+      "file": "codex-rs/models-manager/src/manager.rs",
+      "lines": "1341-1346",
+      "permalink": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/codex-rs/models-manager/src/manager.rs#L1341-L1346",
+      "quote": "find_model_by_longest_prefix(model, candidates)",
+      "behavior": "A requested slug is matched against the catalog (bundled models.json plus any cached or fetched provider catalog) by longest slug prefix, with a one-segment namespace retry such as custom/gpt-5.3-codex."
+    },
+    {
+      "case": "catalog model",
+      "detail": "record type",
+      "file": "codex-rs/protocol/src/openai_models.rs",
+      "lines": "423-425",
+      "permalink": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/codex-rs/protocol/src/openai_models.rs#L423-L425",
+      "quote": "Model metadata returned by the Codex backend `/models` endpoint.",
+      "behavior": "ModelInfo is the Codex-native catalog record, also the wire type of the /models response."
+    },
+    {
+      "case": "catalog model",
+      "detail": "max_context_window is the cap for config overrides",
+      "file": "codex-rs/protocol/src/openai_models.rs",
+      "lines": "473-476",
+      "permalink": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/codex-rs/protocol/src/openai_models.rs#L473-L476",
+      "quote": "Maximum context window allowed for config overrides.",
+      "behavior": "ModelInfo carries context_window and a separate max_context_window that caps user overrides."
+    },
+    {
+      "case": "catalog model",
+      "detail": "usable window",
+      "file": "codex-rs/protocol/src/openai_models.rs",
+      "lines": "579-588",
+      "permalink": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/codex-rs/protocol/src/openai_models.rs#L579-L588",
+      "quote": "context_window.saturating_mul(self.effective_context_window_percent) / 100",
+      "behavior": "The window Codex budgets against is (context_window, else max_context_window) x effective_context_window_percent / 100."
+    },
+    {
+      "case": "catalog model",
+      "detail": "default effective percent",
+      "file": "codex-rs/protocol/src/openai_models.rs",
+      "lines": "410-412",
+      "permalink": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/codex-rs/protocol/src/openai_models.rs#L410-L412",
+      "quote": "default_effective_context_window_percent() -> i64",
+      "behavior": "effective_context_window_percent defaults to 95 when the catalog entry omits it (value on line 411)."
+    },
+    {
+      "case": "catalog model",
+      "detail": "turn consumer",
+      "file": "codex-rs/core/src/session/turn_context.rs",
+      "lines": "902-906",
+      "permalink": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/codex-rs/core/src/session/turn_context.rs#L902-L906",
+      "quote": "self.model_info().usable_context_window()",
+      "behavior": "A turn's context window is ModelInfo.usable_context_window()."
+    },
+    {
+      "case": "catalog model",
+      "detail": "override plumbing",
+      "file": "codex-rs/core/src/session/step_settings.rs",
+      "lines": "287-297",
+      "permalink": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/codex-rs/core/src/session/step_settings.rs#L287-L297",
+      "quote": ".get_model_info(self.collaboration_mode.model(), &config)",
+      "behavior": "The session resolves the selected model through get_model_info with ModelsManagerConfig built from Config, so model_context_window is applied to whatever the catalog or the synthetic fallback returned."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "when /models is probed",
+      "file": "codex-rs/model-provider/src/models_endpoint.rs",
+      "lines": "87-105",
+      "permalink": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/codex-rs/model-provider/src/models_endpoint.rs#L87-L105",
+      "quote": "None => base.scheme() == \"https\" && base.query().is_none(),",
+      "behavior": "A non-OpenAI provider is probed automatically only when its base_url is https with no query (or when model_catalog_url is set on the same origin); a plain-http base_url such as localhost is not probed."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "built-in OpenAI is not /v1/models either",
+      "file": "codex-rs/model-provider/src/models_endpoint.rs",
+      "lines": "231-243",
+      "permalink": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/codex-rs/model-provider/src/models_endpoint.rs#L231-L243",
+      "quote": "// Codex metadata is served by the Codex backend, not the public /v1/models API.",
+      "behavior": "For built-in OpenAI API-key auth with no base_url override, the catalog comes from the Codex backend, not the public /v1/models API."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "request",
+      "file": "codex-rs/codex-api/src/endpoint/models.rs",
+      "lines": "33-46",
+      "permalink": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/codex-rs/codex-api/src/endpoint/models.rs#L33-L46",
+      "quote": "let mut request = provider.build_request(Method::GET, Self::path());",
+      "behavior": "The probe is GET <provider base_url>/models with ?client_version=<version> appended (path is the literal \"models\", line 34)."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "response parse",
+      "file": "codex-rs/codex-api/src/endpoint/models.rs",
+      "lines": "79-88",
+      "permalink": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/codex-rs/codex-api/src/endpoint/models.rs#L79-L88",
+      "quote": "serde_json::from_slice::<ModelsResponse>(&body).map_err(|e| {",
+      "behavior": "The body must deserialize as ModelsResponse; any other shape is a decode error."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "response wrapper",
+      "file": "codex-rs/protocol/src/openai_models.rs",
+      "lines": "1040-1048",
+      "permalink": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/codex-rs/protocol/src/openai_models.rs#L1040-L1048",
+      "quote": "pub models: Vec<ModelInfo>,",
+      "behavior": "ModelsResponse is {models: [ModelInfo]}; an OpenAI-style {data: [{id}]} list has no models key and is not read."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "documented format",
+      "file": "codex-rs/model-provider-info/src/lib.rs",
+      "lines": "157-161",
+      "permalink": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/codex-rs/model-provider-info/src/lib.rs#L157-L161",
+      "quote": "The endpoint must serve the Codex catalog format, not the public `/v1/models` API.",
+      "behavior": "The provider config doc says a custom catalog endpoint must serve the Codex catalog format."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "failed fetch",
+      "file": "codex-rs/models-manager/src/manager.rs",
+      "lines": "1009-1013",
+      "permalink": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/codex-rs/models-manager/src/manager.rs#L1009-L1013",
+      "quote": "// Automatic discovery is optional. Let the picker use the available catalog.",
+      "behavior": "When the implicit gateway catalog fetch fails (including a decode error) Codex logs at debug level and keeps the bundled catalog, so an unlisted slug falls to the synthetic fallback below."
+    },
+    {
+      "case": "custom endpoint",
+      "detail": "catalog record shape",
+      "file": "codex-rs/protocol/src/openai_models.rs",
+      "lines": "425-543",
+      "permalink": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/codex-rs/protocol/src/openai_models.rs#L425-L543",
+      "quote": "pub struct ModelInfo {",
+      "behavior": "By my reading, fields without a serde default or Option (slug, display_name, supported_reasoning_levels, shell_type, visibility, supported_in_api, priority, support_verbosity, truncation_policy, experimental_supported_tools) must be present or the whole catalog fails to decode."
+    },
+    {
+      "case": "unknown fallback",
+      "detail": "synthetic metadata",
+      "file": "codex-rs/models-manager/src/model_info.rs",
+      "lines": "99-101",
+      "permalink": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/codex-rs/models-manager/src/model_info.rs#L99-L101",
+      "quote": "warn!(\"Unknown model {slug} is used. This will use fallback model metadata.\");",
+      "behavior": "When no catalog entry matches the slug Codex builds generic metadata and logs a warning."
+    },
+    {
+      "case": "unknown fallback",
+      "detail": "context_window",
+      "file": "codex-rs/models-manager/src/model_info.rs",
+      "lines": "130-131",
+      "permalink": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/codex-rs/models-manager/src/model_info.rs#L130-L131",
+      "quote": "context_window: Some(272_000),",
+      "behavior": "The fallback window is 272,000 tokens."
+    },
+    {
+      "case": "unknown fallback",
+      "detail": "max_context_window",
+      "file": "codex-rs/models-manager/src/model_info.rs",
+      "lines": "130-131",
+      "permalink": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/codex-rs/models-manager/src/model_info.rs#L130-L131",
+      "quote": "max_context_window: Some(272_000),",
+      "behavior": "The fallback also sets max_context_window to 272,000, which is the cap applied to a user override."
+    },
+    {
+      "case": "unknown fallback",
+      "detail": "effective percent",
+      "file": "codex-rs/models-manager/src/model_info.rs",
+      "lines": "134-134",
+      "permalink": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/codex-rs/models-manager/src/model_info.rs#L134-L134",
+      "quote": "effective_context_window_percent: 95,",
+      "behavior": "The fallback keeps effective_context_window_percent at 95, so budgeting uses 258,400 tokens."
+    },
+    {
+      "case": "unknown fallback",
+      "detail": "provenance",
+      "file": "codex-rs/models-manager/src/manager.rs",
+      "lines": "1361-1374",
+      "permalink": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/codex-rs/models-manager/src/manager.rs#L1361-L1374",
+      "quote": "origin: ModelOrigin::Synthetic,",
+      "behavior": "No catalog hit yields a CatalogModel with origin Synthetic, then config overrides are applied to it."
+    },
+    {
+      "case": "unknown fallback",
+      "detail": "user override is clamped",
+      "file": "codex-rs/models-manager/src/model_info.rs",
+      "lines": "20-29",
+      "permalink": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/codex-rs/models-manager/src/model_info.rs#L20-L29",
+      "quote": "context_window.min(max_context_window)",
+      "behavior": "model_context_window from config.toml is clamped to the entry's max_context_window; on the synthetic fallback that cap is 272,000, so a larger user value is reduced to 272,000 (by reading, not executed; issue #58052 reports 258,400 effective)."
+    }
+  ],
+  "policy": {
+    "what": "external pull requests",
+    "permalink": "https://github.com/openai/codex/blob/5b90b8b9636947629dad3674a35f9d1db6b9b27a/docs/contributing.md#L5-L5",
+    "quote": "**We do not accept external code contributions or pull requests.**"
+  }
+}

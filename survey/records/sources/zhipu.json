@@ -1,0 +1,105 @@
+{
+  "slug": "zhipu",
+  "name": "Zhipu AI (Z.ai / BigModel)",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "unverified": true,
+    "tried": [
+      "https://docs.z.ai/openapi.json",
+      "https://docs.z.ai/llms.txt",
+      "https://docs.bigmodel.cn/llms.txt",
+      "https://docs.bigmodel.cn/cn/guide/develop/openai/introduction.md",
+      "https://api.z.ai/api/paas/v4/models",
+      "https://open.bigmodel.cn/api/paas/v4/models",
+      "https://docs.bigmodel.cn/openapi/openapi.json"
+    ]
+  },
+  "context": {
+    "unverified": true,
+    "tried": [
+      "https://docs.z.ai/openapi.json",
+      "https://docs.z.ai/llms.txt",
+      "https://docs.bigmodel.cn/llms.txt",
+      "https://docs.bigmodel.cn/openapi/openapi.json"
+    ]
+  },
+  "max_output": {
+    "unverified": true,
+    "tried": [
+      "https://docs.z.ai/openapi.json",
+      "https://docs.z.ai/llms.txt",
+      "https://docs.bigmodel.cn/llms.txt",
+      "https://docs.bigmodel.cn/openapi/openapi.json"
+    ]
+  },
+  "input_modalities": {
+    "unverified": true,
+    "tried": [
+      "https://docs.z.ai/openapi.json",
+      "https://docs.z.ai/llms.txt",
+      "https://docs.bigmodel.cn/llms.txt",
+      "https://docs.bigmodel.cn/openapi/openapi.json"
+    ]
+  },
+  "capabilities": {
+    "unverified": true,
+    "tried": [
+      "https://docs.z.ai/openapi.json",
+      "https://docs.z.ai/llms.txt",
+      "https://docs.bigmodel.cn/llms.txt",
+      "https://docs.bigmodel.cn/openapi/openapi.json"
+    ]
+  },
+  "price": {
+    "unverified": true,
+    "tried": [
+      "https://docs.z.ai/openapi.json",
+      "https://docs.z.ai/llms.txt",
+      "https://docs.bigmodel.cn/llms.txt",
+      "https://docs.bigmodel.cn/openapi/openapi.json"
+    ]
+  },
+  "docs_only": {
+    "context": {
+      "url": "https://docs.z.ai/guides/overview/overview.md",
+      "path": "Context (column of the model table)",
+      "meaning": "unknown",
+      "quote": "| GLM-5.4 | Advanced generalized coding with loop transformer | English & Chinese | 1M |"
+    },
+    "max_output": {
+      "url": "https://docs.bigmodel.cn/cn/guide/start/model-overview.md",
+      "path": "最大输出 (column of the 模型 table)",
+      "meaning": "unknown",
+      "quote": "| [GLM-5.4](https://docs.bigmodel.cn/cn/guide/models/glm-5.4.md) | 首款采用 Loop Transformer 架构的旗舰模型  智能水平达到 2-3T 级模型，“泛 Coding” 提升显著 | 1M | 128K |"
+    },
+    "input_modalities": {
+      "url": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
+      "path": "输入模态 (column of the price table)",
+      "meaning": "unknown",
+      "quote": "| GLM-5.4 | 1M | 8 | 28 | 限时免费 | 2 | 图片、视频、文件、文本 |"
+    },
+    "capabilities": {
+      "url": "https://docs.z.ai/guides/llm/glm-5.4.md",
+      "path": "Capability Support (bullet list on the model page)",
+      "meaning": "unknown",
+      "quote": "[Function Calling](https://docs.z.ai/guides/capabilities/function-calling.md)：Provides powerful tool-calling capabilities and supports integration with a wide range of external tools"
+    },
+    "price": {
+      "url": "https://docs.z.ai/guides/overview/pricing.md",
+      "path": "Models table columns Input / Cached Input / Cached Input Storage / Output (per 1M tokens)",
+      "meaning": "unknown",
+      "quote": "| GLM-5.4 | \\$1.4 | \\$0.26 | Limited-time Free | \\$4.4 |"
+    }
+  },
+  "sample": {
+    "unverified": true,
+    "tried": [
+      "https://docs.z.ai/openapi.json",
+      "https://api.z.ai/api/paas/v4/models",
+      "https://open.bigmodel.cn/api/paas/v4/models",
+      "https://docs.bigmodel.cn/openapi/openapi.json"
+    ]
+  },
+  "gaps": "No list-models endpoint in docs.z.ai/openapi.json (14 paths), in docs.bigmodel.cn/openapi/openapi.json (108 paths, none contains \"model\") or in either llms.txt index; an unauthenticated GET returns 401 for every /api/paas/v4 path, even a made-up one, so whether /models exists is unverified; context, max output, modalities, capabilities and prices are docs-page text only (docs_only). Gloss of the Chinese quotes: 上下文 = context, 最大输出 = max output, 输入模态 = input modality, 限时免费 = limited-time free, 图片、视频、文件、文本 = image, video, file, text; bigmodel.cn prices are CNY per million tokens (元/百万 Tokens), docs.z.ai prices are USD."
+}

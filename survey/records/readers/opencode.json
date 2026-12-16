@@ -1,0 +1,162 @@
+{
+  "slug": "opencode",
+  "repo": "anomalyco/opencode",
+  "sha": "bec3a9169bda99295d6570ab3690bcf2132d0c03",
+  "language": "TypeScript",
+  "retrieved": "2026-12-11",
+  "asks_endpoint": {
+    "yes": true,
+    "endpoints": [
+      "GET {origin}/health and GET /v1/models (vllm provider)",
+      "GET /api/tags and POST /api/show (ollama provider)",
+      "GET /api/v1/models (lmstudio provider)",
+      "GET /v1/model/info, fallback GET /v1/models (litellm provider)",
+      "GET https://models.opencode.ai/experimental/v2.0/api.json, or OPENCODE_MODELS_URL (catalog)",
+      "none for a generic @opencode/ai/providers/openai-compatible provider"
+    ],
+    "fields_read": [
+      "data[].id, owned_by, max_model_len (vllm)",
+      "model_info['<arch>.context_length'], capabilities, details.family (ollama show)",
+      "models[].loaded_instances[].config.context_length, max_context_length, capabilities (lmstudio)",
+      "model_info.max_input_tokens, max_output_tokens (litellm)",
+      "limit.context, limit.input, limit.output per model (catalog)"
+    ],
+    "permalink": "https://github.com/anomalyco/opencode/blob/bec3a9169bda99295d6570ab3690bcf2132d0c03/packages/core/src/plugin/provider/vllm.ts#L6-L12",
+    "quote": "max_model_len: Schema.NullOr(Schema.Int),"
+  },
+  "user_override": {
+    "setting": "providers.<id>.models.<id>.limit.{context,input,output} in opencode.json/opencode.jsonc (docs: models.mdx 'Aliases' and 'Compatible', compaction.mdx 'Window'); the legacy v1 key provider.<id>.models.<id>.limit is migrated by packages/core/src/v1/config/migrate.ts:259-263; catalog source via OPENCODE_MODELS_URL/OPENCODE_MODELS_PATH",
+    "permalink_or_docs_url": "https://github.com/anomalyco/opencode/blob/bec3a9169bda99295d6570ab3690bcf2132d0c03/packages/core/src/config/plugin/provider.ts#L251-L251",
+    "quote": "if (config.limit !== undefined) model.limit = { ...model.limit, ...config.limit }"
+  },
+  "context_resolution": [
+    {
+      "case": "catalog model",
+      "file": "packages/core/src/models-dev.ts",
+      "lines": "842-845",
+      "permalink": "https://github.com/anomalyco/opencode/blob/bec3a9169bda99295d6570ab3690bcf2132d0c03/packages/core/src/models-dev.ts#L842-L845",
+      "quote": "const defaultSource = \"https://models.opencode.ai\"",
+      "behavior": "The catalog is fetched from models.opencode.ai's experimental v2 api.json (line 845), cached in KV, and a custom mirror that answers 404 is retried at /api.json (lines 1070-1077)."
+    },
+    {
+      "case": "catalog model",
+      "file": "packages/cli/src/server-process.ts",
+      "lines": "118-120",
+      "permalink": "https://github.com/anomalyco/opencode/blob/bec3a9169bda99295d6570ab3690bcf2132d0c03/packages/cli/src/server-process.ts#L118-L120",
+      "quote": "url: process.env.OPENCODE_MODELS_URL,",
+      "behavior": "OPENCODE_MODELS_URL replaces the catalog host, OPENCODE_MODELS_PATH reads a local catalog file and OPENCODE_DISABLE_MODELS_FETCH turns the fetch off."
+    },
+    {
+      "case": "catalog model",
+      "file": "packages/core/src/models-dev/v1.ts",
+      "lines": "3-4",
+      "permalink": "https://github.com/anomalyco/opencode/blob/bec3a9169bda99295d6570ab3690bcf2132d0c03/packages/core/src/models-dev/v1.ts#L3-L4",
+      "quote": "// OPENCODE_MODELS_URL mirrors. They are converted to the v2 shape, then decoded like any v2 catalog.",
+      "behavior": "A mirror may serve the models.dev v1 api.json shape; it is converted to v2 before limits are read."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "packages/core/src/models-dev.ts",
+      "lines": "800-800",
+      "permalink": "https://github.com/anomalyco/opencode/blob/bec3a9169bda99295d6570ab3690bcf2132d0c03/packages/core/src/models-dev.ts#L800-L800",
+      "quote": "limit: { context: model.limit?.context ?? 0, input: model.limit?.input, output: model.limit?.output ?? 0 },",
+      "behavior": "A catalog entry without limits becomes context 0 and output 0, which the compaction code treats as unknown."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "packages/core/src/config/plugin/provider.ts",
+      "lines": "251-251",
+      "permalink": "https://github.com/anomalyco/opencode/blob/bec3a9169bda99295d6570ab3690bcf2132d0c03/packages/core/src/config/plugin/provider.ts#L251-L251",
+      "quote": "if (config.limit !== undefined) model.limit = { ...model.limit, ...config.limit }",
+      "behavior": "A providers.<id>.models.<id>.limit block from config is merged field by field over the model's existing limit (same merge at lines 103-106); the config schema makes context, input and output each optional (packages/schema/src/config/provider.ts:54-58)."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "packages/core/src/provider.ts",
+      "lines": "461-472",
+      "permalink": "https://github.com/anomalyco/opencode/blob/bec3a9169bda99295d6570ab3690bcf2132d0c03/packages/core/src/provider.ts#L461-L472",
+      "quote": ": Model.Info.default(providerID, modelID)",
+      "behavior": "A model id that is in no catalog starts from Model.Info.default before config and plugin edits are applied."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "packages/core/src/plugin/provider/vllm.ts",
+      "lines": "6-32",
+      "permalink": "https://github.com/anomalyco/opencode/blob/bec3a9169bda99295d6570ab3690bcf2132d0c03/packages/core/src/plugin/provider/vllm.ts#L6-L32",
+      "quote": "max_model_len: Schema.NullOr(Schema.Int),",
+      "behavior": "Built-in vllm provider (default origin http://127.0.0.1:8000): GET /health, then GET /v1/models; keeps only entries with owned_by equal to vllm (line 24) and sets the model's context to max_model_len (line 30)."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "packages/core/src/plugin/provider/ollama.ts",
+      "lines": "55-90",
+      "permalink": "https://github.com/anomalyco/opencode/blob/bec3a9169bda99295d6570ab3690bcf2132d0c03/packages/core/src/plugin/provider/ollama.ts#L55-L90",
+      "quote": "key.endsWith(\".context_length\") && typeof value === \"number\" && value > 0 ? [value] : [],",
+      "behavior": "Built-in ollama provider (default origin http://127.0.0.1:11434): GET /api/tags, then POST /api/show per model; context is the first positive model_info key ending in .context_length, and the response's parameters text is decoded but not read."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "packages/core/src/plugin/provider/lmstudio.ts",
+      "lines": "31-49",
+      "permalink": "https://github.com/anomalyco/opencode/blob/bec3a9169bda99295d6570ab3690bcf2132d0c03/packages/core/src/plugin/provider/lmstudio.ts#L31-L49",
+      "quote": ": Math.min(...item.loaded_instances.map((instance) => instance.config.context_length)),",
+      "behavior": "Built-in lmstudio provider (default origin http://127.0.0.1:1234): GET /api/v1/models; context is the smallest loaded instance's config.context_length, else max_context_length."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "packages/core/src/plugin/provider/local.ts",
+      "lines": "78-95",
+      "permalink": "https://github.com/anomalyco/opencode/blob/bec3a9169bda99295d6570ab3690bcf2132d0c03/packages/core/src/plugin/provider/local.ts#L78-L95",
+      "quote": "if (typeof spec.context === \"number\" && spec.context > 0) model.limit.context = spec.context",
+      "behavior": "Shared by the ollama, lmstudio and vllm providers: a discovered positive context overwrites the model's limit.context at provider-transform time, and output and input are not touched."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "packages/core/src/plugin/provider/litellm.ts",
+      "lines": "412-441",
+      "permalink": "https://github.com/anomalyco/opencode/blob/bec3a9169bda99295d6570ab3690bcf2132d0c03/packages/core/src/plugin/provider/litellm.ts#L412-L441",
+      "quote": "return get(\"/v1/model/info\").pipe(",
+      "behavior": "litellm provider: GET /v1/model/info (falling back to /v1/models), context from the smallest max_input_tokens among a model name's deployments (line 457) and output from max_output_tokens."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "services/site/src/docs/content/models.mdx",
+      "lines": "509-545",
+      "permalink": "https://github.com/anomalyco/opencode/blob/bec3a9169bda99295d6570ab3690bcf2132d0c03/services/site/src/docs/content/models.mdx#L509-L545",
+      "quote": "Use the server's real model name, limits, input and output types, and tool support.",
+      "behavior": "For any other OpenAI-compatible server (package @opencode/ai/providers/openai-compatible) nothing is discovered: the model list and limit.context/limit.output come from the user's config."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "packages/schema/src/model.ts",
+      "lines": "176-189",
+      "permalink": "https://github.com/anomalyco/opencode/blob/bec3a9169bda99295d6570ab3690bcf2132d0c03/packages/schema/src/model.ts#L176-L189",
+      "quote": "limit: { context: 200_000, output: 32_000 },",
+      "behavior": "Model.Info.default, the base for a model that no catalog or discovery supplied, assumes context 200000 and output 32000; the docs list the same numbers as fallback assumptions."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "services/site/src/docs/content/models.mdx",
+      "lines": "233-238",
+      "permalink": "https://github.com/anomalyco/opencode/blob/bec3a9169bda99295d6570ab3690bcf2132d0c03/services/site/src/docs/content/models.mdx#L233-L238",
+      "quote": "- A 200,000-token context limit and 32,000-token output limit.",
+      "behavior": "Documented assumption for a configured model that is not in the catalog, with an unspecified input limit."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "packages/core/src/session/compaction.ts",
+      "lines": "1245-1251",
+      "permalink": "https://github.com/anomalyco/opencode/blob/bec3a9169bda99295d6570ab3690bcf2132d0c03/packages/core/src/session/compaction.ts#L1245-L1251",
+      "quote": "limit.input && limit.context ? Math.min(limit.input, limit.context) : limit.input || limit.context",
+      "behavior": "The compaction window is input capped at context, and is 0 (unknown) when both are 0; docs compaction.mdx:109-111 say a model with neither has no automatic compaction."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "packages/core/src/session/model-request.ts",
+      "lines": "62-62",
+      "permalink": "https://github.com/anomalyco/opencode/blob/bec3a9169bda99295d6570ab3690bcf2132d0c03/packages/core/src/session/model-request.ts#L62-L62",
+      "quote": "const OUTPUT_TOKEN_FALLBACK = 32_000",
+      "behavior": "An unknown or zero output limit is replaced by 32000 when the request's max output tokens are chosen (line 106)."
+    }
+  ]
+}

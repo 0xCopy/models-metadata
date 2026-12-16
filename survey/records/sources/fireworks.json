@@ -1,0 +1,51 @@
+{
+  "slug": "fireworks",
+  "name": "Fireworks AI",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET https://api.fireworks.ai/v1/accounts/{account_id}/models",
+    "auth": "api-key",
+    "url": "https://docs.fireworks.ai/api-reference/list-models.md",
+    "quote": "get /v1/accounts/{account_id}/models"
+  },
+  "context": {
+    "endpoint": "GET https://api.fireworks.ai/v1/accounts/{account_id}/models",
+    "path": "models[].contextLength",
+    "meaning": "unknown",
+    "url": "https://docs.fireworks.ai/api-reference/list-models.md",
+    "quote": "The maximum context length supported by the model."
+  },
+  "max_output": {
+    "absent_in": "https://docs.fireworks.ai/api-reference/list-models.md",
+    "quote": "contextLength: type: integer format: int32 description: The maximum context length supported by the model. supportsImageInput: type: boolean description: If set, images can be provided as input to the model."
+  },
+  "input_modalities": {
+    "endpoint": "GET https://api.fireworks.ai/v1/accounts/{account_id}/models",
+    "path": "models[].supportsImageInput (boolean only, no modality list)",
+    "meaning": "input",
+    "url": "https://docs.fireworks.ai/api-reference/list-models.md",
+    "quote": "If set, images can be provided as input to the model."
+  },
+  "capabilities": {
+    "endpoint": "GET https://api.fireworks.ai/v1/accounts/{account_id}/models",
+    "path": "models[].supportsTools (boolean)",
+    "meaning": "unknown",
+    "url": "https://docs.fireworks.ai/api-reference/list-models.md",
+    "quote": "If set, tools (i.e. functions) can be provided as input to the model, and the model may respond with one or more tool calls."
+  },
+  "price": {
+    "unverified": true,
+    "tried": [
+      "https://docs.fireworks.ai/api-reference/list-models.md",
+      "https://docs.fireworks.ai/api-reference/list-serverless-models.md",
+      "https://docs.fireworks.ai/api-reference/list-model-prices.md",
+      "https://docs.fireworks.ai/llms.txt"
+    ]
+  },
+  "sample": {
+    "url": "https://raw.githubusercontent.com/fw-ai-external/python-sdk/main/src/fireworks/types/model.py",
+    "excerpt": "    context_length: Optional[int] = FieldInfo(alias=\"contextLength\", default=None)\n    \"\"\"The maximum context length supported by the model.\"\"\"\n...\n    supports_image_input: Optional[bool] = FieldInfo(alias=\"supportsImageInput\", default=None)\n    \"\"\"If set, images can be provided as input to the model.\"\"\"\n...\n    supports_tools: Optional[bool] = FieldInfo(alias=\"supportsTools\", default=None)\n    \"\"\"If set, tools (i.e.\n\n    functions) can be provided as input to the model, and the model may respond with\n...\n    training_context_length: Optional[int] = FieldInfo(alias=\"trainingContextLength\", default=None)\n    \"\"\"The maximum context length supported by the model.\"\"\""
+  },
+  "gaps": "List Models needs an API key (live GET /v1/accounts/{account_id}/models and GET /inference/v1/models returned HTTP 401 here), so nothing was checked against a response I fetched and the sample is the vendor SDK type definition, not a response; no docs page found for the OpenAI-compatible GET /inference/v1/models so its fields are unverified; no max-output property anywhere in the Model schema (no maxOutput/maxTokens/max_tokens in list-models.md); contextLength and trainingContextLength carry the identical sentence 'The maximum context length supported by the model.' so which one is served is not stated; modalities are only the boolean supportsImageInput (no audio/video/pdf list) and there is no reasoning flag; price: Model.serverlessModes[].skuInfos is documented as per-path token pricing at unit 1M tokens but 'only populated by ListServerlessModels', a call with no public doc page found (list-serverless-models.md and list-model-prices.md return 404), so price is marked unverified"
+}

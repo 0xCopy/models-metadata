@@ -6,52 +6,11 @@
     "provider": "x-ai",
     "model": "grok-4"
   },
-  "identity": {
-    "knowledge_cutoff": "2026-04-30",
-    "source": "https://docs.x.ai/openapi.json",
-    "basis": "assumed",
-    "note": "illustrative fixture; values are a shape example, not a vendor-published facts document"
-  },
   "limit": {
     "context": 131072,
     "output": 8192,
     "source": "https://docs.x.ai/openapi.json",
     "basis": "assumed",
     "note": "illustrative fixture; values are a shape example, not a vendor-published facts document"
-  },
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ],
-    "source": "https://docs.x.ai/openapi.json",
-    "basis": "assumed"
-  },
-  "capabilities": [
-    "streaming",
-    "structured_outputs",
-    "function_calling",
-    "file_search",
-    "image_input",
-    "web_search",
-    "prompt_caching"
-  ],
-  "reasoning": {
-    "param": "/reasoning/effort",
-    "levels": [
-      "low",
-      "medium",
-      "high",
-      "xhigh",
-      "max"
-    ],
-    "default": "medium",
-    "source": "https://docs.x.ai/openapi.json",
-    "basis": "assumed",
-    "can_disable": false,
-    "note": "The documented levels do not include none."
   }
 }

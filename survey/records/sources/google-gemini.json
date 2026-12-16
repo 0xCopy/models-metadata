@@ -1,0 +1,95 @@
+{
+  "slug": "google-gemini",
+  "name": "Google Gemini API",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET /v1beta/models",
+    "base": "https://generativelanguage.googleapis.com/v1beta/models",
+    "auth": "api-key",
+    "url": "https://aistudio.google.com/api-reference/models.md",
+    "quote": "The models endpoint provides a way for you to programmatically list the available models, and retrieve extended metadata such as supported functionality and context window sizing.",
+    "note": "ai.google.dev/api/models redirects to aistudio.google.com/api-reference/models; the list method has its own page https://aistudio.google.com/api-reference/models/list-models.md. Docs example is curl .../v1beta/models?key=$GEMINI_API_KEY; unauthenticated GET returned HTTP 403 PERMISSION_DENIED."
+  },
+  "context": {
+    "endpoint": "GET /v1beta/models",
+    "path": "models[].inputTokenLimit",
+    "meaning": "input",
+    "url": "https://aistudio.google.com/api-reference/models.md",
+    "quote": "Maximum number of input tokens allowed for this model.",
+    "note": "Separate page https://aistudio.google.com/docs/tokens.md says Gemini 4 models share one window across input, thinking and output, and Gemini 3 and 2.5 models use separate input and output budgets.",
+    "note_quote_url": "https://aistudio.google.com/docs/tokens.md",
+    "note_quote": "Share a single 1M-token context window (`1,048,576` tokens) across input, thinking, and output tokens.",
+    "also_on": "GET /v1beta/models/{model} returns the same Model resource"
+  },
+  "max_output": {
+    "endpoint": "GET /v1beta/models",
+    "path": "models[].outputTokenLimit",
+    "meaning": "unknown",
+    "url": "https://aistudio.google.com/api-reference/models.md",
+    "quote": "Maximum number of output tokens available for this model."
+  },
+  "input_modalities": {
+    "path": null,
+    "absent_in": "https://aistudio.google.com/api-reference/models.md",
+    "quote": "Information about a Generative Language Model.",
+    "fields_listed": [
+      "name",
+      "baseModelId",
+      "version",
+      "displayName",
+      "description",
+      "inputTokenLimit",
+      "outputTokenLimit",
+      "supportedGenerationMethods",
+      "temperature",
+      "maxTemperature",
+      "topP",
+      "topK",
+      "thinking"
+    ]
+  },
+  "capabilities": {
+    "endpoint": "GET /v1beta/models",
+    "path": "models[].supportedGenerationMethods",
+    "meaning": "array of API method names (e.g. generateContent); not tool/vision flags",
+    "url": "https://aistudio.google.com/api-reference/models.md",
+    "quote": "The model's supported generation methods. The corresponding API method names are defined as Pascal case strings, such as `generateMessage` and `generateContent`.",
+    "also": [
+      {
+        "path": "models[].thinking",
+        "meaning": "boolean",
+        "url": "https://aistudio.google.com/api-reference/models.md",
+        "quote": "Whether the model supports thinking."
+      }
+    ]
+  },
+  "price": {
+    "path": null,
+    "absent_in": "https://aistudio.google.com/api-reference/models.md",
+    "quote": "Information about a Generative Language Model.",
+    "fields_listed": [
+      "name",
+      "baseModelId",
+      "version",
+      "displayName",
+      "description",
+      "inputTokenLimit",
+      "outputTokenLimit",
+      "supportedGenerationMethods",
+      "temperature",
+      "maxTemperature",
+      "topP",
+      "topK",
+      "thinking"
+    ]
+  },
+  "sample": {
+    "url": "https://generativelanguage.googleapis.com/$discovery/rest?version=v1beta",
+    "kind": "schema excerpt from Google's public Discovery document (revision 20261210, no key needed); NOT a response: the reference publishes no response example and a live call needs an API key, none was used",
+    "excerpt": "        \"inputTokenLimit\": {\n          \"format\": \"int32\",\n          \"description\": \"Maximum number of input tokens allowed for this model.\",\n          \"type\": \"integer\"\n        },",
+    "excerpt_outputTokenLimit": "        \"outputTokenLimit\": {\n          \"format\": \"int32\",\n          \"description\": \"Maximum number of output tokens available for this model.\",\n          \"type\": \"integer\"\n        },",
+    "excerpt_thinking": "        \"thinking\": {\n          \"type\": \"boolean\",\n          \"description\": \"Whether the model supports thinking.\"\n        },"
+  },
+  "gaps": "Model resource has no modalities and no price field; no response example in the reference and no live response (key needed, unauth 403); inputTokenLimit/outputTokenLimit texts do not say how the two relate to the shared window the tokens guide describes for Gemini 4 models."
+}

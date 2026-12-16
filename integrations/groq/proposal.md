@@ -15,3 +15,5 @@
   with digest and size verified.
 
 - Draft PR: https://github.com/groq/groq-python/pull/297 (issues are disabled in that repo)
+
+- Fixture status: illustrative. Nothing in `server/facts.json` was read from the vendor: context and output are a shape example, marked `basis: assumed`. The capability, reasoning, modality and knowledge-cutoff sections that had been copied from the worked example were removed.

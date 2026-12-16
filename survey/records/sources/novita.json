@@ -1,0 +1,52 @@
+{
+  "slug": "novita",
+  "name": "Novita AI",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET https://api.novita.ai/openai/v1/models",
+    "auth": "none",
+    "url": "https://docs.novita.ai/llms-full.txt",
+    "quote": "GET https://api.novita.ai/openai/v1/models"
+  },
+  "context": {
+    "endpoint": "GET https://api.novita.ai/openai/v1/models",
+    "path": "data[].context_size",
+    "meaning": "unknown",
+    "url": "https://docs.novita.ai/api-reference/model-apis-llm-list-models.md",
+    "quote": "The maximum context size of the model."
+  },
+  "max_output": {
+    "endpoint": "GET https://api.novita.ai/openai/v1/models",
+    "path": "data[].max_output_tokens",
+    "meaning": "unknown",
+    "url": "https://api.novita.ai/openai/v1/models",
+    "quote": "\"max_output_tokens\":393216"
+  },
+  "input_modalities": {
+    "endpoint": "GET https://api.novita.ai/openai/v1/models",
+    "path": "data[].input_modalities",
+    "meaning": "array of input types seen live: text, image, video, audio",
+    "url": "https://api.novita.ai/openai/v1/models",
+    "quote": "\"input_modalities\":[\"text\",\"image\"],\"output_modalities\":[\"text\"]"
+  },
+  "capabilities": {
+    "endpoint": "GET https://api.novita.ai/openai/v1/models",
+    "path": "data[].features",
+    "meaning": "array of strings seen live: serverless, function-calling, structured-outputs, reasoning",
+    "url": "https://api.novita.ai/openai/v1/models",
+    "quote": "\"features\":[\"serverless\",\"function-calling\",\"structured-outputs\",\"reasoning\"]"
+  },
+  "price": {
+    "endpoint": "GET https://api.novita.ai/openai/v1/models",
+    "path": "data[].input_token_price_per_m, data[].output_token_price_per_m (integers); live-only decimals: data[].pricing.prompt.price_per_m_decimal, data[].pricing.completion.price_per_m_decimal",
+    "meaning": "price per million tokens; docs give no currency or integer scale (live item pairs input_token_price_per_m 3000 with price_per_m_decimal \"0.3\")",
+    "url": "https://docs.novita.ai/api-reference/model-apis-llm-list-models.md",
+    "quote": "The price per million input tokens."
+  },
+  "sample": {
+    "url": "https://api.novita.ai/openai/v1/models",
+    "excerpt": "{\"created\":1792375957,\"id\":\"deepseek/deepseek-v4.1-flash-1017\",\"object\":\"model\",\"owned_by\":\"novita\",\"permission\":null,\"root\":\"\",\"parent\":\"\",\"input_token_price_per_m\":3000,\"output_token_price_per_m\":12000,\"pricing\":{\"prompt\":{\"origin_price_per_m\":3000,\"price_per_m\":3000,\"origin_price_per_m_decimal\":\"0.3\",\"price_per_m_decimal\":\"0.3\"},\"completion\":{\"origin_price_per_m\":12000,\"price_per_m\":12000,\"origin_price_per_m_decimal\":\"1.2\",\"price_per_m_decimal\":\"1.2\"},\"input_cache_read\":{\"origin_price_per_m\":60,\"price_per_m\":60,\"origin_price_per_m_decimal\":\"0.006\",\"price_per_m_decimal\":\"0.006\"}},\"is_tiered_billing\":false,\"title\":\"deepseek/deepseek-v4.1-flash-1017\",\"description\":\"\",\"tags\":[],\"context_size\":1048576,\"status\":1,\"display_name\":\"DeepSeek V4.1 Flash 1017\",\"model_type\":\"chat\",\"max_output_tokens\":393216,\"features\":[\"serverless\",\"function-calling\",\"structured-outputs\",\"reasoning\"],\"endpoints\":[\"chat/completions\",\"anthropic\",\"responses\"],\"input_modalities\":[\"text\",\"image\"],\"output_modalities\":[\"text\"]}"
+  },
+  "gaps": "Docs page (model-apis-llm-list-models.md) documents only id/created/object/input_token_price_per_m/output_token_price_per_m/title/description/context_size and marks Authorization as required, but the live GET returned 200 with no key and also carries undocumented max_output_tokens, input_modalities, output_modalities, features, endpoints, model_type, status, display_name, pricing.* (llms-full.txt has 0 hits for max_output_tokens and input_modalities). context_size is described only as 'The maximum context size of the model.'; the price integer scale is undocumented. 2 of 46 live entries (ming-image-0.1-design, ming-image-0.1-design-layer) have context_size 0 and no max_output_tokens, and model_type is 'chat' for all 46. Docs example values (e.g. deepseek/deepseek-v4.1-flash, context_size 1048576) are examples, not a spec."
+}

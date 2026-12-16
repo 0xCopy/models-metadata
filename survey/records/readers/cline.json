@@ -1,0 +1,196 @@
+{
+  "slug": "cline",
+  "repo": "cline/cline",
+  "sha": "271201e0432e841a32e04ed4b00ee95d75cf7624",
+  "language": "TypeScript",
+  "retrieved": "2026-12-11",
+  "asks_endpoint": {
+    "yes": true,
+    "endpoints": [
+      "GET {baseUrl}/models (openai-compatible settings panel; ids only)",
+      "GET {modelsSourceUrl} (user-defined providers; ids only)",
+      "GET {baseUrl}/api/tags (ollama provider model list; names only)",
+      "GET {baseUrl}/api/v0/models (lmstudio provider, VS Code)",
+      "GET /api/v1/models and POST /api/v1/models/load (LM Studio local-models service, sdk core)",
+      "ollama client list, ps and show, i.e. /api/tags, /api/ps, /api/show (local-models service, sdk core)",
+      "GET {baseUrl}/v1/model/info and {baseUrl}/model/info (LiteLLM private catalog)"
+    ],
+    "fields_read": [
+      "data[].id (openai-compatible /models; window not read)",
+      "id | name | model of each entry (modelsSourceUrl; window not read)",
+      "loaded_context_length, max_context_length (LM Studio /api/v0/models)",
+      "max_context_length, loaded_instances[0].config.context_length (LM Studio /api/v1/models)",
+      "details.context_length (Ollama list), context_length (Ollama ps), model_info['<arch>.context_length'] (Ollama show)",
+      "model_info.max_input_tokens, max_output_tokens, max_tokens (LiteLLM /model/info)"
+    ],
+    "permalink": "https://github.com/cline/cline/blob/271201e0432e841a32e04ed4b00ee95d75cf7624/apps/vscode/src/core/controller/models/refreshOpenAiModels.ts#L40-L41",
+    "quote": "const modelsArray = response.data?.data?.map((model: any) => model.id) || []"
+  },
+  "user_override": {
+    "setting": "VS Code: Settings > API Provider 'OpenAI Compatible' > Model Configuration > 'Context Window Size' (docs/provider-config/openai-compatible.mdx:31 lists 'Context Window size'); stored as per-model contextWindow/maxInputTokens in models.json (StoredModelEntrySchema, local-provider-registry.ts:54-55) and as contextWindow in providers.json (provider-settings.ts:151, mapped to maxInputTokens at :266); Ollama has its own 'Model Context Window' (num_ctx) field",
+    "permalink_or_docs_url": "https://github.com/cline/cline/blob/271201e0432e841a32e04ed4b00ee95d75cf7624/apps/vscode/webview-ui/src/components/settings/providers/OpenAICompatible.tsx#L574-L574",
+    "quote": "updateNumericModelOverride(\"contextWindow\", \"Context Window Size\", value)"
+  },
+  "context_resolution": [
+    {
+      "case": "catalog model",
+      "file": "sdk/packages/llms/src/catalog/catalog-live.ts",
+      "lines": "316-345",
+      "permalink": "https://github.com/cline/cline/blob/271201e0432e841a32e04ed4b00ee95d75cf7624/sdk/packages/llms/src/catalog/catalog-live.ts#L316-L345",
+      "quote": "contextWindow: rawContextLimit,",
+      "behavior": "Shipped catalog entries are generated from models.dev (catalog.generated.ts): toModelInfo copies limit.context into contextWindow and derives maxInputTokens through resolveMaxInputTokens (lines 305-314)."
+    },
+    {
+      "case": "catalog model",
+      "file": "sdk/packages/llms/src/catalog/README.md",
+      "lines": "44-54",
+      "permalink": "https://github.com/cline/cline/blob/271201e0432e841a32e04ed4b00ee95d75cf7624/sdk/packages/llms/src/catalog/README.md#L44-L54",
+      "quote": "limit.context  maximum context budget reported for the model",
+      "behavior": "The SDK's own README names models.dev limit.context, limit.input and limit.output as the source fields mapped to contextWindow, maxInputTokens and maxTokens (README.md:56-64)."
+    },
+    {
+      "case": "catalog model",
+      "file": "apps/vscode/src/sdk/model-catalog/store.ts",
+      "lines": "403-408",
+      "permalink": "https://github.com/cline/cline/blob/271201e0432e841a32e04ed4b00ee95d75cf7624/apps/vscode/src/sdk/model-catalog/store.ts#L403-L408",
+      "quote": "const generatedModelInfo = getGeneratedModelsForProvider(sdkProviderId)[modelId]",
+      "behavior": "The VS Code host looks a selected model up in the SDK's generated catalog by SDK provider id and exact model id."
+    },
+    {
+      "case": "catalog model",
+      "file": "apps/vscode/src/sdk/model-catalog/store.ts",
+      "lines": "471-476",
+      "permalink": "https://github.com/cline/cline/blob/271201e0432e841a32e04ed4b00ee95d75cf7624/apps/vscode/src/sdk/model-catalog/store.ts#L471-L476",
+      "quote": "({ modelInfo: fallbackModelInfo(selection.modelId), source: \"fallback\" } satisfies BaseModelInfoCandidate)",
+      "behavior": "Base model info is the first of: live catalog hint, authoritative persisted state (private catalogs), static SDK catalog, persisted state, then this fabricated fallback; user overrides are applied on top (line 482)."
+    },
+    {
+      "case": "catalog model",
+      "file": "apps/vscode/src/shared/api.ts",
+      "lines": "72-77",
+      "permalink": "https://github.com/cline/cline/blob/271201e0432e841a32e04ed4b00ee95d75cf7624/apps/vscode/src/shared/api.ts#L72-L77",
+      "quote": "contextWindow?: number",
+      "behavior": "The host's ModelInfo type (the one the earlier proposal maps) has optional contextWindow and maxInputTokens; it is filled from SDK catalog entries by adaptSdkModelInfo (shape-adapter.ts:266-270) and from user overrides (store.ts:482), not from a provider's /models response."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "apps/vscode/webview-ui/src/components/settings/providers/OpenAICompatible.tsx",
+      "lines": "92-92",
+      "permalink": "https://github.com/cline/cline/blob/271201e0432e841a32e04ed4b00ee95d75cf7624/apps/vscode/webview-ui/src/components/settings/providers/OpenAICompatible.tsx#L92-L92",
+      "quote": "const openAiModelInfo: OpenAiCompatibleModelInfo = selectedModelInfo ?? openAiModelInfoSafeDefaults",
+      "behavior": "The OpenAI Compatible settings panel shows the safe defaults (contextWindow 128000) in its Context Window Size field when no model info was resolved."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "apps/vscode/src/sdk/model-catalog/store.ts",
+      "lines": "207-209",
+      "permalink": "https://github.com/cline/cline/blob/271201e0432e841a32e04ed4b00ee95d75cf7624/apps/vscode/src/sdk/model-catalog/store.ts#L207-L209",
+      "quote": "return sanitizeResolvedModelInfo({ ...openAiModelInfoSafeDefaults, name: modelId })",
+      "behavior": "A model id with no catalog or state entry gets openAiModelInfoSafeDefaults named after the id (fallbackModelInfo)."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "apps/vscode/src/sdk/cline-session-factory.ts",
+      "lines": "1102-1111",
+      "permalink": "https://github.com/cline/cline/blob/271201e0432e841a32e04ed4b00ee95d75cf7624/apps/vscode/src/sdk/cline-session-factory.ts#L1102-L1111",
+      "quote": "// must not reach the runtime; the SDK's own resolution handles those.",
+      "behavior": "Host-resolved info is added to the session's knownModels only when it carries catalog/state data or user overrides; a pure-fallback result (the 128000 safe defaults) is withheld from the runtime."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "apps/vscode/webview-ui/src/components/settings/providers/LMStudioProvider.tsx",
+      "lines": "49-59",
+      "permalink": "https://github.com/cline/cline/blob/271201e0432e841a32e04ed4b00ee95d75cf7624/apps/vscode/webview-ui/src/components/settings/providers/LMStudioProvider.tsx#L49-L59",
+      "quote": "const contextWindow = model?.loaded_context_length ?? model?.max_context_length",
+      "behavior": "lmstudio provider only: contextWindow comes from the server's model record (GET {baseUrl}/api/v0/models, getLmStudioModels.ts:19), loaded_context_length first, then max_context_length."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "apps/vscode/src/sdk/cline-session-factory.ts",
+      "lines": "696-716",
+      "permalink": "https://github.com/cline/cline/blob/271201e0432e841a32e04ed4b00ee95d75cf7624/apps/vscode/src/sdk/cline-session-factory.ts#L696-L716",
+      "quote": "const contextWindow = settingsContextWindow ?? legacyContextWindow ?? OLLAMA_DEFAULT_CONTEXT_WINDOW",
+      "behavior": "ollama provider: window is the user's Model Context Window setting (providers.json contextWindow, else legacy ollamaApiOptionsCtxNum), else 32768, and is sent as options.num_ctx; the server is not asked."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "sdk/packages/core/src/extensions/context/compaction.ts",
+      "lines": "329-336",
+      "permalink": "https://github.com/cline/cline/blob/271201e0432e841a32e04ed4b00ee95d75cf7624/sdk/packages/core/src/extensions/context/compaction.ts#L329-L336",
+      "quote": "// An unknown model limit is not evidence that the request is full.",
+      "behavior": "In auto mode with no known maxInputTokens or contextWindow the compaction hook returns undefined, so automatic compaction does not run."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "sdk/packages/core/src/extensions/context/compaction.ts",
+      "lines": "337-337",
+      "permalink": "https://github.com/cline/cline/blob/271201e0432e841a32e04ed4b00ee95d75cf7624/sdk/packages/core/src/extensions/context/compaction.ts#L337-L337",
+      "quote": "const rawMaxInputTokens = modelMaxInputTokens ?? DEFAULT_MAX_INPUT_TOKENS;",
+      "behavior": "Manual compaction and provider-confirmed overflow recovery use DEFAULT_MAX_INPUT_TOKENS when the model limit is unknown."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "sdk/packages/core/src/extensions/context/compaction-shared.ts",
+      "lines": "15-15",
+      "permalink": "https://github.com/cline/cline/blob/271201e0432e841a32e04ed4b00ee95d75cf7624/sdk/packages/core/src/extensions/context/compaction-shared.ts#L15-L15",
+      "quote": "export const DEFAULT_MAX_INPUT_TOKENS = 128_000;",
+      "behavior": "The default number for the compaction budget is 128000."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "apps/vscode/src/sdk/sdk-compaction.ts",
+      "lines": "22-25",
+      "permalink": "https://github.com/cline/cline/blob/271201e0432e841a32e04ed4b00ee95d75cf7624/apps/vscode/src/sdk/sdk-compaction.ts#L22-L25",
+      "quote": "const FALLBACK_MANUAL_COMPACTION_MAX_INPUT_TOKENS = 64_000",
+      "behavior": "VS Code manual compaction budgets 64000 input tokens when config.knownModels has no entry for the active model."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "apps/vscode/src/shared/api.ts",
+      "lines": "197-205",
+      "permalink": "https://github.com/cline/cline/blob/271201e0432e841a32e04ed4b00ee95d75cf7624/apps/vscode/src/shared/api.ts#L197-L205",
+      "quote": "contextWindow: 128_000,",
+      "behavior": "openAiModelInfoSafeDefaults, the host's default model info for custom and unlisted models, has contextWindow 128000 and maxTokens -1."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "apps/vscode/src/sdk/model-catalog/shape-adapter.ts",
+      "lines": "266-270",
+      "permalink": "https://github.com/cline/cline/blob/271201e0432e841a32e04ed4b00ee95d75cf7624/apps/vscode/src/sdk/model-catalog/shape-adapter.ts#L266-L270",
+      "quote": ": openAiModelInfoSafeDefaults.contextWindow",
+      "behavior": "An SDK catalog model with neither contextWindow nor a positive maxInputTokens is shown by the host with contextWindow 128000."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "sdk/packages/llms/src/providers/builtins.ts",
+      "lines": "565-567",
+      "permalink": "https://github.com/cline/cline/blob/271201e0432e841a32e04ed4b00ee95d75cf7624/sdk/packages/llms/src/providers/builtins.ts#L565-L567",
+      "quote": "info.contextWindow = 128_000;",
+      "behavior": "Built-in providers of family openai-compatible get a ModelInfo for their default model id only (gpt-4o for provider openai-compatible, builtins.ts:818) with contextWindow and maxInputTokens 128000."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "sdk/packages/llms/src/providers/builtins.ts",
+      "lines": "104-104",
+      "permalink": "https://github.com/cline/cline/blob/271201e0432e841a32e04ed4b00ee95d75cf7624/sdk/packages/llms/src/providers/builtins.ts#L104-L104",
+      "quote": "export const OLLAMA_DEFAULT_CONTEXT_WINDOW = 32768;",
+      "behavior": "Ollama's own default window is 32768, the number requested as num_ctx when the user set none."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "apps/vscode/src/core/controller/models/refreshOpenAiModels.ts",
+      "lines": "40-44",
+      "permalink": "https://github.com/cline/cline/blob/271201e0432e841a32e04ed4b00ee95d75cf7624/apps/vscode/src/core/controller/models/refreshOpenAiModels.ts#L40-L44",
+      "quote": "const modelsArray = response.data?.data?.map((model: any) => model.id) || []",
+      "behavior": "The OpenAI Compatible panel calls GET {baseUrl}/models and keeps only each entry's id; no window field is read."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "sdk/packages/core/src/services/providers/model-source.ts",
+      "lines": "1-17",
+      "permalink": "https://github.com/cline/cline/blob/271201e0432e841a32e04ed4b00ee95d75cf7624/sdk/packages/core/src/services/providers/model-source.ts#L1-L17",
+      "quote": "const entry = item as { id?: unknown; name?: unknown; model?: unknown };",
+      "behavior": "A user-defined provider's modelsSourceUrl response is reduced to id, name or model strings; provider-defaults.ts:733-738 then builds catalog entries with only a name."
+    }
+  ]
+}

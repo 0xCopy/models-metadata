@@ -12,3 +12,5 @@
 - Verification: `bun client/check.ts server/listing.json hunyuan-2.0-thinking-20251109`
   prints `{"model":"hunyuan-2.0-thinking-20251109","layer":"model","context":131072,"output":8192}`
   with digest and size verified.
+
+- Fixture status: illustrative. Nothing in `server/facts.json` was read from the vendor: context and output are a shape example, marked `basis: assumed`. The capability, reasoning, modality and knowledge-cutoff sections that had been copied from the worked example were removed.

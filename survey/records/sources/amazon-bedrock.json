@@ -1,0 +1,62 @@
+{
+  "slug": "amazon-bedrock",
+  "name": "Amazon Bedrock",
+  "kind": "gateway",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET /foundation-models (ListFoundationModels); GET /foundation-models/{modelIdentifier} (GetFoundationModel)",
+    "auth": "api-key",
+    "auth_note": "AWS SigV4 IAM credentials, or a bearer token, per botocore service metadata. No unauthenticated call exists, so no live response was fetched.",
+    "auth_url": "https://raw.githubusercontent.com/boto/botocore/c9e23760289f41c33587edb7f5543b840699d6f0/botocore/data/bedrock/2023-04-20/service-2.json",
+    "auth_quote": "smithy.api#httpBearerAuth",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListFoundationModels.html",
+    "quote": "Lists Amazon Bedrock foundation models that you can use."
+  },
+  "context": {
+    "path": null,
+    "absent_in": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_FoundationModelSummary.html",
+    "quote": "Summary information for a foundation model.",
+    "fields_listed": ["customizationsSupported", "inferenceTypesSupported", "inputModalities", "modelArn", "modelId", "modelLifecycle", "modelName", "outputModalities", "providerName", "responseStreamingSupported"],
+    "also_absent_in": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_FoundationModelDetails.html",
+    "also_quote": "Information about a foundation model.",
+    "note": "fields_listed is my reading of the Contents list on the page, cross-checked against the member names of FoundationModelSummary and FoundationModelDetails in botocore (same ten names in both); GetFoundationModel returns them under modelDetails. botocore has no member named context, window, maxTokens, price or capabilities on either shape."
+  },
+  "max_output": {
+    "path": null,
+    "absent_in": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_FoundationModelSummary.html",
+    "quote": "Summary information for a foundation model.",
+    "fields_listed": ["customizationsSupported", "inferenceTypesSupported", "inputModalities", "modelArn", "modelId", "modelLifecycle", "modelName", "outputModalities", "providerName", "responseStreamingSupported"]
+  },
+  "input_modalities": {
+    "endpoint": "GET /foundation-models",
+    "path": "modelSummaries[].inputModalities",
+    "meaning": "array of modality names the model accepts; the page lists TEXT | IMAGE | EMBEDDING as the valid values for the matching output filter",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_FoundationModelSummary.html",
+    "quote": "The input modalities that the model supports.",
+    "values_url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListFoundationModels.html",
+    "values_quote": "Valid Values: TEXT | IMAGE | EMBEDDING"
+  },
+  "capabilities": {
+    "endpoint": "GET /foundation-models",
+    "path": "modelSummaries[].responseStreamingSupported (boolean); modelSummaries[].customizationsSupported[]; modelSummaries[].inferenceTypesSupported[]",
+    "meaning": "partial: streaming flag, customization types (FINE_TUNING | CONTINUED_PRE_TRAINING | DISTILLATION) and inference types (ON_DEMAND | PROVISIONED) only. No tools, vision or reasoning flag.",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_FoundationModelSummary.html",
+    "quote": "Indicates whether the model supports streaming.",
+    "also_quote": "Whether the model supports fine-tuning or continual pre-training."
+  },
+  "price": {
+    "endpoint": "GET /list-foundation-model-agreement-offers/{modelId} (ListFoundationModelAgreementOffers; one call per model, not part of the list response)",
+    "path": "offers[].termDetails.usageBasedPricingTerm.rateCard[].price",
+    "meaning": "price string per dimension and unit (rateCard[] items carry dimension, price, description, unit); only for models that have agreement offers",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DimensionalPriceRate.html",
+    "quote": "Single-dimensional rate information.",
+    "listing_absent_in": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_FoundationModelSummary.html",
+    "listing_quote": "Summary information for a foundation model."
+  },
+  "sample": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListFoundationModels.html",
+    "kind": "docs Response Syntax with placeholder values; not a live response (calls need AWS credentials)",
+    "excerpt": "\"modelSummaries\": [\n\"customizationsSupported\": [ \"string\" ],\n\"inferenceTypesSupported\": [ \"string\" ],\n\"inputModalities\": [ \"string\" ],\n\"modelArn\": \"string\",\n\"modelId\": \"string\",\n\"modelLifecycle\": {\n\"endOfLifeTime\": \"string\",\n\"legacyTime\": \"string\",\n\"publicExtendedAccessTime\": \"string\",\n\"startOfLifeTime\": \"string\",\n\"status\": \"string\"\n\"modelName\": \"string\",\n\"outputModalities\": [ \"string\" ],\n\"providerName\": \"string\",\n\"responseStreamingSupported\": boolean"
+  },
+  "gaps": "Neither response carries a context window, max output, tool/vision/reasoning flag or price; only modalities, streaming, customization/inference types and lifecycle. Price exists only per model via ListFoundationModelAgreementOffers. Needs AWS credentials, so no live response; botocore ModelModality enum is TEXT, IMAGE, EMBEDDING."
+}

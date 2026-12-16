@@ -10,15 +10,7 @@
     "context": 1048576,
     "output": 65536,
     "source": "example fixture, modelled on google-gemini/gemini-cli d2d10b90 defaultModelConfigs/tokenLimits",
-    "basis": "published"
-  },
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ]
+    "basis": "assumed",
+    "note": "illustrative fixture; values are a shape example, not a vendor-published facts document"
   }
 }

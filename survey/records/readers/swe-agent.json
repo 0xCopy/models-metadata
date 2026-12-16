@@ -1,0 +1,139 @@
+{
+  "slug": "swe-agent",
+  "repo": "SWE-agent/SWE-agent",
+  "sha": "3ea751c087f32b16e039a2233dd6eefecef325d5",
+  "language": "Python",
+  "retrieved": "2026-12-11",
+  "asks_endpoint": {
+    "yes": false,
+    "endpoints": [],
+    "fields_read": [],
+    "permalink": null,
+    "quote": null
+  },
+  "user_override": {
+    "setting": "agent.model.max_input_tokens / max_output_tokens (0 disables the check); agent.model.litellm_model_registry (JSON file registered into litellm.model_cost)",
+    "permalink_or_docs_url": "https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f32b16e039a2233dd6eefecef325d5/sweagent/agent/models.py#L125-L131",
+    "quote": "Use this for local models or if you want to set a custom max input token limit.",
+    "docs_url": "https://swe-agent.com/latest/installation/keys/",
+    "evidence": [
+      {
+        "claim": "max_input_tokens config field (0 disables the check)",
+        "file": "sweagent/agent/models.py",
+        "lines": "125-131",
+        "permalink": "https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f32b16e039a2233dd6eefecef325d5/sweagent/agent/models.py#L125-L131",
+        "quote": "Use this for local models or if you want to set a custom max input token limit."
+      },
+      {
+        "claim": "max_output_tokens config field",
+        "file": "sweagent/agent/models.py",
+        "lines": "133-139",
+        "permalink": "https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f32b16e039a2233dd6eefecef325d5/sweagent/agent/models.py#L133-L139",
+        "quote": "Use this for local models or if you want to set a custom max output token limit."
+      },
+      {
+        "claim": "litellm_model_registry config field",
+        "file": "sweagent/agent/models.py",
+        "lines": "141-144",
+        "permalink": "https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f32b16e039a2233dd6eefecef325d5/sweagent/agent/models.py#L141-L144",
+        "quote": "Use this for local models or models not (yet) in the default litellm model registry for tracking costs."
+      },
+      {
+        "claim": "documented local-model value",
+        "file": "docs/installation/keys.md",
+        "lines": "80-80",
+        "permalink": "https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f32b16e039a2233dd6eefecef325d5/docs/installation/keys.md#L80-L80",
+        "quote": "max_input_tokens: 0  # (3)!"
+      },
+      {
+        "claim": "documented registry entry carrying max_input_tokens",
+        "file": "docs/config/models.md",
+        "lines": "112-119",
+        "permalink": "https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f32b16e039a2233dd6eefecef325d5/docs/config/models.md#L112-L119",
+        "quote": "\"max_input_tokens\": 8192,"
+      }
+    ]
+  },
+  "context_resolution": [
+    {
+      "case": "catalog model",
+      "file": "sweagent/agent/models.py",
+      "lines": "599-602",
+      "permalink": "https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f32b16e039a2233dd6eefecef325d5/sweagent/agent/models.py#L599-L602",
+      "quote": "self.model_max_input_tokens = litellm.model_cost.get(self.config.name, {}).get(\"max_input_tokens\")",
+      "behavior": "Window for a known model is an exact-key dict lookup litellm.model_cost.get(config.name) (not litellm.get_model_info), so the key must equal the full configured name."
+    },
+    {
+      "case": "catalog model",
+      "file": "sweagent/agent/models.py",
+      "lines": "604-607",
+      "permalink": "https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f32b16e039a2233dd6eefecef325d5/sweagent/agent/models.py#L604-L607",
+      "quote": "self.model_max_output_tokens = litellm.model_cost.get(self.config.name, {}).get(\"max_output_tokens\")",
+      "behavior": "Output limit is looked up the same way."
+    },
+    {
+      "case": "catalog model",
+      "file": "sweagent/agent/models.py",
+      "lines": "608-615",
+      "permalink": "https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f32b16e039a2233dd6eefecef325d5/sweagent/agent/models.py#L608-L615",
+      "quote": "self.model_max_output_tokens = 64000",
+      "behavior": "Special case: Claude 3.7 / claude-sonnet-4 names get max output 64000 unless the 128k beta header is set."
+    },
+    {
+      "case": "catalog model",
+      "file": "sweagent/agent/models.py",
+      "lines": "595-598",
+      "permalink": "https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f32b16e039a2233dd6eefecef325d5/sweagent/agent/models.py#L595-L598",
+      "quote": "litellm.register_model(model_costs)",
+      "behavior": "A user JSON file (litellm_model_registry) is registered into litellm before the lookup, which is how a custom name gets into litellm.model_cost."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "sweagent/agent/models.py",
+      "lines": "704-707",
+      "permalink": "https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f32b16e039a2233dd6eefecef325d5/sweagent/agent/models.py#L704-L707",
+      "quote": "extra_args[\"api_base\"] = self.config.api_base",
+      "behavior": "api_base is only forwarded to litellm.completion when set; the window lookup above never sees it."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "docs/installation/keys.md",
+      "lines": "72-80",
+      "permalink": "https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f32b16e039a2233dd6eefecef325d5/docs/installation/keys.md#L72-L80",
+      "quote": "max_input_tokens: 0  # (3)!",
+      "behavior": "Documented local-model config (ollama/... + api_base) tells the user to set max_input_tokens: 0 to disable the check."
+    },
+    {
+      "case": "custom endpoint",
+      "file": "docs/installation/keys.md",
+      "lines": "92-94",
+      "permalink": "https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f32b16e039a2233dd6eefecef325d5/docs/installation/keys.md#L92-L94",
+      "quote": "3. Disable max input tokens check",
+      "behavior": "Docs footnote for that setting."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "sweagent/agent/models.py",
+      "lines": "695-700",
+      "permalink": "https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f32b16e039a2233dd6eefecef325d5/sweagent/agent/models.py#L695-L700",
+      "quote": "f\"No max input tokens found for model {self.config.name!r}. \"",
+      "behavior": "When no window is known (None) SWE-agent only logs a warning; there is no default number."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "sweagent/agent/models.py",
+      "lines": "701-703",
+      "permalink": "https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f32b16e039a2233dd6eefecef325d5/sweagent/agent/models.py#L701-L703",
+      "quote": "elif input_tokens > self.model_max_input_tokens > 0:",
+      "behavior": "The check raises ContextWindowExceededError only when a window is known and above 0; 0 disables it, None skips it."
+    },
+    {
+      "case": "unknown fallback",
+      "file": "docs/installation/keys.md",
+      "lines": "116-116",
+      "permalink": "https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f32b16e039a2233dd6eefecef325d5/docs/installation/keys.md#L116-L116",
+      "quote": "Please also make sure to set `max_input_tokens` to a non-`None` value to avoid other warnings.",
+      "behavior": "Docs: set max_input_tokens to a non-None value to avoid the warning."
+    }
+  ]
+}

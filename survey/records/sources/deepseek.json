@@ -1,0 +1,63 @@
+{
+  "slug": "deepseek",
+  "name": "DeepSeek",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET /models",
+    "auth": "api-key",
+    "url": "https://api-docs.deepseek.com/api/list-models.md",
+    "quote": "Lists the currently available models, and provides metadata about each one, such as its display name, context window, output limit, supported input/output modalities, supported effort levels, and per-protocol API capabilities."
+  },
+  "context": {
+    "endpoint": "GET /models",
+    "path": "data[].context_window",
+    "meaning": "total",
+    "url": "https://api-docs.deepseek.com/api/list-models.md",
+    "quote": "The total token capacity of the context window, counting both input and output tokens."
+  },
+  "max_output": {
+    "endpoint": "GET /models",
+    "path": "data[].max_output_tokens",
+    "meaning": "served",
+    "url": "https://api-docs.deepseek.com/api/list-models.md",
+    "quote": "The maximum number of output tokens the server allows in a single response, i.e. the maximum accepted value of `max_tokens`."
+  },
+  "input_modalities": {
+    "endpoint": "GET /models",
+    "path": "data[].input_modalities",
+    "meaning": "unknown",
+    "url": "https://api-docs.deepseek.com/api/list-models.md",
+    "quote": "The input types the model accepts."
+  },
+  "capabilities": {
+    "endpoint": "GET /models",
+    "path": "data[].effort.supported_levels",
+    "meaning": "unknown",
+    "url": "https://api-docs.deepseek.com/api/list-models.md",
+    "quote": "The effort levels the model supports when thinking mode is enabled, in the recommended display order."
+  },
+  "price": {
+    "absent_in": "https://api-docs.deepseek.com/api/list-models.md",
+    "quote": "Lists the currently available models, and provides metadata about each one, such as its display name, context window, output limit, supported input/output modalities, supported effort levels, and per-protocol API capabilities."
+  },
+  "docs_only": {
+    "capabilities": {
+      "url": "https://api-docs.deepseek.com/quick_start/pricing.md",
+      "path": "FEATURES rows of the Model Details table (Json Output, Tool Calls, Responses API, Anthropic API, Chat Prefix Completion (Beta), FIM Completion (Beta), Vision)",
+      "meaning": "unknown",
+      "quote": "[Tool Calls](https://api-docs.deepseek.com/guides/tool_calls.md)"
+    },
+    "price": {
+      "url": "https://api-docs.deepseek.com/quick_start/pricing.md",
+      "path": "PRICING(2) rows of the Model Details table (1M INPUT TOKENS cache hit / cache miss, 1M OUTPUT TOKENS; OFF-PEAK / PEAK)",
+      "meaning": "unknown",
+      "quote": "Model prices are listed per 1M tokens."
+    }
+  },
+  "sample": {
+    "url": "https://api-docs.deepseek.com/api/list-models.md",
+    "excerpt": "{\n  \"object\": \"list\",\n  \"data\": [\n    {\n      \"id\": \"deepseek-flash\",\n      \"object\": \"model\",\n      \"owned_by\": \"deepseek\",\n      \"name\": \"DeepSeek-V4.1-Flash\",\n      \"context_window\": 1048576,\n      \"max_output_tokens\": 393216,\n      \"input_modalities\": [\"text\", \"image\"],\n      \"output_modalities\": [\"text\"],\n      \"effort\": {\n        \"supported_levels\": [\"low\", \"high\", \"max\"],\n        \"default_level\": \"high\"\n      },\n      \"api_capabilities\": {\n        \"anthropic_messages\": {\n          \"system_prompt_update\": \"in-history\",\n          \"tool_update\": \"addition-only\"\n        }"
+  },
+  "gaps": "price and the Json Output / Tool Calls / Vision flags are only in the pricing table (docs_only), not in GET /models; api_capabilities holds only anthropic_messages.system_prompt_update and tool_update (protocol behaviour, not tools/vision flags); docs say a metadata field may be omitted when the information is not available for a model; GET /models returns 401 without a key, so the sample is the docs example, not a live reply."
+}

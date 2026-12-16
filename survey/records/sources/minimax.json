@@ -1,0 +1,69 @@
+{
+  "slug": "minimax",
+  "name": "MiniMax",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET /v1/models",
+    "auth": "api-key",
+    "url": "https://platform.minimax.io/docs/api-reference/models/openai/list-models.md",
+    "quote": "Returns a list of all available models compatible with OpenAI API specification."
+  },
+  "context": {
+    "absent_in": "https://platform.minimax.io/docs/api-reference/models/openai/list-models.md",
+    "quote": "description: Organization that owns the model"
+  },
+  "max_output": {
+    "absent_in": "https://platform.minimax.io/docs/api-reference/models/openai/list-models.md",
+    "quote": "description: Organization that owns the model"
+  },
+  "input_modalities": {
+    "absent_in": "https://platform.minimax.io/docs/api-reference/models/openai/list-models.md",
+    "quote": "description: Organization that owns the model"
+  },
+  "capabilities": {
+    "absent_in": "https://platform.minimax.io/docs/api-reference/models/openai/list-models.md",
+    "quote": "description: Organization that owns the model"
+  },
+  "price": {
+    "absent_in": "https://platform.minimax.io/docs/api-reference/models/openai/list-models.md",
+    "quote": "description: Organization that owns the model"
+  },
+  "docs_only": {
+    "context": {
+      "url": "https://platform.minimax.io/docs/api-reference/text-openai-api.md",
+      "path": "Context Window (column of the Supported Models table)",
+      "meaning": "unknown",
+      "quote": "| MiniMax-M4 | 1,000,000 |"
+    },
+    "max_output": {
+      "url": "https://platform.minimax.io/docs/api-reference/text-chat-openai.md",
+      "path": "max_completion_tokens (request parameter description)",
+      "meaning": "served",
+      "quote": "`MiniMax-M4`: recommended value 131072 (128K), maximum 262144"
+    },
+    "input_modalities": {
+      "url": "https://platform.minimax.io/docs/api-reference/text-openai-api.md",
+      "path": "prose under Multimodal Input (endpoint-wide, not per model)",
+      "meaning": "unknown",
+      "quote": "OpenAI-compatible Chat Completions support text, image, and video input."
+    },
+    "capabilities": {
+      "url": "https://platform.minimax.io/docs/api-reference/text-openai-api.md",
+      "path": "thinking / reasoning_effort rows of the request parameter table (per-model prose)",
+      "meaning": "unknown",
+      "quote": "`MiniMax-M4`, `MiniMax-M3.1-Flash`: always think; sending `disabled` returns `400`"
+    },
+    "price": {
+      "url": "https://platform.minimax.io/docs/pricing/overview.md",
+      "path": "LLM table columns Input / Output / Prompt caching Read ($ / M tokens)",
+      "meaning": "unknown",
+      "quote": "| **MiniMax-M4** | \\$0.80 | \\$3.10 | \\$0.05 |"
+    }
+  },
+  "sample": {
+    "url": "https://platform.minimax.io/docs/api-reference/models/openai/list-models.md",
+    "excerpt": "object: list\ndata:\n  - id: MiniMax-M4\n    object: model\n    created: 1795848530\n    owned_by: minimax\n  - id: MiniMax-M3.1-Flash\n    object: model\n    created: 1789556118\n    owned_by: minimax\n  - id: MiniMax-M3\n    object: model\n    created: 1780272000\n    owned_by: minimax"
+  },
+  "gaps": "GET /v1/models returns only id/object/created/owned_by (Anthropic-compatible GET /anthropic/v1/models: id/created_at/display_name/type); context window, max output, modalities, capabilities and prices are docs text only (docs_only); the max_completion_tokens maximum differs per model (262144 for MiniMax-M4, 524288 for MiniMax-M3.1-Flash and MiniMax-M3) and is a request-parameter limit; 401 without a key, so the sample is the docs OpenAPI example, not a live reply."
+}

@@ -18,3 +18,5 @@
 
 - Issue: https://github.com/thinking-machines-lab/tinker-cookbook/issues/1061
 - Draft PR: https://github.com/thinking-machines-lab/tinker-cookbook/pull/1060
+
+- Fixture status: illustrative. Nothing in `server/facts.json` was read from the vendor: context and output are a shape example, marked `basis: assumed`. The capability, reasoning, modality and knowledge-cutoff sections that had been copied from the worked example were removed.

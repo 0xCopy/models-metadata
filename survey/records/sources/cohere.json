@@ -1,0 +1,106 @@
+{
+  "slug": "cohere",
+  "name": "Cohere",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET /v1/models",
+    "base": "https://api.cohere.com/v1/models",
+    "auth": "api-key",
+    "url": "https://docs.cohere.com/reference/list-models.md",
+    "quote": "Returns a list of models available for use.",
+    "note": "The page says it is for version v2 API (default) yet documents GET https://api.cohere.com/v1/models; https://docs.cohere.com/v1/reference/list-models.md carries the same GetModelResponse fields. Unauthenticated GET returned HTTP 401, 'no api key supplied'."
+  },
+  "context": {
+    "endpoint": "GET /v1/models",
+    "path": "models[].context_length",
+    "meaning": "unknown",
+    "meaning_note": "vendor says 'tokens that the model can process in a single request' and that not all are available; it does not say input-only or prompt plus completion",
+    "type": "double (number)",
+    "url": "https://docs.cohere.com/reference/list-models.md",
+    "quote": "The maximum number of tokens that the model can process in a single request. Note that not all of these tokens are always available due to special tokens and preambles that Cohere has added by default.",
+    "also_on": "GET /v1/models/{model} (https://docs.cohere.com/reference/get-model.md)"
+  },
+  "max_output": {
+    "path": null,
+    "absent_in": "https://docs.cohere.com/reference/list-models.md",
+    "quote": "Contains information about the model and which API endpoints it can be used with.",
+    "fields_listed": [
+      "name",
+      "is_deprecated",
+      "endpoints",
+      "finetuned",
+      "context_length",
+      "tokenizer_url",
+      "default_endpoints",
+      "features",
+      "sampling_defaults.temperature",
+      "sampling_defaults.k",
+      "sampling_defaults.p",
+      "sampling_defaults.frequency_penalty",
+      "sampling_defaults.presence_penalty",
+      "sampling_defaults.max_tokens_per_doc"
+    ],
+    "closest": "sampling_defaults.max_tokens_per_doc is listed with no description on the page"
+  },
+  "input_modalities": {
+    "path": null,
+    "absent_in": "https://docs.cohere.com/reference/list-models.md",
+    "quote": "Contains information about the model and which API endpoints it can be used with.",
+    "fields_listed": [
+      "name",
+      "is_deprecated",
+      "endpoints",
+      "finetuned",
+      "context_length",
+      "tokenizer_url",
+      "default_endpoints",
+      "features",
+      "sampling_defaults"
+    ],
+    "closest": "none; the current reference has no supports_vision or modalities field"
+  },
+  "capabilities": {
+    "endpoint": "GET /v1/models",
+    "path": "models[].features",
+    "meaning": "array of strings; values are not enumerated on the page",
+    "url": "https://docs.cohere.com/reference/list-models.md",
+    "quote": "The features that the model supports.",
+    "also": [
+      {
+        "path": "models[].endpoints",
+        "meaning": "array of enum: chat, embed, classify, summarize, rerank, rate, generate",
+        "url": "https://docs.cohere.com/reference/list-models.md",
+        "quote": "The API endpoints that the model is compatible with."
+      },
+      {
+        "path": "models[].default_endpoints",
+        "meaning": "array of enum, same values",
+        "url": "https://docs.cohere.com/reference/list-models.md",
+        "quote": "The API endpoints that the model is default to."
+      }
+    ]
+  },
+  "price": {
+    "path": null,
+    "absent_in": "https://docs.cohere.com/reference/list-models.md",
+    "quote": "Contains information about the model and which API endpoints it can be used with.",
+    "fields_listed": [
+      "name",
+      "is_deprecated",
+      "endpoints",
+      "finetuned",
+      "context_length",
+      "tokenizer_url",
+      "default_endpoints",
+      "features",
+      "sampling_defaults"
+    ]
+  },
+  "sample": {
+    "url": "https://docs.cohere.com/reference/list-models.md",
+    "kind": "docs-example, first 17 lines of the page's Response example; values are placeholders (context_length 1.1, features ['string']); a live response needs an API key, none was used",
+    "excerpt": "{\n  \"models\": [\n    {\n      \"name\": \"string\",\n      \"is_deprecated\": true,\n      \"endpoints\": [\n        \"chat\"\n      ],\n      \"finetuned\": true,\n      \"context_length\": 1.1,\n      \"tokenizer_url\": \"string\",\n      \"default_endpoints\": [\n        \"chat\"\n      ],\n      \"features\": [\n        \"string\"\n      ],"
+  },
+  "gaps": "context_length does not say input-only or total; features values are not listed; no max-output, modality or price field; example values are placeholders and no live response (key needed); an older third-party sample showing supports_vision is not on the current reference, so it was ignored."
+}

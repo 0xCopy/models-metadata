@@ -1,0 +1,264 @@
+{
+  "slug": "goose",
+  "repo": "aaif-goose/goose",
+  "sha": "bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f",
+  "language": "Rust",
+  "retrieved": "2026-12-11",
+  "asks_endpoint": {
+    "yes": true,
+    "endpoints": [
+      "GET <base>/v1/models (openai engine; custom providers)",
+      "POST api/show (ollama, :cloud only)",
+      "GET model/info (litellm)",
+      "GET api/v1/models (openrouter)"
+    ],
+    "fields_read": [
+      "data[].meta.n_ctx (openai engine)",
+      "model_info.<arch>.context_length (ollama)",
+      "model_info.max_input_tokens (litellm)",
+      "context_length (openrouter)"
+    ],
+    "permalink": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/crates/oi-kit-providers/src/openai.rs#L747-L773",
+    "quote": "/// Extract `meta.n_ctx` for `model_name` from a `/v1/models` response body.",
+    "not_read_by_openai_engine": [
+      "max_model_len",
+      "context_length",
+      "context_window"
+    ],
+    "per_engine": [
+      {
+        "file": "crates/oi-kit-providers/src/openai.rs",
+        "lines": "747-773",
+        "permalink": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/crates/oi-kit-providers/src/openai.rs#L747-L773",
+        "quote": "/// Extract `meta.n_ctx` for `model_name` from a `/v1/models` response body.",
+        "engine": "openai (also custom providers with engine: openai, except configs matched as Hugging Face or Ollama Cloud)",
+        "endpoint": "GET base_path with chat/completions replaced by models, default v1/models",
+        "fields_read": [
+          "data[].id",
+          "data[].meta.n_ctx"
+        ]
+      },
+      {
+        "file": "crates/oi-kit-providers/src/ollama.rs",
+        "lines": "258-262",
+        "permalink": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/crates/oi-kit-providers/src/ollama.rs#L258-L262",
+        "quote": ".request(\"api/show\")",
+        "engine": "ollama",
+        "endpoint": "POST api/show {model}",
+        "fields_read": [
+          "model_info.<arch>.context_length (first key ending .context_length)"
+        ]
+      },
+      {
+        "file": "crates/oi-kit-providers/src/ollama.rs",
+        "lines": "572-575",
+        "permalink": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/crates/oi-kit-providers/src/ollama.rs#L572-L575",
+        "quote": "// the window it serves (`num_ctx`), so only trust cloud models.",
+        "engine": "ollama (gate)",
+        "endpoint": "api/show is called only for :cloud-tagged models",
+        "fields_read": []
+      },
+      {
+        "file": "crates/goose/src/providers/litellm.rs",
+        "lines": "170-173",
+        "permalink": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/crates/goose/src/providers/litellm.rs#L170-L173",
+        "quote": "let context_length = model_info[\"max_input_tokens\"]",
+        "engine": "litellm",
+        "endpoint": "GET model/info",
+        "fields_read": [
+          "data[].model_name",
+          "data[].model_info.max_input_tokens"
+        ]
+      },
+      {
+        "file": "crates/oi-kit-providers/src/openrouter.rs",
+        "lines": "127-170",
+        "permalink": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/crates/oi-kit-providers/src/openrouter.rs#L127-L170",
+        "quote": ".request(\"api/v1/models\")",
+        "engine": "openrouter (path)",
+        "endpoint": "GET api/v1/models",
+        "fields_read": []
+      },
+      {
+        "file": "crates/oi-kit-providers/src/openrouter.rs",
+        "lines": "127-170",
+        "permalink": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/crates/oi-kit-providers/src/openrouter.rs#L127-L170",
+        "quote": ".get(\"context_length\")",
+        "engine": "openrouter",
+        "endpoint": "GET api/v1/models",
+        "fields_read": [
+          "data[].id",
+          "data[].context_length"
+        ]
+      },
+      {
+        "file": "crates/oi-kit-providers/src/anthropic.rs",
+        "lines": "374-384",
+        "permalink": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/crates/oi-kit-providers/src/anthropic.rs#L374-L384",
+        "quote": ".resolve(model, override_limit, || async { Ok(None) })",
+        "engine": "anthropic (and base Provider default)",
+        "endpoint": "none",
+        "fields_read": []
+      }
+    ]
+  },
+  "user_override": {
+    "setting": "GOOSE_CONTEXT_LIMIT (env var; code also reads it from config.yaml via Config::get_param) and, per model, `context_limit` in a custom provider JSON under custom_providers/",
+    "permalink_or_docs_url": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/documentation/docs/guides/environment-variables.md#L237",
+    "quote": "| `GOOSE_CONTEXT_LIMIT` | Override context limit for the main model | Integer (number of tokens) | Model-specific default or 128,000 |",
+    "also": [
+      {
+        "file": "documentation/docs/getting-started/providers.md",
+        "lines": "537-545",
+        "permalink": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/documentation/docs/getting-started/providers.md#L537-L545",
+        "quote": "\"context_limit\": 128000",
+        "note": "per-model context_limit in custom provider JSON"
+      },
+      {
+        "file": "documentation/docs/guides/sessions/smart-context-management.md",
+        "lines": "313-319",
+        "permalink": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/documentation/docs/guides/sessions/smart-context-management.md#L313-L319",
+        "quote": "goose resolves context limits with the following precedence (highest to lowest):",
+        "note": "documented precedence"
+      }
+    ]
+  },
+  "context_resolution": [
+    {
+      "case": "catalog model",
+      "file": "crates/oi-kit-provider-types/src/context_limit.rs",
+      "lines": "83-85",
+      "permalink": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/crates/oi-kit-provider-types/src/context_limit.rs#L83-L85",
+      "quote": ".map(|canonical| canonical.limit.context)",
+      "behavior": "After the override, the per-model declared limit and runtime discovery all miss, ContextLimitResolver::resolve returns limit.context of the bundled canonical (models.dev-derived) entry for (provider, model)."
+    },
+    {
+      "case": "catalog model (no-network path)",
+      "file": "crates/oi-kit-provider-types/src/context_limit.rs",
+      "lines": "44-52",
+      "permalink": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/crates/oi-kit-provider-types/src/context_limit.rs#L44-L52",
+      "quote": "maybe_get_canonical_model(&self.provider_name, model)",
+      "behavior": "resolve_local skips discovery: override, then configured limits, then the canonical catalog, then 128000."
+    },
+    {
+      "case": "catalog data: bundled",
+      "file": "crates/oi-kit-provider-types/src/canonical/registry.rs",
+      "lines": "16-23",
+      "permalink": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/crates/oi-kit-provider-types/src/canonical/registry.rs#L16-L23",
+      "quote": "include_bytes!(concat!(env!(\"OUT_DIR\"), \"/canonical_models.json.zst\")).as_slice(),",
+      "behavior": "The registry is decoded on first use from a zstd JSON compiled into the binary."
+    },
+    {
+      "case": "catalog data: refreshed at startup",
+      "file": "crates/goose/src/model_catalog.rs",
+      "lines": "7",
+      "permalink": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/crates/goose/src/model_catalog.rs#L7",
+      "quote": "const CATALOG_URL: &str = \"https://models.dev/api.json\";",
+      "behavior": "goose refreshes the registry from models.dev (ETag cache) and parses each row's limit.context."
+    },
+    {
+      "case": "catalog row without limit.context",
+      "file": "crates/oi-kit-provider-types/src/canonical/models_dev.rs",
+      "lines": "118-123",
+      "permalink": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/crates/oi-kit-provider-types/src/canonical/models_dev.rs#L118-L123",
+      "quote": ".unwrap_or(DEFAULT_CONTEXT_LIMIT as u64) as usize,",
+      "behavior": "A catalog row that lacks limit.context is stored as 128000, so a catalog hit can itself be the default."
+    },
+    {
+      "case": "custom endpoint: declared model limit (local path)",
+      "file": "crates/goose/src/context_limit.rs",
+      "lines": "30-36",
+      "permalink": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/crates/goose/src/context_limit.rs#L30-L36",
+      "quote": ".filter_map(|model| model.context_limit.map(|limit| (model.name, limit))),",
+      "behavior": "get_local_context_limit turns a custom (declarative) provider's models[].context_limit entries into configured limits."
+    },
+    {
+      "case": "custom endpoint: openai engine",
+      "file": "crates/oi-kit-providers/src/openai.rs",
+      "lines": "827-872",
+      "permalink": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/crates/oi-kit-providers/src/openai.rs#L827-L872",
+      "quote": ".filter_map(|model| model.context_limit.map(|limit| (model.name.clone(), limit)));",
+      "behavior": "OpenAiProvider::get_context_limit (the provider behind custom providers with engine openai) takes custom_models[].context_limit as configured limits, then calls resolve() with a closure that probes the endpoint."
+    },
+    {
+      "case": "custom endpoint: which declarative configs reach the openai engine",
+      "file": "crates/goose/src/config/declarative_providers.rs",
+      "lines": "468-529",
+      "permalink": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/crates/goose/src/config/declarative_providers.rs#L468-L529",
+      "quote": "if HuggingFaceProvider::matches_declarative_config(&config) {",
+      "behavior": "engine openai becomes OpenAiProviderDef (line 514) unless the config is recognised as Hugging Face (472) or Ollama Cloud (497), which use their own providers."
+    },
+    {
+      "case": "custom endpoint: catalog lookup falls through to model-name inference even for unknown provider names",
+      "file": "crates/oi-kit-provider-types/src/canonical/name_builder.rs",
+      "lines": "123-137",
+      "permalink": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/crates/oi-kit-provider-types/src/canonical/name_builder.rs#L123-L137",
+      "quote": "// For hosting/meta-providers (or unknown providers), do string matching magic to figure out the real provider and model",
+      "behavior": "If (provider, model) is not a direct catalog hit, map_to_canonical_model guesses the publisher from the model name, so a custom endpoint serving a model whose name looks like a catalogued one gets that catalog row's limit.context when the probe returns nothing."
+    },
+    {
+      "case": "custom endpoint: what the probe parses",
+      "file": "crates/oi-kit-providers/src/openai.rs",
+      "lines": "747-773",
+      "permalink": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/crates/oi-kit-providers/src/openai.rs#L747-L773",
+      "quote": "/// Extract `meta.n_ctx` for `model_name` from a `/v1/models` response body.",
+      "behavior": "The only field read from the listing is data[].meta.n_ctx (entry whose id equals the model, else the sole entry); max_model_len, context_length and context_window are not read."
+    },
+    {
+      "case": "custom endpoint: probe URL, timeout, failure cache",
+      "file": "crates/oi-kit-providers/src/openai.rs",
+      "lines": "46-47",
+      "permalink": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/crates/oi-kit-providers/src/openai.rs#L46-L47",
+      "quote": "const N_CTX_FAILURE_TTL: Duration = Duration::from_secs(60);",
+      "behavior": "The probe times out after 5 s (line 46) and a failed probe is cached for 60 s (line 47); a 404 or non-JSON body counts as no answer."
+    },
+    {
+      "case": "unknown fallback: the default number",
+      "file": "crates/oi-kit-provider-types/src/model.rs",
+      "lines": "12",
+      "permalink": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/crates/oi-kit-provider-types/src/model.rs#L12",
+      "quote": "pub const DEFAULT_CONTEXT_LIMIT: usize = 128_000;",
+      "behavior": "Default context window when nothing else answers."
+    },
+    {
+      "case": "unknown fallback: where resolve() applies it",
+      "file": "crates/oi-kit-provider-types/src/context_limit.rs",
+      "lines": "83-85",
+      "permalink": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/crates/oi-kit-provider-types/src/context_limit.rs#L83-L85",
+      "quote": ".unwrap_or(DEFAULT_CONTEXT_LIMIT)",
+      "behavior": "If the catalog has no entry for (provider, model), resolve() returns 128000."
+    },
+    {
+      "case": "unknown fallback: discovery error falls through",
+      "file": "crates/oi-kit-provider-types/src/context_limit.rs",
+      "lines": "72-81",
+      "permalink": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/crates/oi-kit-provider-types/src/context_limit.rs#L72-L81",
+      "quote": "\"Context-limit discovery failed; falling back\"",
+      "behavior": "A discovery error is logged (a zero or absent discovered value is ignored silently) and resolution continues to the catalog, then 128000."
+    },
+    {
+      "case": "unknown fallback: ModelConfig accessor",
+      "file": "crates/oi-kit-provider-types/src/model.rs",
+      "lines": "318-320",
+      "permalink": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/crates/oi-kit-provider-types/src/model.rs#L318-L320",
+      "quote": "self.context_limit.unwrap_or(DEFAULT_CONTEXT_LIMIT)",
+      "behavior": "ModelConfig::context_limit() is a second place that yields 128000 when the field is unset."
+    },
+    {
+      "case": "explicit override wins first",
+      "file": "crates/oi-kit-provider-types/src/context_limit.rs",
+      "lines": "64-66",
+      "permalink": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/crates/oi-kit-provider-types/src/context_limit.rs#L64-L66",
+      "quote": "if let Some(limit) = override_limit {",
+      "behavior": "override_limit (from GOOSE_CONTEXT_LIMIT) is returned before declared limits, discovery and the catalog."
+    },
+    {
+      "case": "override source",
+      "file": "crates/goose/src/config/base.rs",
+      "lines": "1377-1386",
+      "permalink": "https://github.com/aaif-goose/goose/blob/bcf21779dd7cfaa0ad5bee9c882d8de95044bd2f/crates/goose/src/config/base.rs#L1377-L1386",
+      "quote": "match self.get_param::<usize>(\"GOOSE_CONTEXT_LIMIT\") {",
+      "behavior": "get_goose_context_limit reads GOOSE_CONTEXT_LIMIT; zero is rejected, absent means no override."
+    }
+  ]
+}

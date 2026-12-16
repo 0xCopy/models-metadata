@@ -6,51 +6,11 @@
     "provider": "particle-ai",
     "model": "particle-ai/particle-1"
   },
-  "identity": {
-    "knowledge_cutoff": "2026-04-30",
-    "source": "https://docs.particle.ai/models-endpoint",
-    "basis": "published"
-  },
   "limit": {
     "context": 1048576,
-    "input": 922000,
     "output": 131072,
     "source": "https://docs.particle.ai/models-endpoint",
-    "basis": "published"
-  },
-  "modalities": {
-    "input": [
-      "text",
-      "image"
-    ],
-    "output": [
-      "text"
-    ],
-    "source": "https://docs.particle.ai/models-endpoint",
-    "basis": "published"
-  },
-  "capabilities": [
-    "streaming",
-    "structured_outputs",
-    "function_calling",
-    "file_search",
-    "image_input",
-    "web_search",
-    "prompt_caching"
-  ],
-  "reasoning": {
-    "param": "/reasoning/effort",
-    "levels": [
-      "low",
-      "medium",
-      "high",
-      "xhigh",
-      "max"
-    ],
-    "default": "medium",
-    "source": "https://docs.particle.ai/models-endpoint",
-    "basis": "published",
-    "can_disable": false,
-    "note": "The documented levels do not include none."
+    "basis": "assumed",
+    "note": "illustrative fixture; values are a shape example, not a vendor-published facts document"
   }
 }

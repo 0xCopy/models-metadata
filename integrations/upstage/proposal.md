@@ -11,3 +11,5 @@
 - Verification: `bun client/check.ts server/listing.json solar-pro-4` prints
   `{"model":"solar-pro-4","layer":"model","context":512000,"output":128000}`
   with digest and size verified.
+
+- Fixture status: illustrative. Nothing in `server/facts.json` was read from the vendor: context and output are a shape example, marked `basis: assumed`. The capability, reasoning, modality and knowledge-cutoff sections that had been copied from the worked example were removed.

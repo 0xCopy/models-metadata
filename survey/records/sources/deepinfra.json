@@ -1,0 +1,52 @@
+{
+  "slug": "deepinfra",
+  "name": "DeepInfra",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET https://api.deepinfra.com/v1/openai/models (OpenAPI path /v1/models)",
+    "auth": "none",
+    "url": "https://docs.deepinfra.com/api-reference/models/openai-models.md",
+    "quote": "A key without the scope is served as an anonymous caller."
+  },
+  "context": {
+    "endpoint": "GET https://api.deepinfra.com/openrouter/models",
+    "path": "data[].input_modalities[type=text].supported_inputs.max_context_length.value",
+    "meaning": "total",
+    "url": "https://openrouter.ai/docs/guides/providers/integration.md",
+    "quote": "`max_context_length` (text), the total context window: input and output tokens combined"
+  },
+  "max_output": {
+    "endpoint": "GET https://api.deepinfra.com/openrouter/models",
+    "path": "data[].output_modalities[type=text].max_length.value",
+    "meaning": "served",
+    "url": "https://openrouter.ai/docs/guides/providers/integration.md",
+    "quote": "Text output only. Becomes the endpoint's maximum completion length."
+  },
+  "input_modalities": {
+    "endpoint": "GET https://api.deepinfra.com/openrouter/models",
+    "path": "data[].input_modalities[].type",
+    "meaning": "input",
+    "url": "https://api.deepinfra.com/openrouter/models",
+    "quote": "\"input_modalities\":[{\"type\":\"text\",\"supported_inputs\":"
+  },
+  "capabilities": {
+    "endpoint": "GET https://api.deepinfra.com/openrouter/models",
+    "path": "data[].output_modalities[type=text].supported_parameters.{tools,tool_choice,reasoning,structured_outputs,response_format}",
+    "meaning": "unknown",
+    "url": "https://api.deepinfra.com/openrouter/models",
+    "quote": "\"tools\":{\"type\":\"boolean\"},\"tool_choice\":{\"type\":\"unknown\"},\"reasoning\":{\"type\":\"boolean\"}"
+  },
+  "price": {
+    "endpoint": "GET https://api.deepinfra.com/openrouter/models",
+    "path": "data[].input_modalities[type=text].pricing[type=prompt].cost_usd and data[].output_modalities[type=text].pricing[type=completion].cost_usd",
+    "meaning": "unknown",
+    "url": "https://openrouter.ai/docs/guides/providers/integration.md",
+    "quote": "All `cost_usd` fields are in string format to avoid floating point precision issues, and must be in USD."
+  },
+  "sample": {
+    "url": "https://api.deepinfra.com/openrouter/models",
+    "excerpt": "\"schema_version\":\"2.4\",\"id\":\"nvidia/Nemotron-3-Nano-30B-A3B\"\n...\n\"input_modalities\":[{\"type\":\"text\",\"supported_inputs\":{\"max_context_length\":{\"value\":262144,\"unit\":\"token\"}},\"pricing\":[{\"type\":\"prompt\",\"unit\":\"token\",\"cost_usd\":\"0.0000000500\"},{\"type\":\"cached_prompt\",\"unit\":\"token\",\"cost_usd\":\"0.0000000250\",\"implicit\":true}]}]\n...\n\"output_modalities\":[{\"type\":\"text\",\"supported_parameters\":{\"temperature\":{\"type\":\"range\",\"min\":0,\"max\":2}\n...\n\"max_tokens\":{\"type\":\"integer\",\"min\":1,\"max\":228000,\"unit\":\"token\"},\"tools\":{\"type\":\"boolean\"},\"tool_choice\":{\"type\":\"unknown\"},\"reasoning\":{\"type\":\"boolean\"}\n...\n\"max_length\":{\"value\":228000,\"unit\":\"token\"},\"streaming\":true,\"pricing\":[{\"type\":\"completion\",\"unit\":\"token\",\"cost_usd\":\"0.0000002000\"}]"
+  },
+  "gaps": "DeepInfra's own docs define none of these fields (its OpenAPI shows only schema titles; GET /openrouter/models items are 'additionalProperties: true'), so the meanings/units above come from OpenRouter's provider-integration doc and the live response says schema_version 2.4; the OpenAI-compatible list /v1/openai/models (166 live entries) has data[].metadata.context_length (113 non-null; equals max_context_length for 151 of 151 /openrouter/models entries whose id is also in this list), data[].metadata.max_tokens (equals context_length in 113 of 113, so not an output cap: Qwen/Qwen3.5-9B max_tokens 262144 vs max_length 81920), data[].metadata.pricing.input_tokens/output_tokens (per million tokens: Qwen/Qwen3.5-9B 0.1 vs cost_usd 0.0000001000 per token) and data[].metadata.tags (chat, vision, vlm, reasoning, ...) but no modalities list and no tools tag; /openrouter/models has 450 entries with repeated ids per service_tier (null/flex/priority) at different prices, max_context_length on 341 and output max_length on 147, and 198 of 205 deprecation_date values are before 2026-12-11; sample is verbatim substrings of one live entry, ... marks omitted text"
+}

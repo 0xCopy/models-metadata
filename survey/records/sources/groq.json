@@ -1,0 +1,43 @@
+{
+  "slug": "groq",
+  "name": "Groq (GroqCloud)",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET https://api.groq.com/openai/v1/models",
+    "auth": "api-key",
+    "url": "https://console.groq.com/docs/models.md",
+    "quote": "You can use the `https://api.groq.com/openai/v1/models` endpoint to return a JSON list of all active models:"
+  },
+  "context": {
+    "endpoint": "GET https://api.groq.com/openai/v1/models",
+    "path": "data[].context_window",
+    "meaning": "unknown",
+    "url": "https://console.groq.com/docs/api-reference.md",
+    "quote": "\"context_window\": 131072,"
+  },
+  "max_output": {
+    "endpoint": "GET https://api.groq.com/openai/v1/models/{model}",
+    "path": "max_completion_tokens",
+    "meaning": "unknown",
+    "url": "https://console.groq.com/docs/api-reference.md",
+    "quote": "\"max_completion_tokens\": 8192"
+  },
+  "input_modalities": {
+    "absent_in": "https://console.groq.com/docs/api-reference.md",
+    "quote": "\"public_apps\": null"
+  },
+  "capabilities": {
+    "absent_in": "https://console.groq.com/docs/api-reference.md",
+    "quote": "\"public_apps\": null"
+  },
+  "price": {
+    "absent_in": "https://console.groq.com/docs/api-reference.md",
+    "quote": "\"public_apps\": null"
+  },
+  "sample": {
+    "url": "https://console.groq.com/docs/api-reference.md",
+    "excerpt": "{\n  \"id\": \"llama3-8b-8192\",\n  \"object\": \"model\",\n  \"created\": 1693721698,\n  \"owned_by\": \"Meta\",\n  \"active\": true,\n  \"context_window\": 8192,\n  \"public_apps\": null,\n  \"max_completion_tokens\": 8192\n}"
+  },
+  "gaps": "Live GET https://api.groq.com/openai/v1/models returned 401 {\"error\":{\"message\":\"Invalid API Key\",...}} without a key, so no live payload was seen; the sample is the docs retrieve example (old model id llama3-8b-8192; list examples show gemma2-9b-it etc.), not a live response. Docs list-example items show id/object/created/owned_by/active/context_window/public_apps; the retrieve example adds max_completion_tokens; but the documented retrieve response fields and the groq-python Model type (https://raw.githubusercontent.com/groq/groq-python/main/src/groq/types/model.py) declare only id/created/object/owned_by. The models endpoint does not define context_window; the chat section says 'The total length of input tokens and generated tokens is limited by the model's context length.' Modalities, capabilities and prices appear only in docs pages (console.groq.com/docs/models.md table; /docs/model/<id>.md INPUT/OUTPUT/CAPABILITIES/PRICING), not in the response examples. The docs table lists canopylabs/orpheus-* with CONTEXT WINDOW 4,000 but MAX COMPLETION TOKENS 50,000."
+}

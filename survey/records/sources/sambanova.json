@@ -1,0 +1,46 @@
+{
+  "slug": "sambanova",
+  "name": "SambaNova Cloud (SambaCloud)",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET https://api.sambanova.ai/v1/models",
+    "auth": "none",
+    "url": "https://docs.sambanova.ai/docs/api-reference/models/get-environments-available-model-list-metadata.md",
+    "quote": "summary: Get environment's available model list metadata"
+  },
+  "context": {
+    "endpoint": "GET https://api.sambanova.ai/v1/models",
+    "path": "data[].context_length",
+    "meaning": "unknown",
+    "url": "https://docs.sambanova.ai/docs/api-reference/models/get-environments-available-model-list-metadata.md",
+    "quote": "description: model context length"
+  },
+  "max_output": {
+    "endpoint": "GET https://api.sambanova.ai/v1/models",
+    "path": "data[].max_completion_tokens",
+    "meaning": "unknown",
+    "url": "https://docs.sambanova.ai/docs/api-reference/models/get-environments-available-model-list-metadata.md",
+    "quote": "description: model max completion tokens"
+  },
+  "input_modalities": {
+    "absent_in": "https://docs.sambanova.ai/docs/api-reference/models/get-environments-available-model-list-metadata.md",
+    "quote": "description: additional sn metadata"
+  },
+  "capabilities": {
+    "absent_in": "https://docs.sambanova.ai/docs/api-reference/models/get-environments-available-model-list-metadata.md",
+    "quote": "description: additional sn metadata"
+  },
+  "price": {
+    "endpoint": "GET https://api.sambanova.ai/v1/models",
+    "path": "data[].pricing.prompt, data[].pricing.completion (live-only: data[].pricing.input_cache_read, data[].pricing.input_cache_write)",
+    "meaning": "USD per token (docs: 'price per prompt token in USD'); live values are decimal strings",
+    "url": "https://docs.sambanova.ai/docs/api-reference/models/get-environments-available-model-list-metadata.md",
+    "quote": "description: price per prompt token in USD"
+  },
+  "sample": {
+    "url": "https://api.sambanova.ai/v1/models",
+    "excerpt": "{\"context_length\":1048576,\"id\":\"GLM-5.3\",\"max_completion_tokens\":1048576,\"object\":\"model\",\"owned_by\":\"no-reply@sambanova.ai\",\"pricing\":{\"completion\":\"0.00000880\",\"input_cache_read\":\"0.00000014\",\"input_cache_write\":\"0.00000000\",\"prompt\":\"0.00000280\"},\"sn_metadata\":{}}"
+  },
+  "gaps": "OpenAPI (docs page and github.com/sambanova/sambanova-inference-api-spec) lists security api_key, but the live GET returned 200 without a key (4 models listed). Field descriptions are only 'model context length' / 'model max completion tokens' (no served/total wording). Live max_completion_tokens equals context_length on all 4 models (1048576/1048576 for GLM-5.3 and MiniMax-M3.1-Flash; 131072/131072 for gemma-4-31B-it and gpt-oss-120b). pricing.prompt/completion are typed number in the OpenAPI but live values are strings (e.g. \"0.00000280\"); input_cache_read/input_cache_write are live-only and absent on gemma-4-31B-it and gpt-oss-120b. sn_metadata is {} on all 4 live models and the schema sets additionalProperties true, so its contents are unknown. Modalities appear only in the human docs table docs.sambanova.ai/docs/en/models/sambacloud-models.md (Text; Text, Image, Video; Text, Image), not in the response. The older narrative page cloud/api-reference/endpoints/model-list now 404s, so its 'Maximum supported context length in tokens' wording could not be quoted."
+}

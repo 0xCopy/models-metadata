@@ -1,0 +1,91 @@
+{
+  "slug": "databricks",
+  "name": "Databricks Foundation Model APIs (Model Serving)",
+  "kind": "gateway",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET /api/2.0/serving-endpoints",
+    "auth": "api-key",
+    "auth_note": "Workspace bearer token; the reference page lists API scopes: model-serving. No live call made (needs a workspace and token).",
+    "auth_url": "https://docs.databricks.com/api/model-serving/v1/list-inference-endpoints.md",
+    "auth_quote": "API scopes: model-serving",
+    "url": "https://docs.databricks.com/api/model-serving/v1/list-inference-endpoints.md",
+    "quote": "GET /api/2.0/serving-endpoints"
+  },
+  "listing_also": {
+    "endpoint": "GET /api/2.1/unity-catalog/model-services (Unity Gateway; system.ai model services)",
+    "auth": "not stated on the page",
+    "url": "https://docs.databricks.com/aws/en/ai-gateway/model-services.md",
+    "quote": "Send a `GET` request to `/api/2.1/unity-catalog/model-services`.",
+    "models_only_here": {
+      "url": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models.md",
+      "quote": "This model is available only through Unity Gateway."
+    }
+  },
+  "context": {
+    "endpoint": "GET /api/2.0/serving-endpoints",
+    "path": "endpoints[].config.served_entities[].foundation_model.description (free text; there is no numeric field)",
+    "meaning": "unknown",
+    "url": "https://docs.databricks.com/api/model-serving/v1/list-inference-endpoints.md",
+    "quote": "The model supports a context length of 128K tokens.",
+    "note": "Appears only inside the docs example value of the free-text description; the field table says just 'A description of the foundation model.'. Live descriptions were not fetched (needs a workspace).",
+    "docs_only": {
+      "url": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models.md",
+      "path": "per-model prose on the Detailed list of supported models page, keyed by display name",
+      "quote": "It supports a context window of up to 1,048,576 tokens for coding, knowledge work, and agentic tool use."
+    }
+  },
+  "max_output": {
+    "path": null,
+    "absent_in": "https://docs.databricks.com/api/model-serving/v1/list-inference-endpoints.md",
+    "quote": "A description of the foundation model.",
+    "fields_listed": ["name", "display_name", "docs", "description"],
+    "note": "fields_listed is the foundation_model child list on the page (the quote is the last child).",
+    "docs_only": {
+      "url": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/limits.md",
+      "path": "table 'Maximum output tokens for open models' (columns Model, Maximum output tokens), keyed by display name",
+      "quote": "Each open model has a maximum number of output tokens it can generate in a single response.",
+      "also_quote": "The following table summarizes the output token limits for each supported model:"
+    }
+  },
+  "input_modalities": {
+    "path": null,
+    "absent_in": "https://docs.databricks.com/api/model-serving/v1/list-inference-endpoints.md",
+    "quote": "A description of the foundation model.",
+    "fields_listed": ["name", "display_name", "docs", "description"],
+    "docs_only": {
+      "url": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models.md",
+      "path": "per-model line 'Supported inputs' (75 models on the page), keyed by display name",
+      "quote": "**Supported inputs**: text, image"
+    }
+  },
+  "capabilities": {
+    "endpoint": "GET /api/2.1/unity-catalog/model-services",
+    "path": "model_services[].supported_api_types",
+    "meaning": "API types only (for example openai/v1/chat/completions, openai/v1/embeddings); no tools, vision or reasoning flag",
+    "url": "https://raw.githubusercontent.com/databricks/databricks-sdk-py/643e7a376723dbc96793e172b24716993f74e7c4/databricks/sdk/service/catalog.py",
+    "quote": "API types supported across this service's destinations, such as ``openai/v1/chat/completions``,",
+    "docs_only": {
+      "url": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models.md",
+      "path": "per-model prose on the Detailed list of supported models page",
+      "quote": "The model supports Chat Completions, streaming, function calling, and reasoning."
+    }
+  },
+  "price": {
+    "path": null,
+    "absent_in": "https://docs.databricks.com/api/model-serving/v1/list-inference-endpoints.md",
+    "quote": "A description of the foundation model.",
+    "fields_listed": ["name", "display_name", "docs", "description"],
+    "docs_only": {
+      "url": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models.md",
+      "path": "no price table on the supported-models page; only passing mentions (one model free at launch, pass-through pricing for some Google image models)",
+      "quote": "Input and output model tokens are free during the launch."
+    }
+  },
+  "sample": {
+    "url": "https://docs.databricks.com/api/model-serving/v1/list-inference-endpoints.md",
+    "kind": "docs example response (Foundation Model endpoint), not a live response",
+    "excerpt": "\"foundation_model\": {\n\"description\": \"Llama 3.1 is a state-of-the-art 70B parameter dense language model trained and released by Meta. The model supports a context length of 128K tokens.\n\"display_name\": \"Meta Llama 3.1 70B Instruct\",\n\"docs\": \"https://docs.databricks.com/machine-learning/foundation-models/supported-models.html#meta-llama-31-70b-instruct\",\n\"name\": \"databricks-meta-llama-3-1-70b-instruct\""
+  },
+  "gaps": "The list API returns name, display_name, docs and a free-text description per foundation model; context, max output, input modalities and capabilities exist only as docs prose and tables keyed by display name (supported-models and limits pages), not as fields. Some newer models are Unity Gateway only (system.ai model services); the model-services object has supported_api_types but no context, max-output, modality or price field. Docs examples disagree with the field table (task inside foundation_model; name with a databricks- prefix). Live description text not checked."
+}

@@ -1,0 +1,59 @@
+{
+  "slug": "volcengine-ark",
+  "name": "ByteDance Volcengine Ark (火山方舟) Models API",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET https://ark.cn-beijing.volces.com/api/v3/models",
+    "auth": "api-key",
+    "url": "https://docs.volcengine.com/docs/zh/ark/models-api.md",
+    "quote": "查询当前账号可见的基础模型版本及其能力、模态、Token 限制、推理强度和支持的 API。返回全部可见模型版本，按创建时间降序排列。",
+    "note": "Gloss: returns every base-model version visible to the account, with capabilities, modalities, token limits, reasoning effort and supported APIs, newest first. Auth is an API key (Authorization: Bearer); unauthenticated live GET returned HTTP 401 AuthenticationError on 2026-12-11."
+  },
+  "context": {
+    "endpoint": "GET https://ark.cn-beijing.volces.com/api/v3/models",
+    "path": "data[].token_limits.context_window",
+    "meaning": "unknown",
+    "url": "https://docs.volcengine.com/docs/zh/ark/models-api.md",
+    "quote": "最大上下文长度，单位为 Token。",
+    "note": "Gloss: maximum context length, in tokens. The field table also lists data[].context_window with the same sentence, but the vendor's example response only contains token_limits.context_window. The page does not say whether the window is input+output or input only."
+  },
+  "max_output": {
+    "endpoint": "GET https://ark.cn-beijing.volces.com/api/v3/models",
+    "path": "data[].max_output_tokens",
+    "meaning": "unknown",
+    "url": "https://docs.volcengine.com/docs/zh/ark/models-api.md",
+    "quote": "最大输出长度，单位为 Token。",
+    "note": "Gloss: maximum output length, in tokens. Same number is also at data[].token_limits.max_output_token_length (example: both 262144). token_limits also has max_input_token_length (最大输入长度，单位为 Token。) and max_reasoning_token_length (最大推理长度，单位为 Token。)."
+  },
+  "input_modalities": {
+    "endpoint": "GET https://ark.cn-beijing.volces.com/api/v3/models",
+    "path": "data[].modalities.input_modalities",
+    "meaning": "unknown",
+    "url": "https://docs.volcengine.com/docs/zh/ark/models-api.md",
+    "quote": "模型支持的输入模态，包括 `text`、`image`、`video` 和 `audio`。",
+    "note": "Gloss: input modalities the model supports: text, image, video, audio. data[].modalities.output_modalities is the matching output list."
+  },
+  "capabilities": {
+    "endpoint": "GET https://ark.cn-beijing.volces.com/api/v3/models",
+    "path": "data[].features",
+    "meaning": "unknown",
+    "url": "https://docs.volcengine.com/docs/zh/ark/models-api.md",
+    "quote": "是否支持函数调用。该模型不支持函数调用时返回 `false`。",
+    "note": "Gloss: whether function calling is supported; false when it is not. Flags under data[].features: tools.function_calling, tools.web_search, structured_outputs.json_object, structured_outputs.json_schema, cache.prefix_cache, cache.session_cache, batch.batch_job, batch.batch_chat; thinking.type is the string enabled|disabled. Also data[].effort.supported_levels and default_level. Vision is not a flag: read modalities.input_modalities."
+  },
+  "price": {
+    "endpoint": "POST https://ark.cn-beijing.volcengineapi.com/?Action=ListModelPrices&Version=2024-01-01",
+    "path": "ModelPrices[].PriceGroups[].PriceItems[].Price",
+    "meaning": "unknown",
+    "url": "https://docs.volcengine.com/docs/zh/ark/list-model-prices-api.md",
+    "quote": "查询当前账号可见基础模型的价格信息，可按服务类型、窗口、区域、时段、分辨率和输出尺寸筛选价格分组。",
+    "note": "Different endpoint from the listing: Access Key (AK/SK) auth only; body needs FoundationModelNames and a service_type dimension. Unit is a code (PriceItems[].PriceUnitCode, PriceGroups[].UsageUnit); the field table names no currency. GET /api/v3/models has no price field."
+  },
+  "sample": {
+    "url": "https://docs.volcengine.com/docs/zh/ark/models-api.md",
+    "excerpt": "      \"id\": \"doubao-seed-2-1-pro-260915\",\n      \"object\": \"model\",\n      \"name\": \"doubao-seed-2-1-pro\",\n      \"version\": \"260915\",\n      \"created\": 1789472816,\n      \"domain\": \"VLM\",\n      \"task_type\": [\n        \"VisualQuestionAnswering\",\n        \"TextGeneration\"\n      ],\n      \"token_limits\": {\n        \"context_window\": 1048576,\n        \"max_output_token_length\": 262144,\n        \"max_input_token_length\": 1048576,\n        \"max_reasoning_token_length\": 262144\n      },\n      \"modalities\": {\n        \"input_modalities\": [\n          \"text\",\n          \"image\",\n          \"video\"\n        ],\n        \"output_modalities\": [\n          \"text\"\n        ]",
+    "note": "Lines 5-29 of the vendor docs example response (the page stores it JSON-escaped inside an ApiSample block; decoded here). Not a live response: a live GET needs ARK_API_KEY."
+  },
+  "gaps": "No live response (key required). The doc example omits data[].context_window, effort, api_supported and status that the field table lists, and shows max_input_token_length equal to context_window (1048576, not above it); the page does not say whether context_window is total or input-only. Chinese terms: 最大上下文长度 = max context length, 最大输出长度 = max output length, 输入模态 = input modalities. Control-plane ListFoundationModels (POST ...?Action=ListFoundationModels&Version=2024-01-01, AK/SK) returns Name/DisplayName/Domains/TaskTypes but no token limits."
+}

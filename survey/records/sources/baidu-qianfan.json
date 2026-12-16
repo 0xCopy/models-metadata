@@ -1,0 +1,59 @@
+{
+  "slug": "baidu-qianfan",
+  "name": "Baidu AI Cloud Qianfan (百度千帆) v2 API",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET https://qianfan.baidubce.com/v2/models",
+    "auth": "api-key",
+    "url": "https://cloud.baidu.com/doc/qianfan-api/s/Dmba8k71y",
+    "quote": "调用本文API，需使用API Key鉴权方式。",
+    "note": "Gloss: this API requires API Key auth (Authorization: Bearer <API Key>). Unauthenticated live GET returned HTTP 429 OverRateLimit from the gateway on 2026-12-11, not a listing."
+  },
+  "context": {
+    "endpoint": "GET https://qianfan.baidubce.com/v2/models",
+    "path": "data[].context_length",
+    "meaning": "total",
+    "url": "https://cloud.baidu.com/doc/qianfan-api/s/Dmba8k71y",
+    "quote": "模型支持的最大上下文长度（token），含输入、输出及思维链",
+    "note": "Gloss: maximum context length the model supports (tokens), including input, output and chain-of-thought. Typed oneOf integer|null."
+  },
+  "max_output": {
+    "endpoint": "GET https://qianfan.baidubce.com/v2/models",
+    "path": "data[].max_tokens",
+    "meaning": "unknown",
+    "url": "https://cloud.baidu.com/doc/qianfan-api/s/Dmba8k71y",
+    "quote": "可指定的模型最大输出 token 数",
+    "note": "Gloss: max output tokens you can specify. Siblings: data[].max_completions_tokens = 可指定的模型最大思考+输出 token 数 (max thinking+output tokens) and data[].prompt_tokens = 可指定的模型最大输入 token 数 (max input tokens). All typed oneOf integer|null."
+  },
+  "input_modalities": {
+    "endpoint": "GET https://qianfan.baidubce.com/v2/models",
+    "path": "data[].architecture.input_modalities",
+    "meaning": "unknown",
+    "url": "https://cloud.baidu.com/doc/qianfan-api/s/Dmba8k71y",
+    "quote": "输入模态列表，例如",
+    "note": "Gloss: list of input modalities, e.g. text, image, video (the page continues with a bracketed example list). architecture (模型输入输出模态信息) also has modality (e.g. text+image->text) and output_modalities."
+  },
+  "capabilities": {
+    "endpoint": "GET https://qianfan.baidubce.com/v2/models",
+    "path": "data[].features",
+    "meaning": "unknown",
+    "url": "https://cloud.baidu.com/doc/qianfan-api/s/Dmba8k71y",
+    "quote": "支持的能力标签（仅支持项出现）：web_search 联网搜索、function_call 工具调用、structured_output 结构化输出、prompt_caching 前缀读写（缓存）、fim_completion FIM 补全",
+    "note": "Gloss: capability tags, only supported items appear: web_search, function_call, structured_output, prompt_caching, fim_completion. No reasoning/thinking or vision tag in that list. The field table types features as string, the example shows an array."
+  },
+  "price": {
+    "endpoint": "GET https://qianfan.baidubce.com/v2/models",
+    "path": "data[].pricing",
+    "meaning": "unknown",
+    "url": "https://cloud.baidu.com/doc/qianfan-api/s/Dmba8k71y",
+    "quote": "输入 tokens 单价，文本模型适用；固定价格为 string，分段计价为 array",
+    "note": "Gloss: input-token unit price for text models; fixed price is a string, tiered pricing is an array. pricing.prompt / completion (string, or array of {up_to, price}), cache; image (元/张), video (元/秒), web_search (元/次). Token unit per the field descriptions: 元/千tokens (CNY per 1K tokens)."
+  },
+  "sample": {
+    "url": "https://cloud.baidu.com/doc/qianfan-api/s/Dmba8k71y",
+    "excerpt": "            \"id\": \"deepseek-v3.2\",\n            \"object\": \"model\",\n            \"owned_by\": \"DeepSeek\",\n            \"model_name\": \"DeepSeek-V3.2\",\n            \"model_description\": \"DeepSeek 通用对话模型\",\n            \"status\": \"active\",\n            \"features\": [\"function_call\", \"structured_output\", \"prompt_caching\", \"fim_completion\"],\n            \"created\": 1717000000,\n            \"shutdown_time\": null,\n            \"type\": \"chat\",\n            \"context_length\": 131072,\n            \"max_completions_tokens\": 8192,\n            \"max_tokens\": 4096,\n            \"prompt_tokens\": 126976,\n            \"tpm\": 50000,\n            \"rpm\": 165,\n            \"architecture\": {\n                \"modality\": \"text->text\",\n                \"input_modalities\": [\"text\"],\n                \"output_modalities\": [\"text\"]\n            },\n            \"pricing\": {\n                \"prompt\": \"0.002\",\n                \"completion\": \"0.008\",\n                \"cache\": \"0.0005\"",
+    "note": "Lines 5-29 of the vendor docs example response (page embeds it as JSON-escaped responseExampleCode; decoded here). Not a live response."
+  },
+  "gaps": "No live response (key required). The docs example for deepseek-v3.2 (context_length 131072, prompt_tokens 126976, max_tokens 4096) disagrees with the vendor model list table at https://intl.cloud.baidu.com/en/doc/qianfan/s/7m95lyy43-intl-en (deepseek-v3.2: 128k context, 96k max input, 32k max output, default 4k), so treat the example as illustrative. ERNIE per the zh model list https://cloud.baidu.com/doc/qianfan/s/rmh4stp0j (page-data date 2026-12-08), columns context/max input/max output: ernie-5.1 128k/119k/[1,65536]; ernie-5.5-flash-preview 1M/1M/1M; ernie-light-dt-1.0 1M/1M/128k; these are docs-table values, not API output. The list tables are client-rendered; their text is in https://bce.bdstatic.com/p3m/bce-doc/online/qianfan/doc/qianfan/s/page-data/rmh4stp0j/page-data.json (result.data.markdownRemark.html), while the /v2/models quotes above sit in the page HTML as embedded JSON."
+}

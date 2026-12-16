@@ -1,0 +1,52 @@
+{
+  "slug": "chutes",
+  "name": "Chutes",
+  "kind": "vendor",
+  "retrieved": "2026-12-11",
+  "listing": {
+    "endpoint": "GET https://llm.chutes.ai/v1/models",
+    "auth": "none",
+    "url": "https://chutes.ai/llms-full.txt",
+    "quote": "Open llm.chutes.ai/v1/models, the live model list in JSON. Each entry's id is a model ID, and the list needs no API key."
+  },
+  "context": {
+    "endpoint": "GET https://llm.chutes.ai/v1/models",
+    "path": "data[].context_length",
+    "meaning": "served",
+    "url": "https://chutes.ai/llms-full.txt",
+    "quote": "This chute serves a 131,072-token context (context_length in https://llm.chutes.ai/v1/models)."
+  },
+  "max_output": {
+    "endpoint": "GET https://llm.chutes.ai/v1/models",
+    "path": "data[].max_output_length",
+    "meaning": "unknown",
+    "url": "https://llm.chutes.ai/v1/models",
+    "quote": "\"max_output_length\":65536,\"output_modalities\":[\"text\"]"
+  },
+  "input_modalities": {
+    "endpoint": "GET https://llm.chutes.ai/v1/models",
+    "path": "data[].input_modalities",
+    "meaning": "array of input types seen live: text, image, video",
+    "url": "https://llm.chutes.ai/v1/models",
+    "quote": "\"input_modalities\":[\"text\",\"image\"],\"max_output_length\":65536"
+  },
+  "capabilities": {
+    "endpoint": "GET https://llm.chutes.ai/v1/models",
+    "path": "data[].supported_features",
+    "meaning": "array of strings; live values on all 27 entries: json_mode, tools, structured_outputs, reasoning",
+    "url": "https://llm.chutes.ai/v1/models",
+    "quote": "\"supported_features\":[\"json_mode\",\"tools\",\"structured_outputs\",\"reasoning\"]"
+  },
+  "price": {
+    "endpoint": "GET https://llm.chutes.ai/v1/models",
+    "path": "data[].price.input.usd, data[].price.output.usd, data[].price.input_cache_read.usd (also data[].pricing.prompt, data[].pricing.completion, data[].pricing.input_cache_read as numbers)",
+    "meaning": "USD per 1M tokens: docs say hosted models are 'priced per 1M input tokens and per 1M output tokens', and the same price objects at https://api.chutes.ai/gamma/models carry top-level \"currency\":\"USD\",\"price_unit\":\"USD per 1M tokens\"",
+    "url": "https://chutes.ai/llms-full.txt",
+    "quote": "Per-model prices are also in the price field of https://llm.chutes.ai/v1/models."
+  },
+  "sample": {
+    "url": "https://llm.chutes.ai/v1/models",
+    "excerpt": "{\"id\":\"google/gemma-4-26B-A4B-it-TEE\",\"root\":\"nvidia/Gemma-4-26B-A4B-NVFP4\",\"price\":{\"input\":{\"tao\":0.00029828167710078474,\"usd\":0.0433},\"output\":{\"tao\":0.0010953068512476853,\"usd\":0.159},\"input_cache_read\":{\"tao\":0.00008053605281721188,\"usd\":0.011691}},\"object\":\"model\",\"parent\":null,\"created\":1796954553,\"pricing\":{\"prompt\":0.0433,\"completion\":0.159,\"input_cache_read\":0.011691},\"chute_id\":\"b7b1b4f3-284f-52f6-99c1-65097fab1ad5\",\"owned_by\":\"sglang\",\"openrouter\":{\"slug\":\"google/gemma-4-26b-a4b-it\"},\"quantization\":\"fp4\",\"max_model_len\":262144,\"context_length\":262144,\"hugging_face_id\":\"google/gemma-4-26B-A4B-it\",\"input_modalities\":[\"text\",\"image\"],\"max_output_length\":65536,\"output_modalities\":[\"text\"],\"supported_features\":[\"json_mode\",\"tools\",\"structured_outputs\",\"reasoning\"],\"confidential_compute\":true,\"supported_sampling_parameters\":[\"temperature\",\"top_p\",\"top_k\",\"repetition_penalty\",\"frequency_penalty\",\"presence_penalty\",\"stop\"]}"
+  },
+  "gaps": "Docs (chutes.ai/llms-full.txt) describe only context_length (as what the chute serves; upstream max_position_embeddings is a separate, larger number) and the price field; max_output_length, input_modalities and supported_features are live-only and undocumented, and the 'served' meaning comes from per-model FAQ sentences, not a field table. The live list also carries max_model_len, which is absent on 8 of 27 entries and differs from context_length on 2 (google/gemma-4-31B-turbo-TEE and coder3101/gemma-4-31B-it-heretic-TEE: context_length 131072 vs max_model_len 262144); docs mention max_model_len only as a vLLM engine arg. supported_features is identical (json_mode, tools, structured_outputs, reasoning) on all 27 entries, so it may not discriminate. discount_to_user is present on 4 entries; its effect on price is unstated. No live entry has max_output_length above context_length. llm.chutes.ai has no /openapi.json or /docs (404); the vendor OpenAPI at api.chutes.ai/openapi.json describes a separate public GET /gamma/models as 'The model catalog, with USD prices per 1M tokens.' (live: top-level currency and price_unit fields plus a data[] list; the price unit is stated there, not on llm.chutes.ai/v1/models itself)."
+}
