@@ -1,10 +1,13 @@
 # models-metadata for Hermes
 
-A Hermes plugin that registers the `models_metadata` tool: it recognizes the models-metadata
-grammar a `/models` response carries (`describedby` OCI descriptors) and validates a facts document
-or a listing item against it. Keys outside the spec, wrong types and values outside an enum come
-back as warnings. The tool never raises on the document and never fails the request: a host keeps
-serving what it has.
+A Hermes plugin that registers the `models_metadata` tool. It does two jobs:
+
+1. **Live model catalogs from each provider's `/models` API**, cached for 24 hours, so hardcoded
+   provider listings never cap what model selection can offer when an API key is configured.
+2. **Grammar validation** of models-metadata documents (the extension a `/models` response carries
+   as `describedby` OCI descriptors). Keys outside the spec, wrong types and values outside an enum
+   come back as warnings. The tool never raises and never changes the document: a host keeps serving
+   what it has.
 
 ## Install
 
@@ -12,7 +15,26 @@ serving what it has.
     cp -r . ~/.hermes/plugins/models-metadata/
     hermes plugins enable models-metadata
 
-Then ask for it in chat ("check this /models item against the grammar") or call the tool directly.
+For a profile with its own `plugins/` directory, symlink the installed directory into it
+(`ln -s ~/.hermes/plugins/models-metadata ~/.hermes/profiles/<profile>/plugins/models-metadata`)
+and enable it there (`hermes -p <profile> plugins enable models-metadata`).
+
+## Live model catalogs (24-hour cache)
+
+- `action=live_models` (args `provider` and/or `base_url`, optional `force`): lists the model ids a
+  provider's own `/models` API returns. Route resolution borrows Hermes' provider registry and
+  provider profiles (API-key env vars, base URLs, provider-specific listing calls such as Anthropic's
+  paginated `/v1/models` or Codex's catalog). A `base_url` with no provider id is probed directly
+  (`{base_url}/models`, `/v1/models` fallback), so a provider Hermes has no hardcoded listing for is
+  still selectable.
+- `action=validate_model` (args `model`, `provider` and/or `base_url`, optional `force`): checks a
+  model id against that live listing and returns `found`, `matched` and close-match `suggestions`.
+
+The listing is cached per route (provider, base URL, api mode, credential digest — never the
+credential itself) in `$HERMES_HOME/models-metadata/live-models/<provider>-<hash>.json` for **24
+hours** (`ttl_hours: 24`). Inside the TTL no socket is opened; past it the listing is refreshed, and
+if the endpoint fails a stale copy is served with a warning. `force: true` refreshes immediately.
+Errors are always warnings; `live_models` never raises.
 
 ## What it checks
 
