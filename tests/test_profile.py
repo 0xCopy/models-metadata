@@ -208,12 +208,12 @@ def test_profile_does_not_name_one_agent_harness():
     """Keep the profile neutral; named adapters and their tests are not the profile."""
     word = "her" + "mes"
     adapter = f"integrations/{word}/"
-    adapter_test = f"tests/test_{word}_capture.py"
+    adapter_tests = (f"tests/test_{word}_",)
     tracked = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
     for name in filter(None, tracked.split("\0")):
-        # The adapter, its test, the integrations inventory and the survey
+        # The adapter, its tests, the integrations inventory and the survey
         # (which by design names every reader) are not the profile.
-        if name.startswith(adapter) or name == adapter_test or name == "integrations/VENDORS.md" \
+        if name.startswith(adapter) or name.startswith(adapter_tests) or name == "integrations/VENDORS.md" \
                 or name.startswith("survey/"):
             continue
         path = ROOT / name

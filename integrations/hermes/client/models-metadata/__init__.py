@@ -24,8 +24,9 @@ MODELS_METADATA_SCHEMA = {
         "Live model catalogs and validate /models route metadata. live_models and validate_model "
         "ask the provider's own /models API (through Hermes' provider definitions, or {base_url}/models "
         "for any endpoint) and cache the listing for 24 hours under $HERMES_HOME/models-metadata/live-models; "
-        "use them before model selection so hardcoded provider listings never cap what an API key can "
-        "select. validate_facts / validate_listing check a document against the models-metadata grammar "
+        "the same 24-hour cache is wired into /model so provider listings and listing metadata (context "
+        "window, modality, capabilities) reach model selection without calling this tool. "
+        "validate_facts / validate_listing check a document against the models-metadata grammar "
         "(the extension a describedby descriptor points at); warnings only, never raises."
     ),
     "parameters": {
@@ -115,3 +116,12 @@ def register(ctx) -> None:
         handler=_handle,
         description="Live /models API model lists (24h cache) and models-metadata grammar validation (warnings only).",
     )
+    # Registering the tool alone left /model unaware of the catalog: make the same 24h /models
+    # cache the picker's catalog source and interpret each item's metadata for context and
+    # capabilities. Idempotent and fail-open; a failed install leaves Hermes untouched.
+    try:
+        from .wire import install as _install_wiring
+
+        _install_wiring()
+    except Exception:
+        pass

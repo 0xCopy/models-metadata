@@ -1,10 +1,17 @@
 # models-metadata for Hermes
 
-A Hermes plugin that registers the `models_metadata` tool. It does two jobs:
+A Hermes plugin that registers the `models_metadata` tool and wires the same 24-hour live `/models`
+catalog into `/model`. It does three jobs:
 
 1. **Live model catalogs from each provider's `/models` API**, cached for 24 hours, so hardcoded
    provider listings never cap what model selection can offer when an API key is configured.
-2. **Grammar validation** of models-metadata documents (the extension a `/models` response carries
+2. **Model selection reads that catalog**: when the plugin's `register` runs, Hermes' picker
+   catalog (`provider_model_ids` / `cached_provider_model_ids`) returns the listing's chat-capable
+   models first, and the listing item's own metadata fills in the model's context window, reasoning
+   and tool capability and structured-output flags. The hardcoded list remains only as the fallback
+   when the provider's `/models` endpoint is unreachable. No hook on Hermes' side is needed: the
+   plugin swaps the picker's catalog function once per process, fail-open.
+3. **Grammar validation** of models-metadata documents (the extension a `/models` response carries
    as `describedby` OCI descriptors). Keys outside the spec, wrong types and values outside an enum
    come back as warnings. The tool never raises and never changes the document: a host keeps serving
    what it has.
@@ -21,6 +28,19 @@ and enable it there (`hermes -p <profile> plugins enable models-metadata`).
 
 ## Live model catalogs (24-hour cache)
 
+Every `/models` fetch keeps each item's own metadata members (a `context_window` field, `model_type`
+/ `type`, `supports_tools`, `supports_thinking`, `supports_structured_output`, `output_modalities`),
+not only the id:
+
+- **Filter**: the picker's list drops items the metadata proves cannot serve a chat turn
+  (`model_type` embedding/rerank/detector/generation, image/video-only `output_modalities`,
+  `supported_endpoints` without a chat/completions/messages endpoint, or — when an item carries no
+  metadata — an id naming an embedding, reranker, detector, TTS or generator endpoint). Unknown
+  metadata fails open.
+- **Interpret**: a listing item's `context_window` / `context_length` / `max_model_len` fills the
+  model's context window when the shared facts catalog has no entry for the route; `supports_tools`,
+  `supports_thinking` and `supports_structured_output` fill the picker's capability flags and the
+  `/model` switch summary.
 - `action=live_models` (args `provider` and/or `base_url`, optional `force`): lists the model ids a
   provider's own `/models` API returns. Route resolution borrows Hermes' provider registry and
   provider profiles (API-key env vars, base URLs, provider-specific listing calls such as Anthropic's
@@ -34,7 +54,9 @@ The listing is cached per route (provider, base URL, api mode, credential digest
 credential itself) in `$HERMES_HOME/models-metadata/live-models/<provider>-<hash>.json` for **24
 hours** (`ttl_hours: 24`). Inside the TTL no socket is opened; past it the listing is refreshed, and
 if the endpoint fails a stale copy is served with a warning. `force: true` refreshes immediately.
-Errors are always warnings; `live_models` never raises.
+Errors are always warnings; `live_models` never raises. Opening `/model` on a provider writes or
+reads the same cache file, so `~/.hermes/models-metadata/live-models/<provider>-<hash>.json` is the
+evidence the catalog ran for that provider.
 
 ## What it checks
 

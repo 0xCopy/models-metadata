@@ -32,6 +32,7 @@ catalog = sys.modules["models_metadata_plugin.catalog"]
 class _Handler(BaseHTTPRequestHandler):
     hits = 0
     models = ["acme-alpha", "acme-beta"]
+    items = None
     status = 200
 
     def do_GET(self):  # noqa: N802 - http.server API
@@ -44,7 +45,11 @@ class _Handler(BaseHTTPRequestHandler):
             self.send_response(type(self).status)
             self.end_headers()
             return
-        body = json.dumps({"object": "list", "data": [{"id": m, "object": "model"} for m in type(self).models]}).encode()
+        if type(self).items is not None:
+            data = type(self).items
+        else:
+            data = [{"id": m, "object": "model"} for m in type(self).models]
+        body = json.dumps({"object": "list", "data": data}).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(body)))
@@ -66,6 +71,7 @@ def test_live_catalog_caches_for_24h_and_refreshes(tmp_path, monkeypatch):
     monkeypatch.setenv("HERMES_HOME", str(tmp_path))
     _Handler.hits = 0
     _Handler.models = ["acme-alpha", "acme-beta"]
+    _Handler.items = None
     _Handler.status = 200
     server, base = _serve()
     try:
@@ -111,6 +117,7 @@ def test_live_catalog_works_for_any_base_url_and_validates(tmp_path, monkeypatch
     monkeypatch.setenv("HERMES_HOME", str(tmp_path))
     _Handler.hits = 0
     _Handler.models = ["openai/gpt-x", "acme-alpha"]
+    _Handler.items = None
     _Handler.status = 200
     server, base = _serve()
     try:
@@ -131,6 +138,7 @@ def test_tool_actions_live_models_and_validate_model(tmp_path, monkeypatch):
     monkeypatch.setenv("HERMES_HOME", str(tmp_path))
     _Handler.hits = 0
     _Handler.models = ["hosted-model-1"]
+    _Handler.items = None
     _Handler.status = 200
     server, base = _serve()
     try:
@@ -149,3 +157,130 @@ def test_live_models_without_route_returns_warning_not_exception(tmp_path, monke
     result = json.loads(plugin._handle({"action": "live_models"}))
     assert result["models"] == []
     assert result["warnings"]
+
+
+def test_listing_metadata_is_kept_filtered_and_interpreted(tmp_path, monkeypatch):
+    monkeypatch.setenv("HERMES_HOME", str(tmp_path))
+    _Handler.hits = 0
+    _Handler.status = 200
+    _Handler.items = [
+        {"id": "acme-chat-1", "object": "model", "model_type": "llm", "context_window": 131072,
+         "supports_tools": True, "supports_thinking": True, "supports_structured_output": True},
+        {"id": "acme-embed-1", "object": "model", "model_type": "embedding"},
+        {"id": "acme-rerank-1", "object": "model", "model_type": "reranker"},
+        {"id": "acme-chat-2", "object": "model"},
+        {"id": "acme-decider-1", "object": "model", "supported_endpoints": ["/v1/decisions"]},
+    ]
+    server, base = _serve()
+    try:
+        listing = catalog.live_catalog("acme", base, include_items=True)
+        assert listing["models"] == ["acme-chat-1", "acme-embed-1", "acme-rerank-1", "acme-chat-2", "acme-decider-1"]
+        assert listing["metadata_count"] == 4  # every item carrying a member beyond the envelope
+        # The filter drops what metadata (or an id shape) proves cannot serve chat.
+        assert listing["selectable_models"] == ["acme-chat-1", "acme-chat-2"]
+        assert catalog.selectable_models(listing) == ["acme-chat-1", "acme-chat-2"]
+        # Metadata was cached with the listing and interprets as the route's context window.
+        assert catalog.model_context_window("acme-chat-1", "acme", base) == 131072
+        assert catalog.model_context_window("acme-chat-2", "acme", base) is None
+        item = catalog.model_metadata("acme-chat-1", "acme", base)
+        assert item["supports_thinking"] is True and item["model_type"] == "llm"
+        assert _Handler.hits == 1  # all of it read the same 24h cache entry
+    finally:
+        _Handler.items = None
+        server.shutdown()
+        server.server_close()
+
+
+def _install_fake_hermes(monkeypatch):
+    import types
+
+    calls = {"provider": 0, "cached": 0}
+    hermes_cli = types.ModuleType("hermes_cli")
+    hermes_cli.__path__ = []
+    models_mod = types.ModuleType("hermes_cli.models")
+
+    def curated_provider_model_ids(provider=None, *, force_refresh=False):
+        calls["provider"] += 1
+        return ["curated-only"]
+
+    def curated_cached_provider_model_ids(provider=None, **kwargs):
+        calls["cached"] += 1
+        return ["curated-only"]
+
+    models_mod.provider_model_ids = curated_provider_model_ids
+    models_mod.cached_provider_model_ids = curated_cached_provider_model_ids
+    models_mod._chat_catalog_rows = lambda ids: list(ids)
+    hermes_cli.models = models_mod
+
+    agent = types.ModuleType("agent")
+    agent.__path__ = []
+    facts_mod = types.ModuleType("agent.models_metadata")
+    facts_mod.context_window = lambda model, provider=None, base_url=None, directory=None: None
+    mdev_mod = types.ModuleType("agent.models_dev")
+
+    class ModelCapabilities:
+        supports_tools = True
+        supports_reasoning = None
+        context_window = 200000
+
+    class ModelInfo:
+        def __init__(self, id, name, family, provider_id):
+            self.id, self.name, self.family, self.provider_id = id, name, family, provider_id
+            self.reasoning = False
+            self.tool_call = False
+            self.structured_output = False
+            self.attachment = False
+            self.context_window = 0
+
+    mdev_mod.ModelCapabilities = ModelCapabilities
+    mdev_mod.ModelInfo = ModelInfo
+    mdev_mod.get_model_capabilities = lambda provider, model, **kwargs: None
+    mdev_mod.get_model_info = lambda provider_id, model_id, **kwargs: None
+    agent.models_metadata = facts_mod
+    agent.models_dev = mdev_mod
+    for name, mod in (("hermes_cli", hermes_cli), ("hermes_cli.models", models_mod),
+                      ("agent", agent), ("agent.models_metadata", facts_mod),
+                      ("agent.models_dev", mdev_mod)):
+        monkeypatch.setitem(sys.modules, name, mod)
+    return models_mod, facts_mod, mdev_mod, calls, ModelCapabilities, ModelInfo
+
+
+def test_wire_makes_live_catalog_the_picker_and_metadata_source(tmp_path, monkeypatch):
+    import importlib
+    monkeypatch.setenv("HERMES_HOME", str(tmp_path))
+    models_mod, facts_mod, mdev_mod, calls, caps_cls, info_cls = _install_fake_hermes(monkeypatch)
+    wire = importlib.import_module("models_metadata_plugin.wire")
+    monkeypatch.setattr(wire, "_INSTALLED", False)
+
+    items = [
+        {"id": "acme-chat-1", "model_type": "llm", "context_window": 131072,
+         "supports_tools": True, "supports_thinking": True, "supports_structured_output": True},
+        {"id": "acme-embed-1", "model_type": "embedding"},
+    ]
+    monkeypatch.setattr(catalog, "live_catalog", lambda provider=None, base_url=None, **kw: {
+        "models": [i["id"] for i in items], "items": items})
+
+    assert wire.install() is True
+    # The picker's provider catalog now returns the live listing, chat-filtered, not curated.
+    assert models_mod.provider_model_ids("acme") == ["acme-chat-1"]
+    assert models_mod.cached_provider_model_ids("acme") == ["acme-chat-1"]
+
+    # An unreachable listing leaves Hermes' own catalog in place.
+    monkeypatch.setattr(catalog, "live_catalog", lambda provider=None, base_url=None, **kw: {
+        "models": [], "items": []})
+    assert models_mod.provider_model_ids("acme") == ["curated-only"]
+    assert models_mod.cached_provider_model_ids("acme") == ["curated-only"]
+
+    # Context comes from the cached item metadata when the facts catalog has no route entry.
+    monkeypatch.setattr(catalog, "model_context_window",
+                        lambda model, provider=None, base_url=None: 131072)
+    assert facts_mod.context_window("acme-chat-1", provider="acme") == 131072
+
+    # Capabilities and model info take the listing item's own flags.
+    monkeypatch.setattr(catalog, "model_metadata",
+                        lambda model, provider=None, base_url=None, **kw: dict(items[0]))
+    caps = mdev_mod.get_model_capabilities("acme", "acme-chat-1")
+    assert caps.context_window == 131072 and caps.supports_reasoning is True and caps.supports_tools is True
+    info = mdev_mod.get_model_info("acme", "acme-chat-1")
+    assert info.context_window == 131072 and info.reasoning is True and info.tool_call is True
+    assert info.structured_output is True

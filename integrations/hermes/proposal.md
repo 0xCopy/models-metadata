@@ -13,10 +13,18 @@
   findings. Warnings/findings only; the tool never raises and never changes the document.
 - Verification: the plugin was imported as a package with a stub context; `register` registered
   `models_metadata`, and the handlers returned no warnings for a clean example, the expected paths
-  for `grammar`, and a warning for an out-of-grammar key. Not verified inside a running Hermes
-  instance. `capture_check` was exercised against the patched examples
-  (`openai.gpt-6.1-sol.codex.json`, `openrouter.claude-sonnet-5.5.json`) with matching and
-  spliced/credentialless routes.
+  for `grammar`, and a warning for an out-of-grammar key. `capture_check` was exercised against the
+  patched examples (`openai.gpt-6.1-sol.codex.json`, `openrouter.claude-sonnet-5.5.json`) with
+  matching and spliced/credentialless routes.
+- Picker wiring (0.3.0): `register` also installs `wire.install()`, which makes the same 24h
+  `/models` cache the source of `hermes_cli.models.provider_model_ids` /
+  `cached_provider_model_ids` (filtered to chat-capable items by `selectable_models`) and fills
+  context/capability/model-info lookups from each listing item's metadata, keeping Hermes' own
+  function as fallback when no listing is reachable. Verified in a Hermes process: `nvidia`
+  listing (33 items, 4 carrying metadata) filtered to 21 picker models; `build_models_payload`
+  NVIDIA row carried 21 live models; `context_window` / `get_model_info` / `get_model_capabilities`
+  for `moonshotai/kimi-k3.1-pro` and `qwen/qwen4-35b-a3b` resolved 1,048,576 from the cached
+  `context_window` metadata. Spec tests: `python3 -m pytest tests -q` (81 passed).
 
 ## Per-provider capture findings (why capture_check exists)
 
