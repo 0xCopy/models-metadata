@@ -160,8 +160,8 @@ def _parse_instant(value: Any):
     try:
         if "T" not in text:
             parsed = datetime.date.fromisoformat(text)
-            return datetime.datetime(parsed.year, parsed.month, parsed.day, tzinfo=datetime.timezone.utc)
+            return datetime.datetime(parsed.year, parsed.month, parsed.day, tzinfo=datetime.UTC)
         parsed_dt = datetime.datetime.fromisoformat(text.replace("Z", "+00:00"))
-        return parsed_dt if parsed_dt.tzinfo else parsed_dt.replace(tzinfo=datetime.timezone.utc)
+        return parsed_dt if parsed_dt.tzinfo else parsed_dt.replace(tzinfo=datetime.UTC)
     except Exception:  # health: allow BLE001 -- an unparseable instant is None by contract, never a raise
         return None
