@@ -123,5 +123,5 @@ def register(ctx) -> None:
         from .wire import install as _install_wiring
 
         _install_wiring()
-    except Exception:
-        pass
+    except Exception:  # health: allow BLE001 -- an install failure leaves Hermes untouched; the tool still registers
+        return

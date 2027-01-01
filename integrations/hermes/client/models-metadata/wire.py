@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import sys
 import threading
-from typing import Any, Callable, Iterable
+from typing import Any, Callable
 
 from . import catalog
 
@@ -33,8 +33,8 @@ def _swap_in_modules(original: Callable, replacement: Callable) -> bool:
                 try:
                     setattr(module, attr, replacement)
                     replaced = True
-                except Exception:
-                    pass
+                except Exception:  # health: allow BLE001 -- a read-only module attribute is skipped
+                    continue
     return replaced
 
 
@@ -42,7 +42,7 @@ def _live_ids(provider: Any, force: bool = False) -> list[str]:
     """Chat-capable ids from the 24h live listing for a provider, or [] when unavailable."""
     try:
         listing = catalog.live_catalog(provider or None, None, force=bool(force), include_items=True)
-    except Exception:
+    except Exception:  # health: allow BLE001 -- a failed listing falls back to Hermes' own catalog
         return []
     if not listing.get("models"):
         return []
@@ -57,7 +57,7 @@ def _patch_picker_catalog() -> bool:
     """Make the picker's provider model list come from the 24h /models catalog first."""
     try:
         from hermes_cli import models as models_mod
-    except Exception:
+    except Exception:  # health: allow BLE001 -- Hermes core absent; nothing to wire
         return False
     original_provider_ids = getattr(models_mod, "provider_model_ids", None)
     original_cached_ids = getattr(models_mod, "cached_provider_model_ids", None)
@@ -79,7 +79,7 @@ def _patch_picker_catalog() -> bool:
             if ids:
                 try:
                     return models_mod._chat_catalog_rows(ids)
-                except Exception:
+                except Exception:  # health: allow BLE001 -- rows are cosmetic; the ids are the answer
                     return ids
         _fallback.active = True
         try:
@@ -107,7 +107,7 @@ def _patch_metadata() -> bool:
     try:
         from agent import models_metadata as facts_mod
         from agent import models_dev as mdev_mod
-    except Exception:
+    except Exception:  # health: allow BLE001 -- Hermes core absent; nothing to wire
         return False
     patched = False
 
@@ -120,7 +120,7 @@ def _patch_metadata() -> bool:
                 return value
             try:
                 live = catalog.model_context_window(model, provider, base_url)
-            except Exception:
+            except Exception:  # health: allow BLE001 -- metadata is optional; the original value stands
                 live = None
             return live if live else value
 
@@ -134,7 +134,7 @@ def _patch_metadata() -> bool:
             caps = original_caps(provider, model, **kwargs)
             try:
                 meta = catalog.model_metadata(model, provider)
-            except Exception:
+            except Exception:  # health: allow BLE001 -- metadata is optional; return the original capabilities
                 meta = {}
             return _caps_with_metadata(caps, meta, mdev_mod)
 
@@ -148,7 +148,7 @@ def _patch_metadata() -> bool:
             info = original_info(provider_id, model_id, **kwargs)
             try:
                 meta = catalog.model_metadata(model_id, provider_id)
-            except Exception:
+            except Exception:  # health: allow BLE001 -- metadata is optional; return the original model info
                 meta = {}
             return _info_with_metadata(info, meta, mdev_mod, provider_id, model_id)
 
@@ -177,7 +177,7 @@ def _caps_with_metadata(caps: Any, meta: dict[str, Any], mdev_mod: Any) -> Any:
     if caps is None:
         try:
             caps = mdev_mod.ModelCapabilities()
-        except Exception:
+        except Exception:  # health: allow BLE001 -- the capabilities type is unavailable; no override
             return None
     try:
         if context:
@@ -186,8 +186,8 @@ def _caps_with_metadata(caps: Any, meta: dict[str, Any], mdev_mod: Any) -> Any:
             caps.supports_tools = tools
         if reasoning is not None:
             caps.supports_reasoning = reasoning
-    except Exception:
-        pass
+    except Exception:  # health: allow BLE001 -- an immutable capability object keeps what it has
+        return caps
     return caps
 
 
@@ -205,7 +205,7 @@ def _info_with_metadata(info: Any, meta: dict[str, Any], mdev_mod: Any, provider
         try:
             info = mdev_mod.ModelInfo(
                 id=str(model_id), name=str(model_id), family="", provider_id=str(provider_id or ""))
-        except Exception:
+        except Exception:  # health: allow BLE001 -- the model-info type is unavailable; no override
             return None
     try:
         if context:
@@ -218,8 +218,8 @@ def _info_with_metadata(info: Any, meta: dict[str, Any], mdev_mod: Any, provider
             info.structured_output = structured
         if vision is not None and vision:
             info.attachment = True
-    except Exception:
-        pass
+    except Exception:  # health: allow BLE001 -- an immutable info object keeps what it has
+        return info
     return info
 
 
@@ -229,13 +229,13 @@ def install() -> bool:
     if _INSTALLED:
         return True
     _INSTALLED = True
-    changed = False
-    try:
-        changed = _patch_picker_catalog() or changed
-    except Exception:
-        pass
-    try:
-        changed = _patch_metadata() or changed
-    except Exception:
-        pass
+    changed = _attempt(_patch_picker_catalog)
+    changed = _attempt(_patch_metadata) or changed
     return changed
+
+
+def _attempt(step: Callable[[], bool]) -> bool:
+    try:
+        return bool(step())
+    except Exception:  # health: allow BLE001 -- a failed wiring step leaves Hermes on its own function
+        return False

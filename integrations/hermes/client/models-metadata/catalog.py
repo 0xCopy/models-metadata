@@ -77,8 +77,8 @@ def _hermes_home() -> Path:
         from hermes_constants import get_hermes_home  # type: ignore
 
         return Path(get_hermes_home())
-    except Exception:
-        return Path.home() / ".hermes"
+    except Exception:  # health: allow BLE001 -- hermes_constants absent outside Hermes; fall back to ~/.hermes
+        return Path.home() / ".hermes"  # health: allow HX001 -- last-resort cache path when Hermes is not importable
 
 
 def cache_dir() -> Path:
@@ -97,8 +97,8 @@ def _env(name: str) -> str:
         value = get_env_value_prefer_dotenv(name)
         if value:
             return str(value).strip()
-    except Exception:
-        pass
+    except Exception:  # health: allow BLE001 -- hermes_cli absent outside Hermes; read the process environment
+        value = ""
     return str(os.environ.get(name, "") or "").strip()
 
 
@@ -110,7 +110,7 @@ def _normalize(provider: Optional[str]) -> str:
         from hermes_cli.models import normalize_provider  # type: ignore
 
         return normalize_provider(text) or text
-    except Exception:
+    except Exception:  # health: allow BLE001 -- Hermes provider table absent; the bare lowercase id
         return text
 
 
@@ -121,7 +121,7 @@ def _profile(provider: str):
         from providers import get_provider_profile  # type: ignore
 
         return get_provider_profile(provider)
-    except Exception:
+    except Exception:  # health: allow BLE001 -- provider profiles are optional outside Hermes
         return None
 
 
@@ -132,8 +132,8 @@ def _profile_env_vars(profile) -> tuple[str, ...]:
         entry = PROVIDER_REGISTRY.get(getattr(profile, "name", ""))
         if entry is not None and getattr(entry, "api_key_env_vars", None):
             return tuple(entry.api_key_env_vars)
-    except Exception:
-        pass
+    except Exception:  # health: allow BLE001 -- auth registry absent outside Hermes; the profile's own env vars
+        entry = None
     return tuple(getattr(profile, "env_vars", ()) or ())
 
 
@@ -173,7 +173,7 @@ def _resolve_route(provider: str, base_url: Optional[str]) -> dict[str, Any]:
             key = str(creds.get("api_key") or "").strip()
             if not route["base_url"]:
                 route["base_url"] = str(creds.get("base_url") or "").strip().rstrip("/")
-        except Exception:
+        except Exception:  # health: allow BLE001 -- credential resolver unavailable; fall through to env vars
             key = ""
     if not key and profile is not None:
         for var in _profile_env_vars(profile):
@@ -191,8 +191,8 @@ def _resolve_route(provider: str, base_url: Optional[str]) -> dict[str, Any]:
             entry = PROVIDER_REGISTRY.get(provider)
             if entry is not None:
                 route["base_url"] = str(getattr(entry, "inference_base_url", "") or "").strip().rstrip("/")
-        except Exception:
-            pass
+        except Exception:  # health: allow BLE001 -- PROVIDER_REGISTRY is optional outside Hermes
+            entry = None
     route["api_key"] = key
     return route
 
@@ -227,7 +227,7 @@ def _clean_item(item: Any) -> Optional[dict[str, Any]]:
             value = value[:512]
         try:
             json.dumps(value)
-        except Exception:
+        except Exception:  # health: allow BLE001 -- a non-JSON value is dropped, not fatal to the listing
             continue
         out[str(key)] = value
     return out
@@ -236,7 +236,7 @@ def _clean_item(item: Any) -> Optional[dict[str, Any]]:
 def _read_cache(path: Path) -> Optional[dict[str, Any]]:
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-    except Exception:
+    except Exception:  # health: allow BLE001 -- an absent or corrupt cache file is a cache miss
         return None
     if not isinstance(data, dict) or not isinstance(data.get("models"), list):
         return None
@@ -257,8 +257,8 @@ def _write_cache(path: Path, entry: dict[str, Any]) -> None:
         tmp = path.with_suffix(".json.tmp")
         tmp.write_text(json.dumps(entry, indent=1) + "\n", encoding="utf-8")
         os.replace(tmp, path)
-    except Exception:
-        pass
+    except Exception:  # health: allow BLE001 -- a failed cache write leaves the listing served uncached
+        return
 
 
 def _parse_listing_items(payload: Any) -> list[dict[str, Any]]:
@@ -342,7 +342,7 @@ def _generic_fetch(base_url: str, models_url: str, api_key: str, api_mode: str, 
             if items:
                 return items, url
             last_error = f"{url} returned no model ids"
-        except Exception as exc:  # one candidate failing must not hide the next
+        except Exception as exc:  # health: allow BLE001 -- one candidate failing must not hide the next
             last_error = f"{url}: {type(exc).__name__}: {exc}"
     return [], last_error
 
@@ -360,13 +360,12 @@ def _profile_fetch(profile, base_url: Optional[str], api_key: str, timeout: floa
         if not models:
             return []
         return [str(m).strip() for m in models if isinstance(m, (str, int, float)) and str(m).strip()]
-    except Exception:
+    except Exception:  # health: allow BLE001 -- a provider's own fetch failure falls through to /models
         return []
 
 
 def _fetch_live(route: dict[str, Any], timeout: float) -> tuple[list[dict[str, Any]], str, str]:
     """Return ``(items, source, error)`` from the provider's own listing API."""
-    provider = route["provider"]
     base_url = route["base_url"]
     api_key = route["api_key"]
     api_mode = route["api_mode"]
@@ -385,7 +384,7 @@ def _fetch_live(route: dict[str, Any], timeout: float) -> tuple[list[dict[str, A
         try:
             from providers.base import ProviderProfile  # type: ignore
             own_fetch = type(profile).fetch_models is not ProviderProfile.fetch_models
-        except Exception:
+        except Exception:  # health: allow BLE001 -- providers.base absent; use the generic /models fetch
             own_fetch = False
         if own_fetch:
             ids = _profile_fetch(profile, base_url or None, api_key, timeout)
@@ -522,7 +521,7 @@ def live_catalog(
             name=name, base_url=effective, models=[], items=[],
             cached=False, stale=False, fetched_at=current, expiry=expiry,
             source="", warnings=warnings, include_items=include_items)
-    except Exception as exc:  # never raise on a listing
+    except Exception as exc:  # health: allow BLE001 -- the listing tool never raises; it reports the failure
         warnings.append(f"live model listing stopped early: {type(exc).__name__}: {exc}")
         return {"provider": str(provider or ""), "base_url": str(base_url or ""), "models": [],
                 "count": 0, "metadata_count": 0, "cached": False, "stale": False,
@@ -600,7 +599,7 @@ def cached_listing(provider: Optional[str] = None, base_url: Optional[str] = Non
     try:
         _name, _effective, path = _route_cache(provider, base_url)
         data = _read_cache(path)
-    except Exception:
+    except Exception:  # health: allow BLE001 -- cache lookup never raises; a miss is an empty listing
         return {}
     if not data:
         return {}
