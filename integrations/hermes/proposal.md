@@ -16,15 +16,19 @@
   for `grammar`, and a warning for an out-of-grammar key. `capture_check` was exercised against the
   patched examples (`openai.gpt-6.1-sol.codex.json`, `openrouter.claude-sonnet-5.5.json`) with
   matching and spliced/credentialless routes.
-- Picker wiring (0.3.0): `register` also installs `wire.install()`, which makes the same 24h
-  `/models` cache the source of `hermes_cli.models.provider_model_ids` /
-  `cached_provider_model_ids` (filtered to chat-capable items by `selectable_models`) and fills
-  context/capability/model-info lookups from each listing item's metadata, keeping Hermes' own
-  function as fallback when no listing is reachable. Verified in a Hermes process: `nvidia`
-  listing (33 items, 4 carrying metadata) filtered to 21 picker models; `build_models_payload`
-  NVIDIA row carried 21 live models; `context_window` / `get_model_info` / `get_model_capabilities`
-  for `moonshotai/kimi-k3.1-pro` and `qwen/qwen4-35b-a3b` resolved 1,048,576 from the cached
-  `context_window` metadata. Spec tests: `python3 -m pytest tests -q` (81 passed).
+- Picker wiring (0.3.0): `register` also installs `wire.install()`, which uses only Hermes'
+  public provider surface — it re-registers each api_key `ProviderProfile` via
+  `providers.register_provider` as a subclass whose documented hooks read the same 24h `/models`
+  cache: `picker_catalog` returns the chat-capable listing ids (`selectable_models`),
+  `live_context_length` / `get_model_context_length` return the listing item's context window,
+  and `model_capabilities` supplies context_window / supports_reasoning / supports_tools /
+  supports_vision from the item's metadata under the profile's static declarations. No private
+  core import and no in-place core function replacement (`hermes plugins validate`: no warnings,
+  `no core override` ok). Verified in a Hermes process: plugin loaded, `get_provider_profile
+  ("nvidia")` is `LiveProfile(NvidiaProviderProfile)`, `provider_model_ids("nvidia")` returns the
+  21 chat-capable ids from the cached listing, and `get_model_info` / `get_model_capabilities` for
+  `moonshotai/kimi-k3.1-pro` resolve context_window 1,048,576, reasoning True, tool_call True from
+  the listing metadata. Spec tests: `python3 -m pytest tests -q` (81 passed).
 
 ## Per-provider capture findings (why capture_check exists)
 

@@ -191,96 +191,54 @@ def test_listing_metadata_is_kept_filtered_and_interpreted(tmp_path, monkeypatch
         server.server_close()
 
 
-def _install_fake_hermes(monkeypatch):
+def test_wire_registers_public_provider_profile_hooks(tmp_path, monkeypatch):
+    import dataclasses
+    import importlib
     import types
 
-    calls = {"provider": 0, "cached": 0}
-    hermes_cli = types.ModuleType("hermes_cli")
-    hermes_cli.__path__ = []
-    models_mod = types.ModuleType("hermes_cli.models")
-
-    def curated_provider_model_ids(provider=None, *, force_refresh=False):
-        calls["provider"] += 1
-        return ["curated-only"]
-
-    def curated_cached_provider_model_ids(provider=None, **kwargs):
-        calls["cached"] += 1
-        return ["curated-only"]
-
-    models_mod.provider_model_ids = curated_provider_model_ids
-    models_mod.cached_provider_model_ids = curated_cached_provider_model_ids
-    models_mod._chat_catalog_rows = lambda ids: list(ids)
-    hermes_cli.models = models_mod
-
-    agent = types.ModuleType("agent")
-    agent.__path__ = []
-    facts_mod = types.ModuleType("agent.models_metadata")
-    facts_mod.context_window = lambda model, provider=None, base_url=None, directory=None: None
-    mdev_mod = types.ModuleType("agent.models_dev")
-
-    class ModelCapabilities:
-        supports_tools = True
-        supports_reasoning = None
-        context_window = 200000
-
-    class ModelInfo:
-        def __init__(self, id, name, family, provider_id):
-            self.id, self.name, self.family, self.provider_id = id, name, family, provider_id
-            self.reasoning = False
-            self.tool_call = False
-            self.structured_output = False
-            self.attachment = False
-            self.context_window = 0
-
-    mdev_mod.ModelCapabilities = ModelCapabilities
-    mdev_mod.ModelInfo = ModelInfo
-    mdev_mod.get_model_capabilities = lambda provider, model, **kwargs: None
-    mdev_mod.get_model_info = lambda provider_id, model_id, **kwargs: None
-    agent.models_metadata = facts_mod
-    agent.models_dev = mdev_mod
-    for name, mod in (("hermes_cli", hermes_cli), ("hermes_cli.models", models_mod),
-                      ("agent", agent), ("agent.models_metadata", facts_mod),
-                      ("agent.models_dev", mdev_mod)):
-        monkeypatch.setitem(sys.modules, name, mod)
-    return models_mod, facts_mod, mdev_mod, calls, ModelCapabilities, ModelInfo
-
-
-def test_wire_makes_live_catalog_the_picker_and_metadata_source(tmp_path, monkeypatch):
-    import importlib
     monkeypatch.setenv("HERMES_HOME", str(tmp_path))
-    models_mod, facts_mod, mdev_mod, calls, caps_cls, info_cls = _install_fake_hermes(monkeypatch)
-    wire = importlib.import_module("models_metadata_plugin.wire")
-    monkeypatch.setattr(wire, "_INSTALLED", False)
+
+    @dataclasses.dataclass
+    class FakeProfile:
+        name: str
+        auth_type: str = "api_key"
+        base_url: str = "http://127.0.0.1:9/v1"
+        env_vars: tuple = ()
+        fallback_models: tuple = ("curated-only",)
+        model_capabilities: dict = dataclasses.field(default_factory=dict)
+        picker_catalog: object = None
+
+    profile = FakeProfile(name="acme", env_vars=("ACME_API_KEY",))
+    registered = []
+    providers = types.ModuleType("providers")
+    providers.list_providers = lambda: [profile]
+    providers.register_provider = lambda p: registered.append(p)
+    monkeypatch.setitem(sys.modules, "providers", providers)
 
     items = [
         {"id": "acme-chat-1", "model_type": "llm", "context_window": 131072,
-         "supports_tools": True, "supports_thinking": True, "supports_structured_output": True},
+         "supports_tools": True, "supports_thinking": True},
         {"id": "acme-embed-1", "model_type": "embedding"},
     ]
     monkeypatch.setattr(catalog, "live_catalog", lambda provider=None, base_url=None, **kw: {
         "models": [i["id"] for i in items], "items": items})
+    monkeypatch.setattr(catalog, "model_metadata", lambda model, provider=None, base_url=None, **kw: (
+        next((dict(i) for i in items if i["id"] == model), {})))
 
+    wire = importlib.import_module("models_metadata_plugin.wire")
+    monkeypatch.setattr(wire, "_INSTALLED", False)
     assert wire.install() is True
-    # The picker's provider catalog now returns the live listing, chat-filtered, not curated.
-    assert models_mod.provider_model_ids("acme") == ["acme-chat-1"]
-    assert models_mod.cached_provider_model_ids("acme") == ["acme-chat-1"]
+    assert registered and registered[0] is not profile
+    wrapped = registered[0]
+    assert wrapped.fallback_models == ("curated-only",)
+    assert wrapped.picker_catalog(False) == ["acme-chat-1"]
+    assert wrapped.get_model_context_length("acme-chat-1") == 131072
+    assert wrapped.live_context_length("acme-chat-1", api_key="k", base_url="") == 131072
+    caps = wrapped.model_capabilities.get("acme-chat-1")
+    assert caps["context_window"] == 131072
+    assert caps["supports_reasoning"] is True and caps["supports_tools"] is True
 
-    # An unreachable listing leaves Hermes' own catalog in place.
+    # An unreachable listing declines so the provider's original catalog path stands.
     monkeypatch.setattr(catalog, "live_catalog", lambda provider=None, base_url=None, **kw: {
         "models": [], "items": []})
-    assert models_mod.provider_model_ids("acme") == ["curated-only"]
-    assert models_mod.cached_provider_model_ids("acme") == ["curated-only"]
-
-    # Context comes from the cached item metadata when the facts catalog has no route entry.
-    monkeypatch.setattr(catalog, "model_context_window",
-                        lambda model, provider=None, base_url=None: 131072)
-    assert facts_mod.context_window("acme-chat-1", provider="acme") == 131072
-
-    # Capabilities and model info take the listing item's own flags.
-    monkeypatch.setattr(catalog, "model_metadata",
-                        lambda model, provider=None, base_url=None, **kw: dict(items[0]))
-    caps = mdev_mod.get_model_capabilities("acme", "acme-chat-1")
-    assert caps.context_window == 131072 and caps.supports_reasoning is True and caps.supports_tools is True
-    info = mdev_mod.get_model_info("acme", "acme-chat-1")
-    assert info.context_window == 131072 and info.reasoning is True and info.tool_call is True
-    assert info.structured_output is True
+    assert wrapped.picker_catalog(False) is None
